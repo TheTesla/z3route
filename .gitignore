@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+.api/
+*.log
+mallob_thread_trace_of_*
+probes/
+results/

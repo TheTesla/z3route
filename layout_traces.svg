@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="680" viewBox="0 0 840 680">
+<rect x="0" y="0" width="840" height="680" fill="white"/>
+<rect x="20" y="20" width="800" height="640" fill="none" stroke="black"/>
+<line x1="20" y1="20" x2="20" y2="660" stroke="#eee"/>
+<line x1="120" y1="20" x2="120" y2="660" stroke="#eee"/>
+<line x1="220" y1="20" x2="220" y2="660" stroke="#eee"/>
+<line x1="320" y1="20" x2="320" y2="660" stroke="#eee"/>
+<line x1="420" y1="20" x2="420" y2="660" stroke="#eee"/>
+<line x1="520" y1="20" x2="520" y2="660" stroke="#eee"/>
+<line x1="620" y1="20" x2="620" y2="660" stroke="#eee"/>
+<line x1="720" y1="20" x2="720" y2="660" stroke="#eee"/>
+<line x1="820" y1="20" x2="820" y2="660" stroke="#eee"/>
+<line x1="20" y1="20" x2="820" y2="20" stroke="#eee"/>
+<line x1="20" y1="120" x2="820" y2="120" stroke="#eee"/>
+<line x1="20" y1="220" x2="820" y2="220" stroke="#eee"/>
+<line x1="20" y1="320" x2="820" y2="320" stroke="#eee"/>
+<line x1="20" y1="420" x2="820" y2="420" stroke="#eee"/>
+<line x1="20" y1="520" x2="820" y2="520" stroke="#eee"/>
+<line x1="20" y1="620" x2="820" y2="620" stroke="#eee"/>
+<polyline points="30,260 40,270 200,270 340,410 340,420" fill="none" stroke="#e41a1c" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="260" r="5" fill="#e41a1c"/>
+<circle cx="40" cy="270" r="5" fill="#e41a1c"/>
+<circle cx="200" cy="270" r="5" fill="#e41a1c"/>
+<circle cx="340" cy="410" r="5" fill="#e41a1c"/>
+<circle cx="340" cy="420" r="5" fill="#e41a1c"/>
+<text x="38" y="252" font-size="12" font-family="sans-serif" fill="#e41a1c">ENA</text>
+<polyline points="30,240 30,240 40,250 190,250 360,420" fill="none" stroke="#377eb8" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="240" r="5" fill="#377eb8"/>
+<circle cx="30" cy="240" r="5" fill="#377eb8"/>
+<circle cx="40" cy="250" r="5" fill="#377eb8"/>
+<circle cx="190" cy="250" r="5" fill="#377eb8"/>
+<circle cx="360" cy="420" r="5" fill="#377eb8"/>
+<text x="38" y="232" font-size="12" font-family="sans-serif" fill="#377eb8">ENB</text>
+<polyline points="30,220 30,210 40,200 160,200 380,420" fill="none" stroke="#4daf4a" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="220" r="5" fill="#4daf4a"/>
+<circle cx="30" cy="210" r="5" fill="#4daf4a"/>
+<circle cx="40" cy="200" r="5" fill="#4daf4a"/>
+<circle cx="160" cy="200" r="5" fill="#4daf4a"/>
+<circle cx="380" cy="420" r="5" fill="#4daf4a"/>
+<text x="38" y="212" font-size="12" font-family="sans-serif" fill="#4daf4a">ENC</text>
+<polyline points="30,200 50,180 150,180 390,420 400,420" fill="none" stroke="#984ea3" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="200" r="5" fill="#984ea3"/>
+<circle cx="50" cy="180" r="5" fill="#984ea3"/>
+<circle cx="150" cy="180" r="5" fill="#984ea3"/>
+<circle cx="390" cy="420" r="5" fill="#984ea3"/>
+<circle cx="400" cy="420" r="5" fill="#984ea3"/>
+<text x="38" y="192" font-size="12" font-family="sans-serif" fill="#984ea3">END</text>
+<polyline points="30,180 40,170 170,170 420,420 420,420" fill="none" stroke="#ff7f00" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="180" r="5" fill="#ff7f00"/>
+<circle cx="40" cy="170" r="5" fill="#ff7f00"/>
+<circle cx="170" cy="170" r="5" fill="#ff7f00"/>
+<circle cx="420" cy="420" r="5" fill="#ff7f00"/>
+<circle cx="420" cy="420" r="5" fill="#ff7f00"/>
+<text x="38" y="172" font-size="12" font-family="sans-serif" fill="#ff7f00">ENE</text>
+<polyline points="30,160 300,160 440,300 440,420 440,420" fill="none" stroke="#a65628" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="160" r="5" fill="#a65628"/>
+<circle cx="300" cy="160" r="5" fill="#a65628"/>
+<circle cx="440" cy="300" r="5" fill="#a65628"/>
+<circle cx="440" cy="420" r="5" fill="#a65628"/>
+<circle cx="440" cy="420" r="5" fill="#a65628"/>
+<text x="38" y="152" font-size="12" font-family="sans-serif" fill="#a65628">ENF</text>
+<polyline points="30,140 330,140 450,260 450,410 460,420" fill="none" stroke="#f781bf" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="140" r="5" fill="#f781bf"/>
+<circle cx="330" cy="140" r="5" fill="#f781bf"/>
+<circle cx="450" cy="260" r="5" fill="#f781bf"/>
+<circle cx="450" cy="410" r="5" fill="#f781bf"/>
+<circle cx="460" cy="420" r="5" fill="#f781bf"/>
+<text x="38" y="132" font-size="12" font-family="sans-serif" fill="#f781bf">ENG</text>
+<polyline points="30,120 320,120 470,270 470,410 480,420" fill="none" stroke="#999999" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="120" r="5" fill="#999999"/>
+<circle cx="320" cy="120" r="5" fill="#999999"/>
+<circle cx="470" cy="270" r="5" fill="#999999"/>
+<circle cx="470" cy="410" r="5" fill="#999999"/>
+<circle cx="480" cy="420" r="5" fill="#999999"/>
+<text x="38" y="112" font-size="12" font-family="sans-serif" fill="#999999">ENH</text>
+<polyline points="30,100 450,100 500,150 500,420 500,420" fill="none" stroke="#66c2a5" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="100" r="5" fill="#66c2a5"/>
+<circle cx="450" cy="100" r="5" fill="#66c2a5"/>
+<circle cx="500" cy="150" r="5" fill="#66c2a5"/>
+<circle cx="500" cy="420" r="5" fill="#66c2a5"/>
+<circle cx="500" cy="420" r="5" fill="#66c2a5"/>
+<text x="38" y="92" font-size="12" font-family="sans-serif" fill="#66c2a5">ENI</text>
+<polyline points="30,80 440,80 600,240 600,340 520,420" fill="none" stroke="#fc8d62" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="80" r="5" fill="#fc8d62"/>
+<circle cx="440" cy="80" r="5" fill="#fc8d62"/>
+<circle cx="600" cy="240" r="5" fill="#fc8d62"/>
+<circle cx="600" cy="340" r="5" fill="#fc8d62"/>
+<circle cx="520" cy="420" r="5" fill="#fc8d62"/>
+<text x="38" y="72" font-size="12" font-family="sans-serif" fill="#fc8d62">ENJ</text>
+<polyline points="30,60 610,60 620,70 620,340 540,420" fill="none" stroke="#8da0cb" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="60" r="5" fill="#8da0cb"/>
+<circle cx="610" cy="60" r="5" fill="#8da0cb"/>
+<circle cx="620" cy="70" r="5" fill="#8da0cb"/>
+<circle cx="620" cy="340" r="5" fill="#8da0cb"/>
+<circle cx="540" cy="420" r="5" fill="#8da0cb"/>
+<text x="38" y="52" font-size="12" font-family="sans-serif" fill="#8da0cb">ENK</text>
+<polyline points="30,40 640,40 650,50 650,330 560,420" fill="none" stroke="#e78ac3" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="40" r="5" fill="#e78ac3"/>
+<circle cx="640" cy="40" r="5" fill="#e78ac3"/>
+<circle cx="650" cy="50" r="5" fill="#e78ac3"/>
+<circle cx="650" cy="330" r="5" fill="#e78ac3"/>
+<circle cx="560" cy="420" r="5" fill="#e78ac3"/>
+<text x="38" y="32" font-size="12" font-family="sans-serif" fill="#e78ac3">ENL</text>
+<polyline points="30,300 40,290 170,290 300,420 300,420" fill="none" stroke="#a6d854" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="300" r="5" fill="#a6d854"/>
+<circle cx="40" cy="290" r="5" fill="#a6d854"/>
+<circle cx="170" cy="290" r="5" fill="#a6d854"/>
+<circle cx="300" cy="420" r="5" fill="#a6d854"/>
+<circle cx="300" cy="420" r="5" fill="#a6d854"/>
+<text x="38" y="292" font-size="12" font-family="sans-serif" fill="#a6d854">GND</text>
+<polyline points="30,320 170,320 240,390 250,390 280,420" fill="none" stroke="#ffd92f" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="320" r="5" fill="#ffd92f"/>
+<circle cx="170" cy="320" r="5" fill="#ffd92f"/>
+<circle cx="240" cy="390" r="5" fill="#ffd92f"/>
+<circle cx="250" cy="390" r="5" fill="#ffd92f"/>
+<circle cx="280" cy="420" r="5" fill="#ffd92f"/>
+<text x="38" y="312" font-size="12" font-family="sans-serif" fill="#ffd92f">MFP</text>
+<polyline points="30,280 170,280 170,280 310,420 320,420" fill="none" stroke="#e5c494" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="280" r="5" fill="#e5c494"/>
+<circle cx="170" cy="280" r="5" fill="#e5c494"/>
+<circle cx="170" cy="280" r="5" fill="#e5c494"/>
+<circle cx="310" cy="420" r="5" fill="#e5c494"/>
+<circle cx="320" cy="420" r="5" fill="#e5c494"/>
+<text x="38" y="272" font-size="12" font-family="sans-serif" fill="#e5c494">RST</text>
+<polyline points="30,360 30,370 60,400 220,400 240,420" fill="none" stroke="#b3b3b3" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="360" r="5" fill="#b3b3b3"/>
+<circle cx="30" cy="370" r="5" fill="#b3b3b3"/>
+<circle cx="60" cy="400" r="5" fill="#b3b3b3"/>
+<circle cx="220" cy="400" r="5" fill="#b3b3b3"/>
+<circle cx="240" cy="420" r="5" fill="#b3b3b3"/>
+<text x="38" y="352" font-size="12" font-family="sans-serif" fill="#b3b3b3">SCL</text>
+<polyline points="30,340 30,350 70,390 230,390 260,420" fill="none" stroke="#1b9e77" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="340" r="5" fill="#1b9e77"/>
+<circle cx="30" cy="350" r="5" fill="#1b9e77"/>
+<circle cx="70" cy="390" r="5" fill="#1b9e77"/>
+<circle cx="230" cy="390" r="5" fill="#1b9e77"/>
+<circle cx="260" cy="420" r="5" fill="#1b9e77"/>
+<text x="38" y="332" font-size="12" font-family="sans-serif" fill="#1b9e77">SDA</text>
+<polyline points="30,380 30,380 30,400 50,420 220,420" fill="none" stroke="#d95f02" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="30" cy="380" r="5" fill="#d95f02"/>
+<circle cx="30" cy="380" r="5" fill="#d95f02"/>
+<circle cx="30" cy="400" r="5" fill="#d95f02"/>
+<circle cx="50" cy="420" r="5" fill="#d95f02"/>
+<circle cx="220" cy="420" r="5" fill="#d95f02"/>
+<text x="38" y="372" font-size="12" font-family="sans-serif" fill="#d95f02">VCC</text>
+</svg>

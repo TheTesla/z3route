@@ -1,0 +1,133 @@
+{
+  "board": "stm3230_n5",
+  "family": "stm32",
+  "T": 30,
+  "n": 5,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.33,
+  "t_build_s": 0.038,
+  "t_parse_s": 0.008,
+  "t_solve_s": 18.345,
+  "t_total_s": 18.631,
+  "near_margin": 0,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 1.4,
+      "decode_s": 0.006,
+      "violated": 74,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 1.756,
+      "decode_s": 0.008,
+      "violated": 104,
+      "added_total": 74
+    },
+    {
+      "iter": 3,
+      "solve_s": 1.056,
+      "decode_s": 0.006,
+      "violated": 66,
+      "added_total": 178
+    },
+    {
+      "iter": 4,
+      "solve_s": 2.256,
+      "decode_s": 0.007,
+      "violated": 39,
+      "added_total": 244
+    },
+    {
+      "iter": 5,
+      "solve_s": 1.018,
+      "decode_s": 0.009,
+      "violated": 55,
+      "added_total": 283
+    },
+    {
+      "iter": 6,
+      "solve_s": 0.642,
+      "decode_s": 0.009,
+      "violated": 56,
+      "added_total": 338
+    },
+    {
+      "iter": 7,
+      "solve_s": 1.005,
+      "decode_s": 0.008,
+      "violated": 37,
+      "added_total": 394
+    },
+    {
+      "iter": 8,
+      "solve_s": 1.618,
+      "decode_s": 0.01,
+      "violated": 49,
+      "added_total": 431
+    },
+    {
+      "iter": 9,
+      "solve_s": 1.069,
+      "decode_s": 0.01,
+      "violated": 58,
+      "added_total": 480
+    },
+    {
+      "iter": 10,
+      "solve_s": 1.426,
+      "decode_s": 0.011,
+      "violated": 24,
+      "added_total": 538
+    },
+    {
+      "iter": 11,
+      "solve_s": 0.373,
+      "decode_s": 0.009,
+      "violated": 22,
+      "added_total": 562
+    },
+    {
+      "iter": 12,
+      "solve_s": 2.847,
+      "decode_s": 0.012,
+      "violated": 31,
+      "added_total": 584
+    },
+    {
+      "iter": 13,
+      "solve_s": 0.306,
+      "decode_s": 0.011,
+      "violated": 8,
+      "added_total": 615
+    },
+    {
+      "iter": 14,
+      "solve_s": 1.171,
+      "decode_s": 0.012,
+      "violated": 19,
+      "added_total": 623
+    },
+    {
+      "iter": 15,
+      "solve_s": 0.384,
+      "decode_s": 0.01,
+      "violated": 2,
+      "added_total": 642
+    },
+    {
+      "iter": 16,
+      "solve_s": 0.019,
+      "decode_s": 0.01,
+      "violated": 0,
+      "added_total": 644
+    }
+  ],
+  "n_rounds": 16,
+  "n_added": 644,
+  "n_collision_pairs_total": 6960,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

@@ -1,0 +1,98 @@
+{
+  "board": "stm3230_n8",
+  "family": "stm32",
+  "T": 30,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.55,
+  "t_build_s": 0.106,
+  "t_parse_s": 0.013,
+  "t_solve_s": 53.34,
+  "t_total_s": 60.126,
+  "near_margin": 0,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 2.213,
+      "decode_s": 0.009,
+      "violated": 215,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 4.504,
+      "decode_s": 0.012,
+      "violated": 491,
+      "added_total": 215
+    },
+    {
+      "iter": 3,
+      "solve_s": 5.683,
+      "decode_s": 0.015,
+      "violated": 299,
+      "added_total": 706
+    },
+    {
+      "iter": 4,
+      "solve_s": 3.921,
+      "decode_s": 0.016,
+      "violated": 227,
+      "added_total": 1005
+    },
+    {
+      "iter": 5,
+      "solve_s": 8.999,
+      "decode_s": 0.019,
+      "violated": 140,
+      "added_total": 1232
+    },
+    {
+      "iter": 6,
+      "solve_s": 2.063,
+      "decode_s": 0.02,
+      "violated": 219,
+      "added_total": 1372
+    },
+    {
+      "iter": 7,
+      "solve_s": 8.349,
+      "decode_s": 0.021,
+      "violated": 223,
+      "added_total": 1591
+    },
+    {
+      "iter": 8,
+      "solve_s": 1.793,
+      "decode_s": 0.021,
+      "violated": 209,
+      "added_total": 1814
+    },
+    {
+      "iter": 9,
+      "solve_s": 2.327,
+      "decode_s": 0.023,
+      "violated": 171,
+      "added_total": 2023
+    },
+    {
+      "iter": 10,
+      "solve_s": 11.307,
+      "decode_s": 0.026,
+      "violated": 278,
+      "added_total": 2194
+    },
+    {
+      "iter": 11,
+      "solve_s": 2.18,
+      "decode_s": 0.025,
+      "violated": 217,
+      "added_total": 2472
+    }
+  ],
+  "n_rounds": 11,
+  "n_added": 2689,
+  "n_collision_pairs_total": 21315,
+  "result": "unknown",
+  "verify_ok": null,
+  "verify_problems": []
+}

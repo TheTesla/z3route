@@ -1,0 +1,70 @@
+{
+  "board": "fanout6_n32",
+  "family": "fanout",
+  "T": 6,
+  "n": 32,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.47,
+  "t_build_s": 0.07,
+  "t_parse_s": 0.012,
+  "t_solve_s": 29.533,
+  "t_total_s": 30.088,
+  "near_margin": 0,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 2.057,
+      "decode_s": 0.007,
+      "violated": 170,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 3.673,
+      "decode_s": 0.011,
+      "violated": 155,
+      "added_total": 170
+    },
+    {
+      "iter": 3,
+      "solve_s": 6.895,
+      "decode_s": 0.011,
+      "violated": 165,
+      "added_total": 325
+    },
+    {
+      "iter": 4,
+      "solve_s": 2.365,
+      "decode_s": 0.011,
+      "violated": 169,
+      "added_total": 490
+    },
+    {
+      "iter": 5,
+      "solve_s": 5.535,
+      "decode_s": 0.014,
+      "violated": 148,
+      "added_total": 659
+    },
+    {
+      "iter": 6,
+      "solve_s": 1.2,
+      "decode_s": 0.014,
+      "violated": 130,
+      "added_total": 807
+    },
+    {
+      "iter": 7,
+      "solve_s": 7.809,
+      "decode_s": 0.018,
+      "violated": 152,
+      "added_total": 937
+    }
+  ],
+  "n_rounds": 7,
+  "n_added": 1089,
+  "n_collision_pairs_total": 14415,
+  "result": "unknown",
+  "verify_ok": null,
+  "verify_problems": []
+}

@@ -1,0 +1,112 @@
+{
+  "board": "stm3230_n4",
+  "family": "stm32",
+  "T": 30,
+  "n": 4,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.25,
+  "t_build_s": 0.023,
+  "t_parse_s": 0.006,
+  "t_solve_s": 4.984,
+  "t_total_s": 5.126,
+  "near_margin": 0,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.796,
+      "decode_s": 0.004,
+      "violated": 19,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 0.206,
+      "decode_s": 0.004,
+      "violated": 50,
+      "added_total": 19
+    },
+    {
+      "iter": 3,
+      "solve_s": 0.363,
+      "decode_s": 0.004,
+      "violated": 25,
+      "added_total": 69
+    },
+    {
+      "iter": 4,
+      "solve_s": 0.771,
+      "decode_s": 0.005,
+      "violated": 7,
+      "added_total": 94
+    },
+    {
+      "iter": 5,
+      "solve_s": 0.027,
+      "decode_s": 0.004,
+      "violated": 19,
+      "added_total": 101
+    },
+    {
+      "iter": 6,
+      "solve_s": 0.257,
+      "decode_s": 0.005,
+      "violated": 18,
+      "added_total": 120
+    },
+    {
+      "iter": 7,
+      "solve_s": 0.301,
+      "decode_s": 0.006,
+      "violated": 18,
+      "added_total": 138
+    },
+    {
+      "iter": 8,
+      "solve_s": 0.204,
+      "decode_s": 0.005,
+      "violated": 40,
+      "added_total": 156
+    },
+    {
+      "iter": 9,
+      "solve_s": 0.495,
+      "decode_s": 0.006,
+      "violated": 44,
+      "added_total": 196
+    },
+    {
+      "iter": 10,
+      "solve_s": 0.606,
+      "decode_s": 0.006,
+      "violated": 27,
+      "added_total": 240
+    },
+    {
+      "iter": 11,
+      "solve_s": 0.779,
+      "decode_s": 0.007,
+      "violated": 20,
+      "added_total": 267
+    },
+    {
+      "iter": 12,
+      "solve_s": 0.157,
+      "decode_s": 0.006,
+      "violated": 2,
+      "added_total": 287
+    },
+    {
+      "iter": 13,
+      "solve_s": 0.023,
+      "decode_s": 0.007,
+      "violated": 0,
+      "added_total": 289
+    }
+  ],
+  "n_rounds": 13,
+  "n_added": 289,
+  "n_collision_pairs_total": 3915,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

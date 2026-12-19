@@ -27,8 +27,8 @@ Projekt: SAT-basiertes PCB-Routing. Zwei Modellfamilien auf Stefans
   (channel/seq klar als Topologie-/Heuristik-Trick gekennzeichnet)
 * `REFERENCES.md` — Quellen zu SA9/Kollision, SAT-Routing, Zerlegung, Solvern
 * `experiments/README.md` — Benchmarks (bus/diagbus/fanout), Modi, Nutzung;
-  Code `experiments/centerline_lib.py`, `run_board.py`; Tests
-  `test_centerline.py`; Rohdaten `results/runs/`
+  Code `experiments/centerline_lib.py`, `run_board.py`,
+  `run_bitwuzla_lazy.py`; Tests `test_centerline.py`; Rohdaten `results/runs/`
 * `DESIGN.md` — Architektur-Entscheidungen mit Begründungen (zwei Backends,
   Separating-Axis statt Core, Pad-Ring-Semantik, adaptive Bitbreite, Kanäle als
   Schranke)

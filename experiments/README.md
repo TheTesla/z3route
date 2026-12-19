@@ -19,8 +19,13 @@ Highlights: `../HIGHLIGHTS.md`.
 * `cnf_encoder.py` + `run_custom_cnf.py` — reiner Python-Tseitin-CNF-Encoder
   (kein z3) + Kissat/CaDiCaL + unabhängiger Verifier.
 * `smt2_writer.py` + `run_bitwuzla.py` — z3-freier SMT-LIB2-Writer +
-  Bitwuzla-Solve (Parser, Modellwerte, exakte Verifikation), bester
-  allgemeiner exakter Pfad (bus6_n8 ~1,0–1,4 s gesamt).
+  Bitwuzla-Solve (Parser, Modellwerte, exakte Verifikation), optional
+  `--opt KEY=VALUE` für Bitwuzla-Optionen; volle SA9-Formel.
+* `run_bitwuzla_lazy.py` — Lazy-CEGAR mit Bitwuzlas inkrementeller API
+  (Basisformel ohne Cross-Kollisionen, exakte `inter()`-Prüfung, verletzte
+  Paare per SA9 nachladen, Abschluss mit `verify()`); **neuer bester
+  allgemeiner exakter Pfad** (z. B. bus6_n8 0,088 s, fanout6_n16 0,184 s,
+  stm32 T30 n4 5,1 s; alle SAT-Modelle verifiziert).
 * Board-Familien in `run_custom_cnf.make_board`: `bus`, `diagbus`, `fanout`
   (jeweils T bis 30, für T≤8/18 unverändert) und `stm32` (kleine
   30-Netz-STM32F103C8-Platine: 3V3, GND, NRST, VREF, XTAL1/2, TXD/RXD,
@@ -66,6 +71,8 @@ python experiments/run_board.py --family bus --T 6 --n 16 --mode channel \
     --out results/runs/bus_T6_n16_channel.json
 python experiments/run_board.py --family fanout --T 6 --n 32 --mode seq \
     --envelope --timeout 100 --out results/runs/fanout_T6_n32_seq_env.json
+python experiments/run_bitwuzla_lazy.py --family fanout --T 6 --n 16 \
+    --timeout 30 --out results/runs/bitwuzla_lazy_fanout_T6_n16.json
 python -m unittest test_centerline.py -v
 ```
 

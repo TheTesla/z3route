@@ -1,0 +1,28 @@
+{
+  "board": "bus8_n16",
+  "family": "bus",
+  "T": 8,
+  "n": 16,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.3,
+  "t_build_s": 0.035,
+  "t_parse_s": 0.007,
+  "t_solve_s": 0.247,
+  "t_total_s": 0.309,
+  "near_margin": 0,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.247,
+      "decode_s": 0.004,
+      "violated": 0,
+      "added_total": 0
+    }
+  ],
+  "n_rounds": 1,
+  "n_added": 0,
+  "n_collision_pairs_total": 6300,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

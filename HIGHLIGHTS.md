@@ -231,3 +231,44 @@ ein Bit-Extract-Mux-Baum für die Segmentgleichung kostete 6,8 s, die
 8-Wege-`ite`-Kaskade des Referenzmodells nur 1,0 s bei identischer Semantik.
 Eigener Writer + Bitwuzla ist damit der neue beste allgemeine exakte Pfad;
 Grenze bleibt fanout6_n16 (Timeout), dort längere Timeouts/Portfolio nötig.
+
+---
+
+## H9 — Lazy CEGAR mit Bitwuzla (allgemein & exakt, neuer bester Pfad)
+
+**Gewinn (keine Kanäle/Ordnung/Envelope, kein z3; alle SAT-Modelle exakt
+verifiziert, `verify_ok=True`):**
+
+| Board | voll SA9+Bitwuzla | Lazy+Bitwuzla | Faktor total |
+|---|---:|---:|---:|
+| bus6_n8 | 1,028 s | **0,088 s** | 11,7× |
+| diagbus6_n8 | 1,753 s | **0,095 s** | 18,5× |
+| bus6_n16 | 3,572 s | **0,225 s** | 15,9× |
+| diagbus6_n16 | 4,355 s | **0,214 s** | 20,4× |
+| bus8_n16 | 7,408 s | **0,309 s** | 24,0× |
+| bus6_n32 | 18,167 s | **0,581 s** | 31,3× |
+| diagbus6_n32 | 22,421 s | **0,547 s** | 41,0× |
+| fanout6_n8 | 28,192 s | **0,081 s** | 348× |
+| fanout6_n16 | Timeout 300,1 s | **0,184 s** | ≥1631× |
+| stm32 T30 n3 | 2,659 s | **0,146 s** | 18,2× |
+| stm32 T30 n4 | 46,454 s | **5,126 s** | 9,1× (13 Runden, 289/3915 Paare) |
+| stm32 T30 n5 | Timeout 60,5 s | **18,631 s** | ≥3,2× (16 Runden, 644/6960 Paare) |
+
+**Warum es so gut klappt:**
+* Die Kollisionsmatrix ist der Flaschenhals der vollen Formel; der
+  Basis-Solver (nur Segment-/Knick-/Endpunkt-/Board-Constraints) findet auf
+  bus/diagbus/fanout oft sofort ein kollisionsfreies Routing (1 Runde, 0 Paare).
+* Auf der gedrängten 30-Netz-Platine werden nur die wirklich verletzten Paare
+  nachgeladen; Bitwuzlas inkrementelle API behält gelernte Klauseln über die
+  Runden. Jede nachgeladene SA9-Constraint ist vom vollen Modell impliziert
+  (gleiche Lösungsmenge); Abschluss nur mit grünem `verify()`.
+* Implementierung: `experiments/run_bitwuzla_lazy.py`; Intervalle werden als
+  `declare-fun` + Gleichheiten materialisiert, damit `get_declared_funs()` sie
+  als Terme für `assert_formula` liefert.
+
+**Grenzen:** fanout6_n32 (Timeout 30 s, 7 Runden/1089 Paare) und stm32 T30 n8
+(Timeout 60 s, 11 Runden/2689 Paare) bleiben offen; Near-Overlap-Batching
+(`--near-margin`) und Bitwuzla-Options-Tuning (u. a. `BV_SOLVER=prop`) wurden
+negativ gemessen (O43). Nächste Kandidaten: selektives Net-Pair-Batching,
+Basismodell-Reihenfolge/Seeds, Portfolio oder längere Zeitfenster.
+Rohdaten `results/runs/bitwuzla_lazy_*.json`; Protokoll `LABORBUCH.md` V18.

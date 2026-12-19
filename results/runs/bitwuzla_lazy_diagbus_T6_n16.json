@@ -1,0 +1,28 @@
+{
+  "board": "diagbus6_n16",
+  "family": "diagbus",
+  "T": 6,
+  "n": 16,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.23,
+  "t_build_s": 0.02,
+  "t_parse_s": 0.006,
+  "t_solve_s": 0.174,
+  "t_total_s": 0.214,
+  "near_margin": 0,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.174,
+      "decode_s": 0.003,
+      "violated": 0,
+      "added_total": 0
+    }
+  ],
+  "n_rounds": 1,
+  "n_added": 0,
+  "n_collision_pairs_total": 3375,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

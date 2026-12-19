@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--collision", default="sa9", choices=["sa9"])
     ap.add_argument("--timeout", type=float, default=120.0)
+    ap.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
+                    help="Bitwuzla option override, repeatable (e.g. --opt BV_SOLVER=prop)")
     ap.add_argument("--smt2-dir", default=None)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -35,6 +37,24 @@ def main():
 
     opts = bitwuzla.Options()
     opts.set(bitwuzla.Option.PRODUCE_MODELS, True)
+    applied_opts = {}
+    for item in args.opt:
+        key, sep, raw = item.partition("=")
+        if not sep:
+            raise ValueError(f"expected KEY=VALUE for --opt, got {item!r}")
+        oname = key.strip().upper()
+        if not hasattr(bitwuzla.Option, oname):
+            raise ValueError(f"unknown Bitwuzla option: {oname}")
+        low = raw.strip().lower()
+        if low in ("true", "false"):
+            val = low == "true"
+        else:
+            try:
+                val = int(raw)
+            except ValueError:
+                val = raw
+        opts.set(getattr(bitwuzla.Option, oname), val)
+        applied_opts[oname] = val
     parser = bitwuzla.Parser(bitwuzla.TermManager(), opts)
     terminated = {"flag": False}
 
@@ -101,6 +121,7 @@ def main():
                            t_solve + (t_rec or 0.0), 3),
         "n_constraints": meta["n_constraints"],
         "n_collision_pairs": meta["n_collision_pairs"],
+        "options": applied_opts,
         "result": status, "verify_ok": verify_ok,
         "verify_problems": problems[:5],
     }

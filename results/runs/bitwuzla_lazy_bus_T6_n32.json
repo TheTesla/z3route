@@ -1,0 +1,28 @@
+{
+  "board": "bus6_n32",
+  "family": "bus",
+  "T": 6,
+  "n": 32,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.47,
+  "t_build_s": 0.079,
+  "t_parse_s": 0.013,
+  "t_solve_s": 0.444,
+  "t_total_s": 0.581,
+  "near_margin": 0,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.444,
+      "decode_s": 0.006,
+      "violated": 0,
+      "added_total": 0
+    }
+  ],
+  "n_rounds": 1,
+  "n_added": 0,
+  "n_collision_pairs_total": 14415,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

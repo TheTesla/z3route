@@ -292,6 +292,27 @@ gerade · `[ ]` offen
   `sat`, `verify_ok=True` (Bitwuzla/SMT2-Writer, kein z3). `--obstacles`
   (Körper-Keepout) Timeout >60 s; Slot-Platzierung war UNSAT zu restriktiv.
 
+- [x] **O42 — Lazy CEGAR mit Bitwuzla (allgemein & exakt, neuer bester Pfad).**
+  `experiments/run_bitwuzla_lazy.py`: Basisformel ohne Cross-Kollisionen,
+  Bitwuzla-inkrementell, exakte `inter()`-Prüfung pro Modell, verletzte Paare
+  als SA9-Constraints nachgeladen, Abschluss mit `verify()`. Alle SAT-Läufe
+  `verify_ok=True`; keine Kanäle/Envelope/Ordnung, kein z3. Gemessen:
+  bus6_n8 **0,088 s** (11,7× vs. 1,028 s), fanout6_n8 **0,081 s** (348× vs.
+  28,192 s), fanout6_n16 **0,184 s** (≥1631× vs. Timeout 300 s), bus6_n32
+  **0,581 s**, diagbus6_n32 **0,547 s**, stm32 T30 n4 **5,126 s** (9,1× vs.
+  46,454 s, 13 Runden, 289/3915 Paare), stm32 T30 n5 **18,631 s** (≥3,2× vs.
+  Timeout 60,5 s, 16 Runden, 644/6960). Offen: fanout6_n32 Timeout 30 s,
+  stm32 T30 n8 Timeout 60 s. **Highlight H9.** Rohdaten
+  `results/runs/bitwuzla_lazy_*.json`; Doku `LABORBUCH.md` V18.
+
+- [~] **O43 — Near-Overlap-Batching und Bitwuzla-Options-Tuning in der
+  Lazy-/O40-Pipeline.** `--near-margin` 1/2/3 auf stm32 T30 n4: 26,8 s /
+  Timeout 30 s / 24,4 s vs. 5,0 s (m0) → **verworfen** (zu viele unnötige
+  Constraints). `run_bitwuzla.py --opt BV_SOLVER=prop` auf bus6_n8: Timeout
+  30 s vs. 0,73 s Default; Rewrite-/PP-Optionen (rw0/1, no_preprocess,
+  no_varsubst, no_embed, no_skeleton, PROP_NPROPS, Seeds) kein robuster
+  Gewinn → Optionen bleiben nur als Diagnose-Flag (`--opt`).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

@@ -1,0 +1,249 @@
+"""Lazy CEGAR over the general SA9 Centerline model with Bitwuzla.
+
+Start from the base formula (segment/bend/endpoint/board constraints, no
+cross-net collision assertions), solve, check exact segment intersections with
+the independent integer-geometry predicate, add the exact SA9 collision-free
+constraint for every violated (optionally near-overlapping) pair via Bitwuzla's
+incremental API, repeat.  Only a model that passes the exact verifier is SAT.
+
+No z3 in the pipeline; exact and the same feasible set as the full SA9 model
+(every added constraint is implied by the full model).
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import threading
+import time
+
+import bitwuzla
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from run_custom_cnf import make_board, verify, signed, inter
+from smt2_writer import write_smt2, NAMES
+
+AXES = [(1, 0), (0, 1), (1, 1), (1, -1)]
+
+
+def make_base_smt2(board, path):
+    """Write base SMT2 (no collisions) with SA9 interval bounds declared."""
+    tmp = path + ".full"
+    write_smt2(board, tmp)
+    lines = open(tmp).read().splitlines()
+    # drop collision assertions
+    lines = [ln for ln in lines if not ln.startswith("(assert (or ")]
+    # materialize SA9 interval define-funs as declared terms + equalities
+    pat = re.compile(r"^\(define-fun (s\d+_\d+_\d+(?:lo|hi)) \(\) (\(_ BitVec \d+\)) (.*)\)$")
+    decls, eqs, keep = [], [], []
+    for ln in lines:
+        m = pat.match(ln)
+        if m:
+            name, sort, body = m.groups()
+            decls.append(f"(declare-fun {name} () {sort})")
+            eqs.append(f"(assert (= {name} {body}))")
+        else:
+            keep.append(ln)
+    out, d_ins, e_ins = [], False, False
+    for ln in keep:
+        if not d_ins and (ln.startswith("(define-fun ") or ln.startswith("(assert ")):
+            out.extend(decls)
+            d_ins = True
+        if not e_ins and ln.startswith("(assert "):
+            out.extend(eqs)
+            e_ins = True
+        out.append(ln)
+    if not d_ins:
+        out.extend(decls)
+    if not e_ins:
+        out.extend(eqs)
+    with open(path, "w") as f:
+        f.write("\n".join(out) + "\n")
+    try:
+        os.unlink(tmp)
+    except OSError:
+        pass
+
+
+def decode_model(bw, decls, board):
+    names = list(getattr(board, "names", NAMES[:board.T]))
+    vals = {}
+    for name in names:
+        for s in range(board.n):
+            for kind in ("x", "y", "dr", "l"):
+                var = f"{kind}_{name}_{s:02d}"
+                vals[var] = int(str(bw.get_value(decls[var]).value()), 2)
+    polys, drls = [], []
+    for name in names:
+        pts, drs, ls = [], [], []
+        for s in range(board.n):
+            pts.append((signed(vals[f"x_{name}_{s:02d}"], 8),
+                        signed(vals[f"y_{name}_{s:02d}"], 8)))
+            drs.append(vals[f"dr_{name}_{s:02d}"])
+            ls.append(signed(vals[f"l_{name}_{s:02d}"], 8))
+        polys.append(pts)
+        drls.append((drs, ls))
+    return polys, drls
+
+
+def seg_intervals(seg):
+    (x0, y0), (x1, y1) = seg
+    out = []
+    for ax, ay in AXES:
+        v0 = x0 * ax + y0 * ay
+        v1 = x1 * ax + y1 * ay
+        out.append((min(v0, v1), max(v0, v1)))
+    return out
+
+
+def pair_axis_gap(A, B):
+    """Minimum separation gap over the four SA9 axes; 0 means overlapping."""
+    ia, ib = seg_intervals(A), seg_intervals(B)
+    gaps = []
+    for (a0, a1), (b0, b1) in zip(ia, ib):
+        if a1 < b0:
+            gaps.append(b0 - a1)
+        elif b1 < a0:
+            gaps.append(a0 - b1)
+        else:
+            gaps.append(0)
+    return min(gaps)
+
+
+def add_collision_constraint(bw, decls, pair):
+    """Assert the exact SA9 collision-free condition for one segment pair."""
+    i, sa, j, sb = pair
+    Kind = bitwuzla.Kind
+    tm = bw.term_mgr()
+    parts = []
+    for k in range(4):
+        a_lo = decls[f"s{i}_{sa}_{k}lo"]
+        a_hi = decls[f"s{i}_{sa}_{k}hi"]
+        b_lo = decls[f"s{j}_{sb}_{k}lo"]
+        b_hi = decls[f"s{j}_{sb}_{k}hi"]
+        parts.append(tm.mk_term(Kind.BV_SLT, [a_hi, b_lo]))
+        parts.append(tm.mk_term(Kind.BV_SLT, [b_hi, a_lo]))
+    bw.assert_formula(tm.mk_term(Kind.OR, parts))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--family", default="bus")
+    ap.add_argument("--T", type=int, default=6)
+    ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--timeout", type=float, default=120.0)
+    ap.add_argument("--near-margin", type=int, default=0,
+                    help="optionally add non-colliding pairs with min axis gap <= margin")
+    ap.add_argument("--smt2-dir", default="/home/stefan/.hermes/cache/scratch/bw_lazy")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args()
+
+    wall0 = time.perf_counter()
+    board = make_board(args.family, args.T, args.n)
+    os.makedirs(args.smt2_dir, exist_ok=True)
+    smt2_path = os.path.join(args.smt2_dir, f"{board.name}_lazy_{os.getpid()}.smt2")
+    t0 = time.perf_counter()
+    make_base_smt2(board, smt2_path)
+    t_build = time.perf_counter() - t0
+
+    opts = bitwuzla.Options()
+    opts.set(bitwuzla.Option.PRODUCE_MODELS, True)
+    parser = bitwuzla.Parser(bitwuzla.TermManager(), opts)
+    terminated = {"flag": False}
+    parser.configure_terminator(lambda: terminated["flag"])
+    parser.configure_auto_print_model(False)
+    t0 = time.perf_counter()
+    parser.parse(smt2_path, parse_only=True, parse_file=True)
+    t_parse = time.perf_counter() - t0
+    bw = parser.bitwuzla()
+    decls = {str(df.symbol()): df for df in parser.get_declared_funs()}
+
+    deadline = time.perf_counter() + args.timeout
+    timer = threading.Timer(args.timeout, lambda: terminated.__setitem__("flag", True))
+    timer.start()
+    t0 = time.perf_counter()
+    r = bw.check_sat()
+    solve_s = time.perf_counter() - t0
+    status = {bitwuzla.Result.SAT: "sat", bitwuzla.Result.UNSAT: "unsat",
+              bitwuzla.Result.UNKNOWN: "unknown"}[r]
+
+    iters = []
+    added = set()
+    verify_ok = None
+    problems = []
+    t_solve_total = 0.0
+    it = 0
+    names = list(getattr(board, "names", NAMES[:board.T]))
+    while status == "sat":
+        it += 1
+        t_solve_total += solve_s
+        t0 = time.perf_counter()
+        polys, drls = decode_model(bw, decls, board)
+        t_decode = time.perf_counter() - t0
+        violated = []
+        near = []
+        for i in range(board.T):
+            A = polys[i]
+            for j in range(i + 1, board.T):
+                B = polys[j]
+                for sa in range(board.n - 1):
+                    a_seg = (A[sa], A[sa + 1])
+                    for sb in range(board.n - 1):
+                        b_seg = (B[sb], B[sb + 1])
+                        if inter(a_seg[0], a_seg[1], b_seg[0], b_seg[1]):
+                            violated.append((i, sa, j, sb))
+                        elif args.near_margin > 0 and pair_axis_gap(a_seg, b_seg) <= args.near_margin:
+                            near.append((i, sa, j, sb))
+        cand = violated + near
+        new = [p for p in cand if p not in added]
+        iters.append({
+            "iter": it,
+            "solve_s": round(solve_s, 3),
+            "decode_s": round(t_decode, 3),
+            "violated": len(violated),
+            "added_total": len(added),
+        })
+        if not new:
+            if violated:
+                raise RuntimeError("internal error: violated pair not added")
+            problems = verify(board, polys, drls)
+            verify_ok = (len(problems) == 0)
+            break
+        if time.perf_counter() > deadline:
+            status = "timeout"
+            break
+        t0 = time.perf_counter()
+        for p in new:
+            add_collision_constraint(bw, decls, p)
+            added.add(p)
+        t_assert = time.perf_counter() - t0
+        t0 = time.perf_counter()
+        r = bw.check_sat()
+        solve_s = time.perf_counter() - t0
+        status = {bitwuzla.Result.SAT: "sat", bitwuzla.Result.UNSAT: "unsat",
+                  bitwuzla.Result.UNKNOWN: "unknown"}[r]
+    timer.cancel()
+    total_pairs = board.T * (board.T - 1) // 2 * (board.n - 1) ** 2
+    res = {
+        "board": board.name, "family": board.family, "T": board.T, "n": board.n,
+        "mode": "bitwuzla_sa9_lazy_bw",
+        "smt2_size_mb": round(os.path.getsize(smt2_path) / 1e6, 2),
+        "t_build_s": round(t_build, 3), "t_parse_s": round(t_parse, 3),
+        "t_solve_s": round(t_solve_total, 3),
+        "t_total_s": round(time.perf_counter() - wall0, 3),
+        "near_margin": args.near_margin,
+        "iterations": iters,
+        "n_rounds": len(iters),
+        "n_added": len(added),
+        "n_collision_pairs_total": total_pairs,
+        "result": status, "verify_ok": verify_ok,
+        "verify_problems": problems[:5],
+    }
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    with open(args.out, "w") as f:
+        json.dump(res, f, indent=2)
+    print(json.dumps(res), flush=True)
+
+
+if __name__ == "__main__":
+    main()

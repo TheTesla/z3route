@@ -901,3 +901,74 @@ Routing-Constraints (SA9, Netz-Stern) werden gleichzeitig erfüllt.
 `blinker_placement_demo.ipynb` zeigt Schaltung, Footprints, Netze, gelöste
 Platzierung und verifizierte Leiterbahnen. Körper-Keepout bleibt offener
 Härtefall.
+
+---
+
+## V18 — Lazy CEGAR mit Bitwuzla (allgemein & exakt, 2026-12-19)
+
+**Annahme:** Die volle SA9-Formel bleibt bei großen Boards langsam, weil die
+Kollisionsmatrix `C(T,2)·(n−1)²` Paare den Großteil der Formel ausmacht (bei
+fanout6_n16: 3.375 Paare, vorher Timeout 300 s). Ein Lazy-Ansatz mit Bitwuzlas
+inkrementeller API sollte die meisten Paare einsparen: Basisformel ohne
+Cross-Netz-Kollisionen lösen, Modell exakt auf Schnitte prüfen, nur die
+verletzten Paare als exakte SA9-Constraints nachladen.
+
+**Begründung:** Jede nachgeladene Constraint ist eine logische Folge des vollen
+SA9-Modells; die zulässige Lösungsmenge bleibt identisch. Der Basis-Solver darf
+zunächst jede Geometrie wählen; erst ein exakt verifiziertes Modell ohne
+Cross-Netz-Schnitt zählt als SAT. Keine Kanäle, keine Envelope, keine
+Reihenfolge-Annahme, kein z3.
+
+**Versuch:** `experiments/run_bitwuzla_lazy.py` (rein Python + Bitwuzla):
+- Basis-SMT2 aus `smt2_writer.py`, Cross-Kollisions-Assertions entfernt;
+  SA9-Intervallgrenzen als `declare-fun` + Gleichheits-Assertions
+  materialisiert, damit sie über `get_declared_funs()` als Terme zugänglich sind.
+- Bitwuzla inkrementell: Basis lösen, Modell (`x,y,dr,l`) dekodieren, alle
+  Cross-Netz-Segmentpaare mit dem unabhängigen `inter()` exakt prüfen,
+  verletzte Paare per `bw.assert_formula(...BV_SLT...OR...)` als
+  SA9-Kollisionsfreiheit nachladen; wiederholen.
+- Abschluss: Modell durch `verify()` (Endpunkte, Board, Segment-/Knickgesetz,
+  exakte Cross-Schnitte); nur `verify_ok=True` zählt als SAT.
+- Zusätzliche Negativtests: `--near-margin` 1/2/3 und Bitwuzla-Optionen
+  (`run_bitwuzla.py --opt`, u. a. `BV_SOLVER=prop`).
+
+**Beobachtung (frische serielle Läufe; alle SAT-Läufe `verify_ok=True`):**
+
+| Board | voll SA9+Bitwuzla | Lazy+Bitwuzla | Faktor total | Runden | nachgeladen |
+|---|---:|---:|---:|---:|---:|
+| bus6_n8 | 1,028 s | **0,088 s** | 11,7× | 1 | 0/735 |
+| diagbus6_n8 | 1,753 s | **0,095 s** | 18,5× | 1 | 0/735 |
+| bus6_n16 | 3,572 s | **0,225 s** | 15,9× | 1 | 0/3375 |
+| diagbus6_n16 | 4,355 s | **0,214 s** | 20,4× | 1 | 0/3375 |
+| bus8_n16 | 7,408 s | **0,309 s** | 24,0× | 1 | 0/6300 |
+| bus6_n32 | 18,167 s | **0,581 s** | 31,3× | 1 | 0/14415 |
+| diagbus6_n32 | 22,421 s | **0,547 s** | 41,0× | 1 | 0/14415 |
+| fanout6_n8 | 28,192 s | **0,081 s** | 348× | 1 | 0/735 |
+| fanout6_n16 | Timeout 300,1 s | **0,184 s** | ≥1631× | 1 | 0/3375 |
+| stm32 T30 n3 | 2,659 s | **0,146 s** | 18,2× | 1 | 0/1740 |
+| stm32 T30 n4 | 46,454 s | **5,126 s** | 9,1× | 13 | 289/3915 |
+| stm32 T30 n5 | Timeout 60,5 s | **18,631 s** | ≥3,2× | 16 | 644/6960 |
+| stm32 T30 n8 | Timeout 62,7 s | Timeout 60,1 s (11 Runden) | offen | 11 | 2689/21315 |
+| fanout6_n32 | nicht gemessen | Timeout 30,1 s (7 Runden) | offen | 7 | 1089/14415 |
+
+Negativ: `--near-margin` auf stm32 n4: m0 5,0 s; m1 26,8 s; m2 Timeout 30 s;
+m3 24,4 s (zu viele zusätzliche Constraints). `--opt BV_SOLVER=prop` auf
+bus6_n8: Timeout 30 s vs. 0,73 s Default; Rewrite-/PP-Optionen brachten keinen
+robusten Gewinn.
+
+**Auswertung:** Der Gewinn kommt aus der Kollisionsmatrix: Auf den offenen
+bus-/diagbus-/fanout-Boards findet der Basis-Solver sofort ein einfaches,
+zufällig kollisionsfreies Routing (1 Runde, 0 Paare); die volle Formel musste
+dafür tausende Kollisions-Constraints gleichzeitig befriedigen. Auf der
+gedrängten 30-Netz-Platine werden nur 289/3915 (n4) bzw. 644/6960 (n5) Paare
+nachgeladen; Bitwuzla behält gelernte Klauseln über die inkrementellen Aufrufe.
+Alle abgeschlossenen Modelle sind unabhängig exakt verifiziert; die
+Lösungsmenge ist dieselbe wie beim vollen SA9-Modell.
+
+**Conclusion:** Lazy CEGAR mit Bitwuzla ist der neue beste allgemeine exakte
+Pfad (bus6_n8 0,088 s; fanout6_n16 0,184 s statt Timeout 300 s;
+stm32 n4/n5 5,1/18,6 s statt 46,5 s/Timeout). Offen bleiben fanout6_n32 und
+stm32 n8 (Timeouts 30/60 s in laufenden Runden); Near-Overlap-Batching ist
+verworfen. Nächste Kandidaten: selektives Net-Pair-Batching, andere
+Basismodell-Reihenfolge/Seeds, Portfolio oder längere Zeitfenster.
+

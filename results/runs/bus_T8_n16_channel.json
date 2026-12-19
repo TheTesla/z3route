@@ -1,0 +1,51 @@
+{
+  "board": "bus8_n16",
+  "family": "bus",
+  "T": 8,
+  "n": 16,
+  "mode": "channel",
+  "solver": "z3",
+  "t_build_s": 0.142,
+  "t_add_s": 0.01,
+  "t_solve_s": 1.03,
+  "result": "sat",
+  "channels": [
+    [
+      2,
+      8
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      16,
+      22
+    ],
+    [
+      23,
+      29
+    ],
+    [
+      30,
+      36
+    ],
+    [
+      37,
+      43
+    ],
+    [
+      44,
+      50
+    ],
+    [
+      51,
+      57
+    ]
+  ],
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_cons": 0,
+  "constraints": 1040,
+  "n_collision_pairs": 0
+}

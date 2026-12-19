@@ -1,0 +1,49 @@
+{
+  "engine": "z3_qf_bv",
+  "mode": "lazy_z3",
+  "margins": [
+    2
+  ],
+  "t_base_s": 0.001,
+  "t_solve_s": 0.223,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 2,
+      "solve_s": 0.045,
+      "violated": 8,
+      "new": 8,
+      "near_new": 14,
+      "added_total": 14
+    },
+    {
+      "iter": 2,
+      "margin": 2,
+      "solve_s": 0.097,
+      "violated": 9,
+      "new": 9,
+      "near_new": 16,
+      "added_total": 30
+    },
+    {
+      "iter": 3,
+      "margin": 2,
+      "solve_s": 0.081,
+      "violated": 0,
+      "new": 0,
+      "near_new": 2,
+      "added_total": 32
+    }
+  ],
+  "n_added": 32,
+  "n_collision_pairs_total": 48,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "t_total_s": 0.261,
+  "board": "fanout3_n5",
+  "family": "fanout",
+  "T": 3,
+  "n": 5,
+  "timeout_s": 60
+}

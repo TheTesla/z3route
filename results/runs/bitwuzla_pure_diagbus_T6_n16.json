@@ -1,0 +1,19 @@
+{
+  "board": "diagbus6_n16",
+  "family": "diagbus",
+  "T": 6,
+  "n": 16,
+  "mode": "bitwuzla_sa9_pure_smt2",
+  "smt2_size_mb": 0.98,
+  "t_build_s": 0.013,
+  "t_write_s": 0.001,
+  "t_parse_s": 0.027,
+  "t_solve_s": 4.298,
+  "t_recover_s": 0.016,
+  "t_total_s": 4.355,
+  "n_constraints": 3963,
+  "n_collision_pairs": 3375,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

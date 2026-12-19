@@ -1,0 +1,112 @@
+{
+  "engine": "z3_tactic",
+  "mode": "lazy_z3",
+  "margins": [
+    3
+  ],
+  "t_base_s": 0.002,
+  "t_solve_s": 7.871,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 3,
+      "solve_s": 0.13,
+      "violated": 31,
+      "new": 31,
+      "near_new": 26,
+      "added_total": 43
+    },
+    {
+      "iter": 2,
+      "margin": 3,
+      "solve_s": 0.299,
+      "violated": 7,
+      "new": 7,
+      "near_new": 11,
+      "added_total": 58
+    },
+    {
+      "iter": 3,
+      "margin": 3,
+      "solve_s": 0.348,
+      "violated": 18,
+      "new": 18,
+      "near_new": 13,
+      "added_total": 82
+    },
+    {
+      "iter": 4,
+      "margin": 3,
+      "solve_s": 0.523,
+      "violated": 15,
+      "new": 15,
+      "near_new": 34,
+      "added_total": 123
+    },
+    {
+      "iter": 5,
+      "margin": 3,
+      "solve_s": 0.672,
+      "violated": 12,
+      "new": 12,
+      "near_new": 17,
+      "added_total": 147
+    },
+    {
+      "iter": 6,
+      "margin": 3,
+      "solve_s": 0.87,
+      "violated": 12,
+      "new": 12,
+      "near_new": 13,
+      "added_total": 167
+    },
+    {
+      "iter": 7,
+      "margin": 3,
+      "solve_s": 1.096,
+      "violated": 15,
+      "new": 15,
+      "near_new": 15,
+      "added_total": 186
+    },
+    {
+      "iter": 8,
+      "margin": 3,
+      "solve_s": 1.043,
+      "violated": 26,
+      "new": 26,
+      "near_new": 41,
+      "added_total": 237
+    },
+    {
+      "iter": 9,
+      "margin": 3,
+      "solve_s": 1.454,
+      "violated": 12,
+      "new": 12,
+      "near_new": 18,
+      "added_total": 259
+    },
+    {
+      "iter": 10,
+      "margin": 3,
+      "solve_s": 1.438,
+      "violated": 0,
+      "new": 0,
+      "near_new": 14,
+      "added_total": 273
+    }
+  ],
+  "n_added": 273,
+  "n_collision_pairs_total": 735,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "t_total_s": 8.041,
+  "board": "bus6_n8",
+  "family": "bus",
+  "T": 6,
+  "n": 8,
+  "timeout_s": 120
+}

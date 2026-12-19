@@ -39,7 +39,7 @@ def check_collision_core(xa, ya, dra, la, xb, yb, drb, lb):
     xt = z3.If(dra & 1 == 1, xt2 - yt2, xt2)
     yt = z3.If(dra & 1 == 1, yt2 + xt2, yt2)
     lat = z3.If(dra & 1 == 1, 2 * la, la)
-    lbt = z3.If(dra & 1 == 1, 2 * lb, lb)
+    lbt = z3.If(z3.And(dra & 1 == 1, drb & 1 == 1), 2 * lb, lb)
     collision = z3.If(drd == 0, z3.If(xt == 0, z3.If(yt <= 0, lbt >= -yt, yt <= lat), False),
            z3.If(drd == 1, z3.If(yt - xt >= 0, z3.If(yt - xt <= lat, z3.If(xt <= 0, lbt >= -xt, False), False), False),
            z3.If(drd == 2, z3.If(yt >= 0, z3.If(yt <= lat, z3.If(xt <= 0, lbt >= -xt, False), False), False),

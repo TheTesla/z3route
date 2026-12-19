@@ -1,0 +1,43 @@
+{
+  "board": "diagbus6_n8",
+  "family": "diagbus",
+  "T": 6,
+  "n": 8,
+  "mode": "channel",
+  "solver": "z3",
+  "t_build_s": 0.059,
+  "t_add_s": 0.004,
+  "t_solve_s": 0.241,
+  "result": "sat",
+  "channels": [
+    [
+      1,
+      7
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      17,
+      23
+    ],
+    [
+      25,
+      31
+    ],
+    [
+      33,
+      39
+    ],
+    [
+      41,
+      47
+    ]
+  ],
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_cons": 0,
+  "constraints": 396,
+  "n_collision_pairs": 0
+}

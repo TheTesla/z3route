@@ -1,0 +1,38 @@
+{
+  "board": "fanout3_n5",
+  "family": "fanout",
+  "T": 3,
+  "n": 5,
+  "mode": "lazy_sa9_z3",
+  "solver": "qf_bv",
+  "t_base_s": 0.018,
+  "t_solve_s": 0.183,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.047,
+      "violated": 8,
+      "new": 8,
+      "added_total": 8
+    },
+    {
+      "iter": 2,
+      "solve_s": 0.079,
+      "violated": 1,
+      "new": 1,
+      "added_total": 9
+    },
+    {
+      "iter": 3,
+      "solve_s": 0.056,
+      "violated": 0,
+      "new": 0,
+      "added_total": 9
+    }
+  ],
+  "n_added": 9,
+  "n_collision_pairs_total": 48,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

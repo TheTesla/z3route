@@ -1,0 +1,49 @@
+{
+  "board": "diagbus6_n32",
+  "family": "diagbus",
+  "T": 6,
+  "n": 32,
+  "mode": "channel_split",
+  "solver": "z3",
+  "t_build_s": 0.0,
+  "t_add_s": 0.0,
+  "t_solve_s": 2.988,
+  "trace_times_s": [
+    0.366,
+    0.358,
+    0.289,
+    0.463,
+    0.745,
+    0.52
+  ],
+  "result": "sat",
+  "channels": [
+    [
+      1,
+      7
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      17,
+      23
+    ],
+    [
+      25,
+      31
+    ],
+    [
+      33,
+      39
+    ],
+    [
+      41,
+      47
+    ]
+  ],
+  "n_collision_pairs": 0,
+  "verify_ok": true,
+  "verify_problems": []
+}

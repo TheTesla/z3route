@@ -1,0 +1,49 @@
+{
+  "board": "bus6_n16",
+  "family": "bus",
+  "T": 6,
+  "n": 16,
+  "mode": "channel_split",
+  "solver": "z3",
+  "t_build_s": 0.0,
+  "t_add_s": 0.0,
+  "t_solve_s": 0.682,
+  "trace_times_s": [
+    0.079,
+    0.09,
+    0.089,
+    0.083,
+    0.084,
+    0.12
+  ],
+  "result": "sat",
+  "channels": [
+    [
+      4,
+      12
+    ],
+    [
+      13,
+      21
+    ],
+    [
+      22,
+      30
+    ],
+    [
+      31,
+      39
+    ],
+    [
+      40,
+      48
+    ],
+    [
+      49,
+      57
+    ]
+  ],
+  "n_collision_pairs": 0,
+  "verify_ok": true,
+  "verify_problems": []
+}

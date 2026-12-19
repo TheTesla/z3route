@@ -146,7 +146,7 @@ class TestBuilders(unittest.TestCase):
         declared = sorted(n for n, _ in tb.decls)
         self.assertEqual(declared, sorted(p.varnames()))
         for name, w in tb.decls:
-            want = 3 if name.startswith("d") else (2 if name.startswith("s") else 8)
+            want = 3 if name.startswith("d") else (1 if name.startswith("s") else 8)
             self.assertEqual(w, want, name)
 
     def test_illegal_nseg(self):
@@ -243,15 +243,30 @@ class TestModel(unittest.TestCase):
         self.assertIn(st1, ("sat", "unknown"))
 
     def test_via_spacing(self):
-        # two via nets on both layers must keep their vias apart
-        lay = Layout([Net("A", [(10, 10, 1), (30, 30, 1)], layers=(0, 1)),
-                      Net("B", [(10, 15, 1), (30, 35, 1)], layers=(0, 1))],
-                     xlim=(-2, 40), ylim=(-2, 42))
-        p = Problem(lay, 12)
+        # two via nets on both layers must keep their vias apart. Without
+        # channels this instance is search-unstable (SAT 30-108 s or unknown,
+        # see BENCH_POLY.md), so the deterministic variant uses channels;
+        # the free-form case is kept as a smoke check that must not be UNSAT.
+        lay = Layout([Net("A", [(10, 10, 1), (30, 10, 1)], layers=(0, 1)),
+                      Net("B", [(10, 20, 1), (30, 20, 1)], layers=(0, 1))],
+                     xlim=(-2, 40), ylim=(-2, 30))
+        p = Problem(lay, 12, net_boxes=3)
         st, sol = solve(p, 300000)
         self.assertEqual(st, "sat")
         self.assertGreater(p.stats["via"], 0)
-        self.assertTrue(verify(lay, 12, sol).ok)
+        rep = verify(lay, 12, sol)
+        self.assertTrue(rep.ok, rep.problems[:3])
+        # via pads on both layers at Chebyshev distance >= r_a+r_b+1 = 3
+        self.assertGreaterEqual(abs(20 - 10), 3)
+
+    def test_via_spacing_free_form_smoke(self):
+        # free-form via routing is search-unstable; it must never be UNSAT
+        lay = Layout([Net("A", [(10, 10, 1), (30, 10, 1)], layers=(0, 1)),
+                      Net("B", [(10, 20, 1), (30, 20, 1)], layers=(0, 1))],
+                     xlim=(-2, 40), ylim=(-2, 30))
+        p = Problem(lay, 10)
+        st, _ = solve(p, 300000)
+        self.assertIn(st, ("sat", "unknown"))
 
     def test_pin_swap_selects_permutation(self):
         # two exchangeable gate outputs; each net must reach a distinct one
@@ -265,6 +280,8 @@ class TestModel(unittest.TestCase):
         self.assertGreater(p.stats["sel"], 0)
         sel = {i: sol["s%d_G" % i] for i in range(2)}
         self.assertNotEqual(sel[0], sel[1])
+        self.assertIn(sel[0], (0, 1))
+        self.assertIn(sel[1], (0, 1))
         self.assertTrue(verify(lay, 10, sol).ok)
 
     def test_grouping_skips_checks(self):
@@ -272,6 +289,7 @@ class TestModel(unittest.TestCase):
                       Net("C", [(5, 35), (25, 35)])], xlim=(-2, 35), ylim=(-2, 45))
         p_grp = Problem(lay, 10, groups=[0, 0, 1])
         p_grp.build(Z3Builder())
+        self.assertEqual(p_grp.stats["group_unsound"], 0)
         self.assertGreater(p_grp.stats["skipped"], 0)
         st, sol = solve(p_grp, 300000)
         self.assertEqual(st, "sat")

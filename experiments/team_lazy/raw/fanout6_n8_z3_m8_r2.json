@@ -1,0 +1,192 @@
+{
+  "engine": "z3_qf_bv",
+  "mode": "lazy_z3",
+  "margins": [
+    8
+  ],
+  "t_base_s": 0.003,
+  "t_solve_s": 119.544,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 8,
+      "solve_s": 0.557,
+      "violated": 16,
+      "new": 16,
+      "near_new": 54,
+      "added_total": 58
+    },
+    {
+      "iter": 2,
+      "margin": 8,
+      "solve_s": 0.74,
+      "violated": 15,
+      "new": 15,
+      "near_new": 41,
+      "added_total": 106
+    },
+    {
+      "iter": 3,
+      "margin": 8,
+      "solve_s": 1.211,
+      "violated": 11,
+      "new": 11,
+      "near_new": 15,
+      "added_total": 130
+    },
+    {
+      "iter": 4,
+      "margin": 8,
+      "solve_s": 1.46,
+      "violated": 19,
+      "new": 19,
+      "near_new": 149,
+      "added_total": 281
+    },
+    {
+      "iter": 5,
+      "margin": 8,
+      "solve_s": 2.127,
+      "violated": 8,
+      "new": 8,
+      "near_new": 33,
+      "added_total": 314
+    },
+    {
+      "iter": 6,
+      "margin": 8,
+      "solve_s": 2.122,
+      "violated": 7,
+      "new": 7,
+      "near_new": 13,
+      "added_total": 331
+    },
+    {
+      "iter": 7,
+      "margin": 8,
+      "solve_s": 2.51,
+      "violated": 4,
+      "new": 4,
+      "near_new": 36,
+      "added_total": 369
+    },
+    {
+      "iter": 8,
+      "margin": 8,
+      "solve_s": 1.619,
+      "violated": 5,
+      "new": 5,
+      "near_new": 20,
+      "added_total": 392
+    },
+    {
+      "iter": 9,
+      "margin": 8,
+      "solve_s": 4.35,
+      "violated": 9,
+      "new": 9,
+      "near_new": 17,
+      "added_total": 415
+    },
+    {
+      "iter": 10,
+      "margin": 8,
+      "solve_s": 22.813,
+      "violated": 4,
+      "new": 4,
+      "near_new": 58,
+      "added_total": 473
+    },
+    {
+      "iter": 11,
+      "margin": 8,
+      "solve_s": 2.454,
+      "violated": 9,
+      "new": 9,
+      "near_new": 8,
+      "added_total": 483
+    },
+    {
+      "iter": 12,
+      "margin": 8,
+      "solve_s": 6.208,
+      "violated": 1,
+      "new": 1,
+      "near_new": 3,
+      "added_total": 486
+    },
+    {
+      "iter": 13,
+      "margin": 8,
+      "solve_s": 2.563,
+      "violated": 4,
+      "new": 4,
+      "near_new": 13,
+      "added_total": 503
+    },
+    {
+      "iter": 14,
+      "margin": 8,
+      "solve_s": 4.015,
+      "violated": 1,
+      "new": 1,
+      "near_new": 6,
+      "added_total": 510
+    },
+    {
+      "iter": 15,
+      "margin": 8,
+      "solve_s": 37.8,
+      "violated": 7,
+      "new": 7,
+      "near_new": 30,
+      "added_total": 544
+    },
+    {
+      "iter": 16,
+      "margin": 8,
+      "solve_s": 6.846,
+      "violated": 4,
+      "new": 4,
+      "near_new": 1,
+      "added_total": 548
+    },
+    {
+      "iter": 17,
+      "margin": 8,
+      "solve_s": 2.147,
+      "violated": 4,
+      "new": 4,
+      "near_new": 3,
+      "added_total": 554
+    },
+    {
+      "iter": 18,
+      "margin": 8,
+      "solve_s": 12.025,
+      "violated": 4,
+      "new": 4,
+      "near_new": 13,
+      "added_total": 569
+    },
+    {
+      "iter": 19,
+      "margin": 8,
+      "solve_s": 5.98,
+      "violated": null,
+      "near_new": 0,
+      "added_total": 569
+    }
+  ],
+  "n_added": 569,
+  "n_collision_pairs_total": 735,
+  "result": "timeout",
+  "verify_ok": null,
+  "verify_problems": [],
+  "t_total_s": 120.187,
+  "board": "fanout6_n8",
+  "family": "fanout",
+  "T": 6,
+  "n": 8,
+  "timeout_s": 120
+}

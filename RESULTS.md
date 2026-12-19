@@ -39,6 +39,46 @@ centerline chain cannot express at all: a chain has one start and one end.
 Five pads inside one polygon, no prescribed order, variable thickness. This is
 the "ground pour" primitive.
 
+## bus, five nets — parallel bands
+
+![bus 5 nets](results/bus5_s8.png)
+
+Five nets side by side at 8 edges each, 105 s, all verified, every pad covered
+1.0. This is the instance family that scales today: the polygon model solves it
+up to 5 nets while the same board at 10 edges already misses the window.
+
+## bus, eighteen nets — the notebook board as polygons
+
+![bus 18 nets 8 edges](results/bus18_s8.png)
+
+The 18-net board from `routehvd.ipynb`, routed as copper polygons with the pads
+inside, 8 edges per net: SAT after 1434.7 s (24 min), python-verified, pad
+coverage 1.0 on every net. The centerline baseline needs 143 s for the same
+board, so the expressiveness premium is ~10×, not orders of magnitude.
+
+![bus 18 nets 12 edges, channels](results/bus18_s12.png)
+
+The same board with per-net channels (margin 3) and 12 edges per net: SAT in
+~21 s, verified, pad coverage 1.0. Read this as a *benchmark bound*, not a
+routing result: inside a channel the solver effectively draws a rectangle with
+clipped corners, so the 45-degree freedom — the point of the model — is largely
+gone. Channels make sense as a hierarchical decomposition *after* an
+un-channelled route has decided where each net goes, not instead of it.
+
+## one net — 8, 18 and 28 edges
+
+![bus 1 net 8 edges](results/bus1_s8.png)
+
+![bus 1 net 18 edges](results/bus1_s18.png)
+
+![bus 1 net 28 edges](results/bus1_s28.png)
+
+The smallest instance three times: 8 edges solve in 0.3 s, 18 in 5.7 s, 28 in
+6.3 s, all verified. The copper gets *smaller* with more edges (784 → 554 → 634)
+because the contour hugs the pads instead of bulging out — more edges are an
+accuracy gain, and a single net can afford them. Note that the 1-net curve is
+not monotone: 12 edges (16.7 s) is the worst point of the row.
+
 ## cross on two layers
 
 ![cross 2 layer](results/cross_2layer.png)
@@ -47,7 +87,6 @@ Two nets whose pads face each other across each other's path; on separate layers
 they simply overlap, and only the pad rings have to keep them honest.
 
 ## Notes on reading the pictures
-
 * pads are drawn as white squares when they have a radius, as crosses when they
   are points (`r = 0`); the model treats them as a square/pixel with a 1-unit
   probe ring, never as a fattened marker.

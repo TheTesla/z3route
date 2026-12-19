@@ -1,0 +1,27 @@
+{
+  "board": "fanout6_n32",
+  "family": "fanout",
+  "T": 6,
+  "n": 32,
+  "mode": "seq",
+  "solver": "z3",
+  "order": "inner_to_outer",
+  "envelope": true,
+  "t_build_s": 0.0,
+  "t_add_s": 0.0,
+  "t_solve_s": 9.062,
+  "trace_times_s": [
+    0.161,
+    0.486,
+    0.406,
+    1.852,
+    0.783,
+    0.68
+  ],
+  "result": "sat",
+  "channels": null,
+  "n_collision_pairs": 14415,
+  "verify_ok": true,
+  "verify_problems": [],
+  "constraints": null
+}

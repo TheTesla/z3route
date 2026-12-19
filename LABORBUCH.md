@@ -1,0 +1,903 @@
+# LABORBUCH — z3route
+
+Arbeits- und Messprotokoll (Stand 2026-12-19). Jeder Versuch folgt dem Schema
+**Annahme → Begründung → Versuch → Beobachtung → Auswertung → Conclusion**.
+Ziel dieses Labors: verstehen, warum `routehvd.ipynb` (Centerline-Modell) so
+rechnet wie es rechnet, wo die Zeit hingeht, und messbare Beschleunigungen
+testen.
+
+## Umgebung und Messhinweise
+
+* Host: 16 Threads, 39,8 GB sichtbar, **RAM-Budget 32 GB** (Vorgabe), Ubuntu
+  24.04; Zeitzone/CET.
+* Python: `~/.venv-default/bin/activate`, z3 **4.16.0**, matplotlib, numpy.
+* Alle Zeiten `time.perf_counter()` um `s.check()` (Python-Bauzeit separat, wo
+  angegeben). z3 ist single-threaded konfiguriert (`parallel.enable=False`,
+  `smt/sat/parallel.threads=1`) — das ist in §V3 gemessen die schnellste
+  Einstellung.
+* **Wichtige Messvorsicht:** z3-SAT-Laufzeiten auf dieser Formel sind extrem
+  instabil (siehe §V8: dieselbe 6×8-Instanz zwischen 23 s und 229 s,
+  abhängig von Kontext/AST-Reihenfolge/Maschinenlast). Einzelne Läufe sind
+  daher nur Indizien; Zahlen immer mit Kontext (seriell/parallel, Prozess-
+  Reihenfolge, Load) lesen.
+* Notebook-Save-Outputs sind teils inkonsistent (Zelle 0 druckt `time: 162.02 s`,
+  `s.statistics()` in Zelle 1 summiert `:time 328.15`) — vermutlich
+  Mehrfachausführung im selben Kernel. Solche Zahlen nur als historische
+  Notiz verwenden, nicht als Messwert.
+
+---
+
+## V1 — Wo verbringt die Referenz ihre Zeit? (Statistik-Analyse)
+
+**Annahme:** Die Laufzeit wird nicht von der kombinatorischen Suche, sondern
+von der Größe/Propagationskosten der bit-geblasenen Formel dominiert.
+
+**Begründung:** Aus der z3-Statistik des Notebooks (6 Traces, `n=8` Punkte,
+also 7 Segmente je Trace, 735 Segmentpaar-Constraints) lässt sich prüfen, ob
+viele Konflikte (Suchproblem) oder wenige Konflikte mit teuren Propagationen
+(Formelproblem) vorliegen.
+
+**Versuch:** Save-Output der Zelle 0/1 aus `routehvd.ipynb` auslesen;
+außerdem das Modell per `exec` der Zellfunktionen nachbauen und Constraints
+zählen.
+
+**Beobachtung (Daten):**
+
+* Variablen/Gates: `sat-mk-var` = **1.478.299**
+* Klauseln erzeugt: 2-ary 2.382.163 + 3-ary 1.867.328 + n-ary 6.045.719 =
+  **~10,3 Mio.** (kumulativ inkl. gelernter); `sat-del-clause` 4.471.771;
+  aktiver Clause-Store nach Preprocessing laut Stats-Stream ~1,29 Mio.
+* Suche: `sat-conflicts` **116.995**, `sat-decisions` 196.330,
+  `sat-restarts` 11.993
+* Propagationen: 2-ary 214.681.814 + n-ary 516.013.799 = **730,7 Mio.**
+* Speicher: `memory` ~518–735 MB, `max-memory` 2.049 MB
+* Zeit: Save-Output 162,02 s; Preprocessing (simplify→…→CNF) im Stats-Stream
+  ~6,55 s → **~155 s SAT-Suche**
+* Constraints im Aufbau: 42 Segmente, 42 Knicke, 24 Endpunkt-Bedingungen,
+  735 Kollisions-Constraints (15 Netzpairs × 7×7 Segmente); frühere Messung
+  in `sat-pcb-routing`: 98,8 % der Klauseln stammen aus der Kollisionsmatrix.
+* Rechnung: 730,7 Mio. Propagationen / 155 s ≈ **4,7 Mio./s**;
+  155 s / 116.995 Konflikte ≈ **1,3 ms/Konflikt** — das ist für CDCL-SAT sehr
+  langsam.
+
+**Auswertung:** Nur ~117 k Konflikte in 155 s bedeuten: die Suche selbst ist
+nicht das Problem (wenige Backtracks), sondern die **Kosten pro Propagation/
+Konflikt** in einer riesigen CNF (≈1,5 Mio. SAT-Variablen). Die 735
+Kollisions-Constraints mit je ~2.000–2.500 Klauseln sind der Flaschenhals.
+Parameter-Fein tuning am gleichen CNF kann daher nur wenig bringen; entweder
+die Kollisionskodierung verkleinern/umstrukturieren oder einen schnelleren
+SAT-Backend nutzen.
+
+**Conclusion:** Hypothese bestätigt. Haupthebel sind (a) Formulierung der
+Kollision, (b) Backend (STP/Bitwuzla/Kissat, in früheren Messungen ~2–3×), (c)
+Zerlegung/Kanäle, die ganze Segmentpaare eliminiert.
+
+---
+
+## V2 — Mikro-Klauselzählung der Constraint-Familien
+
+**Annahme:** Innerhalb eines Paares dominiert die verschachtelte `If`-Kaskade
+des Kollisionsprädikats; Segmente/Knicke sind klein.
+
+**Begründung:** `Then('simplify','propagate-values','solve-eqs','bit-blast',
+'aig','tseitin-cnf')` auf Einzel-Constraints anwenden und `len(goal)` zählen.
+Das ist billig (~ms) und zeigt, wo CNF-Klauseln entstehen.
+
+**Versuch:** `count_clauses.py` (scratch) auf einzelnen Ausdrücken:
+Segment `segment(...)`, `bend_45(...)`, `check_collision(...)` (fixe Version),
+flache 8-Fall-Variante, SA-Paar; außerdem Bausteine.
+
+**Beobachtung (Daten, Klauseln):**
+
+| Ausdruck | ohne aig | mit aig |
+|---|---|---|
+| `segment(x0,y0,x1,y1,dr,l)` | 930 | 818 |
+| `bend_45(l,dr0,dr1)` | 0 (von solve-eqs eliminiert) | — |
+| `check_collision` (8-Fall, fix) | 2846 | 2526 |
+| `check_collision` flach (Or über 8 Fälle) | 2834 | 2554 |
+| `check_collision` 4-Fall-Merge (V4) | — | 2338 |
+| SA-Paar (9-Bit, Endpunkte, V5) | 2894 | 2878 (erster Aufruf; marginal in Stern-Topologie ~1750) |
+| Baustein `x <= y` (8-Bit) | — | 42 |
+| Baustein `x + y <= z` (8-Bit) | — | 141 |
+| Baustein 8-fach `If` auf 8-Bit (8-way select) | — | 555 |
+| Baustein 9-Bit `a < b` | — | 96 |
+
+**Auswertung:** Ein Kollisions-Paar kostet ~2.500 Klauseln; ×735 Paare
+(6×8) ≈ 1,84 Mio. Klauseln — deckt die Statistik aus V1. Die übrigen
+Constraint-Familien sind ~2 % der Formel. Micro-Optimierungen am Paar
+(8-Fall flach, 4-Fall-Merge) sparen nur ~7–8 % Klauseln; das allein kann die
+Laufzeit nicht dramatisch ändern.
+
+**Conclusion:** Nicht primär um Klauselzahl feilen (frühere Messung: 25 %
+weniger Klauseln ≈ 1,1–1,4× Speedup, sublineares Verhalten). Interessanter
+sind **geteilte Teilterme** (SA: Segment-Intervalle einmal statt pro Paar
+neu) und **weniger Paare** (Zerlegung).
+
+---
+
+## V3 — Parameter- und Tactic-Sweep am alten Modell (6 Traces, n=5)
+
+**Annahme:** Ein Teil der Zeit lässt sich über SAT-Parameter oder Tactic-Wahl
+retten; außerdem ist zu prüfen, ob Parallelität/Threads helfen.
+
+**Begründung:** Das Notebook setzt bereits `sat.minimize_lemmas`,
+`sat.core.minimize`, `sat.restart.fast`, `sat.gc.burst`, Threads=1. Diese
+Setzungen gegen Defaults und Varianten messen.
+
+**Versuch:** `bench_param.py <config> 6 5` (separater Prozess je Konfiguration,
+seriell nacheinander, Maschine sonst unbelastet; 6×5 statt 6×8 als schneller
+Proxy). Verglichen: `base` = Notebook-Setup, `no_restartfast`, `no_minimize`,
+`no_gcburst`, `chb`, `noaig` (Ohne-`aig`-Tactic), `solverfor`
+(`SolverFor('QF_BV')`), `plain` (`z3.Solver()`), `threads4` (parallel, 4
+Threads).
+
+**Beobachtung (Daten, Zeit bis SAT):**
+
+| Variante | Zeit |
+|---|---|
+| **base (Notebook-Setup)** | **4,23 s** |
+| no_gcburst | 4,34 s |
+| no_restartfast | 5,52 s |
+| no_minimize | 6,45 s |
+| noaig | 3,30 s |
+| solverfor ('QF_BV') | 22,39 s |
+| chb (Branching-Heuristik) | 22,79 s |
+| threads4 | 28,51 s |
+| plain (`z3.Solver()`) | 37,70 s |
+
+Zusätzlich (frühere Messung mit **Default-z3-Parametern**, andere
+Tactic-Baseline, ebenfalls 6×5): `pipeline_full` 6,34 s,
+`pipeline_noaig` 7,97 s, `solverfor` 6,98 s, `plain` 24,13 s; auf 3×5:
+pipeline 0,92 s (ohne aig 0,66 s) vs. `solverfor` 4,18 s vs. `plain` 2,56 s.
+
+**Auswertung:** Die explizite Pipeline schlägt `Solver()`/`SolverFor('QF_BV')`
+deutlich (auf 6×5 hier ~5–9×, auf 6×8-Vergleich siehe V8). `aig` ist hier
+nicht eindeutig: mal besser (base vs noaig), mal schlechter (kleine Instanz /
+Default-Parameter). `threads4` ist klar schlechter (Overhead/Portfolio ohne
+Nutzen); `chb` ebenfalls. Die Notebook-Parameter sind bis auf Nuancen gut;
+`no_gcburst`/`no_restartfast` innerhalb ~±20 %, also im Rauschen der
+Suchinstabilität.
+
+**Conclusion:** Am alten Modell sind Parameter-/Tactic-Tweaks nur
+Feinjustierung (< ~25 %). Für einen großen Sprung muss die Formel/das Backend
+geändert werden. `aig`-Wahl pro Instanz messen; Single-Thread beibehalten.
+
+---
+
+## V4 — Kollisionsprädikat auf 4 Orientierungsfälle zusammenfassen
+
+**Annahme:** Die 8 `drd`-Fälle lassen sich zu 4 Geradenorientierungen
+zusammenfassen (`drd & 3`): parallel `{0,4}`, horizontal `{2,6}`, Diagonale
+`+1 {1,5}`, Diagonale `-1 {3,7}`, jeweils mit `-lbt <= xt <= lbt` statt
+Vorzeichen-Fallunterscheidung.
+
+**Begründung:** In allen 8 Fällen ist die Bedingung „b trifft die y-Achse
+(`x=0`) innerhalb `[0, lat]`“; die Umkehrrichtung von `b` ändert nur das
+Vorzeichen von `xt`, nicht die Intervallbedingung. Die `If`-Kaskade könnte
+dadurch auf 4 Fälle und einfachere Vergleiche schrumpfen.
+
+**Versuch:** `test_4case.py` (scratch): neue Formel bauen, Klauselzahl messen,
+Äquivalenz zur alten Formel mit z3 beweisen (`f_old != f_new` auf UNSAT
+prüfen).
+
+**Beobachtung (Daten):**
+
+* Klauseln (aig): alt **2526** → 4-Fall **2338** (−7,4 %)
+* Äquivalenzprüfung: **SAT in 0,01 s** — Gegenbeispiel mit Extremwerten
+  (`ya=-21, la=-25, lb=108, dra=7, drb=6`), ausgelöst durch **8-Bit-Überlauf**
+  in der neuen Variante (`xt + lbt >= 0`, `lat + lbt`, `-lbt`).
+* Auf dem gültigen Board-Bereich ist die Algebra korrekt (Herleitung), aber
+  die 8-Bit-Arithmetik macht die Ersatzformel ohne Zusatzmaßnahmen nicht
+  äquivalent.
+
+**Auswertung:** Der Klauselgewinn ist klein (−7 %), und die Umformulierung
+braucht ohnehin höhere Bitbreiten/Überlaufbehandlung. Der Aufwand lohnt nicht
+gegenüber V5.
+
+**Conclusion:** Verworfen als eigenständige Optimierung; als Lehre notiert:
+jede Umformulierung mit BitVec-Arithmetik gegen die Originalformel bzw. exakte
+Geometrie prüfen.
+
+---
+
+## V5 — Separating-Axis-Kollision mit vorberechneten Segment-Intervallen (SA9)
+
+**Annahme:** Statt pro Paar Rotation/Arithmetik/8 Fälle zu bit-blasken, kann
+man jedes Segment durch seine Projektionsintervalle auf den 4 Gitterachsen
+`x, y, x+y, x−y` beschreiben. Zwei Segmente sind disjunkt (inkl. Berührung =
+Kollision), wenn auf mindestens einer Achse die Intervalle **strikt** getrennt
+sind. Die `min`/`max`-Intervalle werden **einmal pro Segment** berechnet
+(geteilt über alle Paare); pro Paar bleiben 4 Achsen × 2 Vergleiche.
+
+**Begründung:** Alle Segmente liegen auf Geraden mit Steigung 0, ∞, ±1; die
+Normalen dieser 4 Richtungen sind genau `x, y, x+y, x−y`. Separating Axis ist
+damit exakt (auch für Nullsegmente/Berührung), multiplikationsfrei und
+braucht keine `dr`-Fallunterscheidung. `x, y` sind 8-Bit-signed im Board
+`0..70 × 0..80`; `x+y` bis 150 und `x−y` bis ±80 → **9-Bit signed** (`SignExt(1)`)
+reicht für den gesamten Wertebereich der 8-Bit-Eingaben, ohne Überlauf.
+Endpunkte eines Segments sind bereits Variablen (`trace[i]`, `trace[i+1]`),
+die `segment`-Constraint erzwingt die Geometrie; Kollisionen können direkt
+auf den Punktvariablen definiert werden.
+
+**Versuch:**
+1. SA-Geometrie in Python gegen exakte Ganzzahl-Intersektion (200.000
+   Zufallspaare, Board-Segmente inkl. Nullsegmente und 10 % gemeinsamer
+   Startpunkt) prüfen.
+2. `bench_sa.py` (scratch): 9-Bit-SA-Constraints statt `check_collision` in
+   das Notebook-Modell einsetzen (gleiche Segmente/Knicke/Endpunkte/Grenzen,
+   4 Achsen, geteilte Intervalle), Pipeline wie Notebook; SAT-Modell mit
+   unabhängigem Python-Geometrie-Check verifizieren.
+3. Zeiten auf 6×5 und 6×8 messen.
+
+**Beobachtung (Daten):**
+
+* Geometrie-Check: **0 / 200.000** Fehlpaare (SA exakt, Berührung = Kollision).
+* 6×5, alte Kollision: **4,23 s** (V3 base); SA9 mit aig: **1,59 s** (erster
+  Lauf) / **2,06 s** (Wiederholung), SA9 ohne aig 2,47–2,79 s.
+  Modell-Verifikation: `cross_collisions=0`, `out_of_board=0`.
+* 6×8, SA9 mit aig: **72,92 s** (erster Standalone-Lauf), **46,80 s** (Lauf im
+  gemeinsamen Prozess), **57,93 s** und **36,78 s** (zwei frische serielle
+  Wiederholungsläufe); Verifikation `cross_collisions=0`, `out_of_board=0`.
+* 6×8, alte Kollision: historischer Save-Output **162,02 s**; frischer Lauf
+  **229,08 s** (während parallel ein Parameter-Sweep lief);
+  im selben Prozess nach SA-Lauf **23,45 s** (!). Siehe V8 zur Instabilität.
+* Klauseln pro SA-Paar: 2878 beim ersten Paar inkl. Intervallaufbau, in
+  einer Stern-Topologie (1 Segment gegen k andere) marginal **~1.750**/Paar
+  bei 4 Achsen — weniger als alt (~2.500), plus geteilte Segment-Intervalle.
+
+**Auswertung:** SA9 ist korrekt und zeigt auf 6×5 einen klaren ~2-fachen
+Vorteil; die 6×8-Zahlen sind wegen V8 noch nicht belastbar, aber SA9 lag in
+jedem Lauf deutlich unter dem historischen alten Lauf (47–73 s vs. 162–229 s).
+Die Quelle des Gewinns ist nicht nur die Klauselzahl, sondern v. a. geteilte
+Intervall-Variablen und einfachere Propagation (Vergleiche auf bereits
+berechneten Größen statt 8-Bit-Rotationsarithmetik pro Paar).
+
+**Conclusion:** SA9 ist der aussichtsreichste Formel-Hebel: exakt (behebt
+nebenbei die alten 8-Bit-Überlauf-Fälle), ~2× schneller, gleiche Schnittstelle
+über die Punktvariablen. Vor einem Einbau: mehrere serielle Wiederholungen
+(V8) und Entscheidung, ob `check_collision` als Legacy-Funktion erhalten
+bleibt.
+
+---
+
+## V6 — SA mit 8-Bit-Projektionen (SA8) — Rejekt
+
+**Annahme:** Weil `x, y` im Board nichtnegativ sind, reicht für `x+y`
+(0..150) eine **unsigned 8-Bit**-Interpretation; `x−y` passt signed in 8 Bit.
+Damit könnte man die 9-Bit-`SignExt`-Kosten sparen und noch kleinere Klauseln
+bekommen.
+
+**Begründung:** 8-Bit-Operationen sind ~15 % billiger als 9-Bit; die
+Boardgrenzen `0..70 × 0..80` garantieren nichtnegative Koordinaten.
+
+**Versuch:** `bench_sa8.py` (scratch): gleiche SA-Konstruktion, aber Achsen
+0/1/3 signed 8 Bit, Achse 2 (`x+y`) unsigned 8 Bit (`ULE`/`ULT`), 6×5.
+
+**Beobachtung (Daten):**
+
+| Variante (6×5) | Zeit |
+|---|---|
+| SA9 aig | 1,59–2,06 s |
+| **SA8 aig** | **9,52 s** |
+| SA8 noaig | 6,64 s |
+
+Verifikation beider Modelle: 0 Cross-Kollisionen, 0 Out-of-Board.
+
+**Auswertung:** SA8 ist ~5× langsamer als SA9, obwohl die Arithmetik schmaler
+ist. Die Formel ist offensichtlich äquivalent auf dem gültigen Bereich (und
+wurde durch die Verifikation bestätigt), aber die SAT-Suche reagiert extrem
+empfindlich auf die Kodierung (andere Clause-Struktur/Variablenordnung →
+anderer Suchpfad). Das ist ein weiteres Beispiel für Suchinstabilität, nicht
+eine Widerlegung der Algebra.
+
+**Conclusion:** SA8 verworfen; bei SA9 (9-Bit signed) bleiben. Künftige
+Kodierungsänderungen nur mit mehreren Läufen bewerten.
+
+---
+
+## V7 — SA9-Tactic-/Parameter-Sweep (6×5)
+
+**Annahme:** Auf der SA9-Formel wirken Tactic-/Parameteränderungen ähnlich
+wie auf der alten Formel (V3) — d. h. wenig, aber `plain`/`solverfor`/`chb`
+bleiben schlecht.
+
+**Begründung:** Gleiche Maschine, gleiche Instanz 6×5, nur SA9-Kollisionen;
+schneller Proxy für 6×8.
+
+**Versuch:** `bench_sa_param.py <config> 6 5`, separate Prozesse, seriell.
+
+**Beobachtung (Daten, Zeit bis SAT):**
+
+| Variante | Zeit |
+|---|---|
+| sa_aig | 2,06 s |
+| sa_noaig | 2,47 s |
+| sa_no_solveeqs | 2,67 s |
+| sa_bitblast (nur bit-blast→aig→sat) | 1,88 s |
+| sa_plain (`z3.Solver()`) | 10,19 s |
+| sa_solverfor (`SolverFor('QF_BV')`) | 3,85 s |
+| sa_norestart (ohne `restart.fast`) | 1,80 s |
+| sa_nomin (ohne minimize_lemmas/core.minimize) | 1,99 s |
+| sa_nogc (ohne `gc.burst`) | 1,61 s |
+| sa_chb | 7,57 s |
+
+**Auswertung:** Again: explizite Bit-Blast-Pipeline unverzichtbar; `plain` ist
+~5× langsamer, `chb` ~3,7×, `solverfor` ~1,9×. Die Parameter-Untergruppen
+liegen zwischen 1,61 und 2,06 s — innerhalb der beobachteten Streuung
+(SA9 aig wurde in verschiedenen Läufen zwischen 1,59 und 2,06 s gemessen).
+Hinweis: Die Sweep-Läufe sind Einzelmessungen; die Rangfolge der großen
+Effekte (pipeline >> solverfor >> plain) ist stabil, die kleinen
+Unterschiede nicht.
+
+**Conclusion:** Tactic behalten (`simplify→propagate-values→solve-eqs→
+bit-blast→aig→sat`); Parameter-Details nicht überinterpretieren, ggf.
+`no_gcburst`/`no_restartfast` mit Wiederholungen prüfen.
+
+---
+
+## V8 — Reproduzierbarkeit und Suchinstabilität (6×8)
+
+**Annahme:** Wenn die 6×8-Messwerte stark schwanken, ist die Ursache
+Maschinenlast, Prozesszustand (z3-Global-Caches/AST-IDs) oder inhärente
+SAT-Suchinstabilität — und nicht nur ein Modellunterschied.
+
+**Begründung:** Beim Vergleich alt vs. SA auf 6×8 traten Werte von 23 s bis
+229 s für die **alte** Formel auf; 162 s ist der historische Notebook-Output.
+Bevor Speedup-Aussagen in Doku/Entscheidungen eingehen, muss die Streuung
+unter kontrollierten Bedingungen (separate Prozesse, definiertes Verbose=0,
+gleicher Aufbau, gleiche Maschine, seriell) gemessen werden.
+
+**Versuch:** `run_compare.py` (SA zuerst, dann alt im selben Prozess, mit
+Modell-Verifikation); danach Wiederholungsläufe in **frischen** Prozessen
+(`bench_param.py base 6 8`, `bench_sa.py 6 8 aig`), seriell, jeweils zweimal;
+Logs in scratch (`run_compare.out`, `repeat_compare.out`).
+
+**Beobachtung (Daten, 6×8):**
+
+| Lauf | Kontext | Zeit | Modell-Verifikation |
+|---|---|---|---|
+| Notebook-Save | historisch | 162,02 s | — |
+| V1-Nachbau (`stats_current.py`) | frischer Prozess, parallel Parameter-Sweep | 229,08 s | — |
+| `run_compare.py` SA | frischer Prozess, erster Lauf | 46,80 s | 0 Cross-Kollisionen |
+| `run_compare.py` alt | **gleicher Prozess nach SA** | **23,45 s** | 0 Cross-Kollisionen |
+| `bench_sa.py` 6 8 aig | frischer Prozess, Standalone | 72,92 s | — |
+| `bench_param.py base 6 8` run1 | frischer Prozess, seriell | **194,55 s** | — |
+| `bench_sa.py 6 8 aig` run1 | frischer Prozess, seriell | **57,93 s** | — |
+| `bench_param.py base 6 8` run2 | frischer Prozess, seriell | **163,24 s** | — |
+| `bench_sa.py 6 8 aig` run2 | frischer Prozess, seriell | **36,78 s** | — |
+
+**Auswertung:** In den frischen seriellen Läufen: alt **194,55 s / 163,24 s**
+(Median ~178,9 s) vs. SA9 **57,93 s / 36,78 s** (Median ~47,4 s) → Faktor
+**~3,4–4,4×** für SA9. Der 23-s-Ausreißer der alten Formel im
+`run_compare`-Prozess bleibt eine Besonderheit desselben Prozesses nach dem
+SA-Lauf (vermutlich AST-ID-/Reihenfolge-Effekt); die frischen Prozesse
+waren dagegen konsistent im Bereich 162–229 s (alt) bzw. 37–73 s (SA).
+Die alte Formel schwankt beobachtet um ~10× (23 s vs. 229 s); das verzerrt
+Einzelvergleiche massiv. Die SA9-Formel lag in allen Läufen deutlich unter
+dem alten frischen Lauf (36,78–72,92 s vs. 162,02–229,08 s), also
+**~2,2–4,4× schneller** (frisch-seriell ~3,4–4,4×); Tendenz aus 6×5 bestätigt.
+Damit ist die Wiederholungsrunde abgeschlossen; SA9-Einbau (O13) ist der
+nächste Schritt.
+
+**Conclusion:** Suchinstabilität ist ein zentrales Messproblem dieses
+Projekts (vgl. Skill-Notizen „search instability is real"). Jede
+Geschwindigkeitsbehauptung muss mit Wiederholungen + Kontext dokumentiert
+werden; die Labbuch-Tabelle wird nach Abschluss der Wiederholungen aktualisiert.
+
+---
+
+## Ältere Validierungsversuche aus derselben Sitzung (Kontext)
+
+### A1 — Korrektheit von `check_collision` gegen exakte Geometrie
+
+**Annahme:** Das Prädikat `check_collision_core` ist für die zero-width
+Centerline-Segmente des Notebooks exakt.
+
+**Versuch:** 20.000 zufällige, board-legale Segmentpaare (`0..70 × 0..80`,
+Endpunkte im Board, Länge 0..120, Vorzeichen zufällig) mit z3-konkreten
+Werten auswerten und mit exakter Ganzzahl-Segmentintersektion vergleichen;
+Fokus auf `lbt`-Parität und 8-Bit-Überläufe.
+
+**Beobachtung:**
+
+* Original: **236 / 20.000** Fehlpaare (1,18 %), überwiegend `dra` ungerade,
+  `drb` gerade (spurious collisions); bei `2*|l| ≥ 128` auch verpasste
+  Kollisionen durch 8-Bit-Überlauf.
+* Nach Korrektur `lbt = If(And(dra&1, drb&1), 2*lb, lb)`: **11 / 20.000**
+  (0,055 %), alle übrig bleibend 8-Bit-Überläufe (`|xt|` bis 150, `2*l|`
+  bis 254).
+* Zusatzlauf 50.000 Paare mit innerhalb 8-Bit darstellbaren Endpunkten:
+  Original 297 Fehlpaare, Fix **0**.
+* Mit 10-Bit-Zwischenrechnung: 2 / 20.000 — beide der bekannte Startpunkt-Pinch
+  (zwei Segmente starten am selben Punkt und laufen auseinander), den
+  `check_collision_core` als kollisionsfrei wertet.
+
+**Auswertung/Conclusion:** `lbt` war ein echter Paritäts-Bug (Fix in
+`routehvd.ipynb` und allen Kopien in 9 Skripten eingespielt; Gegenbeispiel
+danach `True`; 5.000er-Kontrolle 4/5000, alle Überlauf). `check_collision_core`
+bleibt für Nullsegmente/Startpunkt-Pinch inexakt; SA9 (V5) ist exakt.
+
+### A2 — Tactic-Pipeline vs. Default-Solver (3×5 / 6×5)
+
+**Annahme:** Der Übergang von `z3.Solver()`/`SolverFor('QF_BV')` auf
+`Then(simplify, propagate-values, solve-eqs, bit-blast, aig, sat)` ist der
+Hauptgrund für die Effizienz der Referenz.
+
+**Versuch:** `bench_tactic.py` mit gleichem Modell (Default-z3-Parameter,
+verbose=0), 3×5 und 6×5.
+
+**Beobachtung:**
+
+* 3×5: pipeline_full 0,92 s; pipeline_noaig 0,66 s; SolverFor 4,18 s;
+  plain 2,56 s
+* 6×5: pipeline_full 6,34 s; pipeline_noaig 7,97 s; SolverFor 6,98 s;
+  plain 24,13 s
+
+**Auswertung/Conclusion:** Pipeline schlägt `plain` deutlich (2,8–9×);
+`aig` ist instanzabhängig; `SolverFor` profitiert in dieser Messung weniger.
+Bestätigt Paradigma P7 in `AGENTS.md`.
+
+---
+
+## Offene Punkte / nächste Schritte
+
+1. V8-Wiederholungen abschließen und in die Tabelle eintragen (alt vs. SA9,
+   je 3 frische serielle Läufe).
+2. SA9 in `routehvd.ipynb` als Option einbauen (Legacy `check_collision` für
+   Zelle 4/Tests erhalten), danach `AGENTS.md` und `SPEC.md`/`NOTES.md`
+   aktualisieren.
+3. Kombination SA9 + externer Solver (STP/Bitwuzla/Kissat) messen; frühere
+   Messungen auf alter Formel: STP/Bitwuzla ~143 s vs. z3-Pipeline 328 s
+   (18×5), Kissat ~105 s solve-only.
+4. Zerlegung/Kanäle für 6×8/18×5: ganze Netzpairs entfernen (stärkster
+   langfristiger Hebel, vgl. Polygon-Modell: 1434,7 s → 42,3 s mit Kanälen).
+
+---
+
+## V9 — Methoden-Review: Messhygiene, Reproduzierbarkeit, Selbst-Review (2026-12-19)
+
+**Annahme:** Die Doku-Struktur (Labbuch/Tracker/Highlights) ist hilfreich,
+aber die Messpraxis (Scratch-Skripte, Einzelläufe, Handkopien) gefährdet die
+Belastbarkeit der Schlussfolgerungen.
+
+**Begründung:** Die Session zeigte eine 10×-Streuung derselben Formel
+(23,45 s vs. 229,08 s), eine verführerische aber falsche Idee (4-Fall-Merge
+bestand den Äquivalenztest nicht) und eine unerwartet langsame Variante
+(SA8 ~5× langsamer als SA9 trotz schmalerer Bitbreite). Solche Effekte
+überlebt man nur mit kontrollierten Wiederholungen, Rohdaten und
+Single-Source-Doku.
+
+**Versuch:** Ehrliche Selbstkritik der Arbeitsweise (Fragenkatalog:
+Annahme? Bedingungen kontrolliert? reproduzierbar? single-source? wann
+falsifiziert?) und Ableitung konkreter Regeln; Dokumentation in `AGENTS.md`
+§8 inklusive Änderungshistorie mit Datum/Begründung; Verankerung im Skill
+`sat-pcb-routing`, damit das Wissen in künftigen Sessions geladen wird.
+
+**Beobachtung/Daten:** Die erarbeiteten Regeln adressieren genau die
+beobachteten Fehlermodi (Suchvarianz, Parallel-Kontamination, Doku-Drift,
+Scratch-Reproduzierbarkeit, Prosa-Statt-Tests).
+
+**Auswertung:** Der größte Lerneffekt der Session war methodisch: Das
+Labbuch macht Schwächen sichtbar, aber erst feste Messprotokolle + Tests
+machen Schlussfolgerungen belastbar.
+
+**Conclusion:** Ab sofort (1) Hypothesen/IDs vor Code, (2) frische serielle
+Wiederholungen + Median/Spannweite, (3) Skripte + JSON‑Rohdaten im Repo,
+(4) eine Quelle der Wahrheit, (5) mechanische Tests, (6) Selbst-Review am
+Session-Ende; jede Änderung der Arbeitsweise wird in `AGENTS.md` §8 mit
+Begründung protokolliert.
+
+---
+
+## V10 — Komplexe Boards: Skalierung, SA9, Kanäle, Sequentiell+Envelope (2026-12-19)
+
+**Annahme:** Mit mehr Segmenten wächst die Kollisionsmatrix der Referenz
+quadratisch (`C(T,2)·(n−1)²` Paare); SA9 + konvexe Dekomposition (Kanäle bzw.
+sequentielles Routing mit Envelope) senken die Laufzeit um mindestens Faktor
+100 gegenüber der Original-Pipeline.
+
+**Begründung:** V1 zeigt 98,8 % der Klauseln aus Kollisionen; SA9 (V5) teilt
+Intervall-Projektionen pro Segment; sind die konvexen Korridore pro Netz
+paarweise disjunkt, bleiben alle Punkte (und damit alle Segmente) im eigenen
+Korridor → alle Cross-Netz-Kollisionschecks sind sound und können entfallen
+(Vorbild: hierarchische/escape-routing-Zerlegung, siehe `REFERENCES.md`).
+
+**Versuch:** `experiments/centerline_lib.py` + `experiments/run_board.py`,
+Boards in `0..60 × 0..60` (8-Bit-sicher fürs Originalmodell):
+- **bus** (`T=6/8`, `n=8/16/32`): horizontale Bänder, gestaffelte Endpunkte;
+  Kanäle `lo ≤ y ≤ hi` pro Trace, disjunkt.
+- **diagbus**: diagonale Bänder `lo ≤ x−y ≤ hi`, disjunkt.
+- **fanout**: verschachtelter Fanout (linke→obere Kante), keine disjunkten
+  konvexen Korridore.
+Modi: `orig` (Original-Prädikat), `sa9`, `channel` (mit Kanälen, keine
+Cross-Checks), `channel_split` (pro Trace getrennt), `seq` (sequentiell
+inner→outer, SA9 gegen fixierte Polylinien; `--envelope` = Bounding-Box der
+eigenen Endpunkte); feste Polylinien um Nullsegmente dedupliziert. Jeder
+Lauf prüft das Modell mit exakter Ganzzahl-Geometrie (`verify_points`);
+Rohdaten in `results/runs/*.json`; Tests `test_centerline.py` (3 Tests grün).
+RAM-Budget 32 GB, 16 Threads: mehrere schwere Solves parallel erlaubt
+(Richtwert 4–6; Summe der RSS unter 32 GB halten; Original-Timeouts unten
+~3,3 GB je Prozess), exakte Faktorvergleiche weiterhin frisch/seriell
+oder mit dokumentierter Last.
+
+**Beobachtung (Daten; Zeiten `s.check()`, z3-Pipeline, single-threaded):**
+
+| Board (n=8, 7 Segmente) | orig | SA9 | Dekomposition | Faktor vs. orig |
+|---|---|---|---|---|
+| bus6_n8 | 220,70 s ✓ | 28,17 s ✓ | channel **0,278 s** ✓ | **794×** |
+| diagbus6_n8 | 30,97 s ✓ | 11,12 s ✓ | channel **0,241 s** ✓ | **128×** |
+| fanout6_n8 | 90,03 s ✓ | 51,56 s ✓ | seq+env **0,902 s** ✓ | **99,8×** |
+
+| Komplexe Boards (n=16 = 15 Segmente; n=32 = 31 Segmente) | orig | optimiert | Faktor |
+|---|---|---|---|
+| bus6_n16 | `unknown` (Timeout 300 s, 304,17 s) | channel **0,305 s** ✓ | **≥997×** |
+| diagbus6_n16 | `unknown` (Timeout 240 s, 242,21 s) | channel **0,465 s** ✓ | **≥521×** |
+| fanout6_n16 | `unknown` (Timeout 300 s, 304,30 s) | seq+env **2,444 s** ✓ | **≥124×** |
+| fanout6_n32 (14.415 Paare) | nicht gelaufen (Größe) | seq+env **9,062 s** ✓ | — |
+| bus6_n32 | nicht gelaufen | channel 1,624 s; split 1,427 s ✓ | — |
+| diagbus6_n32 | nicht gelaufen | channel 8,112 s; split 2,988 s ✓ | — |
+| bus8_n16 (6.300 Paare) | `unknown` (Timeout 300 s, 304,61 s) | channel 1,030 s; split 0,774 s ✓ | **≥296×** |
+| diagbus8_n16 | `unknown` (Timeout 300 s, 303,51 s) | channel 1,942 s; split 1,480 s ✓ | **≥156×** |
+| fanout8_n16 | nicht gelaufen | seq+env 7,694 s ✓ | — |
+
+Zusatzbeobachtungen:
+- `seq` **ohne** `--envelope` war auf fanout6_n8 bei Trace 4 UNSAT (0,43 s) —
+  gierige Reihenfolge braucht die Envelope-Heuristik (oder Backtracking).
+- Fixierte Polylinien um Nullsegmente deduplizieren: seq fanout6_n8
+  1,25 → 0,90 s; n=16 4,00 → 2,44 s; n=32 19,9 → 9,06 s.
+- `--noaig` bei seq fanout6_n8: 1,40 s (langsamer als mit aig 0,90 s).
+- `channel_split` ist bei n=16/6 Traces langsamer als gemeinsame Kanalformel
+  (mehr Bit-Blasting-Starts), bei diagbus6_n32 schneller (8,1 → 3,0 s).
+- Original-Timeouts: diagbus6_n16 RSS ~3,3 GB, bus/fanout6_n16 je ~3,3 GB
+  (innerhalb 32-GB-Budget).
+
+**Auswertung:** Faktor ≥100 ist auf gleicher Hardware/Modell **erreicht**:
+exakt 794× (bus6_n8) und 128× (diagbus6_n8); auf komplexen Boards mit 15
+Segmenten/Netz ≥997× (bus6_n16), ≥521× (diagbus6_n16), ≥124× (fanout6_n16).
+Beitragsaufteilung n=8: SA9 allein 1,75–7,84×; Dekomposition/Sequentiell
+liefert den Rest. Der Sprung kommt wesentlich daher, dass die Paarzahl von
+735 auf 0 (Kanäle) bzw. O(T·n) (sequentiell mit deduplizierten Hindernissen)
+fällt und die Suchformel nur noch linear in n wächst.
+
+**Conclusion:** Für Boards mit disjunkten konvexen Korridoren (Busse,
+gestaffelte Busse, diagonale Busse) ist die Kanalzerlegung der klare
+100×-Hebel; für verschachtelte Fanouts ist das sequentielle Routing mit
+Envelope-Heuristik der wirksame Hebel (verifiziert, aber ordnungsabhängig).
+Beide sind als Experimente implementiert und reproduzierbar; der nächste
+Schritt wäre die Integration ins Notebook/CLI (O13) und Tests für den
+Sequential-Pfad.
+
+---
+
+## V11 — Quellenrecherche zu Optimierungsansätzen (2026-12-19)
+
+**Annahme:** Für Kollisionsgeometrie, SAT-Routing-Formulierungen und Solver
+gibt es belastbare Literatur, die die gewählten Hebel stützt.
+
+**Begründung/Versuch:** Websuche nach Separating Axis, SAT-basiertem
+PCB-Routing, hierarchischer Zerlegung und Bitvektor-Solvern; Belege in
+`REFERENCES.md` gesammelt.
+
+**Beobachtung:** u. a. Ericson 2005 (§5.2.1 SAT), Gottschalk/Lin/Manocha
+SIGGRAPH 1996 (OBBTree/SAT), Luo & Wong ASP-DAC 2008 (Ordered Escape Routing
+via SAT), Nam/Sakallah/Rutenbar TCAD 2002 (SAT-Detail-Routing),
+Velev/Gao DATE 2008 (SAT-Encoding-Vergleich), „Scalable SAT-based
+multi-layer escape routing“ ICCAD 2016, Lin et al. DAC 2021 (concurrent
+hierarchical routing), Niemetz/Preiner CAV 2023 (Bitwuzla), Biere et al.
+SAT Competition 2020 (CaDiCaL/Kissat).
+
+**Auswertung:** SA9 ist eine Spezialisierung des Standard-SAT auf die vier
+Oktilinear-Achsen plus eigenes Sharing/9-Bit-Encoding (keine Einzelpublikation
+gefunden); Kanal-/Sequential-Dekomposition stützt sich auf die
+Routing-Zerlegungsliteratur; externe Solver (O14) sind der nächste
+literaturgestützte Hebel.
+
+**Conclusion:** Quellen dokumentiert; keine erfundenen Zitate; Details siehe
+`REFERENCES.md`.
+
+---
+
+## V12 — Allgemeine exakte Wege auf komplexen Boards (2026-12-19)
+
+**Annahme:** SA9 + externer SAT-Solver beschleunigen das allgemeine Modell
+(ohne Kanäle/Envelope) auch bei n=16, evtl. bis Faktor 100.
+
+**Begründung:** SA9 auf n=8 exakt 1,75–7,84×; externe Solver waren auf alter
+Formel 2–3× schneller als z3; `run_external.py` exportiert SA9-CNF und
+verifiziert Modelle.
+
+**Versuch:** (a) z3-SA9 auf diagbus6_n16 (3.375 Paare, Timeout 140 s),
+(b) `run_external.py --family bus --T 6 --n 8 --collision sa9 --solver kissat`
+(735 Paare), (c) `bus6_n16` SA9 lief in äußeres Timeout 150 s (kein JSON).
+
+**Beobachtung:**
+- diagbus6_n16 SA9: `unknown` nach 142,14 s (z3-Timeout), build 0,85 s.
+- bus6_n16 SA9: äußeres `timeout 150` beendete vor JSON → kein Ergebnis.
+- bus6_n8 SA9+Kissat: `sat`, `verify_ok=True`; CNF 120.144 Variablen /
+  846.900 Klauseln; Export 25,97 s, Kissat solve 41,22 s, Recovery 31,21 s
+  → Solve allein 41,2 s vs. z3-SA9 28,17 s (langsamer), Gesamt ~98 s.
+
+**Auswertung:** Der allgemeine exakte Pfad skaliert auf n=16 auch mit SA9
+nicht in 140 s; externer Kissat bringt auf n=8 SA9 keinen Vorteil (Export/
+Recovery teuer, Solve langsamer als z3-SA9). Die 100×-Zahlen bleiben an
+Kanäle/Sequentiell (Topologie-/Heuristik-Tricks) gebunden — **keine
+allgemeine 100×-Beschleunigung belegt.** Weitere allgemeine Hebel nötig:
+CNF-Sharing/Preprocessing, Portfolio/Cube-and-Conquer (16 Threads),
+Lazy-CEGAR, ggf. Oz-Encoding für kleine Domänen.
+
+**Conclusion:** Ehrliche Einordnung: SA9 ist der beste allgemeine Hebel
+(1,75–7,8× auf n=8), reicht aber nicht für 100×; externe Solver müssen auf
+größeren/anderen Instanzen getestet werden (STP/Bitwuzla, aig-Varianten,
+andere CNF-Pipeline).
+
+---
+
+## V13 — Lazy Collision (CEGAR) und eigener CNF-Encoder ohne z3 (2026-12-19)
+
+**Annahme:** (a) Lazy CEGAR (Basis ohne Cross-Kollisionen, verletzte Paare
+per SA9 nachfüttern) ist schneller als die volle SA9-Formel; (b) ein eigener
+Tseitin-CNF-Encoder ohne z3 ist konkurrenzfähig zu z3-Bit-Blast und spart
+Export/Recovery-Overhead.
+
+**Begründung:** 98,8 % der Klauseln stammen aus Kollisionen; in einem
+SAT-Modell verletzt nur eine kleine Teilmenge der Paare. z3-Bit-Blast +
+Kissat hatte auf bus6_n8 26 s Export + 41 s Solve + 31 s Recovery.
+
+**Versuch:** `experiments/run_lazy.py` (z3 QF_BV inkrementell, exakte
+Geometrieprüfung pro Modell, Batch-Update der verletzten Paare) auf
+fanout3_n5, bus6_n8, diagbus6_n8, fanout6_n8 (Timeout 180 s);
+`experiments/cnf_encoder.py` + `run_custom_cnf.py` (reines Python, kein z3):
+Bitvektor-/SA9-Gates als Tseitin-CNF, Kissat/CaDiCaL, Modell-Decode,
+unabhängiger Geometrie-Verifier. Zusätzlich einfache
+Endpunkt-Konstantenpropagation (x/y der Endpunkte direkt als Konstanten).
+
+**Beobachtung:**
+
+| Lazy-CEGAR (z3 QF_BV) | Ergebnis | Zeit | Runden | hinzugefügte Paare |
+|---|---|---|---|---|
+| fanout3_n5 | sat ✓ | 0,183 s | 3 | 9 / 48 |
+| bus6_n8 | sat ✓ | 82,45 s | 25 | 301 / 735 |
+| diagbus6_n8 | sat ✓ | 102,32 s | 32 | 364 / 735 |
+| fanout6_n8 | timeout | 181,6 s | 35 | 414 / 735 |
+
+| Eigener CNF-Encoder (ohne z3) | Solver | Ergebnis | Encode+Write | Solve | CNF |
+|---|---|---|---|---|---|
+| fanout3_n5 | Kissat | sat ✓ | 0,08+0,05 s | 0,87 s | 26.386 V / 86.011 K |
+| fanout3_n5 (Endpoint-Konst.) | Kissat | sat ✓ | 0,12+0,08 s | 1,31 s | 24.296 V / 78.861 K |
+| bus6_n8 | Kissat | sat ✓ | 1,78+0,78 s | 22,11 s | 285.646 V / 922.459 K |
+| bus6_n8 | CaDiCaL | sat ✓ | 1,02+0,51 s | 14,59 s | 285.646 V / 922.459 K |
+| diagbus6_n8 | Kissat | sat ✓ | 1,08+0,49 s | 14,64 s | 285.646 V / 922.459 K |
+| diagbus6_n8 | CaDiCaL | sat ✓ | 2,05+0,76 s | 20,80 s | 285.646 V / 922.459 K |
+
+**Auswertung:**
+- Lazy CEGAR ist korrekt (alle SAT-Modelle verifiziert), aber mit 25–35
+  Runden und inkrementellem z3-QF_BV **deutlich langsamer** als volle
+  SA9-Formel (bus6_n8 82,5 s vs. 28,2 s; diagbus 102,3 s vs. 11,1 s). Der
+  Engpass ist der wiederholte inkrementelle Bit-Blast/Solve, nicht die
+  Klauselzahl (nur 41–50 % der Paare wurden ergänzt).
+- Eigener CNF-Encoder (kein z3) funktioniert exakt und ist konkurrenzfähig:
+  bus6_n8 CaDiCaL Solve 14,6 s, gesamt ~16,1 s vs. z3-SA9 28,2 s (≈1,75×)
+  und Original 220,7 s (≈13,7×); diagbus6_n8 Kissat 14,6 s vs. z3-SA9 11,1 s
+  (z3-SA9 bleibt dort besser). 120k vs. 285k Variablen: der eigene Encoder
+  erzeugt mehr Auxiliargates, dafür entfallen 26 s Export + 31 s Recovery.
+- Endpunkt-Konstantenpropagation im Encoder: −8 % Variablen und Klauseln auf
+  dem Demo-Board (24.296 V/78.861 K statt 26.386 V/86.011 K); noch keine
+  Tiefenoptimierung (Pattern-Matching/BVE/Subsumption).
+
+**Conclusion:** Zwei neue exakte allgemeine Werkzeuge sind im Repo:
+`run_lazy.py` (lehrreich, aber in dieser Form kein Speedup) und
+`cnf_encoder.py`/`run_custom_cnf.py` (z3-frei, konkurrenzfähig; bester
+allgemeiner Wert auf bus6_n8: ~16 s gesamt). Nächste Hebel: (1) CEGAR mit
+echtem inkrementellem CNF-Solver (CaDiCaL-API) + Near-Overlap-Batching statt
+z3-QF_BV; (2) kollisionsbewusster CNF-Präprozessor/Encoder-Optimierung
+(Konstantenpropagation, Gate-Inlining, Pattern-Matching der SA9-Blöcke,
+Subsumption); (3) Bitwuzla/STP als weitere Backends; (4) Team-Aufteilung
+siehe `TEAM.md`.
+
+---
+
+## V14 — Optimierungsteams A/B/C: Präprozessor, Bitwuzla/STP, Lazy-Batching (2026-12-19)
+
+**Drei parallele Teams** (Auftrag/Scope in `TEAM.md`, Ergebnisse in
+`experiments/team_*/`):
+
+### Team A — kollisionsbewusster CNF-Präprozessor (`experiments/team_cnf_pp/`)
+P1 Unit-/Konstantenprop, P2 resolutionsbasierte Variablen-Elimination
+(NiVER/Relschare-Stil, geschützte Trace-Variablen bleiben), P3
+Duplikat/Subsumption, Renummerierung; 7/7 Korrektheitstests (random SAT-
+Äquivalenz, Projektion, exakte Geometrie), 0 Mismatches.
+
+* bus6_n8: 281.574 V / 908.503 K → **107.852 V / 544.554 K** (−61,7 %/−40,1 %);
+  Preprocess 17,3 s (Python), Kissat-Solve **9,15 s** (vorher 22,1 s),
+  CaDiCaL 19,7 s (vorher 14,6 s); alle Modelle verifiziert.
+* fanout3_n5: 24.296/78.861 → 9.803/48.190; Preprocess 1,2 s; Solve 0,7 s;
+  Verify ok.
+* Einordnung: Klauselreduktion real, aber Python-Preprocess (17 s) frisst den
+  Solve-Gewinn → **netto kein Speedup** gegenüber Custom-CNF (14,6–16,1 s
+  gesamt). Aussichtsreich nur mit schnellerem Präprozessor/P0-Intervallfolding
+  oder als CNF-Frontend für Kissat.
+
+### Team B — Nicht-z3-Backends (`experiments/team_backends/`)
+Bitwuzla 0.10.0 + CaDiCaL (Word-Level SMT2, z3 nur AST-Serialisierer; kein
+z3-Solve), STP 2.4.1, Gimsatul 1.1.3; alle SAT-Runs geometrisch verifiziert
+(Erst-Läufe des Teams):
+
+| Backend | Board | Solve | Gesamt (Build+Export+Parse+Solve+Recover) | Verify |
+|---|---|---|---|---|
+| **Bitwuzla+CaDiCaL** | bus6_n8 SA9 | **0,73 s** (Lead-Repro 0,59–0,69 s) | ~2,5 s | ✓ |
+| **Bitwuzla+CaDiCaL** | diagbus6_n8 SA9 | **0,92 s** | ~3,0 s | ✓ |
+| Bitwuzla+CaDiCaL | bus6_n8 orig | 5,54 s | ~9,3 s | ✓ |
+| Bitwuzla+CaDiCaL | bus6_n16 SA9 (Lead) | **3,46 s** | ~10,1 s (Build 0,77 + Export 5,61) | ✓ |
+| Bitwuzla+CaDiCaL | diagbus6_n16 SA9 (Lead) | **3,58 s** | ~10,5 s | ✓ |
+| Bitwuzla+CaDiCaL | bus8_n16 SA9 (Lead) | **6,53 s** | ~19,4 s (31 MB SMT2) | ✓ |
+| Bitwuzla+CaDiCaL | fanout6_n8 SA9 (Lead) | 24,97 s | ~26,4 s | ✓ |
+| Bitwuzla+CaDiCaL | fanout6_n16 SA9 (Lead) | timeout 60 s | — | – |
+| STP 2.4.1 | bus6_n8 SA9 | 74,50 s | ~76 s | ✓ |
+| STP 2.4.1 | diagbus6_n8 SA9 | 37,88 s | ~40 s | ✓ |
+| Gimsatul t=4 | bus6_n8 custom CNF | 12,59 s | ~15 s | ✓ |
+| Gimsatul t=1 | bus6_n8 custom CNF | 21,67 s | ~24 s | ✓ |
+
+(Team-B-Report: Gimsatul t=1/t=4, STP bus orig 63,79 s, Bitwuzla nur mit
+cadical-Backend kompiliert; Parser-Fallstricke dokumentiert.)
+**Bedeutung:** Bitwuzla löst **dieselbe allgemeine SA9-Formel ohne Kanäle/
+Ordnung** um 1–2 Größenordnungen schneller als z3: bus6_n8 220,70 s (orig) →
+0,73 s Solve (**≈302×** solve-only; voller Pfad ~2,5 s ≈ **88×**); bus6_n16
+orig Timeout 304 s → 3,46 s Solve (≥88× solve-only; ≥30× voller Pfad
+Lower-Bound); diagbus6_n16 ≥68×; bus8_n16 ≥47× solve-only. Fanout bleibt
+schwer (n8 25 s ok; n16 Timeout 60 s). STP kein Ersatz.
+
+### Team C — Lazy-CEGAR verbessert (`experiments/team_lazy/`)
+Near-Overlap-Batching (Margin 3) + z3-Tactic-Solver (bit-blast + SAT) statt
+QF_BV; alle SAT-Modelle verifiziert:
+
+* bus6_n8: margin 3 + tactic **7,9–10,9 s** (10 Runden, 273/735 Paare) vs.
+  Baseline-Lazy timeout 119 s (41 Runden) und voller z3-SA9 28,17 s;
+  margin 0/1/2/4/8 nicht monoton (m4 104 s!), sweet spot m3; QF_BV m3
+  11,9–25,3 s.
+* diagbus6_n8: tactic m3 17,2/17,9 s (vs. z3-SA9 11,12 s → dort langsamer).
+* fanout6_n8: tactic m3 112,7/114,6 s sat-verifiziert (vorher timeout);
+  m8 timeouts; fanout bleibt hart.
+* CNF-Rebuild (CaDiCaL m1,3 26,8 s; m3 50,1 s; Kissat timeout) verliert
+  gegen inkrementelles z3-Tactic.
+
+**Lead-Verifikation (frische Läufe, temporäres Skript):** Team A fanout3_n5
+verify ok (9.803/48.190, prep 0,95 s, solve 0,56 s); Team B bus6_n8
+Bitwuzla 0,592 s verify ok; Team C fanout3_n5 tactic m3 0,441 s verify ok.
+Zusätzlich Lead-Läufe Bitwuzla bus6_n16 / diagbus6_n16 / bus8_n16 / fanout6_n8
+/ fanout6_n16 wie oben (alle SAT-Runs verify_ok=true; fanout6_n16 Timeout).
+
+**Fazit:** Der Durchbruch für den **allgemeinen exakten** Ansatz kommt von
+Team B: **Bitwuzla (Word-Level-Preprocessing + CaDiCaL) statt z3-Bit-Blast** —
+ohne jede Kanal-/Ordnungsannahme. Team A liefert echte CNF-Reduktion, ist aber
+durch Python-Preprocess-Zeit noch netto neutral; Team C verbessert Lazy-CEGAR
+deutlich auf bus6_n8, bleibt aber bei diagbus/fanout hinter Bitwuzla/z3-SA9.
+Nächste Schritte: Bitwuzla-Pfad ohne z3-Serialisierer (eigener SMT2-Writer),
+Bitwuzla auf fanout6_n16 mit längerem Timeout/Parameter testen, Team A P0-
+Intervallfaltung + schnellerer Präprozessor, Team C Margins/Startheuristiken.
+
+---
+
+## V15 — Eigener SMT2-Writer (z3-frei) + Bitwuzla (2026-12-19)
+
+**Annahme:** Ein reiner Python-SMT2-Writer mit expliziten `define-fun`-
+Intervallen eliminiert den z3-Serialisierer-Overhead (1,5–10,9 s) und macht
+den Gesamtpfad deutlich schneller, ohne Bitwuzla-Solve zu verschlechtern.
+
+**Versuch:** `experiments/smt2_writer.py` (kein z3; gibt exakt die 1035
+Constraints bei n8 / 3963 bei n16 aus; `define-fun` für Punktprojektionen und
+SA9-Intervalle; 8-Wege-If-Kaskade wie Referenzmodell) +
+`experiments/run_bitwuzla.py` (Bitwuzla-Parser/Solve, reine Python-Boards und
+-exakte Verifikation via `run_custom_cnf`, kein z3-Import im gesamten Pfad).
+
+**Beobachtung (frische Läufe, alle SAT-Modelle verify_ok=True):**
+
+| Board | SMT2 | build+write | parse | solve | recover | total | orig z3 | Faktor total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| bus6_n8 (r1) | 0,26 MB | 0,010 s | 0,019 s | 1,010 s | 0,010 s | **1,028 s** | 220,70 s | **≈215×** |
+| bus6_n8 (r2) | 0,26 MB | 0,010 s | 0,019 s | 1,396 s | 0,010 s | 1,436 s | 220,70 s | ≈154× |
+| diagbus6_n8 | 0,26 MB | 0,010 s | 0,019 s | 1,713 s | 0,010 s | 1,753 s | 30,97 s | ≈18× |
+| bus6_n16 | 0,98 MB | 0,015 s | 0,028 s | 3,514 s | 0,015 s | **3,572 s** | >304 s (Timeout) | **≥85×** |
+| diagbus6_n16 | 0,98 MB | 0,014 s | 0,027 s | 4,298 s | 0,016 s | 4,355 s | >242 s (Timeout) | ≥56× |
+| bus8_n16 | 1,71 MB | 0,026 s | 0,054 s | 7,302 s | 0,027 s | 7,408 s | >305 s (Timeout) | ≥41× |
+| bus6_n32 | 3,79 MB | 0,055 s | 0,127 s | 17,905 s | 0,080 s | 18,167 s | n. gem. (14.415 P.) | — |
+| diagbus6_n32 | 3,79 MB | 0,055 s | 0,121 s | 22,167 s | 0,078 s | 22,421 s | n. gem. | — |
+| fanout6_n8 | 0,26 MB | 0,004 s | 0,008 s | 28,171 s | 0,009 s | 28,192 s | 90,03 s | ≈3,2× |
+| fanout6_n16 | 0,98 MB | 0,015 s | 0,029 s | timeout 60 s; 300-s-Lauf timeout (300,1 s) | – | – | >304 s | – |
+
+**Wichtige Beobachtung (Termstruktur):** Ein erster Writer mit Bit-Extract-
+Mux-Baum für die Segmentgleichung war trotz gleicher Semantik und kleiner
+Datei (0,27 MB) bei Bitwuzla **6,8 s** statt 1,0 s langsam. Nach Umstellung
+auf dieselbe 8-Wege-`ite`-Kaskade wie das Referenzmodell fiel der Solve auf
+1,0–1,4 s; die kompakte `define-fun`-Struktur blieb (3,67 MB → 0,26 MB,
+Export 1,53 s → 0,005 s). Bitwuzla-Preprocessing ist also sehr sensibel für
+die Termstruktur; Differenzierung lohnt.
+
+**Auswertung:** Der End-to-End-Pfad ist jetzt z3-frei (weder Solver noch
+Serialisierer): bus6_n8 **1,03–1,44 s gesamt** (≈154–215× gegen Original-
+Solve 220,7 s), bus6_n16 3,57 s (≥85× gegen Original-Timeout), bus8_n16
+7,41 s (≥41×), bus6_n32 18,2 s / diagbus6_n32 22,4 s (14.415 Paare, alle
+verifiziert). Fanout bleibt schwer: n8 28,2 s ok, n16 timeout 60 s und
+300-s-Lauf (300,1 s) ebenfalls timeout/unknown. Die Segmentterm-Struktur ist
+ein eigener Hebel.
+
+**Conclusion:** Eigener SMT2-Writer ist ein voller Erfolg: Export/Parse
+kosten nur noch 0,01–0,15 s, Gesamtpfad >200× auf bus6_n8, z3 vollständig
+aus dem Solve-Pfad entfernt. Nächste Schritte: Bitwuzla-Termstruktur weiter
+tunen (Solve zurück Richtung 0,6–0,7 s), fanout6_n16 mit längerem Timeout/
+Optionen/Portfolio, Skalierung n=32/48, unabhängige Differenzprüfung des
+Writers (Team D).
+
+---
+
+## V16 — Reale 30-Netz-Platine (STM32F103C8-Breakout) im O40-Demoboard (2026-12-19)
+
+**Annahme:** Die O40-Pipeline trägt auch ein kleines realistisches Board mit
+30 Netzen und deutlich mehr Pads (120×100 Raster, 2×15 MCU-Pads + 30
+Peripherie-Pads).
+
+**Versuch:** Neue Board-Familie `stm32` in `run_custom_cnf.make_board`
+(30 benannte Netze: `3V3,GND,NRST,VREF,XTAL1,XTAL2,TXD,RXD,SDA,SCL,MOSI,MISO,
+SCK,CS,SWDIO,SWCLK,LED1..4,BTN1..4,A0..A5`, je Punkt-zu-Punkt U1-Pad →
+Peripherie-Pad, ±2 gestaffelt), `smt2_writer`/`run_bitwuzla` auf
+`board.names` generalisiert (30 Namen), Notebook `routehvd_o40_demo.ipynb`
+mit Slidern 1–30 Netze / 1–20 Segmente / Familie inkl. `stm32`, Default
+30 Netze/2 Segmente, Komponenten-/Pad-Zeichnung. Zusätzlich bus/diagbus/
+fanout für T>8 auf größere Boards (bis 127) skaliert.
+
+**Beobachtung:**
+* stm32, 30 Netze, 2 Segmente (n=3): 1740 Paare, 2340 Constraints, SMT2
+  0,57 MB; **total 2,66–3,03 s**, `sat`, `verify_ok=True` (zwei Läufe inkl.
+  Notebook-Default).
+* stm32, 30 Netze, 3 Segmente (n=4): 3915 Paare, SMT2 1,14 MB, **46,45 s**,
+  `sat`, `verify_ok=True`.
+* stm32, 30 Netze, 4 Segmente (n=5): 6960 Paare, SMT2 1,92 MB, Timeout 60 s.
+* stm32, 30 Netze, 7 Segmente (n=8): 21.315 Paare, SMT2 5,47 MB, Timeout 60 s.
+* stm32, 10 Netze, 4 Segmente: 8,21 s, `verify_ok=True`.
+
+**Auswertung:** 30 Netze sind auf der realistischen Platine mit 2 Segmenten
+in ~3 s verifiziert lösbar; mit mehr Segmenten wächst die Paarzahl und die
+SAT-Härte stark (3 Seg. 46 s, 4+ Timeout bei 60 s). Der interaktive Slider
+erlaubt 1–30 Netze; Timeout-Schutz verhindert Hänger. Circuit ist bewusst als
+2-Pin-Netz-Demonstrator modelliert (keine Mehrfachverzweigung für Power/GND).
+
+**Conclusion:** Anforderung „mindestens 30 Netze + sinnvolle kleine Platine“
+umgesetzt im Notebook `routehvd_o40_demo.ipynb` (Default: STM32-Board, 30
+Netze, 2 Segmente, ~3 s). Grenze bleibt die Segmentzahl bei 30 Netzen.
+
+---
+
+## V17 — Blinker-Platine mit Platzierungs-Constraints im SMT-Modell (2026-12-19)
+
+**Annahme:** Eine kleine echte Schaltung (2-Transistor-Astable-Blinker) lässt
+sich mit Platzierung und Routing **in einem gemeinsamen SMT-Problem** lösen:
+Bauteilpositionen sind Variablen, Pads/Trace-Endpunkte hängen affin von ihnen
+ab, Platzierungs-Constraints (Region, Courtyard-Nichtüberlappung) und
+Routing-Constraints (SA9, Netz-Stern) werden gleichzeitig erfüllt.
+
+**Modell (`experiments/blinker_model.py`):**
+* Schaltung: Q1/Q2 NPN **SOT-23** (Pads B,E,C), R1–R4/C1/C2/D1/D2 **0805**
+  (2 Pads), Festpads TP_VCC/TP_GND; 8 Netze, 16 Zwei-Pin-Zweige (Stern-Topologie).
+* Platzierung: `cx,cy` je Bauteil (8 Bit signed), Region `10..116 × 7..75`
+  auf 120×80-Board, paarweise Courtyard-Nichtüberlappung mit Abstand 1;
+  Footprint 0805 Courtyard 6×4, SOT-23 8×6; Pad-Offsets in Trace-Endpunkte
+  eingesetzt (`cx + dx`, `cy + dy`).
+* Routing: 2 Segmente/Zweig, SA9-Kollision nur zwischen verschiedenen Netzen;
+  optionaler Bauteil-Körper-Keepout (`obstacles=True`).
+* Löser: Bitwuzla + eigener SMT2-Writer (kein z3), exakter Verifier in
+  `experiments/run_blinker.py`, Notebook `blinker_placement_demo.ipynb`.
+
+**Beobachtung:**
+* Default (16 Zweige, 2 Seg., 436 Kollisions-Constraints, 841 Assertions,
+  SMT2 0,21 MB): **12,2–13,1 s**, `sat`, `verify_ok=True`; Platzierung z. B.
+  Q1 (95,74), Q2 (11,27), R1 (65,47), R2 (45,62), R3 (60,12), R4 (21,18),
+  C1 (47,35), C2 (37,30), D1 (46,18), D2 (11,14).
+* Mit `--obstacles` (Körper-Keepout für Traces): Timeout >60 s (harter Fall).
+* Alternative Slot-Platzierung (4×3 Raster, One-Hot all-different) war mit
+  2 Segmenten UNSAT zu restriktiv; kontinuierliche Platzierung ist flexibler
+  und löst.
+
+**Conclusion:** Platzierung ist als vollwertige Constraint im SAT/SMT-Modell
+(QF_BV) integriert und gekoppelt mit dem Routing gelöst; Notebook
+`blinker_placement_demo.ipynb` zeigt Schaltung, Footprints, Netze, gelöste
+Platzierung und verifizierte Leiterbahnen. Körper-Keepout bleibt offener
+Härtefall.

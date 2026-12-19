@@ -1,0 +1,13 @@
+{
+  "board": "bus3_n5",
+  "family": "bus",
+  "T": 3,
+  "n": 5,
+  "collision": "sa9",
+  "smt2": "data_smoke/bus3_n5_sa9.smt2",
+  "size_mb": 0.25,
+  "n_traces": 3,
+  "n_constraints": 144,
+  "t_build_s": 0.025,
+  "t_export_s": 0.078
+}

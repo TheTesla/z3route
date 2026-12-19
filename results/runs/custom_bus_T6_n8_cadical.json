@@ -1,0 +1,16 @@
+{
+  "board": "bus6_n8",
+  "family": "bus",
+  "T": 6,
+  "n": 8,
+  "mode": "custom_cnf_cadical_sa9",
+  "t_encode_s": 1.023,
+  "t_write_s": 0.512,
+  "t_solve_s": 14.586,
+  "cnf_vars": 285646,
+  "cnf_clauses": 922459,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_pairs": 735
+}

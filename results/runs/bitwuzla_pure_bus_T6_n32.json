@@ -1,0 +1,19 @@
+{
+  "board": "bus6_n32",
+  "family": "bus",
+  "T": 6,
+  "n": 32,
+  "mode": "bitwuzla_sa9_pure_smt2",
+  "smt2_size_mb": 3.79,
+  "t_build_s": 0.052,
+  "t_write_s": 0.003,
+  "t_parse_s": 0.127,
+  "t_solve_s": 17.905,
+  "t_recover_s": 0.08,
+  "t_total_s": 18.167,
+  "n_constraints": 15579,
+  "n_collision_pairs": 14415,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

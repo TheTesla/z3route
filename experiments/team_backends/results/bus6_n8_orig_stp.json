@@ -1,0 +1,15 @@
+{
+  "backend": "stp",
+  "board": "bus6_n8",
+  "collision": "orig",
+  "smt2": "data/bus6_n8_orig.smt2",
+  "smt2_size_mb": 2.46,
+  "t_build_s": 1.588,
+  "t_export_s": 1.589,
+  "t_solve_s": 63.785,
+  "t_recover_s": 0.001,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "stdout_head": null
+}

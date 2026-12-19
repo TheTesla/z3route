@@ -1,0 +1,13 @@
+{
+  "board": "diagbus6_n8",
+  "family": "diagbus",
+  "T": 6,
+  "n": 8,
+  "collision": "sa9",
+  "smt2": "data/diagbus6_n8_sa9.smt2",
+  "size_mb": 3.67,
+  "n_traces": 6,
+  "n_constraints": 1035,
+  "t_build_s": 0.232,
+  "t_export_s": 1.828
+}

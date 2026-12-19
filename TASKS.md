@@ -1,0 +1,56 @@
+# TASKS.md — z3route
+
+Offene Punkte, priorisiert. Erledigtes steht in `BENCH_POLY.md` / `RESULTS.md`.
+
+## Offen
+
+### P1 — Mindestbreite/Clearance als Constraint
+Die Hälse liegen currently bei exakt 1,0 oder √2 (Rasterabstände) — der Solver
+nimmt das Minimum, weil Breite nur *gemessen* wird. Als Constraint ausdrücken
+(jeder Konturpunkt ≥ w_min von jedem nicht-adjazenten Kantenstück entfernt) und
+messen, was es kostet. Das ist der Punkt, der die Ergebnisse DRC-tauglich macht.
+
+### P2 — Zweistufige Hierarchie (Stefans Idee, richtig eingesetzt)
+Kanäle als *Verfeinerung* nach einer freien Route, nicht als Vorgabe:
+1. freie Route (unkanalisiert, langsam aber formfrei)
+2. aus dem Modell Kanäle ableiten, Verfeinerung/Optimierung im Kanal
+Nicht: Kanäle von Anfang an vorgeben (Formfreiheit weg — Stefan-Korrektur).
+
+### P3 — Suite-Grün als Abschluss
+`python -m unittest test_polyroute.py` komplett durchlaufen lassen (zuletzt
+Prädikate/Builder/Verifier grün, Modell-Tests unter Last in Timeouts gelaufen).
+Danach Commit der offenen Änderungen (polyroute.py, test_polyroute.py,
+check_bus1.py, probe_speed.py, make_gallery.py, run_features_par.py,
+solve_one.py, plot_bench.py, Doku).
+
+### P4 — pour_island lösen
+Signal in der Insel der Massefläche: >1200 s Timeout. Härtester Fall, weil zwei
+Konturen stärkstmöglich gekoppelt sind (Signal lebt in der Insel). Ideen:
+Inselgröße vorgeben, Aufteilungsheuristic, oder erst grob (Signal route) dann
+Massefläche drumherum.
+
+### P5 — n_seg pro Netz statt global
+Der Kanal-/Bus-Fall will 8 Kanten, der Abzweig 18. Globales n_seg zwingt beide
+auf denselben Wert. Per-Netz-Segmentzahlen machen die Formel kleiner.
+
+### P6 — layers_via / weitere Feature-Cases abschließen
+`layers_via` läuft (Stand: >580 s); `pour_cutout` >900 s. Beide sollen wie die
+anderen Fälle verifizierte Artefakte + Bild liefern.
+
+## Erledigt (Referenz)
+
+- Polygon-Modell mit Pads innen, Inseln, Layer, Vias, Pin-Tausch, Gruppierung
+- exaktes Separating-Axis-Prädikat (multiplikationsfrei, 16,4 Mio Paare geprüft)
+- Pad-Ring nur gegen eigenes Kupfer (Pitch-2-UNSAT-Bug)
+- adaptive Bitbreite (8→16 bei y>127, Überlauf-Bug)
+- Symmetriebruch (Rotation), Assert-pro-Constraint-Emission
+- Pin-Selektor-Breite (Out-of-Range-Bug)
+- 18 Netze verifiziert geroutet: 1435 s frei, 42/19/21 s mit Kanälen
+- Verifier mit Pad-Abdeckung, Hals, Fläche; Galerie, Charts, Doku
+- AGENTS.md/SPEC.md/DESIGN.md/TASKS.md (dieses Set)
+
+## Bewusst nicht geplant
+
+- Thermische Reliefs, Lötstopp-Maske, Bohrregeln, Impedanz
+- Neuro/GNN-Solver (siehe Skill: nur auf Spielzeuginstanzen brauchbar)
+- Kanäle als Standard-Ansatz (Formfreiheit geht verloren — Stefan-Korrektur)

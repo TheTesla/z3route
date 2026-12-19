@@ -1,0 +1,43 @@
+{
+  "engine": "cadical",
+  "mode": "lazy_cnf_rebuild",
+  "margins": [
+    2
+  ],
+  "t_base_s": 0.022,
+  "t_solve_s": 0.171,
+  "t_write_s": 0.029,
+  "cnf_vars": 12291,
+  "cnf_clauses": 40291,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 2,
+      "solve_s": 0.062,
+      "violated": 3,
+      "new": 3,
+      "near_new": 7,
+      "added_total": 7
+    },
+    {
+      "iter": 2,
+      "margin": 2,
+      "solve_s": 0.109,
+      "violated": 0,
+      "new": 0,
+      "near_new": 6,
+      "added_total": 13
+    }
+  ],
+  "n_added": 13,
+  "n_collision_pairs_total": 48,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "t_total_s": 0.24,
+  "board": "fanout3_n5",
+  "family": "fanout",
+  "T": 3,
+  "n": 5,
+  "timeout_s": 60
+}

@@ -1,0 +1,17 @@
+{
+  "board": "bus6_n8",
+  "family": "bus",
+  "T": 6,
+  "n": 8,
+  "mode": "orig",
+  "solver": "z3",
+  "t_build_s": 1.398,
+  "t_add_s": 0.008,
+  "t_solve_s": 220.698,
+  "result": "sat",
+  "channels": null,
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_cons": 0,
+  "constraints": 1035
+}

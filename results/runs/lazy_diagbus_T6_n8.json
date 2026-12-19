@@ -1,0 +1,241 @@
+{
+  "board": "diagbus6_n8",
+  "family": "diagbus",
+  "T": 6,
+  "n": 8,
+  "mode": "lazy_sa9_z3",
+  "solver": "qf_bv",
+  "t_base_s": 0.067,
+  "t_solve_s": 102.32,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.47,
+      "violated": 6,
+      "new": 6,
+      "added_total": 6
+    },
+    {
+      "iter": 2,
+      "solve_s": 0.521,
+      "violated": 20,
+      "new": 20,
+      "added_total": 26
+    },
+    {
+      "iter": 3,
+      "solve_s": 0.667,
+      "violated": 5,
+      "new": 5,
+      "added_total": 31
+    },
+    {
+      "iter": 4,
+      "solve_s": 0.471,
+      "violated": 7,
+      "new": 7,
+      "added_total": 38
+    },
+    {
+      "iter": 5,
+      "solve_s": 0.459,
+      "violated": 25,
+      "new": 25,
+      "added_total": 63
+    },
+    {
+      "iter": 6,
+      "solve_s": 0.981,
+      "violated": 17,
+      "new": 17,
+      "added_total": 80
+    },
+    {
+      "iter": 7,
+      "solve_s": 1.057,
+      "violated": 27,
+      "new": 27,
+      "added_total": 107
+    },
+    {
+      "iter": 8,
+      "solve_s": 2.232,
+      "violated": 12,
+      "new": 12,
+      "added_total": 119
+    },
+    {
+      "iter": 9,
+      "solve_s": 1.537,
+      "violated": 13,
+      "new": 13,
+      "added_total": 132
+    },
+    {
+      "iter": 10,
+      "solve_s": 1.346,
+      "violated": 6,
+      "new": 6,
+      "added_total": 138
+    },
+    {
+      "iter": 11,
+      "solve_s": 1.414,
+      "violated": 6,
+      "new": 6,
+      "added_total": 144
+    },
+    {
+      "iter": 12,
+      "solve_s": 2.183,
+      "violated": 21,
+      "new": 21,
+      "added_total": 165
+    },
+    {
+      "iter": 13,
+      "solve_s": 2.453,
+      "violated": 14,
+      "new": 14,
+      "added_total": 179
+    },
+    {
+      "iter": 14,
+      "solve_s": 2.266,
+      "violated": 12,
+      "new": 12,
+      "added_total": 191
+    },
+    {
+      "iter": 15,
+      "solve_s": 4.092,
+      "violated": 11,
+      "new": 11,
+      "added_total": 202
+    },
+    {
+      "iter": 16,
+      "solve_s": 3.179,
+      "violated": 7,
+      "new": 7,
+      "added_total": 209
+    },
+    {
+      "iter": 17,
+      "solve_s": 2.577,
+      "violated": 8,
+      "new": 8,
+      "added_total": 217
+    },
+    {
+      "iter": 18,
+      "solve_s": 2.778,
+      "violated": 23,
+      "new": 23,
+      "added_total": 240
+    },
+    {
+      "iter": 19,
+      "solve_s": 4.757,
+      "violated": 19,
+      "new": 19,
+      "added_total": 259
+    },
+    {
+      "iter": 20,
+      "solve_s": 3.291,
+      "violated": 5,
+      "new": 5,
+      "added_total": 264
+    },
+    {
+      "iter": 21,
+      "solve_s": 6.565,
+      "violated": 6,
+      "new": 6,
+      "added_total": 270
+    },
+    {
+      "iter": 22,
+      "solve_s": 3.049,
+      "violated": 11,
+      "new": 11,
+      "added_total": 281
+    },
+    {
+      "iter": 23,
+      "solve_s": 4.7,
+      "violated": 11,
+      "new": 11,
+      "added_total": 292
+    },
+    {
+      "iter": 24,
+      "solve_s": 7.267,
+      "violated": 13,
+      "new": 13,
+      "added_total": 305
+    },
+    {
+      "iter": 25,
+      "solve_s": 6.253,
+      "violated": 10,
+      "new": 10,
+      "added_total": 315
+    },
+    {
+      "iter": 26,
+      "solve_s": 6.962,
+      "violated": 12,
+      "new": 12,
+      "added_total": 327
+    },
+    {
+      "iter": 27,
+      "solve_s": 5.28,
+      "violated": 7,
+      "new": 7,
+      "added_total": 334
+    },
+    {
+      "iter": 28,
+      "solve_s": 6.854,
+      "violated": 17,
+      "new": 17,
+      "added_total": 351
+    },
+    {
+      "iter": 29,
+      "solve_s": 4.582,
+      "violated": 5,
+      "new": 5,
+      "added_total": 356
+    },
+    {
+      "iter": 30,
+      "solve_s": 5.667,
+      "violated": 4,
+      "new": 4,
+      "added_total": 360
+    },
+    {
+      "iter": 31,
+      "solve_s": 2.937,
+      "violated": 4,
+      "new": 4,
+      "added_total": 364
+    },
+    {
+      "iter": 32,
+      "solve_s": 3.476,
+      "violated": 0,
+      "new": 0,
+      "added_total": 364
+    }
+  ],
+  "n_added": 364,
+  "n_collision_pairs_total": 735,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

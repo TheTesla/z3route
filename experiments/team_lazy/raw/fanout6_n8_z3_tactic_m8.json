@@ -1,0 +1,174 @@
+{
+  "engine": "z3_tactic",
+  "mode": "lazy_z3",
+  "margins": [
+    8
+  ],
+  "t_base_s": 0.002,
+  "t_solve_s": 119.899,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 8,
+      "solve_s": 0.122,
+      "violated": 26,
+      "new": 26,
+      "near_new": 48,
+      "added_total": 64
+    },
+    {
+      "iter": 2,
+      "margin": 8,
+      "solve_s": 0.49,
+      "violated": 20,
+      "new": 20,
+      "near_new": 23,
+      "added_total": 103
+    },
+    {
+      "iter": 3,
+      "margin": 8,
+      "solve_s": 1.002,
+      "violated": 10,
+      "new": 10,
+      "near_new": 20,
+      "added_total": 131
+    },
+    {
+      "iter": 4,
+      "margin": 8,
+      "solve_s": 1.684,
+      "violated": 6,
+      "new": 6,
+      "near_new": 68,
+      "added_total": 199
+    },
+    {
+      "iter": 5,
+      "margin": 8,
+      "solve_s": 2.642,
+      "violated": 5,
+      "new": 5,
+      "near_new": 65,
+      "added_total": 267
+    },
+    {
+      "iter": 6,
+      "margin": 8,
+      "solve_s": 2.947,
+      "violated": 9,
+      "new": 9,
+      "near_new": 71,
+      "added_total": 339
+    },
+    {
+      "iter": 7,
+      "margin": 8,
+      "solve_s": 5.638,
+      "violated": 20,
+      "new": 20,
+      "near_new": 13,
+      "added_total": 369
+    },
+    {
+      "iter": 8,
+      "margin": 8,
+      "solve_s": 4.007,
+      "violated": 7,
+      "new": 7,
+      "near_new": 55,
+      "added_total": 425
+    },
+    {
+      "iter": 9,
+      "margin": 8,
+      "solve_s": 3.457,
+      "violated": 5,
+      "new": 5,
+      "near_new": 6,
+      "added_total": 436
+    },
+    {
+      "iter": 10,
+      "margin": 8,
+      "solve_s": 5.996,
+      "violated": 9,
+      "new": 9,
+      "near_new": 53,
+      "added_total": 490
+    },
+    {
+      "iter": 11,
+      "margin": 8,
+      "solve_s": 8.083,
+      "violated": 2,
+      "new": 2,
+      "near_new": 8,
+      "added_total": 500
+    },
+    {
+      "iter": 12,
+      "margin": 8,
+      "solve_s": 6.248,
+      "violated": 6,
+      "new": 6,
+      "near_new": 24,
+      "added_total": 530
+    },
+    {
+      "iter": 13,
+      "margin": 8,
+      "solve_s": 5.429,
+      "violated": 10,
+      "new": 10,
+      "near_new": 40,
+      "added_total": 570
+    },
+    {
+      "iter": 14,
+      "margin": 8,
+      "solve_s": 8.642,
+      "violated": 3,
+      "new": 3,
+      "near_new": 36,
+      "added_total": 606
+    },
+    {
+      "iter": 15,
+      "margin": 8,
+      "solve_s": 6.873,
+      "violated": 2,
+      "new": 2,
+      "near_new": 27,
+      "added_total": 633
+    },
+    {
+      "iter": 16,
+      "margin": 8,
+      "solve_s": 42.656,
+      "violated": 5,
+      "new": 5,
+      "near_new": 3,
+      "added_total": 641
+    },
+    {
+      "iter": 17,
+      "margin": 8,
+      "solve_s": 13.984,
+      "violated": null,
+      "near_new": 0,
+      "added_total": 641
+    }
+  ],
+  "n_added": 641,
+  "n_collision_pairs_total": 735,
+  "result": "timeout",
+  "verify_ok": null,
+  "verify_problems": [],
+  "t_total_s": 120.206,
+  "board": "fanout6_n8",
+  "family": "fanout",
+  "T": 6,
+  "n": 8,
+  "timeout_s": 120
+}

@@ -1,0 +1,16 @@
+{
+  "backend": "bitwuzla-cadical",
+  "board": "bus3_n5",
+  "collision": "sa9",
+  "smt2": "data_smoke/bus3_n5_sa9.smt2",
+  "smt2_size_mb": 0.25,
+  "t_build_s": 0.025,
+  "t_export_s": 0.078,
+  "t_parse_s": 0.004,
+  "t_solve_s": 0.058,
+  "t_recover_s": 0.001,
+  "n_assertions": 168,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

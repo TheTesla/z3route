@@ -1,0 +1,16 @@
+{
+  "board": "diagbus8_n16",
+  "family": "diagbus",
+  "T": 8,
+  "n": 16,
+  "mode": "orig",
+  "solver": "z3",
+  "t_build_s": 14.948,
+  "t_add_s": 0.052,
+  "t_solve_s": 303.512,
+  "result": "unknown",
+  "channels": null,
+  "verify_ok": null,
+  "constraints": 7084,
+  "n_collision_pairs": 6300
+}

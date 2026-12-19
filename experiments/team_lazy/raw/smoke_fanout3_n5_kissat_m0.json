@@ -1,0 +1,97 @@
+{
+  "engine": "kissat",
+  "mode": "lazy_cnf_rebuild",
+  "margins": [
+    0
+  ],
+  "t_base_s": 0.023,
+  "t_solve_s": 1.359,
+  "t_write_s": 0.139,
+  "cnf_vars": 13320,
+  "cnf_clauses": 43597,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 0,
+      "solve_s": 0.051,
+      "violated": 4,
+      "new": 4,
+      "near_new": 0,
+      "added_total": 4
+    },
+    {
+      "iter": 2,
+      "margin": 0,
+      "solve_s": 0.217,
+      "violated": 1,
+      "new": 1,
+      "near_new": 0,
+      "added_total": 5
+    },
+    {
+      "iter": 3,
+      "margin": 0,
+      "solve_s": 0.098,
+      "violated": 2,
+      "new": 2,
+      "near_new": 0,
+      "added_total": 7
+    },
+    {
+      "iter": 4,
+      "margin": 0,
+      "solve_s": 0.097,
+      "violated": 2,
+      "new": 2,
+      "near_new": 0,
+      "added_total": 9
+    },
+    {
+      "iter": 5,
+      "margin": 0,
+      "solve_s": 0.094,
+      "violated": 5,
+      "new": 5,
+      "near_new": 0,
+      "added_total": 14
+    },
+    {
+      "iter": 6,
+      "margin": 0,
+      "solve_s": 0.28,
+      "violated": 1,
+      "new": 1,
+      "near_new": 0,
+      "added_total": 15
+    },
+    {
+      "iter": 7,
+      "margin": 0,
+      "solve_s": 0.275,
+      "violated": 1,
+      "new": 1,
+      "near_new": 0,
+      "added_total": 16
+    },
+    {
+      "iter": 8,
+      "margin": 0,
+      "solve_s": 0.247,
+      "violated": 0,
+      "new": 0,
+      "near_new": 0,
+      "added_total": 16
+    }
+  ],
+  "n_added": 16,
+  "n_collision_pairs_total": 48,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "t_total_s": 1.557,
+  "board": "fanout3_n5",
+  "family": "fanout",
+  "T": 3,
+  "n": 5,
+  "timeout_s": 60
+}

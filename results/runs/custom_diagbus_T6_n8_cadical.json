@@ -1,0 +1,16 @@
+{
+  "board": "diagbus6_n8",
+  "family": "diagbus",
+  "T": 6,
+  "n": 8,
+  "mode": "custom_cnf_cadical_sa9",
+  "t_encode_s": 2.047,
+  "t_write_s": 0.759,
+  "t_solve_s": 20.798,
+  "cnf_vars": 285646,
+  "cnf_clauses": 922459,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_pairs": 735
+}

@@ -1,0 +1,19 @@
+{
+  "board": "stm3230_n3",
+  "family": "stm32",
+  "T": 30,
+  "n": 3,
+  "mode": "bitwuzla_sa9_pure_smt2",
+  "smt2_size_mb": 0.57,
+  "t_build_s": 0.007,
+  "t_write_s": 0.001,
+  "t_parse_s": 0.015,
+  "t_solve_s": 2.628,
+  "t_recover_s": 0.008,
+  "t_total_s": 2.659,
+  "n_constraints": 2340,
+  "n_collision_pairs": 1740,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

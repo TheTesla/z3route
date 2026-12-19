@@ -1,0 +1,19 @@
+{
+  "board": "fanout6_n16",
+  "family": "fanout",
+  "T": 6,
+  "n": 16,
+  "mode": "bitwuzla_sa9_pure_smt2",
+  "smt2_size_mb": 0.98,
+  "t_build_s": 0.014,
+  "t_write_s": 0.001,
+  "t_parse_s": 0.029,
+  "t_solve_s": 60.346,
+  "t_recover_s": null,
+  "t_total_s": 60.39,
+  "n_constraints": 3963,
+  "n_collision_pairs": 3375,
+  "result": "timeout/unknown",
+  "verify_ok": null,
+  "verify_problems": []
+}

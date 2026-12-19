@@ -1,0 +1,148 @@
+{
+  "engine": "z3_tactic",
+  "mode": "lazy_z3",
+  "margins": [
+    8
+  ],
+  "t_base_s": 0.002,
+  "t_solve_s": 23.17,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 8,
+      "solve_s": 0.115,
+      "violated": 31,
+      "new": 31,
+      "near_new": 58,
+      "added_total": 75
+    },
+    {
+      "iter": 2,
+      "margin": 8,
+      "solve_s": 0.503,
+      "violated": 29,
+      "new": 29,
+      "near_new": 72,
+      "added_total": 156
+    },
+    {
+      "iter": 3,
+      "margin": 8,
+      "solve_s": 0.806,
+      "violated": 13,
+      "new": 13,
+      "near_new": 31,
+      "added_total": 195
+    },
+    {
+      "iter": 4,
+      "margin": 8,
+      "solve_s": 1.329,
+      "violated": 10,
+      "new": 10,
+      "near_new": 21,
+      "added_total": 222
+    },
+    {
+      "iter": 5,
+      "margin": 8,
+      "solve_s": 1.205,
+      "violated": 4,
+      "new": 4,
+      "near_new": 12,
+      "added_total": 238
+    },
+    {
+      "iter": 6,
+      "margin": 8,
+      "solve_s": 1.769,
+      "violated": 6,
+      "new": 6,
+      "near_new": 21,
+      "added_total": 261
+    },
+    {
+      "iter": 7,
+      "margin": 8,
+      "solve_s": 2.833,
+      "violated": 3,
+      "new": 3,
+      "near_new": 10,
+      "added_total": 273
+    },
+    {
+      "iter": 8,
+      "margin": 8,
+      "solve_s": 2.932,
+      "violated": 8,
+      "new": 8,
+      "near_new": 51,
+      "added_total": 327
+    },
+    {
+      "iter": 9,
+      "margin": 8,
+      "solve_s": 1.916,
+      "violated": 3,
+      "new": 3,
+      "near_new": 14,
+      "added_total": 343
+    },
+    {
+      "iter": 10,
+      "margin": 8,
+      "solve_s": 1.961,
+      "violated": 4,
+      "new": 4,
+      "near_new": 9,
+      "added_total": 354
+    },
+    {
+      "iter": 11,
+      "margin": 8,
+      "solve_s": 1.5,
+      "violated": 6,
+      "new": 6,
+      "near_new": 31,
+      "added_total": 389
+    },
+    {
+      "iter": 12,
+      "margin": 8,
+      "solve_s": 2.147,
+      "violated": 2,
+      "new": 2,
+      "near_new": 3,
+      "added_total": 393
+    },
+    {
+      "iter": 13,
+      "margin": 8,
+      "solve_s": 1.824,
+      "violated": 12,
+      "new": 12,
+      "near_new": 14,
+      "added_total": 415
+    },
+    {
+      "iter": 14,
+      "margin": 8,
+      "solve_s": 2.33,
+      "violated": 0,
+      "new": 0,
+      "near_new": 1,
+      "added_total": 416
+    }
+  ],
+  "n_added": 416,
+  "n_collision_pairs_total": 735,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "t_total_s": 23.398,
+  "board": "bus6_n8",
+  "family": "bus",
+  "T": 6,
+  "n": 8,
+  "timeout_s": 120
+}

@@ -4,4 +4,20 @@ __pycache__/
 *.log
 mallob_thread_trace_of_*
 probes/
-results/
+
+# generated large artifacts (reproducible by scripts)
+problem.cnf
+problem_noaig.cnf
+problem.smt2
+problem_model.smt2
+
+# results: keep small JSON evidence, ignore large/generated outputs
+/results/*
+!/results/runs/
+/results/runs/*
+!/results/runs/*.json
+
+/experiments/team_backends/data/*.smt2
+/experiments/team_backends/data_smoke/*.smt2
+/experiments/team_backends/results/*
+!/experiments/team_backends/results/*.json

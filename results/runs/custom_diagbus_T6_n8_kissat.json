@@ -1,0 +1,16 @@
+{
+  "board": "diagbus6_n8",
+  "family": "diagbus",
+  "T": 6,
+  "n": 8,
+  "mode": "custom_cnf_kissat_sa9",
+  "t_encode_s": 1.078,
+  "t_write_s": 0.493,
+  "t_solve_s": 14.643,
+  "cnf_vars": 285646,
+  "cnf_clauses": 922459,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_pairs": 735
+}

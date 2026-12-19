@@ -1,0 +1,17 @@
+{
+  "board": "fanout6_n8",
+  "family": "fanout",
+  "T": 6,
+  "n": 8,
+  "mode": "sa9",
+  "solver": "z3",
+  "t_build_s": 0.18,
+  "t_add_s": 0.007,
+  "t_solve_s": 51.564,
+  "result": "sat",
+  "channels": null,
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_cons": 0,
+  "constraints": 1035
+}

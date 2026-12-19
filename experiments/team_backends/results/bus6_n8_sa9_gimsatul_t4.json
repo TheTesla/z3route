@@ -1,0 +1,18 @@
+{
+  "backend": "gimsatul-threads4",
+  "board": "bus6_n8",
+  "family": "bus",
+  "T": 6,
+  "n": 8,
+  "collision": "sa9",
+  "t_encode_s": 1.601,
+  "t_write_s": 0.709,
+  "t_solve_s": 12.588,
+  "t_recover_s": 0.084,
+  "cnf_vars": 281574,
+  "cnf_clauses": 908503,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "cnf_file": "/home/stefan/testing/z3route/experiments/team_backends/results/bus6_n8_sa9_gimsatul_t4.cnf"
+}

@@ -1,0 +1,28 @@
+{
+  "board": "bus6_n8",
+  "family": "bus",
+  "T": 6,
+  "n": 8,
+  "mode": "teamcnfpp_kissat_sa9",
+  "t_encode_s": 1.163,
+  "t_preprocess_s": 17.265,
+  "t_write_s": 0.364,
+  "t_solve_s": 9.151,
+  "orig_vars": 281574,
+  "orig_clauses": 908503,
+  "cnf_vars": 107852,
+  "cnf_clauses": 544554,
+  "pp_stats": {
+    "input_vars": 281574,
+    "input_clauses": 908503,
+    "units_assigned": 12736,
+    "elim_vars": 160938,
+    "dead_vars": 173530,
+    "output_clauses": 544554,
+    "output_vars_used": 107852
+  },
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_pairs": 735
+}

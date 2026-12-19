@@ -1,0 +1,28 @@
+{
+  "board": "fanout3_n5",
+  "family": "fanout",
+  "T": 3,
+  "n": 5,
+  "mode": "teamcnfpp_cadical_sa9",
+  "t_encode_s": 0.072,
+  "t_preprocess_s": 1.226,
+  "t_write_s": 0.031,
+  "t_solve_s": 0.746,
+  "orig_vars": 24296,
+  "orig_clauses": 78861,
+  "cnf_vars": 9803,
+  "cnf_clauses": 48190,
+  "pp_stats": {
+    "input_vars": 24296,
+    "input_clauses": 78861,
+    "units_assigned": 1504,
+    "elim_vars": 12965,
+    "dead_vars": 14451,
+    "output_clauses": 48190,
+    "output_vars_used": 9803
+  },
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_pairs": 48
+}

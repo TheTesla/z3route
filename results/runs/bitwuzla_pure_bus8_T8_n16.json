@@ -1,0 +1,19 @@
+{
+  "board": "bus8_n16",
+  "family": "bus",
+  "T": 8,
+  "n": 16,
+  "mode": "bitwuzla_sa9_pure_smt2",
+  "smt2_size_mb": 1.71,
+  "t_build_s": 0.025,
+  "t_write_s": 0.001,
+  "t_parse_s": 0.054,
+  "t_solve_s": 7.302,
+  "t_recover_s": 0.027,
+  "t_total_s": 7.408,
+  "n_constraints": 7084,
+  "n_collision_pairs": 6300,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

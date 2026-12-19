@@ -25,20 +25,36 @@ def _load_model(path, names):
     return parse_model_text(open(path).read(), names)
 
 
-def _contour(sol, tag, n):
+def model_file_ok(path):
+    """A model file must contain one define-fun per line; single-line files
+    lose all but the first assignment in the line-based parser."""
+    txt = open(path).read()
+    return txt.count("define-fun") <= txt.count("\n") + 1
+
+
+def _contour(sol, tag, n, W=8):
     from polyroute import sgn8
     pts = []
     for k in range(n):
         try:
-            pts.append((sgn8(sol["p%s_%d_x" % (tag, k)]), sgn8(sol["p%s_%d_y" % (tag, k)])))
+            pts.append((sgn8(sol["p%s_%d_x" % (tag, k)], W),
+                        sgn8(sol["p%s_%d_y" % (tag, k)], W)))
         except KeyError:
             return None
     return pts
 
 
+def model_width(sol):
+    """Coordinate bit width used by the model: patterns >= 2**15 can only be
+    unsigned 16-bit lattice coordinates."""
+    m = max(sol.values()) if sol else 0
+    return 16 if m > 32767 else 8
+
+
 def plot_layout(inst, sol, out, title=""):
     from polyroute import layout_from_json
     lay, seg, hole_seg, _ = layout_from_json(inst)
+    W = model_width(sol)
     layers = sorted({l for n in lay.nets for l in n.layers})
     x0, x1 = lay.xlim
     y0, y1 = lay.ylim
@@ -70,7 +86,7 @@ def plot_layout(inst, sol, out, title=""):
             d = []
             for c in range(1 + net.holes):
                 tag = "%dh%d" % (i, c - 1) if c else "%d" % i
-                pts = _contour(sol, tag, hole_seg if c else seg)
+                pts = _contour(sol, tag, hole_seg if c else seg, W)
                 if not pts:
                     continue
                 d.append("M " + " L ".join("%.1f,%.1f" % (PAD + (x - x0) * SCALE,

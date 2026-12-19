@@ -1,0 +1,193 @@
+{
+  "engine": "z3_tactic",
+  "mode": "lazy_z3",
+  "margins": [
+    5
+  ],
+  "t_base_s": 0.002,
+  "t_solve_s": 35.741,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 5,
+      "solve_s": 0.233,
+      "violated": 31,
+      "new": 31,
+      "near_new": 40,
+      "added_total": 57
+    },
+    {
+      "iter": 2,
+      "margin": 5,
+      "solve_s": 0.461,
+      "violated": 21,
+      "new": 21,
+      "near_new": 43,
+      "added_total": 111
+    },
+    {
+      "iter": 3,
+      "margin": 5,
+      "solve_s": 0.677,
+      "violated": 14,
+      "new": 14,
+      "near_new": 29,
+      "added_total": 150
+    },
+    {
+      "iter": 4,
+      "margin": 5,
+      "solve_s": 0.781,
+      "violated": 21,
+      "new": 21,
+      "near_new": 29,
+      "added_total": 197
+    },
+    {
+      "iter": 5,
+      "margin": 5,
+      "solve_s": 0.969,
+      "violated": 5,
+      "new": 5,
+      "near_new": 11,
+      "added_total": 209
+    },
+    {
+      "iter": 6,
+      "margin": 5,
+      "solve_s": 1.155,
+      "violated": 12,
+      "new": 12,
+      "near_new": 13,
+      "added_total": 229
+    },
+    {
+      "iter": 7,
+      "margin": 5,
+      "solve_s": 1.479,
+      "violated": 2,
+      "new": 2,
+      "near_new": 13,
+      "added_total": 244
+    },
+    {
+      "iter": 8,
+      "margin": 5,
+      "solve_s": 1.37,
+      "violated": 12,
+      "new": 12,
+      "near_new": 32,
+      "added_total": 282
+    },
+    {
+      "iter": 9,
+      "margin": 5,
+      "solve_s": 1.815,
+      "violated": 11,
+      "new": 11,
+      "near_new": 11,
+      "added_total": 301
+    },
+    {
+      "iter": 10,
+      "margin": 5,
+      "solve_s": 2.238,
+      "violated": 3,
+      "new": 3,
+      "near_new": 3,
+      "added_total": 306
+    },
+    {
+      "iter": 11,
+      "margin": 5,
+      "solve_s": 2.068,
+      "violated": 8,
+      "new": 8,
+      "near_new": 17,
+      "added_total": 328
+    },
+    {
+      "iter": 12,
+      "margin": 5,
+      "solve_s": 2.307,
+      "violated": 2,
+      "new": 2,
+      "near_new": 6,
+      "added_total": 336
+    },
+    {
+      "iter": 13,
+      "margin": 5,
+      "solve_s": 1.916,
+      "violated": 13,
+      "new": 13,
+      "near_new": 13,
+      "added_total": 359
+    },
+    {
+      "iter": 14,
+      "margin": 5,
+      "solve_s": 3.13,
+      "violated": 4,
+      "new": 4,
+      "near_new": 13,
+      "added_total": 373
+    },
+    {
+      "iter": 15,
+      "margin": 5,
+      "solve_s": 2.341,
+      "violated": 7,
+      "new": 7,
+      "near_new": 21,
+      "added_total": 397
+    },
+    {
+      "iter": 16,
+      "margin": 5,
+      "solve_s": 3.083,
+      "violated": 1,
+      "new": 1,
+      "near_new": 6,
+      "added_total": 404
+    },
+    {
+      "iter": 17,
+      "margin": 5,
+      "solve_s": 4.863,
+      "violated": 2,
+      "new": 2,
+      "near_new": 10,
+      "added_total": 414
+    },
+    {
+      "iter": 18,
+      "margin": 5,
+      "solve_s": 2.383,
+      "violated": 7,
+      "new": 7,
+      "near_new": 16,
+      "added_total": 433
+    },
+    {
+      "iter": 19,
+      "margin": 5,
+      "solve_s": 2.47,
+      "violated": 0,
+      "new": 0,
+      "near_new": 1,
+      "added_total": 434
+    }
+  ],
+  "n_added": 434,
+  "n_collision_pairs_total": 735,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "t_total_s": 36.003,
+  "board": "bus6_n8",
+  "family": "bus",
+  "T": 6,
+  "n": 8,
+  "timeout_s": 120
+}

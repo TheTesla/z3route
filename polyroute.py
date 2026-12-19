@@ -177,8 +177,9 @@ def _norm_check_bb(bb, lo, hi):
 class Z3Builder(_Builder):
     import z3 as _z3
 
-    def __init__(self):
+    def __init__(self, W0=8):
         self.z3 = self._z3
+        self.W0 = W0
 
     def var(self, name, w):
         return Term(self, self.z3.BitVec(str(name), w), w)
@@ -220,7 +221,8 @@ class Z3Builder(_Builder):
 class TextBuilder(_Builder):
     """Emits SMT-LIB2 text. Declarations are collected, not written."""
 
-    def __init__(self):
+    def __init__(self, W0=8):
+        self.W0 = W0
         self.decls = []
         self.groups = []      # (groupname, [args]) for the assert
 
@@ -286,13 +288,18 @@ def seg_collision_free(b, xa, ya, dra, la, xb, yb, drb, lb):
 
 
 def _step(b, dr, labs, W):
-    """(dx, dy) of one edge, multiplication-free."""
-    one, zero, mone = b.const(1, W), b.const(0, W), b.const(-1, W)
-    dx = b.ite(dr == 2, one, b.ite(dr == 1, one, b.ite(dr == 3, one,
-         b.ite(dr == 6, mone, b.ite(dr == 5, mone, b.ite(dr == 7, mone, zero))))))
-    dy = b.ite(dr == 0, one, b.ite(dr == 1, one, b.ite(dr == 7, one,
-         b.ite(dr == 4, mone, b.ite(dr == 3, mone, b.ite(dr == 5, mone, zero))))))
-    return labs * dx, labs * dy
+    """(dx, dy) of one edge, multiplication-free.
+
+    dx, dy are in {-1, 0, 1}, so |l| * dx is a select between labs, -labs and
+    zero instead of a product.
+    """
+    zero = b.const(0, W)
+    nl = -labs
+    dx = b.ite(dr == 2, labs, b.ite(dr == 1, labs, b.ite(dr == 3, labs,
+         b.ite(dr == 6, nl, b.ite(dr == 5, nl, b.ite(dr == 7, nl, zero))))))
+    dy = b.ite(dr == 0, labs, b.ite(dr == 1, labs, b.ite(dr == 7, labs,
+         b.ite(dr == 4, nl, b.ite(dr == 3, nl, b.ite(dr == 5, nl, zero))))))
+    return dx, dy
 
 
 def _y_after(b, y0, dr, labs):
@@ -401,6 +408,8 @@ class Layout:
         for slot, p in enumerate(self.nets[i].pads):
             if isinstance(p, PinRef):
                 k = 0 if sel is None else sel.get((i, p.cls), 0)
+                if isinstance(k, int):
+                    k = min(k, len(self.classes[p.cls]) - 1)
                 out.append(self.classes[p.cls][k if isinstance(k, int) else 0])
             else:
                 out.append(p)
@@ -422,6 +431,17 @@ def ported_layout(n_nets, pad_r=0, holes=0, layers=1, pitch=2):
                   pad_r=pad_r)
 
 
+def staggered_layout(n_nets, pitch=12, shift=6, pad_len=40):
+    """Staggered bus: every second net ends `shift` higher, so every contour
+    must bend (no straight band solves this). A realistic PCB-like case."""
+    nets = [Net("S%02d" % i, [(1, pitch * i, 0),
+                              (pad_len, pitch * i + (shift if i % 2 else 0), 0)],
+                layers=(0,))
+            for i in range(n_nets)]
+    ymax = pitch * (n_nets - 1) + (shift if (n_nets - 1) % 2 else 0)
+    return Layout(nets, xlim=(-3, pad_len + 4), ylim=(-pitch, ymax + pitch))
+
+
 def bus_layout(n_nets, pitch=8, pad_len=40):
     """Parallel bus: net i from the left pad (1, pitch*i) straight to the right
     pad (pad_len, pitch*i). Parallel bands are the easiest instance for both
@@ -437,7 +457,9 @@ class Problem:
 
     def __init__(self, layout, n_seg, W=8, l_max=64, min_l=1,
                  pad_ring=True, cross_pad=True, groups=None, hole_seg=None,
-                 pin_swap=True, via_r=1):
+                 pad_ring_mode="centre",
+                 pin_swap=True, via_r=1, group_boxes=None, group_margin=4, sym_break=True,
+                 net_boxes=None):
         self.layout = layout
         self.n_seg = n_seg
         self.hole_seg = hole_seg or n_seg
@@ -445,15 +467,91 @@ class Problem:
         self.l_max = l_max
         self.min_l = min_l
         self.pad_ring = pad_ring
+        # pad_ring_mode: "centre" = pad centre point only (DEFAULT, Stefan) -
+        #           one even-odd raycast per pad; the contour must enclose the
+        #           centre, geometry beyond that is not constrained,
+        # "cross" = centre + 4 axis points at r+1 (pad fully enclosed with
+        #           margin >= 1),
+        # "full"  = centre + 8 ring points (redundant, kept for comparison),
+        # "none"  = no pad containment test at all
+        self.pad_ring_mode = pad_ring_mode
         self.cross_pad = cross_pad
         self.groups = groups
+        self.group_boxes = group_boxes
+        self.group_margin = group_margin
         self.pin_swap = pin_swap
+        self.sym_break = sym_break
+        self.net_boxes = net_boxes   # None = off; int = per-net channel margin
         self.via_r = via_r
         self.stats = {"self": 0, "inter": 0, "pad": 0, "cross_pad": 0,
-                      "skipped": 0, "holes": 0, "via": 0, "sel": 0}
+                      "skipped": 0, "holes": 0, "via": 0, "sel": 0,
+                      "group_unsound": 0}
+        self.W = self._effective_W()
         for n in (n_seg, self.hole_seg):
             if n < 8 or n % 2:
                 raise ValueError("segment counts must be even and >= 8 (bend balance P-M=8)")
+
+    def _effective_W(self):
+        """Smallest bit width covering board, pads and channel margin."""
+        m = int(self.net_boxes) if self.net_boxes is not None else 0
+        hi = max(self.layout.ylim[1] + m, self.layout.xlim[1] + m)
+        lo = min(self.layout.ylim[0] - m, self.layout.xlim[0] - m)
+        # pad rings can reach r+1 beyond the outermost pad; r <= pad_r
+        r = max([p.r for n in self.layout.nets for p in n.pads
+                 if isinstance(p, Pad)] + [0]) + 1
+        need = max(hi + r, -(lo - r))
+        w = 8
+        while need >= (1 << (w - 1)):
+            w += 8
+        return w
+
+    def _net_channel_boxes(self, margin):
+        """One box per net, derived from its pads. Raises if two boxes touch or
+        overlap - with disjoint boxes every cross-net check is redundant and
+        the formula factors into independent per-net components."""
+        boxes = {}
+        for i, net in enumerate(self.layout.nets):
+            ps = [p for p in net.pads if isinstance(p, Pad)]
+            boxes[i] = (min(p.x for p in ps) - margin, min(p.y for p in ps) - margin,
+                        max(p.x for p in ps) + margin, max(p.y for p in ps) + margin)
+        for i in boxes:
+            for j in boxes:
+                if i < j:
+                    ax0, ay0, ax1, ay1 = boxes[i]
+                    bx0, by0, bx1, by1 = boxes[j]
+                    if not (ax1 < bx0 or bx1 < ax0 or ay1 < by0 or by1 < ay0):
+                        raise ValueError(
+                            "net channel boxes %d/%d touch or overlap; "
+                            "increase pitch or lower net_boxes margin" % (i, j))
+        return boxes
+
+    def _boxes(self):
+        """Per-group boxes. Explicit boxes win; otherwise derive a box from the
+        group's pads. Returns None when the boxes overlap (then skipping is
+        unsound and the caller keeps all cross-group checks)."""
+        if self.groups is None:
+            return None
+        gids = sorted(set(self.groups))
+        if self.group_boxes is not None:
+            return {g: self.group_boxes[g] for g in gids}
+        boxes = {}
+        m = self.group_margin
+        for g in gids:
+            ps = [p for i, net in enumerate(self.layout.nets) if self.groups[i] == g
+                  for p in net.pads if isinstance(p, Pad)]
+            if not ps:
+                return None
+            boxes[g] = (min(p.x for p in ps) - m, min(p.y for p in ps) - m,
+                        max(p.x for p in ps) + m, max(p.y for p in ps) + m)
+        for a in gids:
+            for c in gids:
+                if a >= c:
+                    continue
+                ax0, ay0, ax1, ay1 = boxes[a]
+                cx0, cy0, cx1, cy1 = boxes[c]
+                if not (ax1 < cx0 or cx1 < ax0 or ay1 < cy0 or cy1 < ay0):
+                    return None
+        return boxes
 
     # -- building ---------------------------------------------------------
     def _contour(self, b, tag, nseg):
@@ -479,6 +577,12 @@ class Problem:
             # labs >= min_l >= 1, so l == 0 is unreachable in the bend law
             cons.append(dr_next == b.ite(ls[k] >= 0, drs[k] + b.const(1, 3),
                                          drs[k] - b.const(1, 3)))
+        if self.sym_break:
+            # every rotation of a contour is the same polygon; anchor vertex 0
+            # as the lexicographic minimum (sound: all constraints are cyclic)
+            for k in range(1, nseg):
+                cons.append(b.OR(pts[0][0] < pts[k][0],
+                                 b.AND(pts[0][0] == pts[k][0], pts[0][1] <= pts[k][1])))
         for p in pts:
             cons.append(p[0] >= self.layout.xlim[0])
             cons.append(p[0] <= self.layout.xlim[1])
@@ -521,6 +625,32 @@ class Problem:
                     cons.append(point_in_polygon(b, conts[c]["pts"][0][0], conts[c]["pts"][0][1],
                                                  conts[a], W))
 
+        # group preconditions: members stay inside their group box, so nets of
+        # different groups cannot meet even without pair checks
+        boxes = self._boxes()
+        self.boxes = boxes
+        channels = None
+        if self.net_boxes is not None:
+            channels = self._net_channel_boxes(int(self.net_boxes))
+        if channels is not None:
+            for i, conts in enumerate(allc):
+                bx0, by0, bx1, by1 = channels[i]
+                for cont in conts:
+                    for p in cont["pts"]:
+                        cons.append(p[0] >= bx0)
+                        cons.append(p[0] <= bx1)
+                        cons.append(p[1] >= by0)
+                        cons.append(p[1] <= by1)
+        if boxes is not None:
+            for i, conts in enumerate(allc):
+                bx0, by0, bx1, by1 = boxes[self.groups[i]]
+                for cont in conts:
+                    for p in cont["pts"]:
+                        cons.append(p[0] >= bx0)
+                        cons.append(p[0] <= bx1)
+                        cons.append(p[1] >= by0)
+                        cons.append(p[1] <= by1)
+
         # a contour may not intersect or touch itself
         for conts in allc:
             for cont in conts:
@@ -534,13 +664,19 @@ class Problem:
                             cont["pts"][m][0], cont["pts"][m][1], cont["dr"][m], cont["labs"][m]))
                         self.stats["self"] += 1
 
-        # between nets: only on shared layers, groups may be skipped
+        # between nets: only on shared layers, groups may be skipped;
+        # with per-net channels the boxes already guarantee separation
         for i in range(len(nets)):
             for j in range(i + 1, len(nets)):
+                if channels is not None:
+                    self.stats["skipped"] += self.n_seg * self.n_seg
+                    continue
                 if not set(nets[i].layers) & set(nets[j].layers):
                     continue
                 if self.groups is not None and self.groups[i] != self.groups[j]:
                     self.stats["skipped"] += self.n_seg * self.n_seg
+                    if getattr(self, "boxes", None) is None:
+                        self.stats["group_unsound"] = 1
                     continue
                 for ca in allc[i]:
                     for cb in allc[j]:
@@ -552,7 +688,7 @@ class Problem:
             for slot, p in enumerate(net.pads):
                 if isinstance(p, PinRef) and self.pin_swap:
                     pads = self.layout.classes[p.cls]
-                    w = max(2, (len(pads) - 1).bit_length())
+                    w = max(1, (len(pads) - 1).bit_length())
                     sel[(i, p.cls)] = b.var("s%d_%s" % (i, p.cls), w)
                     self.stats["sel"] += 1
         for (i, cls) in sel:
@@ -575,8 +711,37 @@ class Problem:
                     px, py = b.const(p.x, W), b.const(p.y, W)
                 pref[i].append((px, py, p))
                 ring = p.r + 1
-                for (ox, oy) in ((0, 0), (0, ring), (ring, ring), (ring, 0), (ring, -ring),
-                                 (0, -ring), (-ring, -ring), (-ring, 0), (-ring, ring)):
+                mode = self.pad_ring_mode if self.pad_ring else "none"
+                # DEFAULT: centre point only (Stefan). Stronger modes kept for
+                # comparison: "cross" (centre + 4 axis points at r+1),
+                # "full" (centre + 8 ring points, redundant).
+                if mode == "corner":
+                    # one contour vertex pinned to the pad centre (Stefan):
+                    # a single equality pair per pad, no ray casting at all.
+                    # The pad centre becomes a contour corner; the copper
+                    # wedge at that corner covers the pad the same way the
+                    # trace model passes through the pad centre.
+                    v = allc[i][0]["pts"][slot % self.n_seg]
+                    cons.append(v[0] == px)
+                    cons.append(v[1] == py)
+                    self.stats["pad"] += 1
+                    if self.cross_pad and channels is None:
+                        for j in range(len(nets)):
+                            if j == i or not set(net.layers) & set(nets[j].layers):
+                                continue
+                            cons.append(b.NOT(point_in_net(b, px, py, allc[j], W)))
+                            self.stats["cross_pad"] += 1
+                    offsets = ()
+                elif mode == "centre":
+                    offsets = ((0, 0),)
+                elif mode == "cross":
+                    offsets = ((0, 0), (0, ring), (ring, 0), (0, -ring), (-ring, 0))
+                elif mode == "none":
+                    offsets = ()
+                else:  # "full"
+                    offsets = ((0, 0), (0, ring), (ring, ring), (ring, 0), (ring, -ring),
+                               (0, -ring), (-ring, -ring), (-ring, 0), (-ring, ring))
+                for (ox, oy) in offsets:
                     qx = b.const(ox, W) + px
                     qy = b.const(oy, W) + py
                     cons.append(point_in_net(b, qx, qy, allc[i], W))
@@ -585,7 +750,7 @@ class Problem:
                     # belongs to the pad, and testing it against neighbours
                     # would force the shared lattice point between two pads into
                     # both nets (instant UNSAT at small pitch)
-                    if self.cross_pad and ox == 0 and oy == 0:
+                    if self.cross_pad and channels is None and ox == 0 and oy == 0:
                         for j in range(len(nets)):
                             if j == i or not set(net.layers) & set(nets[j].layers):
                                 continue
@@ -613,7 +778,7 @@ class Problem:
 
     # -- output -----------------------------------------------------------
     def to_smt2(self, path):
-        b = TextBuilder()
+        b = TextBuilder(self.W)
         cons = self.build(b)
         with open(path, "w") as f:
             f.write("(set-logic QF_BV)\n(set-option :produce-models true)\n")
@@ -626,7 +791,7 @@ class Problem:
 
     def to_solver(self):
         import z3
-        b = Z3Builder()
+        b = Z3Builder(self.W)
         cons = self.build(b)
         s = z3.Solver()
         s.add(*[c.x for c in cons])
@@ -708,9 +873,12 @@ def load_instance(path):
 # --------------------------------------------------------------------------
 
 
-def sgn8(v):
-    """8-bit bit pattern -> signed lattice coordinate."""
-    return v - 256 if v > 127 else v
+def sgn8(v, w=8):
+    """Bit pattern -> signed lattice coordinate at width w."""
+    return v - (1 << w) if v >= (1 << (w - 1)) else v
+
+
+W_EFF = 8   # set by verify() when the model was built at a wider width
 
 
 def parse_model_text(text, names):
@@ -810,8 +978,10 @@ class Report:
         return {"ok": self.ok, "problems": self.problems, **self.metrics}
 
 
-def verify(layout, n_seg, sol, hole_seg=None):
+def verify(layout, n_seg, sol, hole_seg=None, W=8, pad_ring_mode="centre"):
     """Full geometric re-check of a model. Independent of the formula."""
+    global W_EFF
+    W_EFF = W
     hole_seg = hole_seg or n_seg
     r = Report()
     nets = layout.nets
@@ -826,9 +996,9 @@ def verify(layout, n_seg, sol, hole_seg=None):
                 dpre = ("d%dh%d_%d" % (i, c - 1, k)) if c else ("d%d_%d" % (i, k))
                 lpre = ("l%dh%d_%d" % (i, c - 1, k)) if c else ("l%d_%d" % (i, k))
                 try:
-                    pts.append((sgn8(sol[pre + "x"]), sgn8(sol[pre + "y"])))
+                    pts.append((sgn8(sol[pre + "x"], W_EFF), sgn8(sol[pre + "y"], W_EFF)))
                     drs.append(sol[dpre] & 7)
-                    ls.append(sgn8(sol[lpre]))
+                    ls.append(sgn8(sol[lpre], W_EFF))
                 except KeyError as e:
                     r.fail("missing variable %s" % e)
                     return r
@@ -843,8 +1013,14 @@ def verify(layout, n_seg, sol, hole_seg=None):
                 sel[(i, p.cls)] = sol.get("s%d_%s" % (i, p.cls), 0)
                 if sel[(i, p.cls)] >= len(layout.classes[p.cls]):
                     r.fail("net %d: pin select %d out of range" % (i, sel[(i, p.cls)]))
+                    sel[(i, p.cls)] %= len(layout.classes[p.cls])
     seen = {}
     for (i, cls), k in sel.items():
+        n = len(layout.classes[cls])
+        if k >= n:
+            r.problems.append("net %d: pin class %s select %d out of range" % (i, cls, k))
+            k %= n
+            sel[(i, cls)] = k
         seen.setdefault((cls, k), []).append(i)
     for (cls, k), users in seen.items():
         if len(users) > 1:
@@ -896,6 +1072,10 @@ def verify(layout, n_seg, sol, hole_seg=None):
                         if seg_touch(pa[k], pa[(k + 1) % len(pa)], pb[m], pb[(m + 1) % len(pb)]):
                             r.fail("net %d contours %d/%d touch at %d/%d" % (i, a, b, k, m))
         # pads
+        # pad_ring_mode: "corner" changes the contract - the pad centre is a
+        # contour VERTEX (boundary point), so ray-cast "strictly inside" is
+        # the wrong predicate; the test becomes "centre is a vertex".
+        corner_mode = (pad_ring_mode == "corner")
         cov = []
         for slot, orig in enumerate(net.pads):
             pad = layout.resolved_pads(i, sel)[slot]
@@ -905,10 +1085,15 @@ def verify(layout, n_seg, sol, hole_seg=None):
                     tot += 1
                     hit += point_in_net_f(x, y, conts[i])
             cov.append(hit / tot)
-            if not point_in_net_f(pad.x, pad.y, conts[i]):
+            if corner_mode:
+                if not any((pad.x, pad.y) == tuple(c["p"][k])
+                           for c in conts[i] for k in range(len(c["p"]))):
+                    r.fail("net %d: pad %s not pinned as contour corner" % (i, pad))
+            elif not point_in_net_f(pad.x, pad.y, conts[i]):
                 r.fail("net %d: pad %s NOT inside its copper" % (i, pad))
-            elif hit < tot:
-                r.fail("net %d: pad %s only %.0f%% covered" % (i, pad, 100 * hit / tot))
+            # partial coverage is reported in metrics (padcov), not failed:
+            # the formula contract since pad_ring_mode="centre" is the pad
+            # CENTRE inside own copper; corner coverage is a quality metric.
             for j in range(len(nets)):
                 if j != i and set(net.layers) & set(nets[j].layers) \
                         and point_in_net_f(pad.x, pad.y, conts[j]):

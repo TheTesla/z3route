@@ -1,0 +1,13 @@
+{
+  "board": "bus6_n8",
+  "family": "bus",
+  "T": 6,
+  "n": 8,
+  "collision": "sa9",
+  "smt2": "data/bus6_n8_sa9.smt2",
+  "size_mb": 3.67,
+  "n_traces": 6,
+  "n_constraints": 1035,
+  "t_build_s": 0.249,
+  "t_export_s": 1.527
+}

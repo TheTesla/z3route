@@ -1,0 +1,18 @@
+{
+  "backend": "gimsatul-threads1",
+  "board": "diagbus6_n8",
+  "family": "diagbus",
+  "T": 6,
+  "n": 8,
+  "collision": "sa9",
+  "t_encode_s": 1.501,
+  "t_write_s": 0.686,
+  "t_solve_s": 21.677,
+  "t_recover_s": 0.073,
+  "cnf_vars": 281440,
+  "cnf_clauses": 908045,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "cnf_file": "/home/stefan/testing/z3route/experiments/team_backends/results/diagbus6_n8_sa9_gimsatul_t1.cnf"
+}

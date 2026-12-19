@@ -1,0 +1,70 @@
+{
+  "engine": "cadical",
+  "mode": "lazy_cnf_rebuild",
+  "margins": [
+    0
+  ],
+  "t_base_s": 0.023,
+  "t_solve_s": 0.496,
+  "t_write_s": 0.079,
+  "cnf_vars": 12634,
+  "cnf_clauses": 41393,
+  "iterations": [
+    {
+      "iter": 1,
+      "margin": 0,
+      "solve_s": 0.062,
+      "violated": 3,
+      "new": 3,
+      "near_new": 0,
+      "added_total": 3
+    },
+    {
+      "iter": 2,
+      "margin": 0,
+      "solve_s": 0.08,
+      "violated": 4,
+      "new": 4,
+      "near_new": 0,
+      "added_total": 7
+    },
+    {
+      "iter": 3,
+      "margin": 0,
+      "solve_s": 0.095,
+      "violated": 5,
+      "new": 5,
+      "near_new": 0,
+      "added_total": 12
+    },
+    {
+      "iter": 4,
+      "margin": 0,
+      "solve_s": 0.118,
+      "violated": 2,
+      "new": 2,
+      "near_new": 0,
+      "added_total": 14
+    },
+    {
+      "iter": 5,
+      "margin": 0,
+      "solve_s": 0.141,
+      "violated": 0,
+      "new": 0,
+      "near_new": 0,
+      "added_total": 14
+    }
+  ],
+  "n_added": 14,
+  "n_collision_pairs_total": 48,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "t_total_s": 0.62,
+  "board": "fanout3_n5",
+  "family": "fanout",
+  "T": 3,
+  "n": 5,
+  "timeout_s": 60
+}

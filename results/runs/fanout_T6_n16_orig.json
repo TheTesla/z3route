@@ -1,0 +1,16 @@
+{
+  "board": "fanout6_n16",
+  "family": "fanout",
+  "T": 6,
+  "n": 16,
+  "mode": "orig",
+  "solver": "z3",
+  "t_build_s": 9.252,
+  "t_add_s": 0.04,
+  "t_solve_s": 304.302,
+  "result": "unknown",
+  "channels": null,
+  "verify_ok": null,
+  "constraints": 3963,
+  "n_collision_pairs": 3375
+}

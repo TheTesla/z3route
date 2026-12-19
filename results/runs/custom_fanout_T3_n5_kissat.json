@@ -1,0 +1,16 @@
+{
+  "board": "fanout3_n5",
+  "family": "fanout",
+  "T": 3,
+  "n": 5,
+  "mode": "custom_cnf_kissat_sa9",
+  "t_encode_s": 0.089,
+  "t_write_s": 0.05,
+  "t_solve_s": 0.873,
+  "cnf_vars": 26386,
+  "cnf_clauses": 86011,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_pairs": 48
+}

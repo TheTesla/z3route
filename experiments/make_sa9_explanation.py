@@ -1,17 +1,25 @@
+"""Generate the illustrated SA9 explanation (Markdown + figures + HTML)."""
 import base64
 import io
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
+ROOT = Path(__file__).resolve().parent.parent
+FIG_DIR = ROOT / "sa9_figures"
+FIG_DIR.mkdir(exist_ok=True)
 
-def fig_to_uri(fig):
-    buf = io.BytesIO()
-    fig.savefig(buf, format="svg", bbox_inches="tight", facecolor="white")
+
+def save_fig(fig, path):
+    fig.savefig(path, format="svg", bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    data = base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def fig_to_uri(path):
+    data = base64.b64encode(Path(path).read_bytes()).decode("ascii")
     return "data:image/svg+xml;base64," + data
 
 
@@ -43,7 +51,8 @@ ax.grid(True, alpha=0.35)
 ax.set_aspect("equal")
 ax.set_title("Kollisionsfrei: eine Achse trennt")
 fig.tight_layout()
-URI1 = fig_to_uri(fig)
+FIG1 = FIG_DIR / "fig1_segments.svg"
+save_fig(fig, FIG1)
 
 # Figure 2: interval/projection bars
 fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.6))
@@ -51,7 +60,6 @@ for ax, title, B_y, B_col, note in [
     (axes[0], "A ∩ B: alle 4 Achsen überlappen", (-2, 2), "#1f77b4", "→ Kollision"),
     (axes[1], "A vs C: y-Achse ist getrennt", (2, 2), "#2ca02c", "→ kollisionsfrei"),
 ]:
-    # A = horizontal (0,0)-(4,0)
     A = {"x": (0, 4), "y": (0, 0), "x+y": (0, 4), "x−y": (0, 4)}
     if B_y == (-2, 2):
         B = {"x": (2, 2), "y": (-2, 2), "x+y": (0, 4), "x−y": (0, 4)}
@@ -68,30 +76,33 @@ for ax, title, B_y, B_col, note in [
         ax.text(6.25, y, "überlappt" if overlap else "DISJUNKT", fontsize=8,
                 va="center", color="0.2" if overlap else "#2ca02c",
                 fontweight="normal" if overlap else "bold")
-    ax.set_xlim(-3.0, 8.2)
-    ax.set_ylim(0.2, 5.1)
-    ax.set_yticks([])
-    ax.set_xticks(range(-2, 8))
+    ax.set_xlim(-3.0, 8.2); ax.set_ylim(0.2, 5.1)
+    ax.set_yticks([]); ax.set_xticks(range(-2, 8))
     ax.grid(True, axis="x", alpha=0.3)
     ax.set_xlabel("Projektionswert (Gitter)")
     ax.set_title(title + "\n" + note, fontsize=10)
 fig.tight_layout()
-URI2 = fig_to_uri(fig)
+FIG2 = FIG_DIR / "fig2_intervals.svg"
+save_fig(fig, FIG2)
 
 # Figure 3: workflow comparison boxes
 fig, ax = plt.subplots(figsize=(10.5, 4.4))
 ax.set_xlim(0, 10.5); ax.set_ylim(0, 4.4); ax.axis("off")
+
 
 def box(x, y, w, h, text, fc="#f4f7fb", ec="#355070", fs=8.5):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.08",
                                 facecolor=fc, edgecolor=ec, lw=1.2))
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs)
 
+
 def arrow(x1, y1, x2, y2):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
                                  mutation_scale=12, color="0.35", lw=1.4))
 
-ax.text(0.15, 4.05, "Original: pro Segmentpaar", fontsize=11, fontweight="bold", color="#8b1a1a")
+
+ax.text(0.15, 4.05, "Original: pro Segmentpaar", fontsize=11,
+        fontweight="bold", color="#8b1a1a")
 box(0.15, 3.05, 2.0, 0.65, "Translation\nxd = xb−xa, yd = yb−ya", "#fdecec")
 box(2.35, 3.05, 2.1, 0.65, "Rotation über dra\n180° / 90° / 45°-Scherung", "#fdecec")
 box(4.65, 3.05, 2.0, 0.65, "drd = drb − dra\n8 relative Fälle", "#fdecec")
@@ -99,18 +110,145 @@ box(6.85, 3.05, 2.1, 0.65, "8-fache If-Kaskade\nmit Intervallvergleichen", "#fde
 for x in (2.15, 4.45, 6.65):
     arrow(x, 3.37, x + 0.18, 3.37)
 
-ax.text(0.15, 2.25, "SA9: geteilte Projektionen + 4 Achsen", fontsize=11, fontweight="bold", color="#1b5e20")
+ax.text(0.15, 2.25, "SA9: geteilte Projektionen + 4 Achsen", fontsize=11,
+        fontweight="bold", color="#1b5e20")
 box(0.15, 1.25, 2.4, 0.7, "pro Segment EINMAL:\n4 Projektionen x, y, x+y, x−y", "#edf8ed")
 box(3.05, 1.25, 2.25, 0.7, "pro Segment EINMAL:\nIntervalle (min,max) je Achse", "#edf8ed")
 box(5.8, 1.25, 1.8, 0.7, "pro Paar:\n4 Achsen prüfen", "#edf8ed")
 box(8.05, 1.25, 2.2, 0.7, "frei, wenn EINE Achse\nstrikt getrennt ist", "#edf8ed")
 for x in (2.55, 5.3, 7.6):
     arrow(x, 1.6, x + 0.42, 1.6)
-
-ax.text(0.15, 0.35, "9 Bit signed für Projektionen:  x+y bis 254,  x−y bis ±127  →  8 Bit würde überlaufen.",
+ax.text(0.15, 0.35,
+        "9 Bit signed für Projektionen:  x+y bis 254,  x−y bis ±127  →  8 Bit würde überlaufen.",
         fontsize=8.5, color="0.25")
-URI3 = fig_to_uri(fig)
+FIG3 = FIG_DIR / "fig3_workflow.svg"
+save_fig(fig, FIG3)
 
+MD = f"""# SA9 — Kollisionsprüfung in 4 Achsen
+
+*Bebilderte, leichte Erklärung für das Centerline-Modell in z3route*
+
+> **Die Idee in einem Satz:** Statt zwei Segmente mit aufwendiger Rotation und
+> 8 Fallunterscheidungen zu prüfen, projiziert SA9 jedes Segment auf vier Achsen
+> (`x`, `y`, `x+y`, `x−y`). Sind die Intervalle auf **einer** Achse strikt
+> getrennt, können sich die Segmente nicht berühren. Sonst berühren/kreuzen sie
+> sich.
+
+## 1. Zwei Segmente, ein einfaches Bild
+
+![Kollision vs. getrennt](sa9_figures/fig1_segments.svg)
+
+Die roten und blauen Segmente liegen auf dem 45°-Gitter des Routers. Ein Segment
+ist durch Startpunkt und Richtung (0°…315° in 45°-Schritten) festgelegt.
+Berührung, also auch ein gemeinsamer Endpunkt, zählt als Kollision – deshalb
+reicht für „frei“ ein Mindestabstand von mindestens 1 Gittereinheit auf einer
+Achse.
+
+## 2. Die vier Projektionen
+
+Für jeden Punkt `(x, y)` bildet SA9 vier Werte:
+
+```text
+p0 = x
+p1 = y
+p2 = x + y
+p3 = x − y
+```
+
+Für ein Segment werden daraus **einmalig** vier Intervalle gebildet:
+
+```text
+x:   [min(xa, xb), max(xa, xb)]
+y:   [min(ya, yb), max(ya, yb)]
+x+y: [min(xa+ya, xb+yb), max(xa+ya, xb+yb)]
+x−y: [min(xa−ya, xb−yb), max(xa−ya, xb−yb)]
+```
+
+![Intervall-Projektionen](sa9_figures/fig2_intervals.svg)
+
+**So liest man die Grafik:** Links überlappen sich die Intervalle von A (rot)
+und B (blau) auf allen vier Achsen → die Segmente berühren sich. Rechts ist auf
+der `y`-Achse `[0,0]` gegen `[2,2]` getrennt → die Segmente sind frei; die
+anderen drei Achsen dürfen überlappen.
+
+### Warum genau diese vier Achsen?
+
+Alle Segmentkanten in diesem Modell sind waagerecht, senkrecht oder 45°-diagonal.
+Die Normalen dieser Richtungen sind `x`, `y`, `x+y` und `x−y`. Der
+**Separating-Axis-Satz** für konvexe Mengen sagt: Zwei konvexe Objekte sind genau
+dann disjunkt, wenn es eine Achse gibt, auf der ihre Projektionen disjunkt sind.
+Für Segmente aus diesen 8 Richtungen genügen daher die vier Achsen.
+
+## 3. Original vs. SA9: der Rechenweg
+
+![Workflow-Vergleich](sa9_figures/fig3_workflow.svg)
+
+Im Original wird jedes Segmentpaar zuerst in den Rahmen von Segment A
+transformiert: Translation, Rotation über die Bits von `dra` (inklusive
+45°-Scherung) und relative Richtung `drd = drb − dra`. Danach folgt eine
+8-fache `If`-Kaskade für die relativen Richtungen. SA9 verschiebt den Aufwand:
+Die vier Intervalle werden pro Segment **einmal** berechnet und von allen
+Partnern wiederverwendet; pro Paar bleiben nur acht 9-Bit-Vergleiche.
+
+## 4. Die Formel in Worten (und als Pseudocode)
+
+```python
+# pro Segment (einmal, geteilt für alle Paare)
+X9 = SignExt(1, x);  Y9 = SignExt(1, y)
+lo_x = min(x0, x1);  hi_x = max(x0, x1)
+lo_y = min(y0, y1);  hi_y = max(y0, y1)
+lo_s = min(x0+y0, x1+y1);  hi_s = max(x0+y0, x1+y1)
+lo_d = min(x0−y0, x1−y1);  hi_d = max(x0−y0, x1−y1)
+
+# pro Segmentpaar (A, B)
+frei = (hi_xA < lo_xB) or (hi_xB < lo_xA) or
+       (hi_yA < lo_yB) or (hi_yB < lo_yA) or
+       (hi_sA < lo_sB) or (hi_sB < lo_sA) or
+       (hi_dA < lo_dB) or (hi_dB < lo_dA)
+assert frei   # im SAT-Modell
+```
+
+> **Wichtig: 9 Bit statt 8 Bit.** Auf einem Board bis 127 sind `x+y` bis 254
+> und `x−y` zwischen −127 und +127. In 8 Bit signed läuft `x+y` über
+> (z. B. 100+100 → negative Zahl) und die Intervallordnung würde falsch.
+> Deshalb werden x und y vor der Projektion auf 9 Bit *sign-extended*; das deckt
+> den gesamten Wertebereich ab.
+
+## 5. Warum ist SA9 exakt?
+
+- **Berührung = Kollision:** Die Trennung wird mit striktem `<` geprüft.
+  Berühren sich Intervalle an einem Punkt, sind sie nicht „strikt getrennt“,
+  also gibt es keine Freigabe.
+- **Nullsegmente:** Ein Segment mit Länge 0 hat ein Punktintervall `[p,p]`;
+  die Prüfung bleibt korrekt.
+- **Tests:** 200.000 zufällige gitterlegale Segmentpaare gegen exakte
+  Ganzzahl-Geometrie: 0 Abweichungen. Jedes SAT-Modell wird zusätzlich mit dem
+  unabhängigen `verify_points`-Checker (exakte Ganzzahlschnitte) geprüft;
+  `test_centerline.py` enthält einen Regressionstest.
+- **Gleiche Lösungsmenge:** SA9 ist nur eine kompaktere Formel für dieselbe
+  Kollisionsbedingung – keine Kanäle, keine Envelope, keine Reihenfolge-Annahme.
+
+## 6. Was bringt es?
+
+| Instanz | Original-Prädikat | SA9 | Faktor (Solve) |
+|---|---:|---:|---:|
+| bus6_n8 (735 Paare) | 220,70 s | 28,17 s | **7,8×** |
+| diagbus6_n8 | 30,97 s | 11,12 s | 2,8× |
+| fanout6_n8 | 90,03 s | 51,56 s | 1,75× |
+
+In Kombination mit Bitwuzla (Word-Level-SMT) und dem eigenen SMT2-Writer sinkt
+bus6_n8 auf **0,73 s Solve** (bzw. ~1,0–3,4 s End-to-End je nach Lauf); die
+Kernidee bleibt dieselbe vierachsige Intervallprüfung.
+
+---
+
+*Dateien: `experiments/centerline_lib.py` (SA9), `test_centerline.py`
+(Regression), `LABORBUCH.md` V10/V15, `HIGHLIGHTS.md` H2/H7/H8.*
+"""
+
+(ROOT / "SA9_ERKLAERUNG.md").write_text(MD, encoding="utf-8")
+
+# Keep a self-contained HTML version as well.
 HTML = """<!doctype html>
 <html lang="de">
 <head>
@@ -241,9 +379,8 @@ Kernidee bleibt dieselbe vierachsige Intervallprüfung.</p>
 </body>
 </html>
 """
-
-HTML = HTML.replace("__FIG1__", URI1).replace("__FIG2__", URI2).replace("__FIG3__", URI3)
-out = "/home/stefan/testing/z3route/SA9_ERKLAERUNG.html"
-with open(out, "w") as f:
-    f.write(HTML)
-print("wrote", out, len(HTML), "bytes")
+HTML = (HTML.replace("__FIG1__", fig_to_uri(FIG1))
+            .replace("__FIG2__", fig_to_uri(FIG2))
+            .replace("__FIG3__", fig_to_uri(FIG3)))
+(ROOT / "SA9_ERKLAERUNG.html").write_text(HTML, encoding="utf-8")
+print("wrote", ROOT / "SA9_ERKLAERUNG.md", "and figures + HTML")

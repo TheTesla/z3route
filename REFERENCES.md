@@ -7,7 +7,9 @@ wurden per Websuche am 2026-12-19 geprüft.
 ## Geometrie & Kollision
 
 * **Christer Ericson, _Real-Time Collision Detection_, Morgan Kaufmann 2005**,
-  Kapitel 5, §5.2.1 „Separating-axis test“ (und §5.2.1.1 Robustheit):
+  Kapitel 5, §5.2.1 „Separating-axis test“ (S. 156–159, Bild 5.13: Trennlinie
+  P, Achse L, nicht überlappende Projektionen) und §5.2.1.1 „Robustness of
+  the Separating-axis Test“:
   zwei konvexe Polygone sind disjunkt gdw. eine Achse senkrecht zu einer Kante
   des einen oder anderen Polygons existiert, auf der die Projektionen
   disjunkt sind. Grundlage für **SA9** mit den vier Normalen `x, y, x+y, x−y`
@@ -15,7 +17,9 @@ wurden per Websuche am 2026-12-19 geprüft.
 * **S. Gottschalk, M. C. Lin, D. Manocha, „OBBTree: A Hierarchical Structure
   for Rapid Interference Detection“, SIGGRAPH 1996, S. 171–180,
   DOI 10.1145/237170.237244** — etabliert/popularisiert den
-  Separating-Axis-Test (15 Achsen in 3D; „axial projections ... disjoint“).
+  Separating-Axis-Test (15 Achsen in 3D; „axial projection ... disjoint“);
+  zitiert den Beweis in **S. Gottschalk, „Separating axis theorem“, Technical
+  Report TR96-024, UNC Chapel Hill 1996**.
 * **Hyperplane Separation Theorem** (Trennungssatz für konvexe Mengen,
   Minkowski/Rockafellar) — der allgemeine mathematische Satz hinter SAT.
 

@@ -11,6 +11,8 @@ Projekt: SAT-basiertes PCB-Routing. Zwei Modellfamilien auf Stefans
 * `SA9_ERKLAERUNG.md` — bebilderte, geometrische und intuitive SA9-Erklärung
   (4 Projektionen/Separating-Axis, Original ableiten, Beispiele, 9-Bit-Überlauf,
   Quellen); Bilder unter `sa9_figures/`
+* `DIALOG.md` — kuratierter Dialog-Export dieser Session (Nutzer- und
+  Assistentenbeiträge; Tool-/Code-/Systemmeldungen ausgelassen)
 * `blinker_placement_demo.ipynb` — Blinker-Schaltung (Q1/Q2 SOT-23,
   R1–R4/C1/C2/D1/D2 0805) mit Platzierung + Routing in einer gemeinsamen
   SMT-Formel; Default 2 Segmente/Zweig, ~12 s, verifiziert

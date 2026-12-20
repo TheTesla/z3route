@@ -212,3 +212,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   12,694 s).
 - Verifikation: `results/runs/portfolio_stm32_T30_n{4,5}_20261220.json`.
 - Nächster Schritt: weitere Batch-/Selektionskriterien bzw. Härtefälle.
+
+## 2026-12-20 — Härtefälle mit Cap-32-Kombinationen (R-A3/R-A4)
+
+- Aufgabe: `--max-new 32` mit `--lazy-intervals` bzw. `--order-mode shuffle`
+  auf stm32 T30 n8 und fanout6 n32 (4 Prozesse parallel, 120 s) prüfen.
+- Ergebnis: alle vier `unknown`, kein Modell; stm32 n8 lazyiv 34 Runden/
+  1088 Paare, shuffle 30/960; fanout lazyiv 30/960, shuffle 28/896.
+- Verifikation: Timeout-JSONs `results/runs/lazy_*_cap32_{lazyiv,shuffle}_
+  timeout_20261220.json`; Blocker in ROADMAP R-A4 dokumentiert.
+- Nächster Schritt: längere Timeouts oder anderer Encoder/Operator.

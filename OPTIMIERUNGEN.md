@@ -424,6 +424,11 @@ gerade · `[ ]` offen
   n4: Gewinner `cap32_shuffle`, Wall 9,49 s; alle Gewinner `verify_ok=True`.
   Funktioniert, aber kein Wall-Gewinn durch 4-Kern-Contention (V37).
 
+- [~] **O60 — Härtefälle mit Cap-32-Kombinationen (R-A3/R-A4).**
+  stm32 T30 n8: Cap32+Lazy-Intervalle 113,5 s/34 Runden/1088 Paare,
+  Cap32+Shuffle 117,7 s/30/960; fanout6 n32: 117,8 s/30/960 bzw.
+  117,1 s/28/896; alle vier 120 s `unknown`, kein `verify_ok` (V38).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

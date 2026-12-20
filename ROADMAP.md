@@ -66,7 +66,8 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   Constraints (nur wenn nachweislich äquivalent). *(V34/O56: `--max-new 32`
   bringt auf stm32 T30 n5 1,84×; V37/O59: Portfolio 4 Prozesse wählt gute
   Konfiguration, aber 31,6 s Wall auf n5 vs. 12,7 s bester Einzellauf
-  (Contention); Wiederholungen/Median und Härtefälle offen.)*
+  (Contention); V38/O60: Cap32+Lazy-Intervalle/Shuffle lösen stm32 n8 und
+  fanout6 n32 nicht in 120 s; Wiederholungen/Median und Härtefälle offen.)*
 
 - [>] **R-A4 — Härtefälle abschließen.** `fanout6_n32` und `stm32 T30 n8`
   gezielt angehen (Portfolio/Parallelisierung/Algorithmus), Limits und
@@ -74,7 +75,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   beide `unknown`, nicht konvergent; V26/O51: shuffle/reverse/netpair alle
   `unknown`, netpair flutet die Formel; V34/O56: `--max-new 32` macht
   stm32 T30 n5 23,4→12,7 s (~1,84×), aber stm32 n8/fanout6 n32 bleiben bei
-  120 s `unknown`; neues Selektionskriterium/Polygon-Lazy offen.)*
+  120 s `unknown`; V38/O60: Cap32+Lazy-Intervalle/Shuffle ebenfalls vier
+  Läufe 120 s `unknown`; Blocker: alle Lazy-Heuristiken nicht konvergent,
+  längere Laufzeit/anderer Encoder nötig.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

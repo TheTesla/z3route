@@ -1768,3 +1768,38 @@ konfiguration `--max-new 32` bleibt praktischer für n5. Nächste Schritte:
 weitere Batch-/Selektionskriterien oder Härtefall-Grenzen festhalten.
 
 
+## V38 — Härtefälle mit Cap-32-Kombinationen weiterhin unknown (R-A3/R-A4, 2026-12-20)
+
+**Annahme:** Kombinationen aus Batch-Cap 32 mit `--lazy-intervals` oder
+`--order-mode shuffle` beschleunigen auch die Härtefälle `stm32 T30 n8` und
+`fanout6 n32`; beide sollen gegen die 120-s-Grenze geprüft werden.
+
+**Begründung:** Vier unabhängige Prozesse parallel (je eigener SMT2-Ordner),
+120 s Timeout pro Lauf; selbe allgemeine exakte Formel, nur Nachlade-Reihenfolge/
+Intervall-Aktivierung geändert.
+
+**Beobachtung (alle `unknown`, `verify_ok=None`, kein Modell):**
+
+| Fall | Konfiguration | Solve | Runden | nachgeladen |
+|---|---|---:|---:|---:|
+| stm32 T30 n8 | Cap32 + Lazy-Intervalle | 113,473 s | 34 | 1088 |
+| stm32 T30 n8 | Cap32 + Shuffle | 117,654 s | 30 | 960 |
+| fanout6 n32 | Cap32 + Lazy-Intervalle | 117,808 s | 30 | 960 |
+| fanout6 n32 | Cap32 + Shuffle | 117,130 s | 28 | 896 |
+
+JSON: `results/runs/lazy_*_cap32_{lazyiv,shuffle}_timeout_20261220.json`.
+Zusammen mit V25/V26/V34 bleibt damit festzuhalten: alle bisher getesteten
+Batch-/Order-/Intervall-Varianten lösen `stm32 T30 n8` und `fanout6 n32`
+nicht in 120 s; die Formel ist allgemein/exakt, aber die Härtefälle brauchen
+entweder längere Laufzeit oder einen anderen Algorithmus/Encoder.
+
+**Auswertung:** Keine Variante konvergiert innerhalb der Grenze; die
+Cap-32-Intervallkombination lädt teils weniger Paare als Default-Cap32
+(1088 vs. 1728), erreicht aber ebenfalls kein SAT/UNSAT. Blocker dokumentiert;
+R-A4 bleibt offen (nicht fälschlich als UNSAT gewertet).
+
+**Conclusion:** Härtefall-Grenze bei 120 s klar belegt; nächste Schritte sind
+längere Timeouts oder ein anderer Encoder/Operator, keine weiteren
+Wiederholungen derselben Heuristik.
+
+

@@ -377,6 +377,12 @@ gerade · `[ ]` offen
   timeoutet danach (V26). Kein verify_ok; nächster Kandidat: abgestufte
   Batch-Größe/neues Selektionskriterium.
 
+- [x] **O52 — Lazy-CEGAR + Parallelität für Branch-Traces (R-D4).**
+  `run_branch_lazy.py`: Basis ohne Cross-Netz-Constraints; large-Layout
+  (9 Zweige, 243 Paare) lazy **1,244 s** vs. voll 2,727 s, 4 Runden/111 Paare
+  nachgeladen, `verify_ok=True` (V28/V29); 4 Varianten parallel Wall 3,07 s
+  (V30). R-C-Vergleich offen.
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

@@ -1471,3 +1471,38 @@ sind Parallelisierung der Layouts/Varianten und der Vergleich gegen die
 Polygon-Spur (R-C).
 
 
+## V30 — Branch-Layouts parallel auf mehreren Kernen (R-D4, 2026-12-20)
+
+**Annahme:** Die vier unabhängigen Branch-Läufe (demo/large × voll/lazy)
+können parallel auf vier Kernen laufen; die Wanduhrzeit sinkt auf das
+Maximum der Einzelläufe, alle Ergebnisse bleiben verifiziert.
+
+**Begründung:** Jeder Lauf nutzt eigene Variablen/SMT2-Dateien und einen
+eigenen Prozess; RAM bleibt klein. Neue Datei
+`experiments/bench_branch_parallel.py` (ThreadPool, getrennte
+`smt2-dir`-Ordner, JSON-Aggregat).
+
+**Versuch:** `bench_branch_parallel.py --workers 4 --timeout 60`, Fälle:
+demo full/lazy (`n_seg=2`) und large full/lazy (`n_seg=3`).
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Fall | Solve | Runden | hinzugefügte Paare | Wall |
+|---|---:|---:|---:|---:|
+| demo full | 0,050 s | – | – | 0,12 s |
+| demo lazy | 0,021 s | 1 | 0 | 0,08 s |
+| large full | 2,992 s | – | – | 3,07 s |
+| large lazy | 1,682 s | 4 | 111 | 1,77 s |
+
+Gesamt-Wall **3,07 s** vs. Summe der Einzel-Walls ~5,04 s (~1,64×); JSONs
+`results/runs/branch_par_*.json` + Aggregat
+`branch_parallel_20261220.json`.
+
+**Auswertung:** Parallelisierung funktioniert ohne Konflikte (getrennte
+SMT2-Pfade); der Lazy-Gewinn bleibt unter paralleler Last erhalten. Die
+Wanduhr wird vom größten Lauf (`large_full`) dominiert, wie erwartet.
+
+**Conclusion:** R-D4-Parallelbenchmark steht; nächster Schritt ist der
+Vergleich gegen die Polygon-Spur (R-C) bzw. Same-Net-Selbstschnitt-Regeln.
+
+

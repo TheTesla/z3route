@@ -121,3 +121,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Demo `results/branch_large_demo_20261220.svg/png`.
 - Nächster Schritt: Parallelität/Vergleich gegen R-C-Polygon; Same-Net-Regeln
   dokumentieren.
+
+## 2026-12-20 — Branch-Layouts parallel (R-D4)
+
+- Aufgabe: demo/large × voll/lazy parallel (4 Worker) via
+  `experiments/bench_branch_parallel.py` messen.
+- Ergebnis: alle 4 `sat`, `verify_ok=True`; large lazy 1,682 s vs. full
+  2,992 s; Wall 3,07 s vs. Summe ~5,04 s (~1,64×); demo lazy 0,021 s.
+- Verifikation: `results/runs/branch_parallel_20261220.json` und
+  `branch_par_*.json`.
+- Nächster Schritt: R-C-Polygon-Vergleich bzw. Same-Net-Selbstschnitt-Regel.

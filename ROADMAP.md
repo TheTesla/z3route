@@ -181,8 +181,8 @@ Trace-Parallelspur zu R-C.
   vergleichen (ein Polygon vs. verzweigte Traces). *(V28: Lazy-Branch-Runner
   `run_branch_lazy.py`: Basis 0 Kollisions-Constraints, Demo sat 0,016 s vs.
   voll 0,034 s; V29: `large` 3×3 Pads/n_seg=3: lazy 1,244 s (4 Runden,
-  111/243 Paare) vs. voll 2,727 s, beide `verify_ok=True`; Parallelität/
-  R-C-Vergleich offen.)*
+  111/243 Paare) vs. voll 2,727 s, beide `verify_ok=True`; V30: 4 Läufe
+  parallel, Wall 3,07 s, alle verifiziert; R-C-Vergleich offen.)*
 
 ---
 

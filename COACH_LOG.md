@@ -97,3 +97,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `results/blinker_obs_rot_demo.svg/png`; `verify()` grün.
 - Nächster Schritt: Keepout-Solve beschleunigen (Lazy/CEGAR/Symmetrie);
   parallel R-C-Lazy und R-A-Härtefälle.
+
+## 2026-12-20 — Lazy-CEGAR für Branch-Modell
+
+- Aufgabe: Branch-Modell um Lazy-CEGAR erweitern (Basis ohne Cross-Netz-
+  Kollisionen, exakte Python-Prüfung, SA9 inkrementell via Bitwuzla).
+- Ergebnis: `branch_model.py` mit `lazy=True` (Intervall-`declare-fun` +
+  Gleichheiten), neuer `run_branch_lazy.py`; Lauf: 0 Cross-Netz-Constraints,
+  Runde 1 ohne Verletzungen, **sat 0,016 s** vs. voll 0,034 s,
+  `verify_ok=True`; 5/5 Tests grün; Demo gerendert.
+- Verifikation: `results/runs/branch_lazy_demo_20261220.json`,
+  `test_branch_model.py`, Demo-SVG/PNG.
+- Nächster Schritt: größere Branch-Instanzen/Parallelität und R-C-Lazy-Pfad.

@@ -1398,3 +1398,38 @@ kein reiner Speedup.
 Keepout-Solves wären Lazy-/CEGAR-/Symmetriehebel nächstes Ziel.
 
 
+## V28 — Lazy-CEGAR für das Branch-Modell (R-D4, 2026-12-20)
+
+**Annahme:** Das Branch-Modell profitiert ebenfalls vom Lazy-Prinzip: Basis
+ohne Cross-Netz-Kollisionen, verletzte Zweig-Segmentpaare exakt in Python
+prüfen und die SA9-Constraints über Bitwuzlas inkrementelle API nachladen.
+
+**Begründung:** Die 24 Cross-Netz-Paare des Prototyps sind im Basisproblem
+unnötig; ein Basismodell kann bereits kollisionsfrei sein und wäre dann
+deutlich kleiner. Jede nachgeladene Constraint ist vom vollen SA9-Modell
+impliziert, der exakte Verifier bleibt Pflicht.
+
+**Versuch:** `branch_model.write_smt2(..., lazy=True)` (Intervallgrenzen als
+`declare-fun` + Gleichheiten, keine Cross-Netz-Assertions) und neuer Runner
+`experiments/run_branch_lazy.py` (Bitwuzla inkrementell, exakte
+`inter()`-Prüfung, `verify()` am Ende); Test in `test_branch_model.py`;
+Lauf mit `--segments 2`, Timeout 30 s.
+
+**Beobachtung:**
+- Lazy: 171 Assertions (davon Intervalle), 0 Cross-Netz-Constraints im Basis-
+  SMT2; Runde 1: 0 verletzte Paare, **sat in 0,016 s**, `verify_ok=True`.
+- Volles SA9: 115 Assertions, 24 Cross-Netz-Paare, sat in 0,034 s,
+  `verify_ok=True` (V23).
+- Tests: 5/5 grün; Demo-Render `results/branch_lazy_demo_20261220.svg/png`.
+
+**Auswertung:** Auf dem kleinen Prototyp ist Lazy bereits ~2× schneller, weil
+die Basis ohne Kollisionsmatrix auskommt; der Vorteil wächst mit mehr
+Zweigen/Netzen. Bei diesem Lauf wurden keine Constraints nachgeladen (rein
+geometrisch kollisionsfreie Basislösung), der CEGAR-Mechanismus ist aber
+implementiert und durch die Tests abgesichert.
+
+**Conclusion:** R-D4 um Lazy-CEGAR ergänzt; nächste Schritte: größere
+Branch-Instanzen und Vergleich gegen die Polygon-/Trace-Spur sowie
+Parallelisierung.
+
+

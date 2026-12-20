@@ -29,7 +29,7 @@ def branches(nets=None):
     return out
 
 
-def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None):
+def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None, lazy=False):
     t0 = time.perf_counter()
     nets = nets or NETS
     board = board or BOARD
@@ -68,10 +68,18 @@ def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None):
             for k, pnm in enumerate(("px", "py", "pp", "pm")):
                 a = f"{pnm}_{bi}_{i}"
                 b = f"{pnm}_{bi}_{i + 1}"
-                lines.append(f"(define-fun s{bi}_{i}_{k}lo () (_ BitVec 9) "
-                             f"{_ite(f'(bvsle {a} {b})', a, b)})")
-                lines.append(f"(define-fun s{bi}_{i}_{k}hi () (_ BitVec 9) "
-                             f"{_ite(f'(bvsle {a} {b})', b, a)})")
+                lo_name = f"s{bi}_{i}_{k}lo"
+                hi_name = f"s{bi}_{i}_{k}hi"
+                lo_expr = _ite(f'(bvsle {a} {b})', a, b)
+                hi_expr = _ite(f'(bvsle {a} {b})', b, a)
+                if lazy:
+                    lines.append(f"(declare-fun {lo_name} () (_ BitVec 9))")
+                    lines.append(f"(declare-fun {hi_name} () (_ BitVec 9))")
+                    assert_(f"(= {lo_name} {lo_expr})")
+                    assert_(f"(= {hi_name} {hi_expr})")
+                else:
+                    lines.append(f"(define-fun {lo_name} () (_ BitVec 9) {lo_expr})")
+                    lines.append(f"(define-fun {hi_name} () (_ BitVec 9) {hi_expr})")
 
     # segment/bend constraints and endpoints
     for bi, br in enumerate(brs):
@@ -121,20 +129,21 @@ def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None):
             assert_(f"(bvsle {y} {_bv(ymax, 8)})")
 
     # cross-net collisions: every segment pair of branches of different nets
-    for a in range(len(brs)):
-        for b in range(a + 1, len(brs)):
-            if brs[a]["net"] == brs[b]["net"]:
-                continue
-            for sa in range(n_seg):
-                for sb in range(n_seg):
-                    parts = []
-                    for k in range(4):
-                        amin, amax = f"s{a}_{sa}_{k}lo", f"s{a}_{sa}_{k}hi"
-                        bmin, bmax = f"s{b}_{sb}_{k}lo", f"s{b}_{sb}_{k}hi"
-                        parts.append(f"(bvslt {amax} {bmin})")
-                        parts.append(f"(bvslt {bmax} {amin})")
-                    assert_("(or " + " ".join(parts) + ")")
-                    n_coll += 1
+    if not lazy:
+        for a in range(len(brs)):
+            for b in range(a + 1, len(brs)):
+                if brs[a]["net"] == brs[b]["net"]:
+                    continue
+                for sa in range(n_seg):
+                    for sb in range(n_seg):
+                        parts = []
+                        for k in range(4):
+                            amin, amax = f"s{a}_{sa}_{k}lo", f"s{a}_{sa}_{k}hi"
+                            bmin, bmax = f"s{b}_{sb}_{k}lo", f"s{b}_{sb}_{k}hi"
+                            parts.append(f"(bvslt {amax} {bmin})")
+                            parts.append(f"(bvslt {bmax} {amin})")
+                        assert_("(or " + " ".join(parts) + ")")
+                        n_coll += 1
 
     t_build = time.perf_counter() - t0
     text = "\n".join(lines) + "\n"
@@ -148,6 +157,7 @@ def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None):
         "size_mb": round(os.path.getsize(out_path) / 1e6, 2),
         "t_build_s": round(t_build, 3), "t_write_s": round(t_write, 3),
         "n_constraints": n_assert, "n_collision_constraints": n_coll,
+        "lazy": lazy,
         "n_seg": n_seg, "n_points": n_points,
         "n_branches": len(brs), "n_nets": len(nets),
         "board": board, "nets": nets, "branches": brs,

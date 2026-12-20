@@ -176,9 +176,11 @@ Trace-Parallelspur zu R-C.
   Zweig-Schnittregeln und Cross-Netz-Schnitte erweitern; Testfälle: T-/Y-Netz
   mit 3 Pads, 2 Netze mit Verzweigungen, Randfälle (Nullsegmente, gleicher
   Startpunkt). *(V23: 4/4 Tests, Demo, Nullsegment im SAT-Modell akzeptiert.)*
-- [ ] **R-D4 — Allgemeine exakte Beschleunigung:** SA9/Lazy-CEGAR/Bitwuzla
+- [>] **R-D4 — Allgemeine exakte Beschleunigung:** SA9/Lazy-CEGAR/Bitwuzla
   (und R-A-Parallelisierung) auf verzweigte Traces übertragen; mit R-C
-  vergleichen (ein Polygon vs. verzweigte Traces).
+  vergleichen (ein Polygon vs. verzweigte Traces). *(V28: Lazy-Branch-Runner
+  `run_branch_lazy.py`: Basis 0 Kollisions-Constraints, sat 0,016 s vs.
+  voll 0,034 s; 5/5 Tests; größere Instanzen/Vergleich offen.)*
 
 ---
 

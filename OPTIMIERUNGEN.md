@@ -313,6 +313,16 @@ gerade · `[ ]` offen
   no_varsubst, no_embed, no_skeleton, PROP_NPROPS, Seeds) kein robuster
   Gewinn → Optionen bleiben nur als Diagnose-Flag (`--opt`).
 
+- [ ] **O44 — Allgemein & exakt: Parallelisierung recherchieren, entwickeln,
+  prüfen (Workstream R-A, Details `ROADMAP.md`).** Ausgangspunkt Lazy-CEGAR +
+  Bitwuzla (O42/H9); offene Härtefälle `fanout6_n32` (Timeout 30 s) und
+  `stm32 T30 n8` (Timeout 60 s). Kandidaten: Portfolio über Seeds/Optionen/
+  Backends, Parallel-CEGAR/Constraint-Batches, Cube-and-Conquer/paralleles SAT,
+  Solver-Threads/Inkrementalität; Leitplanken: keine Kanäle/Envelope/Ordnung,
+  gleiche Lösungsmenge, `verify()` Pflicht, 16 Threads/32 GB, Messhygiene.
+  Weitere Ziele (R-B 90°-Bauteilrotation, R-C Polygon-Spur, R-D
+  Trace-Verzweigungen) sind in `ROADMAP.md` und `TASKS.md` festgehalten.
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

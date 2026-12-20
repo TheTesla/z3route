@@ -1,6 +1,19 @@
 # TASKS.md — z3route
 
 Offene Punkte, priorisiert. Erledigtes steht in `BENCH_POLY.md` / `RESULTS.md`.
+Die übergreifenden nächsten Arbeitsstränge (Beschleunigung + Parallelisierung,
+Bauteilrotation, Polygon-Spur, Trace-Verzweigungen) stehen mit Scope und
+Akzeptanzkriterien in `ROADMAP.md`.
+
+## Langfristige Workstreams (Details: `ROADMAP.md`)
+
+- [ ] **R-A** — allgemein & exakt weiter beschleunigen, inkl.
+  Parallelisierungsmöglichkeiten recherchieren, entwickeln, prüfen
+- [ ] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
+- [ ] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
+  (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)
+- [ ] **R-D** — Verzweigungen im Trace-Ansatz (Junction/Zweige,
+  Cross-Netz-Kollisionen über alle Zweigsegmente)
 
 ## Offen
 

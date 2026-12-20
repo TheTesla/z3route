@@ -42,6 +42,9 @@ Projekt: SAT-basiertes PCB-Routing. Zwei Modellfamilien auf Stefans
   Methoden-Historie); wird von `AGENTS.md` §8 als Pflichtlektüre genannt
 * `LABORBUCH.md` — Messprotokoll (Annahme → Begründung → Versuch → Beobachtung
   → Auswertung → Conclusion) aller Versuche
+* `ROADMAP.md` — weitere Ziele/Workstreams R-A..R-D (allgemeine exakte
+  Beschleunigung + Parallelisierung, 90°-Bauteilrotation, Polygon-Spur,
+  Trace-Verzweigungen) mit Scope, offenen Fragen und Akzeptanzkriterien
 * `OPTIMIERUNGEN.md` — Todo-/Ideen-Tracker der Geschwindigkeitsoptimierung
 * `HIGHLIGHTS.md` — signifikante Verbesserungen mit Begründung
 

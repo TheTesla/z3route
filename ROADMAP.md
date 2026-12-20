@@ -1,0 +1,165 @@
+# ROADMAP.md — weitere Ziele für z3route
+
+Stand: 2026-12-19. Diese Datei hält die nächsten Arbeitsstränge fest; die
+konkreten offenen Punkte des bestehenden Polygonmodells stehen in `TASKS.md`,
+der Speed-Tracker in `OPTIMIERUNGEN.md`, die Experimente in `LABORBUCH.md`.
+
+**Leitplanken für alle Stränge**
+
+* **Allgemein und exakt zuerst:** keine Kanäle, Envelope- oder
+  Reihenfolge-Annahmen als allgemeine Optimierung; jede Änderung muss dieselbe
+  zulässige Lösungsmenge haben (oder klar als eigener Topologie-/Heuristik-
+  Strang gekennzeichnet werden).
+* **Verifikation ist Pflicht:** Jedes SAT-Modell wird mit dem unabhängigen
+  `verify()` (exakte Ganzzahl-Geometrie) geprüft; nur `verify_ok=True` zählt.
+* **Messen statt behaupten:** frische Prozesse, Wiederholungen/Median wo
+  nötig; parallele Last dokumentieren. Host: 16 Threads, **RAM-Budget 32 GB**.
+* **Sauber dokumentieren:** Ergebnisse in `LABORBUCH.md`, Tracker in
+  `OPTIMIERUNGEN.md`, bestätigte Gewinne in `HIGHLIGHTS.md`, Quellen in
+  `REFERENCES.md`; Negativresultate bleiben sichtbar.
+
+---
+
+## R-A — Allgemein & exakt weiter beschleunigen (inkl. Parallelisierung)
+
+**Ziel:** Laufzeit der allgemeinen exakten Centerline-/SA9-Formel weiter
+senken, ohne die Lösungsmenge einzuschränken und ohne z3 im Solve-Pfad.
+Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
+(`experiments/run_bitwuzla_lazy.py`, H9/V18/O42); offene Härtefälle:
+`fanout6_n32` (Timeout 30 s) und `stm32 T30 n8` (Timeout 60 s).
+
+- [ ] **R-A1 — Parallelisierungsmöglichkeiten recherchieren.**
+  Kandidaten und Fragen systematisch prüfen und in `REFERENCES.md` belegen:
+  * **Portfolio** unabhängiger Läufe (verschiedene Seeds, Bitwuzla-Optionen,
+    Backends wie Bitwuzla/CaDiCaL/Kissat) auf einer Instanz: erster SAT/UNSAT
+    gewinnt; Wall-Clock-Gewinn vs. Speicher/CPU-Last messen.
+  * **Parallel-CEGAR / Batch-Auswahl:** Verletztenliste parallel prüfen;
+    selektives Net-Pair-Batching; ggf. mehrere Kandidatenmodelle/Runden
+    parallel explorieren (ohne die Sequenzabhängigkeit der Klauseln zu
+    verlieren).
+  * **Cube-and-Conquer / paralleles SAT:** Aufteilen der Suchformel in Cubes
+    (CaDiCaL/Kissat/Mallob/Bitwuzllob-Ansätze); prüfen, ob das für die harten
+    Instanzen auf 16 Threads praktikabel ist.
+  * **Solver-Threads und Inkrementalität:** Bitwuzla-`NTHREADS` und
+    Backend-Optionen prüfen; CaDiCaL ist inkrementell, Kissat nicht;
+    Bitwuzlas inkrementelle API ist aktuell der Kern von R-A.
+  * **Grenzen:** 16 Threads, 32 GB; Parallelität darf keine Kanäle/Envelope/
+    Ordnungsbeschränkungen einführen; Ergebnisse müssen reproduzierbar
+    vergleichbar bleiben.
+
+- [ ] **R-A2 — Entwickeln.** Prototypen für die vielversprechendsten Hebel:
+  Portfolio-Runner (mehrere Seeds/Optionen, Abbruch bei erstem Ergebnis,
+  `verify()` pro Modell), selektives Net-Pair-Batching, ggf.
+  Cube-and-Conquer-Anbindung; saubere CLI/JSON-Metriken, Abbruch- und
+  Speichergrenzen.
+
+- [ ] **R-A3 — Prüfen und messen.** Serielle vs. parallele Messungen mit
+  dokumentierter Last, Wiederholungen/Median, alle SAT-Modelle verifiziert;
+  Erfolgskriterien: messbarer Wall-Clock-Gewinn bei allgemeiner exakter Formel,
+  kein falsches SAT, RAM < 32 GB; Negativresultate in `OPTIMIERUNGEN.md`.
+  Zusätzlich weitere Formel-/CEGAR-Hebel prüfen: Basismodell-Reihenfolge,
+  Constraint-Selektion, Batch-Größen, ggf. stärkere Redundanz-/Implikat-
+  Constraints (nur wenn nachweislich äquivalent).
+
+- [ ] **R-A4 — Härtefälle abschließen.** `fanout6_n32` und `stm32 T30 n8`
+  gezielt angehen (Portfolio/Parallelisierung/Algorithmus), Limits und
+  Timeouts dokumentieren.
+
+---
+
+## R-B — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
+
+**Ziel:** Die Platzierung im SMT-Modell (siehe Blinker-Platine,
+`experiments/blinker_model.py`) um eine diskrete Rotation als Freiheitsgrad
+erweitern: jedes Bauteil `c` erhält `rot_c ∈ {0°, 90°, 180°, 270°}`
+(2-Bit-BitVec bzw. 4-Wege-Selektor). `cx, cy` bleiben Variablen; Pad-Offsets
+werden mit `rot_c` rotiert, d. h. Pad-Koordinaten und Trace-Endpunkte sind
+`(cx,cy) + R(rot_c)·(dx,dy)`.
+
+- [ ] **R-B1 — Modell:** Rotation für alle Footprints (0805, SOT-23 und
+  weitere) definieren; Pad-Offsets in den vier Orientierungen; Courtyard/
+  Bounding-Box bei 90°/270° tauschen (Breite/Höhe), Nichtüberlappung mit
+  Abstand 1; optionaler Körper-Keepout ebenfalls rotieren.
+- [ ] **R-B2 — Constraints/Verifier:** Platzierungs- und Routing-Constraints
+  bleiben gekoppelt; `rot_c` als echte Modellvariable (keine Nachbearbeitung);
+  Verifier prüft Region, Courtyard-Nichtüberlappung, Pad-Koordinaten aus
+  Rotation, Segment-/Knickgesetz und exakte Cross-Netz-Kollisionen.
+- [ ] **R-B3 — Demo/Tests:** Blinker-Beispiel mit Rotation lösen (SAT +
+  `verify_ok=True`); Notebook `blinker_placement_demo.ipynb` um Rotations-
+  anzeige/Tabelle erweitern; kleine Regressionsfälle (z. B. ein gedrehtes
+  0805, gedrehtes SOT-23, zwei Bauteile mit 90°-Versatz).
+- [ ] **R-B4 — Messen:** Laufzeit-/Constraint-Zuwachs gegenüber der festen
+  Orientierung dokumentieren; offene Fragen: Pin-Nummerierung bei Rotation,
+  symmetrische Footprints, Wechselwirkung mit optionalem Keepout.
+
+---
+
+## R-C — Polygonbasiertes Routing (Parallelspur zum Trace-Ansatz)
+
+**Ziel:** Ein Trace wird durch ein Polygon ersetzt — eine **geschlossene
+Schleife**, deren Rand wie unsere bisherigen Traces modelliert ist
+(45°-Gitter, `dr`, `l`, Knickgesetz). Dadurch werden **verzweigte Netze mit
+einem einzigen Polygon** abgebildet. Dieser Ansatz wird **parallel** zum
+Trace-Ansatz entwickelt (eigene Spur, gemeinsame Lehren/Prüfungen wo sinnvoll).
+
+**Ausgangspunkt/Abgrenzung:** Das Repo hat bereits das Polygon-/Kupfermodell
+`polyroute.py` (`SPEC.md`, `DESIGN.md`: geschlossene 45°-Konturen, Even-Odd-
+Kupfer, Pads innen, Inseln, Layer/Vias, u. a. `instance branch`). Vor der
+Implementierung mit Stefan abgleichen, was genau neu/anders ist:
+
+- [ ] **R-C1 — Zieldefinition fixieren:** Verhältnis zum bestehenden
+  `polyroute.py` klären; ein Außenpolygon pro verzweigtem Netz (inkl.
+  Abzweigungen) vs. Außenkontur + Inseln; Rand-/Knickgesetz; Pads strikt
+  innen; Kupferbreite/Clearance (vgl. `TASKS.md` P1); Layer/Vias-Umfang;
+  Selbstschnitt-/Selbstberührungsregeln. Ergebnis in `SPEC.md`/`DESIGN.md`.
+- [ ] **R-C2 — Modell:** verzweigtes Netz als **ein** geschlossenes Polygon
+  (z. B. Y/T mit mehreren Pads) formulieren; 45°-Randsegmente exakt mit
+  SA9; Pads/Anschlüsse im Polygon; Topologie-Constraints und exakten
+  Verifier erweitern; Tests für ein Netz mit 3+ Pads und für zwei Netze.
+- [ ] **R-C3 — Allgemeine exakte Beschleunigung übertragen:** SA9,
+  Lazy-CEGAR/Bitwuzla und ggf. R-A-Parallelisierung auf die Polygon-Spur
+  übertragen; keine Kanäle als Default; alle SAT-Modelle exakt verifizieren.
+- [ ] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
+  benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
+  Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.
+
+---
+
+## R-D — Verzweigungen im Trace-Ansatz
+
+**Ziel:** Das lineare Trace-Modell (Punktfolge `p_0..p_{n-1}`, `n-1`
+Segmente) um Verzweigungen erweitern: mehrere 45°-Zweigpfade laufen an einem
+gemeinsamen Junction-Punkt zusammen (Stern/T-Baum), jeder Zweig hat eigene
+Endpunkte/Pads; die elektrische Verbindung entsteht am Junction. Das ist die
+Trace-Parallelspur zu R-C.
+
+- [ ] **R-D1 — Topologie festlegen:** Stern mit gemeinsamer Junction-Variable
+  vs. allgemeiner Baum; gemeinsamer Punkt vs. gemeinsame Kante; variabler oder
+  fester Grad; Datenstruktur und Zählung `n` pro Zweig/Trace.
+- [ ] **R-D2 — Constraints:** Segment-/Knick-/Bend-Gesetz pro Zweig;
+  Junction-Gleichheit (gemeinsamer Punkt) und Connectivity; Endpunkte/Pads;
+  Cross-Netz-SA9 über **alle** Segmentpaare aller Zweige; Same-Net-Regeln
+  klären (Berührung nur am Junction/Pad erlaubt? Selbstschnitt innerhalb
+  desselben Netzes verbieten/erlauben? Das Centerline-Modell hat bisher keine
+  Selbstkollisionschecks).
+- [ ] **R-D3 — Verifier/Tests:** exakter Verifier um Junction-Connectivity,
+  Zweig-Schnittregeln und Cross-Netz-Schnitte erweitern; Testfälle: T-/Y-Netz
+  mit 3 Pads, 2 Netze mit Verzweigungen, Randfälle (Nullsegmente, gleicher
+  Startpunkt).
+- [ ] **R-D4 — Allgemeine exakte Beschleunigung:** SA9/Lazy-CEGAR/Bitwuzla
+  (und R-A-Parallelisierung) auf verzweigte Traces übertragen; mit R-C
+  vergleichen (ein Polygon vs. verzweigte Traces).
+
+---
+
+## Vorgeschlagene Reihenfolge
+
+1. **R-A1 + R-A2** (Parallelisierungsrecherche und erster Prototyp) auf den
+   offenen Härtefällen `fanout6_n32` und `stm32 T30 n8` — größter direkter
+   Hebel für das Ziel „allgemein & exakt weiter beschleunigen“.
+2. **R-C1 + R-D1** (Modellabgleich Polygon vs. bestehendes `polyroute.py`;
+   Topologie der Trace-Verzweigungen) — vor der Implementierung mit Stefan
+   bestätigen, damit keine falsche Geometrie-Semantik gebaut wird.
+3. **R-B** (Bauteilrotation) unabhängig davon; nutzt die bestehende
+   Platzierungs-/Blinker-Infrastruktur.
+4. Danach Implementierung/Benchmarks R-C2–C4 und R-D2–D4 parallel.

@@ -13,12 +13,23 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-CASES = [
+CASES_TIMEOUT = [
     ("fanout_n32_def",       "fanout", 6, 32, []),
     ("fanout_n32_lazyint",   "fanout", 6, 32, ["--lazy-intervals"]),
     ("stm32_n8_def",         "stm32", 30,  8, []),
     ("stm32_n8_lazyint",     "stm32", 30,  8, ["--lazy-intervals"]),
 ]
+
+CASES_STRATEGIES = [
+    ("fanout_n32_shuffle", "fanout", 6, 32, ["--order-mode", "shuffle"]),
+    ("fanout_n32_reverse", "fanout", 6, 32, ["--order-mode", "reverse"]),
+    ("fanout_n32_netpair", "fanout", 6, 32, ["--batch-mode", "netpair"]),
+    ("stm32_n8_shuffle",   "stm32", 30,  8, ["--order-mode", "shuffle"]),
+    ("stm32_n8_reverse",   "stm32", 30,  8, ["--order-mode", "reverse"]),
+    ("stm32_n8_netpair",   "stm32", 30,  8, ["--batch-mode", "netpair"]),
+]
+
+SUITES = {"timeout": CASES_TIMEOUT, "strategies": CASES_STRATEGIES}
 
 
 def run_case(name, family, T, n, extra, timeout, out_dir, smt2_root):
@@ -55,6 +66,7 @@ def run_case(name, family, T, n, extra, timeout, out_dir, smt2_root):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--suite", choices=sorted(SUITES), default="timeout")
     ap.add_argument("--timeout", type=float, default=150.0)
     ap.add_argument("--out", required=True)
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "results", "runs"))
@@ -67,7 +79,7 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = [ex.submit(run_case, name, fam, T, n, extra, args.timeout,
                           args.out_dir, args.smt2_root)
-                for name, fam, T, n, extra in CASES]
+                for name, fam, T, n, extra in SUITES[args.suite]]
         for f in concurrent.futures.as_completed(futs):
             row = f.result()
             rows.append(row)
@@ -77,8 +89,9 @@ def main():
     wall = time.perf_counter() - t0
     rows.sort(key=lambda r: r["name"])
     payload = {"timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
-               "workers": args.workers, "timeout_s": args.timeout,
-               "wall_s": round(wall, 2), "results": rows}
+               "suite": args.suite, "workers": args.workers,
+               "timeout_s": args.timeout, "wall_s": round(wall, 2),
+               "results": rows}
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(payload, f, indent=2)

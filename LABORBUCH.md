@@ -1322,3 +1322,41 @@ netpair`) oder ein anderes Lazy-Selektionskriterium, nicht ein größeres
 Timeout.
 
 
+## V26 — Lazy-Strategien auf den R-A-Härtefällen (R-A4, 2026-12-20)
+
+**Annahme:** Alternative Assertion-Reihenfolgen (`--order-mode shuffle`,
+`reverse`) oder Net-Pair-Batching (`--batch-mode netpair`) ändern die
+Lazy-CEGAR-Trajektorie so stark, dass `fanout T6 n32` oder `stm32 T30 n8`
+innerhalb von 120 s SAT werden.
+
+**Begründung:** V25 zeigte Oszillation der verletzten Paare; die Reihenfolge
+der nachgeladenen SA9-Constraints und die Batch-Größe beeinflussen den
+Bitwuzla-Suchpfad. Alle Varianten implizieren weiterhin nur Constraints des
+vollen SA9-Modells; 6 Prozesse parallel auf 6 Kernen.
+
+**Versuch:** `bench_lazy_parallel.py --suite strategies --workers 6
+--timeout 120`; Fälle je Instanz: shuffle, reverse, netpair; JSONs
+`results/runs/bitwuzla_lazy_par_*_{shuffle,reverse,netpair}.json` +
+Aggregat `bitwuzla_lazy_parallel_strategies_20261220.json`.
+
+**Beobachtung (alle 6 Läufe `unknown` nach 120 s, Wall 124,33 s):**
+
+| Strategie | fanout T6 n32 | stm32 T30 n8 |
+|---|---|---|
+| shuffle | 9 Runden, 1371 Paare, solve 96,8 s | 5 Runden, 1653 Paare, solve 105,9 s |
+| reverse | 11 Runden, 1606 Paare, solve 115,5 s | 5 Runden, 1600 Paare, solve 105,5 s |
+| netpair | 1 Runde, **14415/14415 Paare**, solve 6,1 s, danach Timeout | 1 Runde, **5292/21315 Paare**, solve 8,9 s, danach Timeout |
+
+Kein `verify_ok`; keine SAT-Behauptung.
+
+**Auswertung:** Reihenfolge-Effekte sind vorhanden (Rundenzahlen/Paare
+unterscheiden sich), lösen die Fälle aber nicht. Netpair flutet die Formel
+sofort mit allen/vielen Paaren und verliert den Lazy-Vorteil; shuffle/reverse
+bleiben im gleichen Oszillationsmuster.
+
+**Conclusion:** R-A4 bleibt offen; nächster Kandidat ist ein anderes
+Lazy-Selektionskriterium (z. B. inkrementelles Nachladen mit abgestufter
+Batch-Größe statt aller verletzten Paare) oder eine andere Formulierung der
+Basis, nicht bloß Order/Batch.
+
+

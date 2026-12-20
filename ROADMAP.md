@@ -66,7 +66,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
 - [>] **R-A4 — Härtefälle abschließen.** `fanout6_n32` und `stm32 T30 n8`
   gezielt angehen (Portfolio/Parallelisierung/Algorithmus), Limits und
   Timeouts dokumentieren. *(V25/O50: 120 s parallel default/lazy-intervals
-  beide `unknown`, nicht konvergent; Batch-/Order-Strategien offen.)*
+  beide `unknown`, nicht konvergent; V26/O51: shuffle/reverse/netpair alle
+  `unknown`, netpair flutet die Formel; neues Batch-/Selektionskriterium
+  offen.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

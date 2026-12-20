@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-12-20T14:16:54",
+  "suite": "strategies",
+  "workers": 6,
+  "timeout_s": 120.0,
+  "wall_s": 124.33,
+  "results": [
+    {
+      "name": "fanout_n32_netpair",
+      "family": "fanout",
+      "T": 6,
+      "n": 32,
+      "extra": [
+        "--batch-mode",
+        "netpair"
+      ],
+      "returncode": 0,
+      "outer_wall_s": 124.33,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 121.764,
+      "t_solve_s": 6.121,
+      "n_rounds": 1,
+      "n_added": 14415,
+      "n_collision_pairs_total": 14415,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_fanout_n32_netpair.json",
+      "stderr_tail": ""
+    },
+    {
+      "name": "fanout_n32_reverse",
+      "family": "fanout",
+      "T": 6,
+      "n": 32,
+      "extra": [
+        "--order-mode",
+        "reverse"
+      ],
+      "returncode": 0,
+      "outer_wall_s": 120.92,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.174,
+      "t_solve_s": 115.484,
+      "n_rounds": 11,
+      "n_added": 1606,
+      "n_collision_pairs_total": 14415,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_fanout_n32_reverse.json",
+      "stderr_tail": ""
+    },
+    {
+      "name": "fanout_n32_shuffle",
+      "family": "fanout",
+      "T": 6,
+      "n": 32,
+      "extra": [
+        "--order-mode",
+        "shuffle"
+      ],
+      "returncode": 0,
+      "outer_wall_s": 120.81,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.105,
+      "t_solve_s": 96.772,
+      "n_rounds": 9,
+      "n_added": 1371,
+      "n_collision_pairs_total": 14415,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_fanout_n32_shuffle.json",
+      "stderr_tail": ""
+    },
+    {
+      "name": "stm32_n8_netpair",
+      "family": "stm32",
+      "T": 30,
+      "n": 8,
+      "extra": [
+        "--batch-mode",
+        "netpair"
+      ],
+      "returncode": 0,
+      "outer_wall_s": 121.77,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.698,
+      "t_solve_s": 8.881,
+      "n_rounds": 1,
+      "n_added": 5292,
+      "n_collision_pairs_total": 21315,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_stm32_n8_netpair.json",
+      "stderr_tail": ""
+    },
+    {
+      "name": "stm32_n8_reverse",
+      "family": "stm32",
+      "T": 30,
+      "n": 8,
+      "extra": [
+        "--order-mode",
+        "reverse"
+      ],
+      "returncode": 0,
+      "outer_wall_s": 121.23,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.227,
+      "t_solve_s": 105.497,
+      "n_rounds": 5,
+      "n_added": 1600,
+      "n_collision_pairs_total": 21315,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_stm32_n8_reverse.json",
+      "stderr_tail": ""
+    },
+    {
+      "name": "stm32_n8_shuffle",
+      "family": "stm32",
+      "T": 30,
+      "n": 8,
+      "extra": [
+        "--order-mode",
+        "shuffle"
+      ],
+      "returncode": 0,
+      "outer_wall_s": 121.42,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.727,
+      "t_solve_s": 105.869,
+      "n_rounds": 5,
+      "n_added": 1653,
+      "n_collision_pairs_total": 21315,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_stm32_n8_shuffle.json",
+      "stderr_tail": ""
+    }
+  ]
+}

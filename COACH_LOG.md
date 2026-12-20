@@ -74,3 +74,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `bitwuzla_lazy_parallel_hard_20261220.json`; keine SAT-Behauptung.
 - Nächster Schritt: alternative Batch-/Order-Strategien auf den Härtefällen
   testen; parallel R-C-Lazy-Pfad prüfen.
+
+## 2026-12-20 — Lazy-Strategien auf R-A-Härtefällen
+
+- Aufgabe: shuffle/reverse/netpair auf `fanout T6 n32` und `stm32 T30 n8`
+  parallel (6 Prozesse, 120 s) messen.
+- Ergebnis: alle 6 `unknown`; shuffle/reverse oszillieren, netpair lädt
+  14415/14415 bzw. 5292/21315 Paare in Runde 1 und timeoutet; Wall 124,33 s.
+- Verifikation: Aggregate/JSONs unter `results/runs/bitwuzla_lazy_par_*`;
+  keine SAT-Behauptung.
+- Nächster Schritt: abgestufte Batch-Größe/neues Selektionskriterium;
+  parallel R-C-Lazy-Pfad.

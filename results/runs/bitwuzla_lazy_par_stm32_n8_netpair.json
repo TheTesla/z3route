@@ -1,0 +1,32 @@
+{
+  "board": "stm3230_n8",
+  "family": "stm32",
+  "T": 30,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.55,
+  "t_build_s": 0.125,
+  "t_parse_s": 0.017,
+  "t_solve_s": 8.881,
+  "t_total_s": 120.698,
+  "near_margin": 0,
+  "batch_mode": "netpair",
+  "order_mode": "sorted",
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 8.881,
+      "decode_s": 0.039,
+      "violated": 215,
+      "added_total": 0
+    }
+  ],
+  "n_rounds": 1,
+  "n_added": 5292,
+  "n_collision_pairs_total": 21315,
+  "result": "unknown",
+  "verify_ok": null,
+  "verify_problems": []
+}

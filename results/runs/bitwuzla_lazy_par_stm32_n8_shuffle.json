@@ -1,0 +1,60 @@
+{
+  "board": "stm3230_n8",
+  "family": "stm32",
+  "T": 30,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.55,
+  "t_build_s": 0.126,
+  "t_parse_s": 0.017,
+  "t_solve_s": 105.869,
+  "t_total_s": 120.727,
+  "near_margin": 0,
+  "batch_mode": "pair",
+  "order_mode": "shuffle",
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 8.654,
+      "decode_s": 0.018,
+      "violated": 215,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 11.469,
+      "decode_s": 0.021,
+      "violated": 566,
+      "added_total": 215
+    },
+    {
+      "iter": 3,
+      "solve_s": 47.267,
+      "decode_s": 0.028,
+      "violated": 293,
+      "added_total": 781
+    },
+    {
+      "iter": 4,
+      "solve_s": 29.677,
+      "decode_s": 0.032,
+      "violated": 322,
+      "added_total": 1074
+    },
+    {
+      "iter": 5,
+      "solve_s": 8.803,
+      "decode_s": 0.034,
+      "violated": 257,
+      "added_total": 1396
+    }
+  ],
+  "n_rounds": 5,
+  "n_added": 1653,
+  "n_collision_pairs_total": 21315,
+  "result": "unknown",
+  "verify_ok": null,
+  "verify_problems": []
+}

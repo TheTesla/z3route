@@ -371,6 +371,12 @@ gerade · `[ ]` offen
   ohne Effekt (V25). Mehr Timeout allein löst die Fälle nicht; Batch-/Order-
   Strategien als nächster Versuch.
 
+- [~] **O51 — Lazy-Strategien shuffle/reverse/netpair auf R-A-Härtefällen.**
+  6 Prozesse parallel, 120 s: alle `unknown`; shuffle/reverse oszillieren
+  weiter, netpair lädt 14415/14415 bzw. 5292/21315 Paare in Runde 1 und
+  timeoutet danach (V26). Kein verify_ok; nächster Kandidat: abgestufte
+  Batch-Größe/neues Selektionskriterium.
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

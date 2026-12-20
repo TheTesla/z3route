@@ -1,0 +1,88 @@
+{
+  "board": "fanout6_n32",
+  "family": "fanout",
+  "T": 6,
+  "n": 32,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.47,
+  "t_build_s": 0.084,
+  "t_parse_s": 0.013,
+  "t_solve_s": 96.772,
+  "t_total_s": 120.105,
+  "near_margin": 0,
+  "batch_mode": "pair",
+  "order_mode": "shuffle",
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 5.653,
+      "decode_s": 0.041,
+      "violated": 170,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 10.95,
+      "decode_s": 0.018,
+      "violated": 188,
+      "added_total": 170
+    },
+    {
+      "iter": 3,
+      "solve_s": 7.136,
+      "decode_s": 0.033,
+      "violated": 193,
+      "added_total": 358
+    },
+    {
+      "iter": 4,
+      "solve_s": 12.881,
+      "decode_s": 0.024,
+      "violated": 177,
+      "added_total": 551
+    },
+    {
+      "iter": 5,
+      "solve_s": 5.077,
+      "decode_s": 0.025,
+      "violated": 100,
+      "added_total": 728
+    },
+    {
+      "iter": 6,
+      "solve_s": 21.42,
+      "decode_s": 0.03,
+      "violated": 130,
+      "added_total": 828
+    },
+    {
+      "iter": 7,
+      "solve_s": 7.943,
+      "decode_s": 0.026,
+      "violated": 163,
+      "added_total": 958
+    },
+    {
+      "iter": 8,
+      "solve_s": 6.046,
+      "decode_s": 0.028,
+      "violated": 129,
+      "added_total": 1121
+    },
+    {
+      "iter": 9,
+      "solve_s": 19.666,
+      "decode_s": 0.034,
+      "violated": 121,
+      "added_total": 1250
+    }
+  ],
+  "n_rounds": 9,
+  "n_added": 1371,
+  "n_collision_pairs_total": 14415,
+  "result": "unknown",
+  "verify_ok": null,
+  "verify_problems": []
+}

@@ -1,0 +1,73 @@
+{
+  "mode": "blinker_bitwuzla",
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "size_mb": 0.24,
+  "t_build_s": 0.003,
+  "t_write_s": 0.001,
+  "t_parse_s": 0.007,
+  "t_solve_s": 20.657,
+  "t_recover_s": 0.007,
+  "t_total_s": 20.675,
+  "n_constraints": 841,
+  "n_collision_constraints": 436,
+  "n_obstacle_constraints": 0,
+  "n_branches": 16,
+  "n_segments": 2,
+  "rotate": true,
+  "rotations": {
+    "Q1": 0,
+    "Q2": 3,
+    "R1": 0,
+    "R2": 0,
+    "R3": 2,
+    "R4": 0,
+    "C1": 0,
+    "C2": 1,
+    "D1": 1,
+    "D2": 0
+  },
+  "components": {
+    "Q1": [
+      16,
+      11
+    ],
+    "Q2": [
+      115,
+      59
+    ],
+    "R1": [
+      78,
+      15
+    ],
+    "R2": [
+      85,
+      19
+    ],
+    "R3": [
+      33,
+      36
+    ],
+    "R4": [
+      112,
+      7
+    ],
+    "C1": [
+      75,
+      8
+    ],
+    "C2": [
+      32,
+      67
+    ],
+    "D1": [
+      94,
+      33
+    ],
+    "D2": [
+      68,
+      7
+    ]
+  }
+}

@@ -14,10 +14,13 @@ Placement constraints in the model:
 
 Each component has a courtyard footprint and fixed pad offsets; trace endpoints
 are equal to placement + pad offset expressions (so placement and routing are
-coupled in one SAT/SMT problem).  Nets are modelled as stars of 2-pin branches;
-SA9 collision separation is enforced only between branches of different nets.
-Optional component-body keepout (`obstacles=True`) forbids traces crossing
-non-owner component courtyards; it makes the instance much harder.
+coupled in one SAT/SMT problem).  Each non-fixed component also has a 2-bit
+rotation variable rot_<comp> in {0,1,2,3} (quarter turns CCW: 0/90/180/270
+degrees); pad offsets and courtyard half extents are rotated in the model.
+Nets are modelled as stars of 2-pin branches; SA9 collision separation is
+enforced only between branches of different nets.  Optional component-body
+keepout (`obstacles=True`) forbids traces crossing non-owner component
+courtyards; it makes the instance much harder.
 
 Pure-Python SMT2 writer (no z3).
 """
@@ -66,17 +69,46 @@ def branches():
     return out
 
 
-def pad_expr(comp, pin):
+def _sel_rot(rot, vals):
+    """2-bit selector: vals[rot], vals are 8-bit constant strings."""
+    bit = lambda k: f"((_ extract {k} {k}) {rot})"
+    l1 = [_ite(f"(= {bit(1)} #b1)", vals[i + 2], vals[i]) for i in range(2)]
+    return _ite(f"(= {bit(0)} #b1)", l1[1], l1[0])
+
+
+def _rot_pair_vals(dx, dy, w=8):
+    """Pad offset for rot=0..3 (quarter turns CCW: (dx,dy)->(-dy,dx))."""
+    rxs = [dx, -dy, -dx, dy]
+    rys = [dy, dx, -dy, -dx]
+    return [_bv(v, w) for v in rxs], [_bv(v, w) for v in rys]
+
+
+def _half_exprs(comp, kind, w):
+    """Rotated courtyard half extents (hw, hh); odd rot swaps them."""
+    hw, hh = FOOTPRINTS[kind]["hw"], FOOTPRINTS[kind]["hh"]
+    if hw == hh:
+        return _bv(hw, w), _bv(hh, w)
+    odd = f"(= ((_ extract 0 0) rot_{comp}) #b1)"
+    return (_ite(odd, _bv(hh, w), _bv(hw, w)),
+            _ite(odd, _bv(hw, w), _bv(hh, w)))
+
+
+def pad_expr(comp, pin, rotate=True):
     if comp in FIXED_PADS:
         x, y = FIXED_PADS[comp]
         return _bv(x, 8), _bv(y, 8)
     kind = dict(COMPONENTS)[comp]
     dx, dy = FOOTPRINTS[kind]["pins"][pin]
-    return (f"(bvadd cx_{comp} {_bv(dx, 8)})",
-            f"(bvadd cy_{comp} {_bv(dy, 8)})")
+    if not rotate:
+        return (f"(bvadd cx_{comp} {_bv(dx, 8)})",
+                f"(bvadd cy_{comp} {_bv(dy, 8)})")
+    rxs, rys = _rot_pair_vals(dx, dy, 8)
+    rot = f"rot_{comp}"
+    return (f"(bvadd cx_{comp} {_sel_rot(rot, rxs)})",
+            f"(bvadd cy_{comp} {_sel_rot(rot, rys)})")
 
 
-def write_smt2(out_path, n_segments=2, obstacles=False):
+def write_smt2(out_path, n_segments=2, obstacles=False, rotate=True):
     t0 = time.perf_counter()
     n_points = n_segments + 1
     brs = branches()
@@ -88,10 +120,12 @@ def write_smt2(out_path, n_segments=2, obstacles=False):
         lines.append(f"(assert {expr})")
         n_assert += 1
 
-    # component placement variables + region bounds
+    # component placement + rotation variables; region bounds on the centre
     for comp, kind in COMPONENTS:
         lines.append(f"(declare-fun cx_{comp} () (_ BitVec 8))")
         lines.append(f"(declare-fun cy_{comp} () (_ BitVec 8))")
+        if rotate:
+            lines.append(f"(declare-fun rot_{comp} () (_ BitVec 2))")
     reg = PLACE_REGION
     for comp, kind in COMPONENTS:
         assert_(f"(bvsge cx_{comp} {_bv(reg['xmin'], 8)})")
@@ -99,31 +133,43 @@ def write_smt2(out_path, n_segments=2, obstacles=False):
         assert_(f"(bvsge cy_{comp} {_bv(reg['ymin'], 8)})")
         assert_(f"(bvsle cy_{comp} {_bv(reg['ymax'], 8)})")
 
-    # pairwise courtyard non-overlap with clearance GAP
+    # pairwise courtyard non-overlap with clearance GAP (rotated extents)
     for ai in range(len(COMPONENTS)):
         ni, ki = COMPONENTS[ai]
-        hwi, hhi = FOOTPRINTS[ki]["hw"], FOOTPRINTS[ki]["hh"]
+        if rotate:
+            hwi, hhi = _half_exprs(ni, ki, 8)
+        else:
+            hwi = _bv(FOOTPRINTS[ki]["hw"], 8)
+            hhi = _bv(FOOTPRINTS[ki]["hh"], 8)
         for bi in range(ai + 1, len(COMPONENTS)):
             nj, kj = COMPONENTS[bi]
-            hwj, hhj = FOOTPRINTS[kj]["hw"], FOOTPRINTS[kj]["hh"]
+            if rotate:
+                hwj, hhj = _half_exprs(nj, kj, 8)
+            else:
+                hwj = _bv(FOOTPRINTS[kj]["hw"], 8)
+                hhj = _bv(FOOTPRINTS[kj]["hh"], 8)
             disj = [
-                f"(bvsle (bvadd cx_{ni} {_bv(hwi + GAP, 8)}) (bvsub cx_{nj} {_bv(hwj, 8)}))",
-                f"(bvsle (bvadd cx_{nj} {_bv(hwj + GAP, 8)}) (bvsub cx_{ni} {_bv(hwi, 8)}))",
-                f"(bvsle (bvadd cy_{ni} {_bv(hhi + GAP, 8)}) (bvsub cy_{nj} {_bv(hhj, 8)}))",
-                f"(bvsle (bvadd cy_{nj} {_bv(hhj + GAP, 8)}) (bvsub cy_{ni} {_bv(hhi, 8)}))",
+                f"(bvsle (bvadd (bvadd cx_{ni} {_bv(GAP, 8)}) {hwi}) (bvsub cx_{nj} {hwj}))",
+                f"(bvsle (bvadd (bvadd cx_{nj} {_bv(GAP, 8)}) {hwj}) (bvsub cx_{ni} {hwi}))",
+                f"(bvsle (bvadd (bvadd cy_{ni} {_bv(GAP, 8)}) {hhi}) (bvsub cy_{nj} {hhj}))",
+                f"(bvsle (bvadd (bvadd cy_{nj} {_bv(GAP, 8)}) {hhj}) (bvsub cy_{ni} {hhi}))",
             ]
             assert_("(or " + " ".join(disj) + ")")
 
-    # component obstacle projection intervals (9-bit signed)
+    # component obstacle projection intervals (9-bit signed, rotated extents)
     for comp, kind in COMPONENTS:
         hw, hh = FOOTPRINTS[kind]["hw"], FOOTPRINTS[kind]["hh"]
+        if rotate:
+            hwx, hhx = _half_exprs(comp, kind, 9)
+        else:
+            hwx, hhx = _bv(hw, 9), _bv(hh, 9)
         lines.append(f"(define-fun x9_{comp} () (_ BitVec 9) ((_ sign_extend 1) cx_{comp}))")
         lines.append(f"(define-fun y9_{comp} () (_ BitVec 9) ((_ sign_extend 1) cy_{comp}))")
         lines.append(f"(define-fun osum_{comp} () (_ BitVec 9) (bvadd x9_{comp} y9_{comp}))")
         lines.append(f"(define-fun odiff_{comp} () (_ BitVec 9) (bvsub x9_{comp} y9_{comp}))")
         vals = [
-            (f"(bvsub x9_{comp} {_bv(hw, 9)})", f"(bvadd x9_{comp} {_bv(hw, 9)})"),
-            (f"(bvsub y9_{comp} {_bv(hh, 9)})", f"(bvadd y9_{comp} {_bv(hh, 9)})"),
+            (f"(bvsub x9_{comp} {hwx})", f"(bvadd x9_{comp} {hwx})"),
+            (f"(bvsub y9_{comp} {hhx})", f"(bvadd y9_{comp} {hhx})"),
             (f"(bvsub osum_{comp} {_bv(hw + hh, 9)})", f"(bvadd osum_{comp} {_bv(hw + hh, 9)})"),
             (f"(bvsub odiff_{comp} {_bv(hw + hh, 9)})", f"(bvadd odiff_{comp} {_bv(hw + hh, 9)})"),
         ]
@@ -182,8 +228,8 @@ def write_smt2(out_path, n_segments=2, obstacles=False):
             inner = _ite(f"(= {l} {zero8})", dr, f"(bvadd {dr} {one3})")
             outer = _ite(f"(bvsge {l} {zero8})", inner, f"(bvsub {dr} {one3})")
             assert_(f"(= {dr1} {outer})")
-        sx, sy = pad_expr(*br["start"])
-        ex, ey = pad_expr(*br["end"])
+        sx, sy = pad_expr(*br["start"], rotate=rotate)
+        ex, ey = pad_expr(*br["end"], rotate=rotate)
         assert_(f"(= x_t{bi:02d}_00 {sx})")
         assert_(f"(= y_t{bi:02d}_00 {sy})")
         last = n_points - 1
@@ -253,6 +299,8 @@ def write_smt2(out_path, n_segments=2, obstacles=False):
         "n_collision_constraints": n_coll,
         "n_obstacle_constraints": n_obst,
         "obstacles": obstacles,
+        "rotate": rotate,
+        "n_rotation_vars": len(COMPONENTS) if rotate else 0,
         "components": COMPONENTS, "nets": NETS,
         "branches": brs, "board": BOARD, "place_region": PLACE_REGION,
         "footprints": FOOTPRINTS, "fixed_pads": FIXED_PADS,

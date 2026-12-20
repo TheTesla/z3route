@@ -36,14 +36,29 @@ def _seg_rect_collision(p0, p1, rect):
     return True
 
 
-def verify(board_meta, comps, polys, drls):
+def _rot_pair(dx, dy, rot):
+    """Pad offset after `rot` quarter turns CCW: (dx,dy)->(-dy,dx)."""
+    return [(dx, dy), (-dy, dx), (-dx, -dy), (dy, -dx)][rot & 3]
+
+
+def _half_dims(kind, rot):
+    hw, hh = bm.FOOTPRINTS[kind]["hw"], bm.FOOTPRINTS[kind]["hh"]
+    return (hh, hw) if (rot & 1) else (hw, hh)
+
+
+def verify(board_meta, comps, polys, drls, rots=None):
     problems = []
     comp_kind = dict(bm.COMPONENTS)
+    if rots is None:
+        rots = {comp: 0 for comp, _ in bm.COMPONENTS}
+    for comp, _ in bm.COMPONENTS:
+        if rots.get(comp, 0) not in (0, 1, 2, 3):
+            problems.append(f"invalid rotation {comp}: {rots.get(comp)}")
     # placement checks: region, board, pairwise non-overlap
     for ai in range(len(bm.COMPONENTS)):
         ni, ki = bm.COMPONENTS[ai]
         xi, yi = comps[ni]
-        hwi, hhi = bm.FOOTPRINTS[ki]["hw"], bm.FOOTPRINTS[ki]["hh"]
+        hwi, hhi = _half_dims(ki, rots.get(ni, 0))
         reg = bm.PLACE_REGION
         if not (reg["xmin"] <= xi <= reg["xmax"] and reg["ymin"] <= yi <= reg["ymax"]):
             problems.append(f"placement {ni} outside region: {(xi, yi)}")
@@ -55,7 +70,7 @@ def verify(board_meta, comps, polys, drls):
         for bi in range(ai + 1, len(bm.COMPONENTS)):
             nj, kj = bm.COMPONENTS[bi]
             xj, yj = comps[nj]
-            hwj, hhj = bm.FOOTPRINTS[kj]["hw"], bm.FOOTPRINTS[kj]["hh"]
+            hwj, hhj = _half_dims(kj, rots.get(nj, 0))
             sep = (xi + hwi + bm.GAP <= xj - hwj or
                    xj + hwj + bm.GAP <= xi - hwi or
                    yi + hhi + bm.GAP <= yj - hhj or
@@ -67,12 +82,13 @@ def verify(board_meta, comps, polys, drls):
     # branch endpoint geometry + segment/bend checks
     for bi, br in enumerate(brs):
         pts = polys[bi]
-        # expected pad coords from placement
+        # expected pad coords from placement + rotation
         def pad_xy(pad):
             comp, pin = pad
             if comp in bm.FIXED_PADS:
                 return bm.FIXED_PADS[comp]
             dx, dy = bm.FOOTPRINTS[comp_kind[comp]]["pins"][pin]
+            dx, dy = _rot_pair(dx, dy, rots.get(comp, 0))
             cx, cy = comps[comp]
             return cx + dx, cy + dy
         if pts[0] != pad_xy(br["start"]):
@@ -121,7 +137,7 @@ def verify(board_meta, comps, polys, drls):
                 if comp in owners:
                     continue
                 cx, cy = comps[comp]
-                hw, hh = bm.FOOTPRINTS[kind]["hw"], bm.FOOTPRINTS[kind]["hh"]
+                hw, hh = _half_dims(kind, rots.get(comp, 0))
                 rect = (cx - hw, cx + hw, cy - hh, cy + hh)
                 pts = polys[bi]
                 for i in range(len(pts) - 1):
@@ -137,13 +153,15 @@ def main():
     ap.add_argument("--segments", type=int, default=2)
     ap.add_argument("--timeout", type=float, default=120.0)
     ap.add_argument("--obstacles", action="store_true")
+    ap.add_argument("--no-rotation", action="store_true")
     ap.add_argument("--smt2-dir", default="/home/stefan/.hermes/cache/scratch")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
     smt2_path = os.path.join(args.smt2_dir, "blinker_placement.smt2")
+    rotate = not args.no_rotation
     meta = bm.write_smt2(smt2_path, n_segments=args.segments,
-                         obstacles=args.obstacles)
+                         obstacles=args.obstacles, rotate=rotate)
 
     opts = bitwuzla.Options()
     opts.set(bitwuzla.Option.PRODUCE_MODELS, True)
@@ -169,6 +187,7 @@ def main():
     verify_ok = None
     problems = []
     comps = {}
+    rots = {}
     polys_out = None
     if status == "sat":
         t0 = time.perf_counter()
@@ -183,6 +202,7 @@ def main():
         for comp, kind in bm.COMPONENTS:
             comps[comp] = (signed(value(f"cx_{comp}"), 8),
                            signed(value(f"cy_{comp}"), 8))
+            rots[comp] = value(f"rot_{comp}", 2) if rotate else 0
         brs = meta["branches"]
         polys, drls = [], []
         for bi in range(meta["n_branches"]):
@@ -194,9 +214,10 @@ def main():
                 ls.append(signed(value(f"l_t{bi:02d}_{j:02d}"), 8))
             polys.append(pts)
             drls.append((drs, ls))
-        problems = verify(meta, comps, polys, drls)
+        problems = verify(meta, comps, polys, drls, rots)
         verify_ok = (len(problems) == 0)
-        polys_out = {"components": comps, "polys": polys, "drls": drls}
+        polys_out = {"components": comps, "rotations": rots,
+                     "polys": polys, "drls": drls}
         t_rec = time.perf_counter() - t0
 
     res = {
@@ -213,6 +234,8 @@ def main():
         "n_obstacle_constraints": meta["n_obstacle_constraints"],
         "n_branches": meta["n_branches"],
         "n_segments": meta["n_segments"],
+        "rotate": meta.get("rotate", True),
+        "rotations": rots,
         "components": comps,
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

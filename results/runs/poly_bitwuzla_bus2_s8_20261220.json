@@ -1,0 +1,29 @@
+{
+  "mode": "poly_bitwuzla",
+  "layout": "bus",
+  "nets": 2,
+  "pitch": 8,
+  "n_seg": 8,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "metrics": {
+    "net0_area": 496.0,
+    "net0_neck": 1.41,
+    "net0_padcov": 1.0,
+    "net0_width": 10.0,
+    "net0_islands": 0,
+    "net1_area": 439.0,
+    "net1_neck": 1.41,
+    "net1_padcov": 1.0,
+    "net1_width": 10.0,
+    "net1_islands": 0,
+    "nets": 2,
+    "layers": 1
+  },
+  "size_mb": 19.46,
+  "t_build_s": 0.085,
+  "t_parse_s": 0.581,
+  "t_solve_s": 2.546,
+  "t_total_s": 3.213
+}

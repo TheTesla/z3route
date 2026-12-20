@@ -143,7 +143,9 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   Lazy-CEGAR/Bitwuzla und ggf. R-A-Parallelisierung auf die Polygon-Spur
   übertragen; keine Kanäle als Default; alle SAT-Modelle exakt verifizieren.
   *(V20/O47 SA9-Raycast, O48 `--merge-same`, V24/O49 Parallel-Benchmark;
-  Lazy-CEGAR/Bitwuzla für Polygon offen.)*
+  V33: Bitwuzla-Polygon-Runner `run_poly_bitwuzla.py`: bus2/bus3 s8 sat
+  `verify_ok=True`, aber 1,4–2,5× langsamer als STP; STP bleibt Default;
+  Lazy-CEGAR für Polygon offen.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

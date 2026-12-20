@@ -395,6 +395,11 @@ gerade · `[ ]` offen
   5,195 s (20 Runden/88 Cross-Paare), alle `verify_ok=True`; Default bleibt
   permissiv; Tests 8/8 (V32).
 
+- [~] **O55 — Bitwuzla als Polygon-Backend (R-C3).**
+  `experiments/run_poly_bitwuzla.py`; bus2 s8: BW 2,546 s vs. STP 1,024 s;
+  bus3 s8: BW 7,361 s vs. STP 5,096 s; beide `verify_ok=True`; zusätzlich
+  Parse 0,58–1,39 s. Kein Default; STP bleibt schneller (V33).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

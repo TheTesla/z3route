@@ -154,3 +154,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/branch_large_same_net_{full,lazy}_20261220.json`;
   Demo `results/branch_large_same_net_demo_20261220.svg/png`.
 - Nächster Schritt: Polygon-Lazy/Bitwuzla bzw. R-A-Härtefälle.
+
+## 2026-12-20 — Polygon-Backend Bitwuzla gemessen (R-C3)
+
+- Aufgabe: Polygon-SMT2 mit Bitwuzla lösen/verifizieren und gegen STP
+  vergleichen; neuer Runner `experiments/run_poly_bitwuzla.py`.
+- Ergebnis: bus2 s8 BW 2,546 s (Parse 0,581 s) vs. STP 1,024 s; bus3 s8 BW
+  7,361 s (Parse 1,393 s) vs. STP 5,096 s; alle sat, `verify_ok=True`;
+  STP bleibt Default.
+- Verifikation: `results/runs/poly_bitwuzla_bus{2,3}_s8_20261220.json`.
+- Nächster Schritt: Polygon-Lazy-CEGAR bzw. R-A-Härtefälle.

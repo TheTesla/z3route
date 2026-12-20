@@ -1587,3 +1587,36 @@ Gitter), aber keine Überlappung; Geometrie per Verifier bestätigt.
 bleibt permissiv. Nächste Schritte: Polygon-Lazy/Bitwuzla bzw. R-A-Härtefälle.
 
 
+## V33 — Polygon-SMT2 mit Bitwuzla gelöst und verifiziert (R-C3, 2026-12-20)
+
+**Annahme:** Bitwuzla kann das bestehende Polygon-SMT2 (`polyroute.Problem`)
+direkt parsen und lösen; ein exakter Verifier-Vergleich gegen STP zeigt, ob
+Bitwuzla auf dieser Spur schneller ist oder STP Default bleiben sollte.
+
+**Begründung:** Neuer Runner `experiments/run_poly_bitwuzla.py` (Bitwuzla-
+Parser, Terminierung, Modellwerte für `Problem.varnames()`, `verify()`
+Pflicht). Vergleich mit STP (`solve_cmd`, `/home/stefan/tools/stp-inst/bin/stp`,
+`--merge-same 1`) auf `bus_layout(2/3, pitch=8), n_seg=8`.
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | Backend | Build | Parse | Solve | SMT2 |
+|---|---|---:|---:|---:|---:|
+| bus2 pitch8 s8 | STP | – | – | **1,024 s** | 19,46 MB |
+| bus2 pitch8 s8 | Bitwuzla | 0,085 s | 0,581 s | 2,546 s | 19,46 MB |
+| bus3 pitch8 s8 | STP | – | – | **5,096 s** | 45,12 MB |
+| bus3 pitch8 s8 | Bitwuzla | 0,374 s | 1,393 s | 7,361 s | 45,12 MB |
+
+Bitwuzla ist auf dem Polygonmodell ~1,4–2,5× langsamer im Solve und hat
+zusätzlich Parse-Overhead; beide Modelle verifizieren exakt
+(`verify_ok=True`). JSON: `results/runs/poly_bitwuzla_bus{2,3}_s8_20261220.json`.
+
+**Auswertung:** STP bleibt für die Polygon-Spur der schnellere Backend;
+Bitwuzla ist als Alternativpfad lauffähig und verifiziert, aber kein Default.
+Die Lazy-CEGAR-Idee bleibt für Polygon offen (R-C3); Bitwuzla-Portfolio ist
+hier nicht überlegen.
+
+**Conclusion:** R-C3 um gemessenen Bitwuzla-Pfad ergänzt; STP bleibt Default.
+Nächste Schritte: Polygon-Lazy-CEGAR oder R-A-Härtefälle.
+
+

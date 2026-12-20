@@ -106,6 +106,21 @@ CDCL decision on contour vertices re-derives the crossing arithmetic. The
 corner pin removes the arithmetic from the pad constraint entirely — the
 remaining cost lives only in the bend/collision core.
 
+**Korrektur zum Raycast (Stefan, 2026-12-20):** Das Raycast-Konzept ist
+trivial — **ein Strahlsegment pro Pad** (vom Pad nach außen) und der
+Schnitt mit jeder Konturkante ist ein Segment/Segment-Test. Die teure
+`signed x_cross`-Arithmetik oben ist nur unsere bisherige Formulierung von
+`edge_crosses_ray`, nicht die Idee. Mit einem konstanten Strahl (halbzahlige
+x-Linie `2·px+1` in verdoppelten Koordinaten gegen ganzzahlige Konturkanten)
+lässt sich der Schnitt direkt über den SA9-Paar-Test (`seg_collision_free`,
+negiert) formulieren; die Parität bleibt XOR über die Kanten. Mikrobench:
+eine Pad-Kante braucht mit dem bisherigen `edge_crosses_ray` 573 Variablen /
+2.819 CNF-Klauseln, mit SA9-Konstantstrahl 366 Variablen / 1.903 Klauseln
+(je `simplify → bit-blast → tseitin-cnf`, W=8, ein Kantenpaar). Der
+Halbzahlig-Versatz vermeidet die Doppelzählung an Ecken/kollinearen Kanten,
+die SA9 als „berührt = Kollision" sonst liefert. Die alten 3693-Klauseln
+sind also ein Implementierungs-, kein Raycast-Problem.
+
 **Monotonicity (Stefan):** more edges must reach at least what fewer edges
 reach. The formal construction is subtle — a "bulge" that adds 2 edges while
 preserving the bend law and closure does not exist locally on a straight run

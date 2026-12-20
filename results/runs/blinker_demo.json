@@ -3,58 +3,71 @@
   "result": "sat",
   "verify_ok": true,
   "verify_problems": [],
-  "size_mb": 0.58,
-  "t_build_s": 0.007,
-  "t_write_s": 0.001,
-  "t_parse_s": 0.014,
-  "t_solve_s": 106.691,
-  "t_recover_s": 0.014,
-  "t_total_s": 106.727,
-  "n_constraints": 2341,
-  "n_collision_constraints": 1744,
+  "size_mb": 0.24,
+  "t_build_s": 0.002,
+  "t_write_s": 0.0,
+  "t_parse_s": 0.005,
+  "t_solve_s": 20.717,
+  "t_recover_s": 0.007,
+  "t_total_s": 20.731,
+  "n_constraints": 841,
+  "n_collision_constraints": 436,
   "n_obstacle_constraints": 0,
   "n_branches": 16,
-  "n_segments": 4,
+  "n_segments": 2,
+  "rotate": true,
+  "rotations": {
+    "Q1": 0,
+    "Q2": 3,
+    "R1": 0,
+    "R2": 0,
+    "R3": 2,
+    "R4": 0,
+    "C1": 0,
+    "C2": 1,
+    "D1": 1,
+    "D2": 0
+  },
   "components": {
     "Q1": [
-      76,
-      57
+      16,
+      11
     ],
     "Q2": [
-      22,
-      20
+      115,
+      59
     ],
     "R1": [
-      94,
-      75
+      78,
+      15
     ],
     "R2": [
-      33,
-      8
+      85,
+      19
     ],
     "R3": [
-      107,
-      74
+      33,
+      36
     ],
     "R4": [
-      76,
-      48
-    ],
-    "C1": [
-      46,
-      44
-    ],
-    "C2": [
       112,
       7
     ],
+    "C1": [
+      75,
+      8
+    ],
+    "C2": [
+      32,
+      67
+    ],
     "D1": [
-      30,
-      19
+      94,
+      33
     ],
     "D2": [
-      56,
-      52
+      68,
+      7
     ]
   }
 }

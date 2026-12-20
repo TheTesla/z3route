@@ -26,3 +26,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   visuelle Prüfung `results/blinker_rotation_demo.png`; Commit `10f5f99`.
 - Nächster Schritt: Notebook `blinker_placement_demo.ipynb` um Rotation
   erweitern; danach R-C/R-D/R-A parallel weiter.
+
+## 2026-12-20 — Blinker-Notebook mit Rotation ausgeführt (R-B3)
+
+- Aufgabe: `blinker_placement_demo.ipynb` auf `ROTATE=True`, 2 Segmente und
+  rotierte Courtyard-/Pad-Darstellung umstellen und ausführen.
+- Ergebnis: Notebook ausgeführt, `sat`, `verify_ok=True`, 841 Constraints,
+  Solve 20,72 s; Tabelle zeigt `rot=<0..3> (<Grad>°)`; Plot enthält rotierte
+  Gehäuse/Pins; Demo-JSONs aktualisiert.
+- Verifikation: `jupyter nbconvert --execute --inplace` ohne Fehlerzellen;
+  keine Fehlerausgaben; Commit folgt.
+- Nächster Schritt: R-A/R-C/R-D parallel (mehrere Kerne), z. B. größere
+  Polygon-Instanzen und Trace-Branch-Design.

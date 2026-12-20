@@ -96,12 +96,13 @@ werden mit `rot_c` rotiert, d. h. Pad-Koordinaten und Trace-Endpunkte sind
   Verifier prüft Region, Courtyard-Nichtüberlappung, Pad-Koordinaten aus
   Rotation, Segment-/Knickgesetz und exakte Cross-Netz-Kollisionen. *(V22:
   `verify(..., rots)` + 4 Regressionstests.)*
-- [>] **R-B3 — Demo/Tests:** Blinker-Beispiel mit Rotation lösen (SAT +
+- [x] **R-B3 — Demo/Tests:** Blinker-Beispiel mit Rotation lösen (SAT +
   `verify_ok=True`); Notebook `blinker_placement_demo.ipynb` um Rotations-
   anzeige/Tabelle erweitern; kleine Regressionsfälle (z. B. ein gedrehtes
   0805, gedrehtes SOT-23, zwei Bauteile mit 90°-Versatz). *(V22: SAT+
   verifiziert in 20,66 s; Tests + `demo_blinker_rotation.py`/SVG fertig;
-  Notebook-Update offen.)*
+  Notebook mit `ROTATE=True` ausgeführt: 20,72 s, `verify_ok=True`,
+  Rotationsspalten `rot=<n> (<deg>°)`.)*
 - [x] **R-B4 — Messen:** Laufzeit-/Constraint-Zuwachs gegenüber der festen
   Orientierung dokumentieren; offene Fragen: Pin-Nummerierung bei Rotation,
   symmetrische Footprints, Wechselwirkung mit optionalem Keepout. *(V22:

@@ -1188,11 +1188,12 @@ Der `--no-rotation`-Lauf bestätigt die Rückwärtskompatibilität.
 verifiziert; der Zuwachs (~1,74× Solve-Zeit) ist für 4^10 zusätzliche
 Orientierungskombinationen moderat. Die Constraints-Zahl bleibt gleich, nur
 die Mux-/Extent-Ausdrücke werden größer. `OBSTACLES=True` bleibt der harte
-offene Fall; das Notebook `blinker_placement_demo.ipynb` zeigt noch die alte
-feste Orientierung (Demo als eigener Renderer vorhanden).
+offene Fall; das Notebook `blinker_placement_demo.ipynb` rendert die
+Rotationen inzwischen mit (siehe unten).
 
-**Conclusion:** R-B1/R-B2/R-B4 sind umgesetzt und gemessen; R-B3 ist teilweise
-erledigt (Regressionstests + Standalone-Demo), Notebook-Integration und
-optional Keepout mit Rotation bleiben offen.
+**Conclusion:** R-B1–R-B4 sind umgesetzt und gemessen; das Notebook
+`blinker_placement_demo.ipynb` rendert und druckt die Rotationen jetzt mit
+(`ROTATE=True`, frisch ausgeführt: 20,72 s, `verify_ok=True`). Offen bleibt
+nur der harte optionale Keepout-Fall (`OBSTACLES=True` mit Rotation).
 
 

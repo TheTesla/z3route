@@ -246,3 +246,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/stp_full_*_timeout_20261220.json`.
 - Blocker: R-A4 bleibt offen; STP-P-Build-Infrastruktur wäre der nächste
   konkrete Schritt.
+
+## 2026-12-20 — STP-P gebaut und Härtefälle getestet (R-A4)
+
+- Aufgabe: STP-P lokal aus STP-master bauen (`STP_BUILD_PARALLEL`,
+  CaDiCaL-Clause-Import) und auf Härtefällen einsetzen.
+- Ergebnis: Build erfolgreich (1,2 MB, Scratch; Rezept
+  `experiments/STPP_BUILD.md`); `-j8`: bus4 n4 sat (<1 s, kein Modell),
+  stm32 n4 30 s unknown, stm32 n8/fanout6 n32 120 s unknown; kein
+  `verify_ok` (stp-p-CLI liefert kein Modell).
+- Verifikation: `results/runs/stpp_hard_120s_20261220.json`; Rezeptdatei.
+- Blocker: R-A4 bleibt offen; weitere Optionen Bitwuzllob/Mallob oder
+  anderer Encoder.

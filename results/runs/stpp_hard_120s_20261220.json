@@ -1,0 +1,14 @@
+{
+  "mode": "stp_p_parallel",
+  "binary": "/home/stefan/.hermes/cache/scratch/stp-p-build2/stp-p",
+  "source_commit": "721e757ff54554b4f554db58dda51f4785bdff4d",
+  "jobs": 8,
+  "timeout_s": 120,
+  "note": "stp-p CLI prints only answer, no model; sat cannot count as verify_ok=True",
+  "results": [
+    {"case": "stm32_T30_n8", "result": "unknown", "wall_s": 120.9, "verify_ok": null},
+    {"case": "fanout6_n32", "result": "unknown", "wall_s": 120.9, "verify_ok": null}
+  ],
+  "smoke": {"case": "bus4_n4", "result": "sat", "verify_ok": null,
+            "note": "no model from stp-p CLI; not counted as verified SAT"}
+}

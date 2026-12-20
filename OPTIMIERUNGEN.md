@@ -446,6 +446,12 @@ gerade · `[ ]` offen
   kein `verify_ok`. STP-P/Bitwuzllob nicht installiert; STP 2.4.1 ohne
   Parallel-Flag/Clause-Exchange-Backends (V40).
 
+- [~] **O64 — STP-P-Build und Parallel-Smoke (R-A4).**
+  STP master `721e757` mit `STP_BUILD_PARALLEL=ON` + CaDiCaL-Clause-Import
+  gebaut (Rezept `experiments/STPP_BUILD.md`); `-j8`: bus4 n4 `sat` (<1 s,
+  kein Modell), stm32 n4 30 s `unknown`, stm32 n8/fanout6 n32 120 s
+  `unknown`; CLI liefert kein Modell (daher kein `verify_ok=True`) (V41).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

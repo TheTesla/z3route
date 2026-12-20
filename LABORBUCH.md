@@ -1891,3 +1891,37 @@ Lazy-Heuristik.
 negativ, STP-P/Bitwuzllob brauchen neue Build-Infrastruktur.
 
 
+## V41 — STP-P gebaut und auf Härtefällen getestet (R-A4, 2026-12-20)
+
+**Annahme:** Ein lokaler STP-P-Build (STP mit `STP_BUILD_PARALLEL=ON`,
+CaDiCaL-Clause-Import) kann die Härtefälleparallel auf 8 Kernen lösen.
+
+**Begründung:** STP master `721e757` in Scratch geklont; Konfiguration mit
+`STP_BUILD_PARALLEL=ON`, CaDiCaL (Clause-Import erkannt), `USE_CRYPTOMINISAT=OFF`
+(sonst fehlt `gmpxx.h`), bestehendes ABC via `ABC_DIR`-Symlink (Auto-Download
+von `stp/abc` hing nach ~11 Minuten bei 174 MB); Build-Ziel `stp-p` erfolgreich
+(1,2 MB). Rezept in `experiments/STPP_BUILD.md`. Test mit `-j8 --timeout`.
+
+**Beobachtung:**
+
+| Fall | J | Ergebnis | Wall | `verify_ok` |
+|---|---:|---|---:|---|
+| bus4 n4 (Smoke) | 8 | sat (<1 s, kein Modell) | – | – |
+| stm32 T30 n4 | 8 | unknown | 30 s | – |
+| stm32 T30 n8 | 8 | unknown | 120,9 s | – |
+| fanout6 n32 | 8 | unknown | 120,9 s | – |
+
+`stp-p` gibt per CLI nur das Ergebnis aus (kein Modell); ein `sat` wäre ohne
+API also nicht als SAT mit `verify_ok=True` zählbar. Die Härtefälle bleiben
+auch mit 8 STP-P-Workern `unknown`. JSON:
+`results/runs/stpp_hard_120s_20261220.json`.
+
+**Auswertung:** Die STP-P-Infrastruktur ist jetzt vorhanden/getestet, bringt
+auf beiden Härtefällen innerhalb 120 s aber keinen Abschluss. Weitere
+Optionen wären längere STP-P-Läufe (ungewiss), API-Modellpfad oder
+Bitwuzllob/Mallob; R-A4 bleibt als Blocker dokumentiert.
+
+**Conclusion:** Externe-Solver-/Parallel-Build-Hypothese getestet; kein
+Härtefall-Ergebnis in 120 s, Rezept und Messung dokumentiert.
+
+

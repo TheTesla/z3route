@@ -80,9 +80,10 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   Läufe 120 s `unknown`; V39/O61: voll-SA9 120 s und Lazy Cap32/+Lazyiv
   300 s alle `unknown` (63/64/49/55 Runden). **Blocker:** keine getestete
   Lazy-/Pool-Heuristik konvergiert; V40/O63: STP voll-SA9 auf n4/Härtefällen
-  `timeout/unknown`; STP-P/Bitwuzllob lokal nicht vorhanden (STP 2.4.1 ohne
-  `STP_BUILD_PARALLEL`, keine Clause-Exchange-Backends/Mallob). Nächster
-  Schritt wäre STP-P-Build-Infrastruktur, kein weiterer Lazy-Lauf.)*
+  `timeout/unknown`; V41/O64: STP-P aus STP-master gebaut (`STP_BUILD_PARALLEL`,
+  CaDiCaL-Clause-Import), `-j8`: stm32 n8/fanout6 n32 120 s `unknown`, CLI
+  ohne Modell; Rezept `experiments/STPP_BUILD.md`. Nächster Schritt wäre
+  Bitwuzllob/Mallob oder anderer Encoder, kein weiterer Lazy-Lauf.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

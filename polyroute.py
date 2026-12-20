@@ -523,8 +523,9 @@ class Problem:
                  pad_ring=True, cross_pad=True, groups=None, hole_seg=None,
                  pad_ring_mode="centre",
                  pin_swap=True, via_r=1, group_boxes=None, group_margin=4, sym_break=True,
-                 net_boxes=None):
+                 net_boxes=None, skip_cross_net=False):
         self.layout = layout
+        self.skip_cross_net = skip_cross_net
         self.n_seg = n_seg
         self.hole_seg = hole_seg or n_seg
         self.W = W
@@ -729,22 +730,31 @@ class Problem:
                         self.stats["self"] += 1
 
         # between nets: only on shared layers, groups may be skipped;
-        # with per-net channels the boxes already guarantee separation
-        for i in range(len(nets)):
-            for j in range(i + 1, len(nets)):
-                if channels is not None:
-                    self.stats["skipped"] += self.n_seg * self.n_seg
-                    continue
-                if not set(nets[i].layers) & set(nets[j].layers):
-                    continue
-                if self.groups is not None and self.groups[i] != self.groups[j]:
-                    self.stats["skipped"] += self.n_seg * self.n_seg
-                    if getattr(self, "boxes", None) is None:
-                        self.stats["group_unsound"] = 1
-                    continue
-                for ca in allc[i]:
-                    for cb in allc[j]:
-                        self._no_cross(b, ca, cb, cons, skip_adjacent=False)
+        # with per-net channels the boxes already guarantee separation.
+        # skip_cross_net omits these assertions for lazy CEGAR runners (the
+        # runner must add back every violated cross-net pair; only sound
+        # without group/channel box shortcuts).
+        if self.skip_cross_net:
+            if self.groups is not None or self.net_boxes is not None:
+                raise ValueError("skip_cross_net requires groups=None and net_boxes=None")
+            self._allc = allc
+            self._allc_builder = b
+        else:
+            for i in range(len(nets)):
+                for j in range(i + 1, len(nets)):
+                    if channels is not None:
+                        self.stats["skipped"] += self.n_seg * self.n_seg
+                        continue
+                    if not set(nets[i].layers) & set(nets[j].layers):
+                        continue
+                    if self.groups is not None and self.groups[i] != self.groups[j]:
+                        self.stats["skipped"] += self.n_seg * self.n_seg
+                        if getattr(self, "boxes", None) is None:
+                            self.stats["group_unsound"] = 1
+                        continue
+                    for ca in allc[i]:
+                        for cb in allc[j]:
+                            self._no_cross(b, ca, cb, cons, skip_adjacent=False)
 
         # pads: pin swap selection, then copper tests
         sel = {}

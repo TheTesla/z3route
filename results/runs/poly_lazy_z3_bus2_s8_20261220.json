@@ -1,0 +1,49 @@
+{
+  "mode": "poly_lazy_z3",
+  "layout": "bus",
+  "nets": 2,
+  "pitch": 8,
+  "n_seg": 8,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_constraints_base": 206,
+  "n_collision_constraints_total": 64,
+  "n_added": 16,
+  "n_rounds": 5,
+  "t_build_s": 0.389,
+  "t_solve_s": 21.245,
+  "t_total_s": 21.708,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 6.43,
+      "violated": 5,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 10.999,
+      "violated": 7,
+      "added_total": 5
+    },
+    {
+      "iter": 3,
+      "solve_s": 1.286,
+      "violated": 2,
+      "added_total": 12
+    },
+    {
+      "iter": 4,
+      "solve_s": 2.509,
+      "violated": 2,
+      "added_total": 14
+    },
+    {
+      "iter": 5,
+      "solve_s": 0.021,
+      "violated": 0,
+      "added_total": 16
+    }
+  ]
+}

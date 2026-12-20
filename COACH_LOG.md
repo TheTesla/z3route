@@ -186,3 +186,17 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/poly_large_bus4_bus5_s8_20261220.json`; R-C1/C2
   im Roadmap-Tracker mit Belegen geschlossen.
 - Nächster Schritt: Polygon-Lazy-CEGAR bzw. R-A-Selektionskriterium.
+
+## 2026-12-20 — Lazy-CEGAR für Polygonspur (R-C3)
+
+- Aufgabe: exakte Lazy-CEGAR-Polygonspur mit Bitwuzla und z3 implementieren
+  und gegen STP voll messen.
+- Ergebnis: `Problem(skip_cross_net=True)` speichert Konturterme; neue Runner
+  `run_poly_lazy_bitwuzla.py`, `run_poly_lazy_z3.py`; bus2 s8 BW lazy
+  3,594 s (4 Runden/12 von 64), z3 lazy 21,245 s; bus3 s8 BW lazy 12,632 s
+  (15/74 von 192); alle sat `verify_ok=True`.
+- Vergleich: STP voll 1,024 s (bus2) / 5,096 s (bus3) bleibt schneller;
+  Lazy ist kein Default, aber R-C3-Pfad vollständig verifiziert.
+- Verifikation: `results/runs/poly_lazy_bitwuzla_bus{2,3}_s8_20261220.json`,
+  `poly_lazy_z3_bus2_s8_20261220.json`.
+- Nächster Schritt: R-A4-Härtefälle bzw. weitere Batch-/Selektionskriterien.

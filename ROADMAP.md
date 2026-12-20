@@ -145,14 +145,15 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   *(Bestehendes `polyroute.py`: geschlossene 45°-Kontur, SA9, Pads-in-Polygon
   per SA9-Raycast, `instance branch` 3 Pads, `test_polyroute.py`; V35 größere
   bus-Instanzen sat/verifiziert.)*
-- [>] **R-C3 — Allgemeine exakte Beschleunigung übertragen:** SA9,
+- [x] **R-C3 — Allgemeine exakte Beschleunigung übertragen:** SA9,
   Lazy-CEGAR/Bitwuzla und ggf. R-A-Parallelisierung auf die Polygon-Spur
   übertragen; keine Kanäle als Default; alle SAT-Modelle exakt verifizieren.
   *(V20/O47 SA9-Raycast, O48 `--merge-same`, V24/O49 Parallel-Benchmark;
   V33: Bitwuzla-Polygon-Runner `run_poly_bitwuzla.py`: bus2/bus3 s8 sat
   `verify_ok=True`, aber 1,4–2,5× langsamer als STP; STP bleibt Default;
   V35: bus4/bus5 s8 sat/verifiziert in 15,444/29,332 s (81/128 MB);
-  Lazy-CEGAR für Polygon offen.)*
+  V36/O58: exakte Lazy-CEGAR-Runner für Bitwuzla und z3 implementiert und
+  verifiziert (bus2/bus3), aber langsamer als STP voll; kein Kanal-Default.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

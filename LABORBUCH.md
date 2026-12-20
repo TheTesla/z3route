@@ -1690,3 +1690,43 @@ und Tests abgedeckt; größere Instanzen gemessen. Nächste Schritte:
 Polygon-Lazy oder R-A-Selektionskriterium.
 
 
+## V36 — Lazy-CEGAR für Polygonspur (z3 und Bitwuzla) (R-C3, 2026-12-20)
+
+**Annahme:** Wie bei Centerline/Branch lässt sich die Polygonspur exakt
+lazy lösen: Basisformel ohne Cross-Netz-Assertions, verletzte Kantenpaare
+per exakter `seg_touch`-Geometrie finden, `seg_collision_free` inkrementell
+nachladen, abschließend `verify()`. Auf kleinen Bust-Instanzen ist das
+verifiziert machbar; ob es STP schlägt, wird gemessen.
+
+**Begründung:** `Problem(skip_cross_net=True)` (nur ohne groups/net_boxes
+erlaubt) speichert die Konturterme; neue Runner
+`experiments/run_poly_lazy_bitwuzla.py` und `experiments/run_poly_lazy_z3.py`
+(SMT2-Termbau über `TextBuilder`/`Term`, inkrementelles `assert_formula` bzw.
+z3-`Solver`). Basis enthält weiterhin Pad-in-Polygon, Raycast, Selbst-
+Schnitt- und Board-Constraints; nur Cross-Netz-Kollisionen werden lazy
+nachgeladen. Jede Runde prüft alle Kontur-Kantenpaare exakt.
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | Runner | Basis-SMT2 | Runden | nachgeladen | Parse | Solve | Total |
+|---|---|---:|---:|---:|---:|---:|---:|
+| bus2 s8 | Bitwuzla lazy | 14,65 MB | 4 | 12/64 | 0,493 s | 3,594 s | 4,285 s |
+| bus2 s8 | z3 lazy | – | 5 | 16/64 | – | 21,245 s | 21,708 s |
+| bus3 s8 | Bitwuzla lazy | 30,69 MB | 15 | 74/192 | 1,169 s | 12,632 s | 14,334 s |
+
+Vergleich (V33/V35): STP voll bus2 **1,024 s**, bus3 **5,096 s**; Bitwuzla
+voll bus2 2,546 s, bus3 7,361 s. Lazy-Bitwuzla ist also sauber und
+verifiziert, aber auf diesen Instanzen langsamer als das volle STP-Modell
+(mehrere Runden/Inkrementalkosten); z3-Lazy ist deutlich langsamer. JSON:
+`results/runs/poly_lazy_{bitwuzla,z3}_*_20261220.json`.
+
+**Auswertung:** Die exakte Lazy-CEGAR-Polygonspur ist implementiert und
+verifiziert; sie ist kein Laufzeit-Gewinn gegenüber STP voll, belegt aber
+die Übertragbarkeit von SA9/Lazy auf R-C (R-C3). STP mit `--merge-same 1`
+bleibt der Default für die Polygonspur.
+
+**Conclusion:** R-C3-Pfade (SA9, STP-Default, Bitwuzla voll/lazy, z3 lazy,
+Parallelität) gemessen und verifiziert; R-C1–C4 abgeschlossen. Offen bleibt
+R-A4 (Härtefälle) mit dokumentierten Timeouts.
+
+

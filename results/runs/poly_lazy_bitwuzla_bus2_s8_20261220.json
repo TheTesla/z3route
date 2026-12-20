@@ -1,0 +1,48 @@
+{
+  "mode": "poly_lazy_bitwuzla",
+  "layout": "bus",
+  "nets": 2,
+  "pitch": 8,
+  "n_seg": 8,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_constraints_base": null,
+  "n_collision_constraints_total": 64,
+  "n_added": 12,
+  "n_rounds": 4,
+  "size_mb": 14.65,
+  "t_build_s": 0.138,
+  "t_parse_s": 0.493,
+  "t_solve_s": 3.594,
+  "t_total_s": 4.285,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 2.416,
+      "violated": 4,
+      "added_total": 0,
+      "assert_s": 0.011
+    },
+    {
+      "iter": 2,
+      "solve_s": 0.255,
+      "violated": 4,
+      "added_total": 4,
+      "assert_s": 0.011
+    },
+    {
+      "iter": 3,
+      "solve_s": 0.607,
+      "violated": 4,
+      "added_total": 8,
+      "assert_s": 0.011
+    },
+    {
+      "iter": 4,
+      "solve_s": 0.316,
+      "violated": 0,
+      "added_total": 12
+    }
+  ]
+}

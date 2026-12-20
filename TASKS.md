@@ -10,7 +10,7 @@ Akzeptanzkriterien in `ROADMAP.md`.
 - [>] **R-A** — allgemein & exakt weiter beschleunigen, inkl.
   Parallelisierungsmöglichkeiten recherchieren, entwickeln, prüfen
 - [x] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
-- [>] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
+- [x] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
   (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)
 - [x] **R-D** — Verzweigungen im Trace-Ansatz (Junction/Zweige,
   Cross-Netz-Kollisionen über alle Zweigsegmente)

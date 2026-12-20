@@ -1,0 +1,125 @@
+{
+  "mode": "poly_lazy_bitwuzla",
+  "layout": "bus",
+  "nets": 3,
+  "pitch": 8,
+  "n_seg": 8,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_constraints_base": null,
+  "n_collision_constraints_total": 192,
+  "n_added": 74,
+  "n_rounds": 15,
+  "size_mb": 30.69,
+  "t_build_s": 0.234,
+  "t_parse_s": 1.169,
+  "t_solve_s": 12.632,
+  "t_total_s": 14.334,
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 4.199,
+      "violated": 11,
+      "added_total": 0,
+      "assert_s": 0.032
+    },
+    {
+      "iter": 2,
+      "solve_s": 0.341,
+      "violated": 5,
+      "added_total": 11,
+      "assert_s": 0.014
+    },
+    {
+      "iter": 3,
+      "solve_s": 1.58,
+      "violated": 6,
+      "added_total": 16,
+      "assert_s": 0.018
+    },
+    {
+      "iter": 4,
+      "solve_s": 0.786,
+      "violated": 8,
+      "added_total": 22,
+      "assert_s": 0.021
+    },
+    {
+      "iter": 5,
+      "solve_s": 0.747,
+      "violated": 6,
+      "added_total": 30,
+      "assert_s": 0.016
+    },
+    {
+      "iter": 6,
+      "solve_s": 0.781,
+      "violated": 6,
+      "added_total": 36,
+      "assert_s": 0.016
+    },
+    {
+      "iter": 7,
+      "solve_s": 0.447,
+      "violated": 3,
+      "added_total": 42,
+      "assert_s": 0.008
+    },
+    {
+      "iter": 8,
+      "solve_s": 0.562,
+      "violated": 6,
+      "added_total": 45,
+      "assert_s": 0.016
+    },
+    {
+      "iter": 9,
+      "solve_s": 0.065,
+      "violated": 5,
+      "added_total": 51,
+      "assert_s": 0.013
+    },
+    {
+      "iter": 10,
+      "solve_s": 0.436,
+      "violated": 3,
+      "added_total": 56,
+      "assert_s": 0.008
+    },
+    {
+      "iter": 11,
+      "solve_s": 0.848,
+      "violated": 2,
+      "added_total": 59,
+      "assert_s": 0.005
+    },
+    {
+      "iter": 12,
+      "solve_s": 0.507,
+      "violated": 6,
+      "added_total": 61,
+      "assert_s": 0.016
+    },
+    {
+      "iter": 13,
+      "solve_s": 0.576,
+      "violated": 2,
+      "added_total": 67,
+      "assert_s": 0.006
+    },
+    {
+      "iter": 14,
+      "solve_s": 0.119,
+      "violated": 5,
+      "added_total": 69,
+      "assert_s": 0.013
+    },
+    {
+      "iter": 15,
+      "solve_s": 0.639,
+      "violated": 0,
+      "added_total": 74
+    }
+  ]
+}

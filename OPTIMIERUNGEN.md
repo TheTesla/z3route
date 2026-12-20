@@ -411,6 +411,13 @@ gerade · `[ ]` offen
   **15,444 s**; bus5 128,31 MB, Build 1,214 s, Solve **29,332 s**; beide sat
   `verify_ok=True` (V35).
 
+- [~] **O58 — Lazy-CEGAR für Polygonspur (R-C3).**
+  `skip_cross_net` + Runner `run_poly_lazy_bitwuzla.py`/`run_poly_lazy_z3.py`:
+  bus2 s8 Bitwuzla lazy 3,594 s (4 Runden/12 von 64), z3 lazy 21,245 s;
+  bus3 s8 Bitwuzla lazy 12,632 s (15/74 von 192); alle sat `verify_ok=True`;
+  aber STP voll bleibt schneller (1,024/5,096 s), daher kein neuer Default
+  (V36).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

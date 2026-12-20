@@ -85,3 +85,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   keine SAT-Behauptung.
 - Nächster Schritt: abgestufte Batch-Größe/neues Selektionskriterium;
   parallel R-C-Lazy-Pfad.
+
+## 2026-12-20 — Blinker Keepout mit Rotation gelöst
+
+- Aufgabe: `OBSTACLES=True` (Körper-Keepout) mit/ohne Rotation parallel,
+  Timeout 120 s, getrennte `--smt2-dir`-Pfade.
+- Ergebnis: mit Rotation **sat, `verify_ok=True`** in 119,78 s (1109
+  Constraints, 268 Keepout); ohne Rotation timeout/unknown bei 120 s.
+  Rotationen z. B. Q1/Q2 90°, C1 270°, D2 180°.
+- Verifikation: JSONs `results/runs/blinker_obs_*.json`, Demo
+  `results/blinker_obs_rot_demo.svg/png`; `verify()` grün.
+- Nächster Schritt: Keepout-Solve beschleunigen (Lazy/CEGAR/Symmetrie);
+  parallel R-C-Lazy und R-A-Härtefälle.

@@ -1360,3 +1360,41 @@ Batch-Größe statt aller verletzten Paare) oder eine andere Formulierung der
 Basis, nicht bloß Order/Batch.
 
 
+## V27 — Blinker mit Rotation + Körper-Keepout gelöst (R-B Rest, 2026-12-20)
+
+**Annahme:** Der bislang harte optionale Keepout-Fall (`OBSTACLES=True`,
+Traces dürfen fremde Bauteil-Courtyards nicht kreuzen) ist mit der neuen
+Rotationsfreiheit lösbar; ohne Rotation bleibt er im 120-s-Timeout. Zwei
+Läufe parallel auf getrennten Kernen mit getrennten `--smt2-dir`-Pfaden.
+
+**Begründung:** Rotation vergrößert den Platzierungsraum und erlaubt es dem
+Solver, Bauteile so zu drehen, dass Keepout-freie Kanäle entstehen; der
+Verifier prüft rotierte Courtyards, Pad-Endpunkte, Segment-/Knickgesetz,
+Cross-Netz-Kollisionen und alle 268 Keepout-Constraints. Parallele Läufe
+brauchen getrennte SMT2-Pfade (gemeinsamer Pfad führte zu einem
+Parse-/Race-Fehler).
+
+**Versuch:** `run_blinker.py --obstacles --timeout 120` mit Rotation vs.
+`--no-rotation`, parallel (2 Prozesse), 120 s Timeout.
+
+**Beobachtung:**
+
+| Variante | Constraints | Keepout | Solve | Ergebnis |
+|---|---:|---:|---:|---|
+| mit Rotation | 1109 | 268 | 119,78 s | **sat, `verify_ok=True`** |
+| ohne Rotation | 1109 | 268 | 120,01 s | timeout/unknown |
+
+Gefundene Rotationen z. B. `Q1=90°`, `Q2=90°`, `C1=270°`, `C2=0°`,
+`D2=180°`; JSONs `results/runs/blinker_obs_rot_20261220.json` /
+`blinker_obs_norot_timeout_20261220.json`; Demo
+`results/blinker_obs_rot_demo.svg/png`.
+
+**Auswertung:** Der Keepout-Fall ist mit Rotation SAT und exakt verifiziert,
+allerdings nahe am 120-s-Timeout; ohne Rotation timeoutet derselbe Fall. Das
+ist ein qualitativer Gewinn der Rotationsfreiheit (neue zulässige Lösungen),
+kein reiner Speedup.
+
+**Conclusion:** R-B-Rest (Keepout) gelöst und dokumentiert; für schnellere
+Keepout-Solves wären Lazy-/CEGAR-/Symmetriehebel nächstes Ziel.
+
+

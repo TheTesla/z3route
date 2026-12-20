@@ -1,0 +1,21 @@
+{
+  "mode": "blinker_bitwuzla",
+  "result": "timeout/unknown",
+  "verify_ok": null,
+  "verify_problems": [],
+  "size_mb": 0.27,
+  "t_build_s": 0.004,
+  "t_write_s": 0.0,
+  "t_parse_s": 0.008,
+  "t_solve_s": 120.007,
+  "t_recover_s": null,
+  "t_total_s": 120.019,
+  "n_constraints": 1109,
+  "n_collision_constraints": 436,
+  "n_obstacle_constraints": 268,
+  "n_branches": 16,
+  "n_segments": 2,
+  "rotate": false,
+  "rotations": {},
+  "components": {}
+}

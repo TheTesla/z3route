@@ -111,8 +111,9 @@ werden mit `rot_c` rotiert, d. h. Pad-Koordinaten und Trace-Endpunkte sind
 - [x] **R-B4 — Messen:** Laufzeit-/Constraint-Zuwachs gegenüber der festen
   Orientierung dokumentieren; offene Fragen: Pin-Nummerierung bei Rotation,
   symmetrische Footprints, Wechselwirkung mit optionalem Keepout. *(V22:
-  841 Constraints unverändert, 0,21→0,24 MB, 11,85→20,66 s; Keepout mit
-  Rotation weiter offen.)*
+  841 Constraints unverändert, 0,21→0,24 MB, 11,85→20,66 s; V27: Keepout
+  `OBSTACLES=True` mit Rotation sat/verifiziert in 119,78 s, ohne Rotation
+  Timeout bei 120 s.)*
 
 ---
 

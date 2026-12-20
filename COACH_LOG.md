@@ -164,3 +164,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   STP bleibt Default.
 - Verifikation: `results/runs/poly_bitwuzla_bus{2,3}_s8_20261220.json`.
 - Nächster Schritt: Polygon-Lazy-CEGAR bzw. R-A-Härtefälle.
+
+## 2026-12-20 — Lazy-Batch cap (`--max-new`) (R-A4)
+
+- Aufgabe: Batchgröße pro Lazy-Runde begrenzen und auf mittlere/harte Fälle
+  messen; neuer Schalter `--max-new` in `run_bitwuzla_lazy.py`.
+- Ergebnis: stm32 T30 n5 sequenziell Default 23,400 s vs. Cap 32 **12,694 s**
+  (~1,84×, 17/20 Runden, 475/692 Paare), beide `verify_ok=True`; n4
+  3,709→4,280 s (kein Gewinn); stm32 n8/fanout6 n32 mit Cap 32/64/128 bei
+  120 s `unknown`.
+- Verifikation: `results/runs/lazy_stm32_T30_n5_{default,cap32}_20261220.json`
+  und Timeout-JSONs; keine neuen Defaults.
+- Nächster Schritt: anderes Selektionskriterium/Polygon-Lazy.

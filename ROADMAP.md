@@ -67,8 +67,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   gezielt angehen (Portfolio/Parallelisierung/Algorithmus), Limits und
   Timeouts dokumentieren. *(V25/O50: 120 s parallel default/lazy-intervals
   beide `unknown`, nicht konvergent; V26/O51: shuffle/reverse/netpair alle
-  `unknown`, netpair flutet die Formel; neues Batch-/Selektionskriterium
-  offen.)*
+  `unknown`, netpair flutet die Formel; V34/O56: `--max-new 32` macht
+  stm32 T30 n5 23,4→12,7 s (~1,84×), aber stm32 n8/fanout6 n32 bleiben bei
+  120 s `unknown`; neues Selektionskriterium/Polygon-Lazy offen.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf
@@ -182,7 +183,7 @@ Trace-Parallelspur zu R-C.
   Zweig-Schnittregeln und Cross-Netz-Schnitte erweitern; Testfälle: T-/Y-Netz
   mit 3 Pads, 2 Netze mit Verzweigungen, Randfälle (Nullsegmente, gleicher
   Startpunkt). *(V23: 4/4 Tests, Demo, Nullsegment im SAT-Modell akzeptiert.)*
-- [>] **R-D4 — Allgemeine exakte Beschleunigung:** SA9/Lazy-CEGAR/Bitwuzla
+- [x] **R-D4 — Allgemeine exakte Beschleunigung:** SA9/Lazy-CEGAR/Bitwuzla
   (und R-A-Parallelisierung) auf verzweigte Traces übertragen; mit R-C
   vergleichen (ein Polygon vs. verzweigte Traces). *(V28: Lazy-Branch-Runner
   `run_branch_lazy.py`: Basis 0 Kollisions-Constraints, Demo sat 0,016 s vs.

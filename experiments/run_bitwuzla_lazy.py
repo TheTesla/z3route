@@ -150,6 +150,8 @@ def main():
                     help="add violated segment pairs or all segment pairs of violated net pairs")
     ap.add_argument("--order-mode", choices=["sorted", "reverse", "shuffle"], default="sorted",
                     help="ordering of newly asserted constraints (changes solver trajectory only)")
+    ap.add_argument("--max-new", type=int, default=0,
+                    help="cap newly asserted pairs per round (0 = all)")
     ap.add_argument("--lazy-intervals", action="store_true",
                     help="assert SA9 interval definitions only when a segment is first used")
     ap.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
@@ -252,6 +254,8 @@ def main():
             def _key(p):
                 return hashlib.sha256(repr(p).encode()).hexdigest()
             new = sorted(new_set, key=_key)
+        if args.max_new > 0 and len(new) > args.max_new:
+            new = new[:args.max_new]
         iters.append({
             "iter": it,
             "solve_s": round(solve_s, 3),
@@ -296,6 +300,7 @@ def main():
         "near_margin": args.near_margin,
         "batch_mode": args.batch_mode,
         "order_mode": args.order_mode,
+        "max_new": args.max_new,
         "lazy_intervals": args.lazy_intervals,
         "options": applied_opts,
         "iterations": iters,

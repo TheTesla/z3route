@@ -400,6 +400,12 @@ gerade · `[ ]` offen
   bus3 s8: BW 7,361 s vs. STP 5,096 s; beide `verify_ok=True`; zusätzlich
   Parse 0,58–1,39 s. Kein Default; STP bleibt schneller (V33).
 
+- [~] **O56 — Lazy-CEGAR-Batchgröße begrenzen (`--max-new`, R-A4).**
+  stm32 T30 n5 sequenziell: Default 23,400 s (20 Runden/692 Paare) vs.
+  `--max-new 32` **12,694 s** (17/475), ~1,84×, `verify_ok=True`; n4
+  dagegen 3,709→4,280 s; Härtefälle stm32 T30 n8 und fanout6 n32 bleiben
+  mit 120 s Timeout `unknown` (V34). Optional, kein Default.
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

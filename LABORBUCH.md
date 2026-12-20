@@ -1620,3 +1620,42 @@ hier nicht überlegen.
 Nächste Schritte: Polygon-Lazy-CEGAR oder R-A-Härtefälle.
 
 
+## V34 — Lazy-CEGAR-Batchgröße begrenzen (`--max-new`) (R-A4, 2026-12-20)
+
+**Annahme:** Auf mittleren stm32-Instanzen lädt „alle verletzten Paare pro
+Runde" zu viele Constraints; eine Obergrenze pro Runde verkleinert die
+Zwischenschritte und kann die Gesamtzeit senken, ohne die exakte Semantik zu
+ändern (jedes nachgeladene Paar bleibt eine notwendige SA9-Bedingung).
+
+**Begründung:** Neuer CLI-Schalter `--max-new N` in
+`experiments/run_bitwuzla_lazy.py`; sortierte Kandidatenliste wird pro Runde
+auf N gekürzt. Getestet auf `stm32 T30 n5` (sequenziell, gleiche Maschine,
+Default vs. 32) und `n4`; zusätzlich Härtefälle `stm32 T30 n8` und
+`fanout6 n32` mit 120 s Timeout (Cap 32/64/128).
+
+**Beobachtung (`sat`, `verify_ok=True` bei allen erfolgreichen Läufen):**
+
+| Fall | Cap | Solve | Runden | nachgeladen | Ergebnis |
+|---|---:|---:|---:|---:|---|
+| stm32 T30 n5 | 0 (Default) | 23,400 s | 20 | 692 | sat, verify |
+| stm32 T30 n5 | **32** | **12,694 s** | 17 | 475 | sat, verify |
+| stm32 T30 n4 | 0 | 3,709 s | 9 | 189 | sat, verify |
+| stm32 T30 n4 | 32 | 4,280 s | 11 | 245 | sat, verify |
+| stm32 T30 n8 | 32/64 | Timeout 120 s | 54/34 | 1728/2176 | unknown |
+| fanout6 n32 | 32/64/128 | Timeout 120 s | 37/23/15 | 1184–1834 | unknown |
+
+Unter 4-fach paralleler Last war der relative Gewinn auf `n5` ähnlich
+(28,5 s bei Cap 32 vs. 48,1 s Default); Cap 24/40/48 lagen zwischen 43,9
+und 54,3 s. Der Default-Lauf `n5` war historisch ~18,6 s (andere Last); die
+aktuelle Sequenzmessung ist 23,4 s, Cap 32 12,7 s (~1,84×).
+
+**Auswertung:** `--max-new 32` halbiert die Laufzeit auf `n5` (weniger
+Nachladen/Runden), ist aber nicht universell (n4 etwas langsamer) und löst
+die Härtefälle `stm32 n8`/`fanout6 n32` weiterhin nicht innerhalb von 120 s.
+Kein neuer Default; als optionaler Batch-Hebel dokumentiert.
+
+**Conclusion:** R-A4-Batchgröße gemessen; Härtefälle bleiben blockiert
+(Timeouts ehrlich dokumentiert). Nächste Schritte: andere Selektionskriterien
+oder Polygon-Lazy.
+
+

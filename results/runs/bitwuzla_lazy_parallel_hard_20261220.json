@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-12-20T14:12:20",
+  "workers": 4,
+  "timeout_s": 120.0,
+  "wall_s": 121.03,
+  "results": [
+    {
+      "name": "fanout_n32_def",
+      "family": "fanout",
+      "T": 6,
+      "n": 32,
+      "extra": [],
+      "returncode": 0,
+      "outer_wall_s": 120.83,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.098,
+      "t_solve_s": 105.322,
+      "n_rounds": 10,
+      "n_added": 1844,
+      "n_collision_pairs_total": 14415,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_fanout_n32_def.json",
+      "stderr_tail": ""
+    },
+    {
+      "name": "fanout_n32_lazyint",
+      "family": "fanout",
+      "T": 6,
+      "n": 32,
+      "extra": [
+        "--lazy-intervals"
+      ],
+      "returncode": 0,
+      "outer_wall_s": 120.87,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.239,
+      "t_solve_s": 105.59,
+      "n_rounds": 10,
+      "n_added": 1844,
+      "n_collision_pairs_total": 14415,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_fanout_n32_lazyint.json",
+      "stderr_tail": ""
+    },
+    {
+      "name": "stm32_n8_def",
+      "family": "stm32",
+      "T": 30,
+      "n": 8,
+      "extra": [],
+      "returncode": 0,
+      "outer_wall_s": 120.87,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.139,
+      "t_solve_s": 103.124,
+      "n_rounds": 8,
+      "n_added": 2236,
+      "n_collision_pairs_total": 21315,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_stm32_n8_def.json",
+      "stderr_tail": ""
+    },
+    {
+      "name": "stm32_n8_lazyint",
+      "family": "stm32",
+      "T": 30,
+      "n": 8,
+      "extra": [
+        "--lazy-intervals"
+      ],
+      "returncode": 0,
+      "outer_wall_s": 121.03,
+      "result": "unknown",
+      "verify_ok": null,
+      "t_total_s": 120.335,
+      "t_solve_s": 111.28,
+      "n_rounds": 8,
+      "n_added": 2236,
+      "n_collision_pairs_total": 21315,
+      "json": "/home/stefan/testing/z3route/results/runs/bitwuzla_lazy_par_stm32_n8_lazyint.json",
+      "stderr_tail": ""
+    }
+  ]
+}

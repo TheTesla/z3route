@@ -364,6 +364,13 @@ gerade · `[ ]` offen
   bus2 s10 7,39 s, bus2 s12 29,05 s, bus3 s10 61,96 s; alle sat
   `verify_ok=True`; Summe 98,40 s vs. Wall 62,59 s (~1,57×) (V24).
 
+- [~] **O50 — Lazy-Bitwuzla-Härtefälle mit längerem Timeout (R-A4).**
+  `fanout T6 n32` und `stm32 T30 n8`, default vs. `--lazy-intervals`,
+  4 Prozesse parallel, 120 s: alle `unknown`; fanout 10 Runden/1844 Paare,
+  stm32 8 Runden/2236 Paare; verletzte Paare oszillieren, lazy-intervals
+  ohne Effekt (V25). Mehr Timeout allein löst die Fälle nicht; Batch-/Order-
+  Strategien als nächster Versuch.
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

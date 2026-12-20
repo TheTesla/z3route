@@ -1281,3 +1281,44 @@ ergänzt; Lazy-CEGAR/Bitwuzla für die Polygon-Spur bleibt als nächster
 R-C-Punkt offen.
 
 
+## V25 — Lazy-Bitwuzla-Härtefälle parallel mit 120 s Timeout (R-A, 2026-12-20)
+
+**Annahme:** Die offenen R-A-Härtefälle `fanout T6 n32` und `stm32 T30 n8`
+lassen sich durch längere Laufzeit (120 s) und ggf. `--lazy-intervals` lösen;
+Parallelität auf mehreren Kernen erlaubt vier Varianten gleichzeitig.
+
+**Begründung:** Bisherige Läufe brachen bei 30 s/60 s nach 7 bzw. 11 Runden
+ab; ein 120-s-Fenster zeigt, ob die Lazy-CEGAR-Runden konvergieren. Vier
+unabhängige Prozesse (2 Instanzen × default/lazy-intervals) passen ins
+RAM-Budget; alle Constraint-Änderungen bleiben solverinterne Äquivalenz.
+
+**Versuch:** `experiments/bench_lazy_parallel.py`, 4 Worker, Timeout 120 s,
+Bitwuzla lazy (`run_bitwuzla_lazy.py`), JSONs
+`results/runs/bitwuzla_lazy_par_*.json` + Aggregat
+`results/runs/bitwuzla_lazy_parallel_hard_20261220.json`.
+
+**Beobachtung (alle 4 Läufe `unknown` nach 120 s, Wall 121,03 s):**
+
+| Fall | Runden | hinzugefügte Paare | Solve | Ergebnis |
+|---|---:|---:|---:|---|
+| fanout T6 n32 default | 10 | 1844 / 14415 | 105,32 s | unknown |
+| fanout T6 n32 lazy-intervals | 10 | 1844 / 14415 | 105,59 s | unknown |
+| stm32 T30 n8 default | 8 | 2236 / 21315 | 103,12 s | unknown |
+| stm32 T30 n8 lazy-intervals | 8 | 2236 / 21315 | 111,28 s | unknown |
+
+Die Runden sind nicht konvergent: bei fanout fielen die verletzten Paare
+189 → 147 → 225 → 152, bei stm32 153 → 250 → 227 → 261; `--lazy-intervals`
+änderte die Trajektorie praktisch nicht (identische Runden/Paare). Kein
+`verify_ok`, also keine SAT-Behauptung.
+
+**Auswertung:** Mehr Zeit allein reicht bei diesen Instanzen nicht; die
+Lazy-CEGAR-Selektion (Menge/Reihenfolge der nachgeladenen Paare) ist der
+Engpass. Paralleles Ausführen funktioniert (4 Prozesse, Wall ≈ Einzel-Timeout),
+aber dieselbe Strategie hilft nicht.
+
+**Conclusion:** R-A4 bleibt offen; nächster Hebel sind alternative
+Batch-/Order-Strategien (`--order-mode shuffle/reverse`, `--batch-mode
+netpair`) oder ein anderes Lazy-Selektionskriterium, nicht ein größeres
+Timeout.
+
+

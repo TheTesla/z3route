@@ -63,3 +63,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `verify()` geprüft.
 - Nächster Schritt: Polygon-Lazy-CEGAR/Bitwuzla und R-A-Härtefälle
   (`fanout6_n32`, `stm32 T30 n8`).
+
+## 2026-12-20 — R-A-Härtefälle parallel 120 s getestet
+
+- Aufgabe: `fanout T6 n32` und `stm32 T30 n8` mit default/
+  `--lazy-intervals` parallel (4 Prozesse) 120 s laufen lassen.
+- Ergebnis: alle `unknown`; fanout 10 Runden/1844 Paare, stm32 8 Runden/2236
+  Paare; verletzte Paare oszillieren, lazy-intervals ohne Effekt; Wall 121 s.
+- Verifikation: JSONs `results/runs/bitwuzla_lazy_par_*.json` und Aggregat
+  `bitwuzla_lazy_parallel_hard_20261220.json`; keine SAT-Behauptung.
+- Nächster Schritt: alternative Batch-/Order-Strategien auf den Härtefällen
+  testen; parallel R-C-Lazy-Pfad prüfen.

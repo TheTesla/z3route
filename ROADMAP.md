@@ -28,7 +28,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
 (`experiments/run_bitwuzla_lazy.py`, H9/V18/O42); offene Härtefälle:
 `fanout6_n32` (Timeout 30 s) und `stm32 T30 n8` (Timeout 60 s).
 
-- [ ] **R-A1 — Parallelisierungsmöglichkeiten recherchieren.**
+- [x] **R-A1 — Parallelisierungsmöglichkeiten recherchieren.**
+  *(V19: STP-P/Bitwuzllob als Literaturkandidaten, native Threads/Seeds ohne
+  Effekt; Details in `REFERENCES.md`.)*
   Kandidaten und Fragen systematisch prüfen und in `REFERENCES.md` belegen:
   * **Portfolio** unabhängiger Läufe (verschiedene Seeds, Bitwuzla-Optionen,
     Backends wie Bitwuzla/CaDiCaL/Kissat) auf einer Instanz: erster SAT/UNSAT
@@ -61,9 +63,10 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   Constraint-Selektion, Batch-Größen, ggf. stärkere Redundanz-/Implikat-
   Constraints (nur wenn nachweislich äquivalent).
 
-- [ ] **R-A4 — Härtefälle abschließen.** `fanout6_n32` und `stm32 T30 n8`
+- [>] **R-A4 — Härtefälle abschließen.** `fanout6_n32` und `stm32 T30 n8`
   gezielt angehen (Portfolio/Parallelisierung/Algorithmus), Limits und
-  Timeouts dokumentieren.
+  Timeouts dokumentieren. *(V25/O50: 120 s parallel default/lazy-intervals
+  beide `unknown`, nicht konvergent; Batch-/Order-Strategien offen.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

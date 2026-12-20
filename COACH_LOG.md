@@ -131,3 +131,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/branch_parallel_20261220.json` und
   `branch_par_*.json`.
 - Nächster Schritt: R-C-Polygon-Vergleich bzw. Same-Net-Selbstschnitt-Regel.
+
+## 2026-12-20 — Branch-Trace vs. Polygon-Vergleich (R-C4)
+
+- Aufgabe: gleiche 3-Pad-Stern-Geometrie (`instances.py branch`-Pads) mit
+  Branch-Trace und Polygon-Kupfer vergleichen; `compare_branch_polygon.py`.
+- Ergebnis: Branch 3 Zweige/n_seg=2: 55 Assertions, 0,02 MB, **0,012 s**;
+  Polygon n_seg=18: 20,26 MB, Build 0,13–0,16 s, **1,77–1,85 s**; beide sat,
+  `verify_ok=True`; Zweilauf-Wall 1,93–2,03 s.
+- Verifikation: `results/runs/branch_vs_polygon_20261220.json` und
+  `branch_vs_poly_branch.json`.
+- Nächster Schritt: Same-Net-Selbstschnitt-Regel klären bzw. Polygon-Lazy/
+  R-A-Härtefälle weiterführen.

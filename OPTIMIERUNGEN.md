@@ -383,6 +383,12 @@ gerade · `[ ]` offen
   nachgeladen, `verify_ok=True` (V28/V29); 4 Varianten parallel Wall 3,07 s
   (V30). R-C-Vergleich offen.
 
+- [x] **O53 — Branch-Trace vs. Polygon auf gleicher 3-Pad-Geometrie (R-C4).**
+  `compare_branch_polygon.py`: Branch 3 Zweige/n_seg=2 55 Assertions 0,02 MB,
+  **0,012 s**; Polygon n_seg=18 20,26 MB, **1,77–1,85 s**; beide sat
+  `verify_ok=True`; ~140×/1000× kompakter/f schneller für reine
+  Konnektivität; Polygon bleibt für Kupferfläche (V31).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

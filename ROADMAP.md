@@ -144,11 +144,12 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   übertragen; keine Kanäle als Default; alle SAT-Modelle exakt verifizieren.
   *(V20/O47 SA9-Raycast, O48 `--merge-same`, V24/O49 Parallel-Benchmark;
   Lazy-CEGAR/Bitwuzla für Polygon offen.)*
-- [>] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
+- [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.
-  *(V24: bus2 s10/s12, bus3 s10 parallel verifiziert; Vergleichsdoku weiter
-  ausbauen.)*
+  *(V24: bus2 s10/s12, bus3 s10 parallel verifiziert; V31: Branch-Trace vs.
+  Polygon auf gleicher 3-Pad-Stern-Geometrie: 0,012 s/0,02 MB vs. 1,82 s/
+  20,26 MB, beide `verify_ok=True`.)*
 
 ---
 
@@ -182,7 +183,8 @@ Trace-Parallelspur zu R-C.
   `run_branch_lazy.py`: Basis 0 Kollisions-Constraints, Demo sat 0,016 s vs.
   voll 0,034 s; V29: `large` 3×3 Pads/n_seg=3: lazy 1,244 s (4 Runden,
   111/243 Paare) vs. voll 2,727 s, beide `verify_ok=True`; V30: 4 Läufe
-  parallel, Wall 3,07 s, alle verifiziert; R-C-Vergleich offen.)*
+  parallel, Wall 3,07 s, alle verifiziert; V31: R-C-Vergleich 3-Pad-Stern
+  0,012 s vs. 1,82 s; Same-Net-Selbstschnitt-Regel offen.)*
 
 ---
 

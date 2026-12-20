@@ -1506,3 +1506,41 @@ Wanduhr wird vom größten Lauf (`large_full`) dominiert, wie erwartet.
 Vergleich gegen die Polygon-Spur (R-C) bzw. Same-Net-Selbstschnitt-Regeln.
 
 
+## V31 — Branch-Trace vs. Polygon-Kupfer auf derselben 3-Pad-Stern-Geometrie (R-C4/R-D4)
+
+**Annahme:** Bei gleicher Pad-Geometrie ist der verzweigte Trace-Ansatz für
+reine Konnektivität deutlich kompakter als ein einzelnes Kupferpolygon, das
+einen Hals ausbilden muss; beide Modelle liefern verifizierte SAT-Modelle.
+
+**Begründung:** Geometrie aus `instances.py` `branch`: Pads `(6,6),(30,6),
+(18,28)` auf Board `(-3..40)²`. Trace-Branch: 3 Zweige, `n_seg=2` (Stern mit
+freier Junction); Polygon: eine Außenkontur mit `n_seg=18` (Kupferfläche mit
+Hals). Beide Läufe parallel auf zwei Kernen, Bitwuzla bzw. STP
+(`--merge-same 1`), `verify_ok` jeweils Pflicht.
+
+**Versuch:** Neues Vergleichs-Harness `experiments/compare_branch_polygon.py`
+(zwei Prozesse, JSON unter `results/runs/branch_vs_polygon_20261220.json`);
+zweimal ausgeführt.
+
+**Beobachtung (beide Läufe `sat`, `verify_ok=True`):**
+
+| Modell | Variablen/Constraints | SMT2 | Build | Solve | Wall (2 Proz.) |
+|---|---:|---:|---:|---:|---:|
+| Branch-Trace (3 Zweige, n_seg=2) | 55 Assertions, 0 Cross-Netz-Paare | 0,02 MB | 0,001 s | **0,012–0,013 s** | 1,93–2,03 s |
+| Polygon-Kupfer (1 Kontur, n_seg=18) | 18 Kanten + Pad-Ring | 20,26 MB | 0,13–0,16 s | **1,773–1,847 s** | (dominiert) |
+
+Historischer Polygon-Wert in `RESULTS.md` für denselben `branch`-Fall:
+45,1 s; der aktuelle Lauf ist deutlich schneller (STP-Defaults/Ladung nicht
+isoliert; kein direkter Vorher-Nachher-Beweis).
+
+**Auswertung:** Der Branch-Trace-Ansatz ist für reine sternförmige
+Konnektivität ~140× schneller und ~1000× kleiner im SMT2 als das
+Kupferpolygon; das Polygon modelliert dafür Kupferfläche (Breite/Pours/
+Inseln), die der Trace-Ansatz nicht abbildet. Beide Wege sind verifiziert
+und ergänzen sich (R-C vs. R-D).
+
+**Conclusion:** R-C4-Vergleich geliefert; Branch-Trace bleibt für
+Konnektivität/Verzweigungen die kompakte Spur, Polygon für Kupferfläche.
+Nächste Schritte: Polygon-Lazy/Bitwuzla bzw. R-A-Härtefälle.
+
+

@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-20T14:41:28",
+  "wall_s": 1.93,
+  "results": [
+    {
+      "model": "branched-trace",
+      "input": "branch3 (3 pads, n_seg=2)",
+      "returncode": 0,
+      "result": "sat",
+      "verify_ok": true,
+      "t_solve_s": 0.013,
+      "t_total_s": 0.015,
+      "size_mb": 0.02,
+      "n_constraints": 55,
+      "n_collision_constraints": 0,
+      "n_branches": 3,
+      "n_seg": 2,
+      "json": "/home/stefan/testing/z3route/results/runs/branch_vs_poly_branch.json"
+    },
+    {
+      "model": "polygon-copper",
+      "input": "instances.py branch (3 pads, n_seg=18)",
+      "result": "sat",
+      "verify_ok": true,
+      "t_build_s": 0.132,
+      "t_solve_s": 1.773,
+      "size_mb": 20.26,
+      "n_constraints": null,
+      "n_collision_constraints": null,
+      "n_branches": null,
+      "n_seg": 18,
+      "smt2_deleted": true
+    }
+  ]
+}

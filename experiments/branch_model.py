@@ -28,6 +28,11 @@ LARGE_NETS = [
 ]
 LAYOUTS = {"demo": (NETS, BOARD), "large": (LARGE_NETS, LARGE_BOARD)}
 
+# same 3-pad star geometry as polygon instance "branch" (instances.py)
+BRANCH3_BOARD = {"xlim": (-3, 40), "ylim": (-3, 40)}
+BRANCH3_NETS = [("BR", [(6, 6), (30, 6), (18, 28)])]
+LAYOUTS["branch3"] = (BRANCH3_NETS, BRANCH3_BOARD)
+
 
 def branches(nets=None):
     out = []

@@ -1,0 +1,156 @@
+{
+  "mode": "branch_bitwuzla",
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "size_mb": 0.02,
+  "t_build_s": 0.0,
+  "t_write_s": 0.0,
+  "t_parse_s": 0.001,
+  "t_solve_s": 0.013,
+  "t_recover_s": 0.0,
+  "t_total_s": 0.015,
+  "n_constraints": 55,
+  "n_collision_constraints": 0,
+  "n_branches": 3,
+  "n_nets": 1,
+  "n_seg": 2,
+  "layout": "branch3",
+  "board": {
+    "xlim": [
+      -3,
+      40
+    ],
+    "ylim": [
+      -3,
+      40
+    ]
+  },
+  "nets": [
+    [
+      "BR",
+      [
+        [
+          6,
+          6
+        ],
+        [
+          30,
+          6
+        ],
+        [
+          18,
+          28
+        ]
+      ]
+    ]
+  ],
+  "branches": [
+    {
+      "net": "BR",
+      "pad_index": 0,
+      "pad": [
+        6,
+        6
+      ]
+    },
+    {
+      "net": "BR",
+      "pad_index": 1,
+      "pad": [
+        30,
+        6
+      ]
+    },
+    {
+      "net": "BR",
+      "pad_index": 2,
+      "pad": [
+        18,
+        28
+      ]
+    }
+  ],
+  "branch_pts": [
+    [
+      [
+        17,
+        28
+      ],
+      [
+        6,
+        17
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    [
+      [
+        17,
+        28
+      ],
+      [
+        30,
+        15
+      ],
+      [
+        30,
+        6
+      ]
+    ],
+    [
+      [
+        17,
+        28
+      ],
+      [
+        18,
+        28
+      ],
+      [
+        18,
+        28
+      ]
+    ]
+  ],
+  "branch_drls": [
+    [
+      [
+        5,
+        4,
+        0
+      ],
+      [
+        -11,
+        11,
+        0
+      ]
+    ],
+    [
+      [
+        3,
+        4,
+        0
+      ],
+      [
+        13,
+        9,
+        0
+      ]
+    ],
+    [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        -1,
+        0,
+        0
+      ]
+    ]
+  ]
+}

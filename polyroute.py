@@ -39,6 +39,7 @@ Usage:
 """
 
 import math
+import os
 import sys
 
 DIRS = {0: (0, 1), 1: (1, 1), 2: (1, 0), 3: (1, -1),
@@ -1212,13 +1213,18 @@ def verify(layout, n_seg, sol, hole_seg=None, W=8, pad_ring_mode="centre"):
 STP = "/home/stefan/tools/stp-inst/bin/stp"
 
 
-def solve_cmd(problem, path, timeout=None, solver="stp"):
+STP_DEFAULT_ARGS = ("--merge-same", "1")
+
+
+def solve_cmd(problem, path, timeout=None, solver="stp", solver_args=None):
     """Build the formula, run a solver, return (status, seconds, stdout)."""
     import subprocess
     import time
     problem.to_smt2(path)
     t0 = time.perf_counter()
-    cmd = [solver, path]
+    if solver_args is None:
+        solver_args = STP_DEFAULT_ARGS if os.path.basename(solver).startswith("stp") else ()
+    cmd = [solver, *solver_args, path]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:

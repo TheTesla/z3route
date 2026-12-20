@@ -350,6 +350,15 @@ gerade · `[ ]` offen
   19,46 MB, `verify_ok=True`; 27/27 Tests grün (V20). Alte
   `edge_crosses_ray` bleibt als Referenz.
 
+- [x] **O48 — STP-Preprocessing-Optionen im Polygon-Modell.**
+  `--merge-same 1` auf derselben SMT2: bus2 s8 4,05→2,62 s (~1,55×),
+  bus3 s8 17,54→12,36 s (~1,42×); `--flattening 1` zusätzlich bringt bus3
+  9,05 s (~1,94×), ist auf bus2 aber neutral/schlechter (3,93 s vs. 2,60 s) →
+  Default nur `--merge-same 1` in `polyroute.solve_cmd`/Test-Harness (V21).
+  Alle SAT `verify_ok=True`. Zwei Mikroformel-Varianten (spezialisierter Ray,
+  vorgerechnete Intervalle) waren trotz kleinerer SMT2 nicht stabil schneller
+  und wurden verworfen.
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

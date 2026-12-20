@@ -24,6 +24,7 @@ def step_of(pts, k):
 
 
 STP = "/home/stefan/tools/stp-inst/bin/stp"
+STP_ARGS = ("--merge-same", "1")
 
 
 def solve(problem, timeout_ms=300000):
@@ -38,7 +39,7 @@ def solve(problem, timeout_ms=300000):
     try:
         problem.to_smt2(path)
         try:
-            p = subprocess.run([STP, path], capture_output=True, text=True,
+            p = subprocess.run([STP, *STP_ARGS, path], capture_output=True, text=True,
                                timeout=timeout_ms / 1000.0)
         except subprocess.TimeoutExpired:
             return "unknown", {}

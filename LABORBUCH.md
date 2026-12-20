@@ -1093,3 +1093,59 @@ Schritt ist die Übertragung auf die anderen Polygon-Kopien (`routecontour3.py`
 etc.) und größere Benchmarks (R-C1/R-C3).
 
 
+## V21 — STP-Options-Tuning für das Polygon-Modell (R-C, 2026-12-20)
+
+**Annahme:** Ein Teil der Laufzeit des Polygon-Modells liegt nicht in der
+Geometrie, sondern in STPs Preprocessing/Vereinfachung der großen SMT2-Datei;
+STP-Optionen wie `--merge-same` und `--flattening` können die Suchformel
+verbessern, ohne die Lösungsmenge zu ändern.
+
+**Begründung:** Dieselbe SMT2-Datei wird unverändert an STP übergeben; die
+Optionen verändern nur STPs interne Vereinfachung (keine Modell-/Kanal-
+Annahmen). `--merge-same` kombiniert Konjunkte mit einfachen Booleschen Regeln,
+`--flattening` macht Sharing-aware-Flattening großer Knoten. Beides ist
+solverneutral und muss an denselben Instanzen gemessen werden.
+
+**Versuch:** `bus_layout(2, pitch=8), n_seg=8` und `bus_layout(3, pitch=8),
+n_seg=8`; dieselbe SMT2-Datei pro Instanz, STP 2.4.1, Konfigurationen
+abwechselnd (interleaved) gemessen: default, `--merge-same 1`,
+`--flattening 1`, beide; alle SAT-Modelle mit `verify()` geprüft. Zusätzlich
+wurden zwei Mikroformel-Varianten getestet (spezialisierter SA9-Konstantstrahl
+und vorgerechnete SA9-Intervalle), aber wegen unklarer/negativer Solve-Effekte
+trotz kleinerer Datei nicht übernommen.
+
+**Beobachtung (bus2 zwei Wiederholungen, bus3 eine; Last ~3,1 auf 16 Threads;
+jeweils `verify_ok=True`):**
+
+| Konfiguration | bus2 s8 | bus3 s8 |
+|---|---:|---:|
+| default | 4,07 / 4,04 s | 17,54 s |
+| `--merge-same 1` | **2,65 / 2,60 s** | 12,36 s |
+| `--flattening 1` | 3,14 / 3,30 s | 13,48 s |
+| `--merge-same 1 --flattening 1` | 3,93 / 3,98 s | **9,05 s** |
+
+Mikroformel-Varianten: spezialisierter SA9-Strahl + schnelle Randprüfung
+reduzierte bus2-SMT2 von 19,46 MB auf 9,51 MB; die Solve-Zeit war in den
+kurzen Vergleichsläufen jedoch nicht stabil besser (Suchpfad-/Lastempfindlich-
+keit), ebenso vorgerechnete SA9-Intervalle (12,28 MB, bus2 ~3,3 s, bus3
+~12,4 s). Beide Varianten wurden daher zurückgenommen; die bewährte
+`seg_collision_free`-Formulierung bleibt.
+
+**Auswertung:** `--merge-same 1` bringt auf beiden getesteten Instanzen einen
+klaren Gewinn (~1,55× bus2, ~1,42× bus3) ohne Zusatzannahmen; `--flattening 1`
+zusammen mit `--merge-same` ist auf bus3 am besten (~1,94×), auf bus2 dagegen
+neutral (3,93–3,98 s statt 2,60–2,65 s mit `merge-same` allein). Deshalb wird
+als Default nur `--merge-same 1` gesetzt (`STP_DEFAULT_ARGS`) und im
+Test-Harness verwendet; `--flattening 1` bleibt eine instanzabhängige Option
+für größere Boards (bus3). Da beide Optionen rein solverinterne
+Äquivalenzumformungen sind, ändern sie die Lösungsmenge nicht. Die kleineren
+Formelvarianten zeigen erneut: weniger CNF/SMT2 bedeutet bei STP nicht
+automatisch kürzere Solve-Zeit.
+
+**Conclusion:** STP-Default-Option `--merge-same 1` ist gesetzt und
+verifiziert; als Nächstes sollten größere Polygon-Instanzen (z. B. bus5 /
+bus18, ggf. mit Grid-/Breitenstudie) und weitere STP-Optionen (z. B.
+`--aig-core-simplification`, `--flattening` instanzabhängig) interleaved
+vermessen werden.
+
+

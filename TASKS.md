@@ -8,7 +8,10 @@ Akzeptanzkriterien in `ROADMAP.md`.
 ## Langfristige Workstreams (Details: `ROADMAP.md`)
 
 - [>] **R-A** — allgemein & exakt weiter beschleunigen, inkl.
-  Parallelisierungsmöglichkeiten recherchieren, entwickeln, prüfen
+  Parallelisierungsmöglichkeiten recherchieren, entwickeln, prüfen.
+  *(R-A1–A3 erledigt: Cap32-Median 1,76× auf stm32 T30 n5; R-A4-Härtefälle
+  blockiert: fanout6_n32/stm32 n8 auch mit voll-SA9 oder 300-s-Lazy
+  `unknown`, externer Solver/Encoder nötig.)*
 - [x] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
 - [x] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
   (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)

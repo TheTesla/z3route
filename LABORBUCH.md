@@ -1803,3 +1803,49 @@ längere Timeouts oder ein anderer Encoder/Operator, keine weiteren
 Wiederholungen derselben Heuristik.
 
 
+## V39 — Härtefälle: voll-SA9 und 300-s-Lazy-Grenze + Wiederholungen (R-A3/R-A4, 2026-12-20)
+
+**Annahme:** Voll-SA9 könnte die Härtefälle anders als Lazy lösen; längere
+Lazy-Läufe (300 s) könnten `stm32 T30 n8`/`fanout6 n32` noch konvergieren.
+Für R-A3 werden drei serielle Wiederholungen auf `stm32 T30 n5` gemessen
+(Median), um den Cap-32-Gewinn unter Lastschwankung zu prüfen.
+
+**Begründung:** `run_bitwuzla.py --collision sa9` (120 s, zwei Prozesse
+parallel) auf `stm32 T30 n8` und `fanout6 n32`; `run_bitwuzla_lazy.py` mit
+`--max-new 32` bzw. `--max-new 32 --lazy-intervals` (300 s, vier Prozesse
+parallel); `stm32 T30 n5` sequenziell 3× Default vs. 3× Cap32.
+
+**Beobachtung — Härtefälle (alle `unknown`, kein `verify_ok`, kein Modell):**
+
+| Fall | Variante | Solve/Timeout | Runden | nachgeladen |
+|---|---|---:|---:|---:|
+| stm32 T30 n8 | voll SA9 (Bitwuzla) | 121,63 s | – | – |
+| fanout6 n32 | voll SA9 (Bitwuzla) | 120,09 s | – | – |
+| stm32 T30 n8 | Lazy Cap32 (300 s) | 277,019 s | 63 | 2016 |
+| stm32 T30 n8 | Lazy Cap32+Lazyiv (300 s) | 294,920 s | 64 | 2048 |
+| fanout6 n32 | Lazy Cap32 (300 s) | 293,331 s | 49 | 1568 |
+| fanout6 n32 | Lazy Cap32+Lazyiv (300 s) | 294,234 s | 55 | 1760 |
+
+**Beobachtung — Wiederholungen `stm32 T30 n5` (3× sequenziell, alle sat + `verify_ok=True`):**
+
+| Cap | Einzelzeiten (solve) | Median |
+|---|---|---:|
+| 0 (Default) | 32,096 / 33,202 / 39,844 s | **33,202 s** |
+| 32 | 20,647 / 18,876 / 16,530 s | **18,876 s** |
+
+Median-Gewinn Cap32: ~1,76× (18,876 vs. 33,202 s); die absoluten Zeiten
+liegen höher als in V34 (23,4/12,7 s), die relative Verbesserung bleibt.
+JSON: `results/runs/lazy_stm32_T30_n5_repeats_20261220.json`,
+`full_sa9_*_timeout_20261220.json`, `lazy_*_timeout300_20261220.json`.
+
+**Auswertung:** Weder voll-SA9 (120 s) noch Lazy-Varianten (300 s) lösen die
+beiden Härtefälle; nach V25/V26/V34/V38 ist damit die Grenze der getesteten
+Heuristiken dokumentiert. R-A4 bleibt blockiert (längere Laufzeit/anderer
+Encoder/Operator/externer Solver wie STP-P/Bitwuzllob nötig). R-A3-Messung
+mit Median ist erfüllt (SAT nur mit `verify_ok=True`).
+
+**Conclusion:** R-A3 abgeschlossen (Median, Last dokumentiert,
+Negativresultate); R-A4 ehrlich als Blocker dokumentiert. Kein weiterer
+Fortschritt über dieselben Heuristiken ohne neuen Encoder/Algorithmus.
+
+

@@ -429,6 +429,17 @@ gerade · `[ ]` offen
   Cap32+Shuffle 117,7 s/30/960; fanout6 n32: 117,8 s/30/960 bzw.
   117,1 s/28/896; alle vier 120 s `unknown`, kein `verify_ok` (V38).
 
+- [~] **O61 — Härtefälle voll-SA9 und 300-s-Lazy (R-A4).**
+  voll-SA9 Bitwuzla 120 s: stm32 n8 und fanout6 n32 `unknown`; Lazy Cap32/
+  Cap32+Lazyiv 300 s: stm32 63/64 Runden, 2016/2048 Paare; fanout 49/55,
+  1568/1760; alle `unknown`, kein `verify_ok`. Blocker dokumentiert (V39).
+
+- [x] **O62 — Wiederholungen/Median n5 (R-A3).**
+  3× sequenziell, alle sat `verify_ok=True`: Default [32,096; 33,202;
+  39,844] s Median 33,202 s; Cap32 [20,647; 18,876; 16,530] s Median
+  18,876 s (~1,76×); absolute Zeiten lastabhängig, Relativgewinn stabil
+  (V39).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

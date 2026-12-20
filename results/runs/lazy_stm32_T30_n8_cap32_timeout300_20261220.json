@@ -1,0 +1,467 @@
+{
+  "board": "stm3230_n8",
+  "family": "stm32",
+  "T": 30,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.55,
+  "t_build_s": 0.26,
+  "t_parse_s": 0.041,
+  "t_solve_s": 277.019,
+  "t_total_s": 300.311,
+  "near_margin": 0,
+  "batch_mode": "pair",
+  "order_mode": "sorted",
+  "max_new": 32,
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 7.574,
+      "decode_s": 0.017,
+      "violated": 215,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 3.2,
+      "decode_s": 0.017,
+      "violated": 418,
+      "added_total": 32
+    },
+    {
+      "iter": 3,
+      "solve_s": 2.215,
+      "decode_s": 0.017,
+      "violated": 346,
+      "added_total": 64
+    },
+    {
+      "iter": 4,
+      "solve_s": 2.651,
+      "decode_s": 0.018,
+      "violated": 440,
+      "added_total": 96
+    },
+    {
+      "iter": 5,
+      "solve_s": 3.265,
+      "decode_s": 0.02,
+      "violated": 376,
+      "added_total": 128
+    },
+    {
+      "iter": 6,
+      "solve_s": 1.992,
+      "decode_s": 0.021,
+      "violated": 394,
+      "added_total": 160
+    },
+    {
+      "iter": 7,
+      "solve_s": 0.422,
+      "decode_s": 0.018,
+      "violated": 386,
+      "added_total": 192
+    },
+    {
+      "iter": 8,
+      "solve_s": 2.173,
+      "decode_s": 0.022,
+      "violated": 319,
+      "added_total": 224
+    },
+    {
+      "iter": 9,
+      "solve_s": 3.229,
+      "decode_s": 0.021,
+      "violated": 256,
+      "added_total": 256
+    },
+    {
+      "iter": 10,
+      "solve_s": 3.436,
+      "decode_s": 0.025,
+      "violated": 382,
+      "added_total": 288
+    },
+    {
+      "iter": 11,
+      "solve_s": 2.505,
+      "decode_s": 0.023,
+      "violated": 462,
+      "added_total": 320
+    },
+    {
+      "iter": 12,
+      "solve_s": 1.26,
+      "decode_s": 0.023,
+      "violated": 344,
+      "added_total": 352
+    },
+    {
+      "iter": 13,
+      "solve_s": 3.244,
+      "decode_s": 0.024,
+      "violated": 419,
+      "added_total": 384
+    },
+    {
+      "iter": 14,
+      "solve_s": 6.0,
+      "decode_s": 0.025,
+      "violated": 366,
+      "added_total": 416
+    },
+    {
+      "iter": 15,
+      "solve_s": 1.081,
+      "decode_s": 0.027,
+      "violated": 241,
+      "added_total": 448
+    },
+    {
+      "iter": 16,
+      "solve_s": 4.217,
+      "decode_s": 0.026,
+      "violated": 234,
+      "added_total": 480
+    },
+    {
+      "iter": 17,
+      "solve_s": 3.853,
+      "decode_s": 0.029,
+      "violated": 282,
+      "added_total": 512
+    },
+    {
+      "iter": 18,
+      "solve_s": 1.305,
+      "decode_s": 0.024,
+      "violated": 391,
+      "added_total": 544
+    },
+    {
+      "iter": 19,
+      "solve_s": 6.415,
+      "decode_s": 0.025,
+      "violated": 239,
+      "added_total": 576
+    },
+    {
+      "iter": 20,
+      "solve_s": 2.451,
+      "decode_s": 0.025,
+      "violated": 308,
+      "added_total": 608
+    },
+    {
+      "iter": 21,
+      "solve_s": 4.049,
+      "decode_s": 0.03,
+      "violated": 361,
+      "added_total": 640
+    },
+    {
+      "iter": 22,
+      "solve_s": 0.917,
+      "decode_s": 0.024,
+      "violated": 293,
+      "added_total": 672
+    },
+    {
+      "iter": 23,
+      "solve_s": 4.592,
+      "decode_s": 0.028,
+      "violated": 296,
+      "added_total": 704
+    },
+    {
+      "iter": 24,
+      "solve_s": 4.93,
+      "decode_s": 0.027,
+      "violated": 297,
+      "added_total": 736
+    },
+    {
+      "iter": 25,
+      "solve_s": 1.469,
+      "decode_s": 0.028,
+      "violated": 312,
+      "added_total": 768
+    },
+    {
+      "iter": 26,
+      "solve_s": 3.5,
+      "decode_s": 0.03,
+      "violated": 208,
+      "added_total": 800
+    },
+    {
+      "iter": 27,
+      "solve_s": 1.676,
+      "decode_s": 0.026,
+      "violated": 203,
+      "added_total": 832
+    },
+    {
+      "iter": 28,
+      "solve_s": 1.886,
+      "decode_s": 0.026,
+      "violated": 252,
+      "added_total": 864
+    },
+    {
+      "iter": 29,
+      "solve_s": 5.883,
+      "decode_s": 0.027,
+      "violated": 265,
+      "added_total": 896
+    },
+    {
+      "iter": 30,
+      "solve_s": 1.559,
+      "decode_s": 0.027,
+      "violated": 379,
+      "added_total": 928
+    },
+    {
+      "iter": 31,
+      "solve_s": 5.792,
+      "decode_s": 0.03,
+      "violated": 284,
+      "added_total": 960
+    },
+    {
+      "iter": 32,
+      "solve_s": 5.715,
+      "decode_s": 0.031,
+      "violated": 322,
+      "added_total": 992
+    },
+    {
+      "iter": 33,
+      "solve_s": 1.347,
+      "decode_s": 0.028,
+      "violated": 358,
+      "added_total": 1024
+    },
+    {
+      "iter": 34,
+      "solve_s": 3.11,
+      "decode_s": 0.03,
+      "violated": 365,
+      "added_total": 1056
+    },
+    {
+      "iter": 35,
+      "solve_s": 6.126,
+      "decode_s": 0.036,
+      "violated": 323,
+      "added_total": 1088
+    },
+    {
+      "iter": 36,
+      "solve_s": 1.6,
+      "decode_s": 0.03,
+      "violated": 301,
+      "added_total": 1120
+    },
+    {
+      "iter": 37,
+      "solve_s": 1.501,
+      "decode_s": 0.027,
+      "violated": 340,
+      "added_total": 1152
+    },
+    {
+      "iter": 38,
+      "solve_s": 4.316,
+      "decode_s": 0.029,
+      "violated": 332,
+      "added_total": 1184
+    },
+    {
+      "iter": 39,
+      "solve_s": 7.663,
+      "decode_s": 0.031,
+      "violated": 389,
+      "added_total": 1216
+    },
+    {
+      "iter": 40,
+      "solve_s": 7.815,
+      "decode_s": 0.035,
+      "violated": 316,
+      "added_total": 1248
+    },
+    {
+      "iter": 41,
+      "solve_s": 2.368,
+      "decode_s": 0.034,
+      "violated": 255,
+      "added_total": 1280
+    },
+    {
+      "iter": 42,
+      "solve_s": 5.616,
+      "decode_s": 0.034,
+      "violated": 231,
+      "added_total": 1312
+    },
+    {
+      "iter": 43,
+      "solve_s": 1.892,
+      "decode_s": 0.034,
+      "violated": 281,
+      "added_total": 1344
+    },
+    {
+      "iter": 44,
+      "solve_s": 2.755,
+      "decode_s": 0.032,
+      "violated": 238,
+      "added_total": 1376
+    },
+    {
+      "iter": 45,
+      "solve_s": 2.533,
+      "decode_s": 0.034,
+      "violated": 185,
+      "added_total": 1408
+    },
+    {
+      "iter": 46,
+      "solve_s": 9.312,
+      "decode_s": 0.053,
+      "violated": 249,
+      "added_total": 1440
+    },
+    {
+      "iter": 47,
+      "solve_s": 4.683,
+      "decode_s": 0.031,
+      "violated": 266,
+      "added_total": 1472
+    },
+    {
+      "iter": 48,
+      "solve_s": 7.582,
+      "decode_s": 0.038,
+      "violated": 284,
+      "added_total": 1504
+    },
+    {
+      "iter": 49,
+      "solve_s": 3.946,
+      "decode_s": 0.054,
+      "violated": 416,
+      "added_total": 1536
+    },
+    {
+      "iter": 50,
+      "solve_s": 10.774,
+      "decode_s": 0.057,
+      "violated": 243,
+      "added_total": 1568
+    },
+    {
+      "iter": 51,
+      "solve_s": 5.533,
+      "decode_s": 0.073,
+      "violated": 314,
+      "added_total": 1600
+    },
+    {
+      "iter": 52,
+      "solve_s": 3.162,
+      "decode_s": 0.051,
+      "violated": 236,
+      "added_total": 1632
+    },
+    {
+      "iter": 53,
+      "solve_s": 15.046,
+      "decode_s": 0.061,
+      "violated": 353,
+      "added_total": 1664
+    },
+    {
+      "iter": 54,
+      "solve_s": 5.24,
+      "decode_s": 0.036,
+      "violated": 209,
+      "added_total": 1696
+    },
+    {
+      "iter": 55,
+      "solve_s": 10.683,
+      "decode_s": 0.041,
+      "violated": 217,
+      "added_total": 1728
+    },
+    {
+      "iter": 56,
+      "solve_s": 3.305,
+      "decode_s": 0.042,
+      "violated": 316,
+      "added_total": 1760
+    },
+    {
+      "iter": 57,
+      "solve_s": 7.813,
+      "decode_s": 0.041,
+      "violated": 276,
+      "added_total": 1792
+    },
+    {
+      "iter": 58,
+      "solve_s": 2.164,
+      "decode_s": 0.041,
+      "violated": 252,
+      "added_total": 1824
+    },
+    {
+      "iter": 59,
+      "solve_s": 2.761,
+      "decode_s": 0.039,
+      "violated": 258,
+      "added_total": 1856
+    },
+    {
+      "iter": 60,
+      "solve_s": 3.2,
+      "decode_s": 0.039,
+      "violated": 199,
+      "added_total": 1888
+    },
+    {
+      "iter": 61,
+      "solve_s": 17.237,
+      "decode_s": 0.042,
+      "violated": 313,
+      "added_total": 1920
+    },
+    {
+      "iter": 62,
+      "solve_s": 6.865,
+      "decode_s": 0.036,
+      "violated": 372,
+      "added_total": 1952
+    },
+    {
+      "iter": 63,
+      "solve_s": 4.617,
+      "decode_s": 0.037,
+      "violated": 289,
+      "added_total": 1984
+    }
+  ],
+  "n_rounds": 63,
+  "n_added": 2016,
+  "n_collision_pairs_total": 21315,
+  "result": "unknown",
+  "verify_ok": null,
+  "verify_problems": []
+}

@@ -57,7 +57,7 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   Lazy-Konfigurationen, erstem verifiziertem Ergebnis, Prozessabbruch und
   JSON; V34: `--max-new`-Batchgröße; V25/V26: Net-Pair-/Order-Experimente.)*
 
-- [>] **R-A3 — Prüfen und messen.** Serielle vs. parallele Messungen mit
+- [x] **R-A3 — Prüfen und messen.** Serielle vs. parallele Messungen mit
   dokumentierter Last, Wiederholungen/Median, alle SAT-Modelle verifiziert;
   Erfolgskriterien: messbarer Wall-Clock-Gewinn bei allgemeiner exakter Formel,
   kein falsches SAT, RAM < 32 GB; Negativresultate in `OPTIMIERUNGEN.md`.
@@ -67,7 +67,8 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   bringt auf stm32 T30 n5 1,84×; V37/O59: Portfolio 4 Prozesse wählt gute
   Konfiguration, aber 31,6 s Wall auf n5 vs. 12,7 s bester Einzellauf
   (Contention); V38/O60: Cap32+Lazy-Intervalle/Shuffle lösen stm32 n8 und
-  fanout6 n32 nicht in 120 s; Wiederholungen/Median und Härtefälle offen.)*
+  fanout6 n32 nicht in 120 s; V39/O61-O62: 3× Median n5 Default 33,202 s vs.
+  Cap32 18,876 s (1,76×), Härtefälle auch 300 s/voll-SA9 `unknown`.)*
 
 - [>] **R-A4 — Härtefälle abschließen.** `fanout6_n32` und `stm32 T30 n8`
   gezielt angehen (Portfolio/Parallelisierung/Algorithmus), Limits und
@@ -76,8 +77,10 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   `unknown`, netpair flutet die Formel; V34/O56: `--max-new 32` macht
   stm32 T30 n5 23,4→12,7 s (~1,84×), aber stm32 n8/fanout6 n32 bleiben bei
   120 s `unknown`; V38/O60: Cap32+Lazy-Intervalle/Shuffle ebenfalls vier
-  Läufe 120 s `unknown`; Blocker: alle Lazy-Heuristiken nicht konvergent,
-  längere Laufzeit/anderer Encoder nötig.)*
+  Läufe 120 s `unknown`; V39/O61: voll-SA9 120 s und Lazy Cap32/+Lazyiv
+  300 s alle `unknown` (63/64/49/55 Runden). **Blocker:** keine getestete
+  Lazy-/Pool-Heuristik konvergiert; nächster Schritt wäre externer Solver
+  (STP-P/Bitwuzllob) oder anderer Encoder, nicht weitere Wiederholung.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

@@ -222,3 +222,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: Timeout-JSONs `results/runs/lazy_*_cap32_{lazyiv,shuffle}_
   timeout_20261220.json`; Blocker in ROADMAP R-A4 dokumentiert.
 - Nächster Schritt: längere Timeouts oder anderer Encoder/Operator.
+
+## 2026-12-20 — Härtefälle 300 s/voll-SA9 und n5-Wiederholungen (R-A3/R-A4)
+
+- Aufgabe: voll-SA9 auf Härtefällen (120 s), Lazy Cap32/+Lazyiv 300 s und
+  3× serielle Wiederholungen n5 Default vs. Cap32.
+- Ergebnis: voll-SA9 stm32 n8/fanout6 n32 `unknown`; Lazy 300 s alle vier
+  `unknown` (63/64/49/55 Runden); n5 Median Default 33,202 s vs. Cap32
+  **18,876 s** (~1,76×), alle sat `verify_ok=True`.
+- Verifikation: `results/runs/lazy_stm32_T30_n5_repeats_20261220.json`,
+  `lazy_*_timeout300_20261220.json`, `full_sa9_*_timeout_20261220.json`.
+- Blocker: R-A4 bleibt offen; R-A3 abgeschlossen; externer Solver/Encoder
+  wäre der nächste sinnvolle Schritt.

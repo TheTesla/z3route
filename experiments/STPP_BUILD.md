@@ -34,6 +34,38 @@ Notes:
 
 ## Measured with this build
 
-- `bus4_n4` SMT2: `sat` in <1 s (no model; not `verify_ok`).
+- `bus4_n4` SMT2: `sat` in <1 s (no model).
 - `stm32 T30 n4`: `unknown` at 30 s (`-j8`).
-- `stm32 T30 n8`, `fanout6 n32`: `unknown` at 120 s (`-j8`, 2 processes).
+- `stm32 T30 n8`: `unknown` at 120 s (`-j8`, plain) and 300 s (`-j8`,
+  `--encoding-groups`).
+- `fanout6 n32`: plain `-j8` `unknown` at 120 s; with
+  `-j8 --encoding-groups` **`sat` in 34,932 s**.
+
+## Model dump patch (`experiments/stpp_model_out.patch`)
+
+The stock `stp-p` CLI prints only the answer. A small local patch enables
+model production when `STPP_MODEL_OUT=<prefix>` is set and writes the root's
+model (`solver->model().to_smt2()`) to `<prefix>.<slot>`:
+
+```diff
+-  result.set_bool("produce-models", false);
++  result.set_bool("produce-models", std::getenv("STPP_MODEL_OUT") != nullptr);
+```
+
+and in `BatchGroup.cpp` after a sat root answer:
+
+```cpp
+if (result.is_sat()) {
+  const char* mo = std::getenv("STPP_MODEL_OUT");
+  if (mo) {
+    std::ofstream mf(std::string(mo) + "." + std::to_string(role));
+    mf << solver->model().to_smt2();
+  }
+}
+```
+
+With this patch, `fanout6_n32` `sat` at 34,932 s yielded
+`/tmp/model_fanout.0`; parsing the 762 model-core `define-fun`s (six unused
+last-`l` variables default 0) and running `run_custom_cnf.verify` gave
+`verify_ok=True` (stored in `results/runs/stpp_model_fanout6_n32_20261220.json`
+and `.model`). `stm32 T30 n8` remained `unknown` (8 jobs/300 s, 16 jobs/240 s).

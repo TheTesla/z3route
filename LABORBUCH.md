@@ -1925,3 +1925,45 @@ Bitwuzllob/Mallob; R-A4 bleibt als Blocker dokumentiert.
 Härtefall-Ergebnis in 120 s, Rezept und Messung dokumentiert.
 
 
+## V42 — STP-P Encoding-Groups + Modell-Dump: fanout6_n32 verifiziert gelöst (R-A4, 2026-12-20)
+
+**Annahme:** `stp-p -j8 --encoding-groups` (unabhängige Default-/GIA-high-
+Encodings, Root-0-SAT laut Report) kann `fanout6_n32` schneller lösen;
+obwohl die CLI kein Modell druckt, lässt sich mit einem kleinen lokalen
+Modell-Dump-Patch (`STPP_MODEL_OUT`) das Root-Modell zur exakten Verifikation
+extrahieren.
+
+**Begründung:** Patch `experiments/stpp_model_out.patch` in
+`tools/stp-p/{Common,BatchGroup}.cpp` des Scratch-Clones: `produce-models`
+wird bei gesetztem `STPP_MODEL_OUT` aktiviert, Root schreibt
+`solver->model().to_smt2()` nach `<prefix>.<slot>`. Lauf:
+`STPP_MODEL_OUT=/tmp/model_fanout stp-p -j8 --encoding-groups --timeout 140`
+auf dem bereits erzeugten `fanout6_n32`-SMT2 (inkl. `check-sat`).
+
+**Beobachtung:**
+
+| Fall | Kommando | Ergebnis | Wall | `verify_ok` |
+|---|---|---|---:|---|
+| fanout6 n32 | `stp-p -j8 --encoding-groups` | **sat** (Group 1 `cnf-gia-high`, Root 0) | **34,932 s** | **True** |
+| fanout6 n32 | `stp-p -j8` (ohne Encoding-Groups) | unknown | 120 s | – |
+| stm32 T30 n8 | `stp-p -j8 --encoding-groups` | unknown | 300 s | – |
+| stm32 T30 n8 | `stp-p -j16 --encoding-groups --memory-mib 28000` | unknown | 240 s | – |
+
+Modell-Dump `/tmp/model_fanout.0` (34 KB): 762 `define-fun`s im Model-Core
+(6 unbenutzte letzte `l_*_31`-Variablen default 0), gegen `make_board("fanout",
+6, 32)` und `run_custom_cnf.verify` exakt geprüft: **0 Probleme**. Report:
+Group 1 `cnf-gia-high`, Root-Slot 0 `sat` (CPU 14,86 s); Group 0 `default`
+blieb `unknown`, Hedge `unknown`. JSON/Modell:
+`results/runs/stpp_model_fanout6_n32_20261220.{json,model}`;
+`results/runs/stpp_model_stm32_T30_n8_unknown_20261220.json`.
+
+**Auswertung:** **`fanout6_n32` ist damit erstmals im allgemeinen exakten
+Modell verifiziert gelöst** (STP-P-CaDiCaL-Portfolio mit GIA-high, Modell
+geprüft). `stm32 T30 n8` bleibt auch mit 8/16 STP-P-Jobs bei 240–300 s
+`unknown`; als einziger offener Härtefall-Blocker dokumentiert.
+
+**Conclusion:** R-A4-Teilziel `fanout6_n32` erreicht (`verify_ok=True`);
+`stm32 T30 n8` weiter blockiert; STP-P-Modell-Patch und Rezept reproduzierbar
+in `experiments/STPP_BUILD.md`/`stpp_model_out.patch`.
+
+

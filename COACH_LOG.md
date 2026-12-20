@@ -258,3 +258,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/stpp_hard_120s_20261220.json`; Rezeptdatei.
 - Blocker: R-A4 bleibt offen; weitere Optionen Bitwuzllob/Mallob oder
   anderer Encoder.
+
+## 2026-12-20 — STP-P Encoding-Groups + Modell-Dump: fanout6_n32 gelöst (R-A4)
+
+- Aufgabe: `stp-p --encoding-groups` mit Modell-Dump-Patch testen; Modell
+  exakt verifizieren.
+- Ergebnis: **fanout6_n32 sat in 34,932 s**, Group 1 `cnf-gia-high` Root 0;
+  Modell-Dump 762 define-funs, `verify_ok=True`; stm32 T30 n8 weiter
+  `unknown` (j8/300 s, j16/240 s mit 28 GB Limit).
+- Verifikation: `results/runs/stpp_model_fanout6_n32_20261220.{json,model}`,
+  `stpp_model_stm32_T30_n8_unknown_20261220.json`,
+  `experiments/stpp_model_out.patch`, `STPP_BUILD.md`.
+- Nächster Schritt: nur noch stm32 T30 n8 blockiert (Bitwuzllob/Encoder).

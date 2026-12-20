@@ -1,0 +1,27 @@
+{
+  "mode": "stp_p_encoding_groups_with_model_dump",
+  "board": "stm3230_n8",
+  "family": "stm32",
+  "T": 30,
+  "n": 8,
+  "stp_p_binary": "/home/stefan/.hermes/cache/scratch/stp-p-build2/stp-p",
+  "runs": [
+    {
+      "jobs": 8,
+      "encoding_groups": true,
+      "timeout_s": 300,
+      "result": "unknown",
+      "verify_ok": null
+    },
+    {
+      "jobs": 16,
+      "encoding_groups": true,
+      "memory_mib": 28000,
+      "worker_memory_mib": 8000,
+      "timeout_s": 240,
+      "result": "unknown",
+      "verify_ok": null
+    }
+  ],
+  "note": "stp-p CLI with model dump patch; no answer/model within limits; not counted as SAT/UNSAT"
+}

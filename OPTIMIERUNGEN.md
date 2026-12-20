@@ -452,6 +452,12 @@ gerade · `[ ]` offen
   kein Modell), stm32 n4 30 s `unknown`, stm32 n8/fanout6 n32 120 s
   `unknown`; CLI liefert kein Modell (daher kein `verify_ok=True`) (V41).
 
+- [x] **O65 — STP-P Encoding-Groups + Modell-Dump: fanout6_n32 gelöst (R-A4).**
+  `STPP_MODEL_OUT`-Patch (`experiments/stpp_model_out.patch`), `-j8
+  --encoding-groups`: fanout6_n32 **sat in 34,932 s**, Group 1 `cnf-gia-high`
+  Root 0; Modell-Dump 762 define-funs, `run_custom_cnf.verify` **verify_ok=True**
+  (0 Probleme). stm32 T30 n8 bleibt `unknown` (j8/300 s, j16/240 s) (V42).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

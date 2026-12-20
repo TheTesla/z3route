@@ -1,0 +1,22 @@
+{
+  "board": "fanout6_n32",
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "source": "stp-p -j8 --encoding-groups with STPP_MODEL_OUT model dump",
+  "wall_s": 34.932,
+  "n_vars_model_core": 762,
+  "n_vars_declared": 768,
+  "missing_defaulted_zero": 6,
+  "mode": "stp_p_encoding_groups_with_model_dump",
+  "stp_p_binary": "/home/stefan/.hermes/cache/scratch/stp-p-build2/stp-p",
+  "stp_p_source_commit": "721e757ff54554b4f554db58dda51f4785bdff4d",
+  "model_patch": "experiments/stpp_model_out.patch",
+  "jobs": 8,
+  "encoding_groups": true,
+  "winner_group": 1,
+  "winner_config": "cnf-gia-high",
+  "winner_root_slot": 0,
+  "model_file": "results/runs/stpp_model_fanout6_n32_20261220.model",
+  "verify": "run_custom_cnf.verify exact geometry"
+}

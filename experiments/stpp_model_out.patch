@@ -1,0 +1,41 @@
+diff --git a/tools/stp-p/BatchGroup.cpp b/tools/stp-p/BatchGroup.cpp
+index 65c984f..e44e751 100644
+--- a/tools/stp-p/BatchGroup.cpp
++++ b/tools/stp-p/BatchGroup.cpp
+@@ -27,7 +27,9 @@ THE SOFTWARE.
+ #include "Source.h"
+ #include "Portfolio.h"
+ #include <cerrno>
++#include <cstdlib>
+ #include <cstring>
++#include <fstream>
+ #include <dirent.h>
+ #include <fcntl.h>
+ #include <memory>
+@@ -676,6 +678,13 @@ Json batch_group(Source& input, const Options& o, ParsedQuery* prepared)
+     try
+     {
+       solver->set_terminator(nullptr);
++      if (result.is_sat()) {
++        const char* mo = std::getenv("STPP_MODEL_OUT");
++        if (mo) {
++          std::ofstream mf(std::string(mo) + "." + std::to_string(role));
++          mf << solver->model().to_smt2();
++        }
++      }
+       Json data = {{"answer", answer_text(result)},
+                    {"reason", result.reason_message()},
+                    {"check_s", now() - check_started},
+diff --git a/tools/stp-p/Common.cpp b/tools/stp-p/Common.cpp
+index 73917fe..5c5aed7 100644
+--- a/tools/stp-p/Common.cpp
++++ b/tools/stp-p/Common.cpp
+@@ -87,7 +87,7 @@ double now()
+ stp::Options solver_options(const Options& o, bool retained)
+ {
+   stp::Options result;
+-  result.set_bool("produce-models", false);
++  result.set_bool("produce-models", std::getenv("STPP_MODEL_OUT") != nullptr);
+   result.set_bool("lra-verify-canonical", false);
+   const auto& c = config(o.config);
+   if (o.seed || c.seed_offset)

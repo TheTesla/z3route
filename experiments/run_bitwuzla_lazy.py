@@ -26,8 +26,13 @@ from smt2_writer import write_smt2, NAMES
 AXES = [(1, 0), (0, 1), (1, 1), (1, -1)]
 
 
-def make_base_smt2(board, path):
-    """Write base SMT2 (no collisions) with SA9 interval bounds declared."""
+def make_base_smt2(board, path, lazy_intervals=False):
+    """Write base SMT2 (no collisions) with SA9 interval bounds declared.
+
+    With lazy_intervals, interval equalities are not asserted in the base file;
+    a dict {(ti, i): [definition strings]} is returned and the caller asserts
+    them on demand when a segment first enters a collision constraint.
+    """
     tmp = path + ".full"
     write_smt2(board, tmp)
     lines = open(tmp).read().splitlines()
@@ -36,12 +41,18 @@ def make_base_smt2(board, path):
     # materialize SA9 interval define-funs as declared terms + equalities
     pat = re.compile(r"^\(define-fun (s\d+_\d+_\d+(?:lo|hi)) \(\) (\(_ BitVec \d+\)) (.*)\)$")
     decls, eqs, keep = [], [], []
+    interval_defs = {}
     for ln in lines:
         m = pat.match(ln)
         if m:
             name, sort, body = m.groups()
             decls.append(f"(declare-fun {name} () {sort})")
-            eqs.append(f"(assert (= {name} {body}))")
+            if lazy_intervals:
+                sm = re.match(r"s(\d+)_(\d+)_(\d+)(?:lo|hi)$", name)
+                key = (int(sm.group(1)), int(sm.group(2)))
+                interval_defs.setdefault(key, []).append(f"(= {name} {body})")
+            else:
+                eqs.append(f"(assert (= {name} {body}))")
         else:
             keep.append(ln)
     out, d_ins, e_ins = [], False, False
@@ -63,6 +74,7 @@ def make_base_smt2(board, path):
         os.unlink(tmp)
     except OSError:
         pass
+    return interval_defs
 
 
 def decode_model(bw, decls, board):
@@ -134,6 +146,14 @@ def main():
     ap.add_argument("--timeout", type=float, default=120.0)
     ap.add_argument("--near-margin", type=int, default=0,
                     help="optionally add non-colliding pairs with min axis gap <= margin")
+    ap.add_argument("--batch-mode", choices=["pair", "netpair"], default="pair",
+                    help="add violated segment pairs or all segment pairs of violated net pairs")
+    ap.add_argument("--order-mode", choices=["sorted", "reverse", "shuffle"], default="sorted",
+                    help="ordering of newly asserted constraints (changes solver trajectory only)")
+    ap.add_argument("--lazy-intervals", action="store_true",
+                    help="assert SA9 interval definitions only when a segment is first used")
+    ap.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
+                    help="Bitwuzla option override, repeatable")
     ap.add_argument("--smt2-dir", default="/home/stefan/.hermes/cache/scratch/bw_lazy")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -143,11 +163,29 @@ def main():
     os.makedirs(args.smt2_dir, exist_ok=True)
     smt2_path = os.path.join(args.smt2_dir, f"{board.name}_lazy_{os.getpid()}.smt2")
     t0 = time.perf_counter()
-    make_base_smt2(board, smt2_path)
+    interval_defs = make_base_smt2(board, smt2_path, lazy_intervals=args.lazy_intervals)
     t_build = time.perf_counter() - t0
 
     opts = bitwuzla.Options()
     opts.set(bitwuzla.Option.PRODUCE_MODELS, True)
+    applied_opts = {}
+    for item in args.opt:
+        key, sep, raw = item.partition("=")
+        if not sep:
+            raise ValueError(f"expected KEY=VALUE for --opt, got {item!r}")
+        oname = key.strip().upper()
+        if not hasattr(bitwuzla.Option, oname):
+            raise ValueError(f"unknown Bitwuzla option: {oname}")
+        low = raw.strip().lower()
+        if low in ("true", "false"):
+            val = low == "true"
+        else:
+            try:
+                val = int(raw)
+            except ValueError:
+                val = raw
+        opts.set(getattr(bitwuzla.Option, oname), val)
+        applied_opts[oname] = val
     parser = bitwuzla.Parser(bitwuzla.TermManager(), opts)
     terminated = {"flag": False}
     parser.configure_terminator(lambda: terminated["flag"])
@@ -169,6 +207,7 @@ def main():
 
     iters = []
     added = set()
+    activated_intervals = set()
     verify_ok = None
     problems = []
     t_solve_total = 0.0
@@ -195,7 +234,24 @@ def main():
                         elif args.near_margin > 0 and pair_axis_gap(a_seg, b_seg) <= args.near_margin:
                             near.append((i, sa, j, sb))
         cand = violated + near
-        new = [p for p in cand if p not in added]
+        if args.batch_mode == "netpair" and violated:
+            net_pairs = sorted({(i, j) for (i, sa, j, sb) in violated})
+            for (i, j) in net_pairs:
+                for sa in range(board.n - 1):
+                    for sb in range(board.n - 1):
+                        p = (i, sa, j, sb)
+                        if p not in added:
+                            cand.append(p)
+        new_set = set(p for p in cand if p not in added)
+        if args.order_mode == "sorted":
+            new = sorted(new_set)
+        elif args.order_mode == "reverse":
+            new = sorted(new_set, reverse=True)
+        else:
+            import hashlib
+            def _key(p):
+                return hashlib.sha256(repr(p).encode()).hexdigest()
+            new = sorted(new_set, key=_key)
         iters.append({
             "iter": it,
             "solve_s": round(solve_s, 3),
@@ -214,6 +270,12 @@ def main():
             break
         t0 = time.perf_counter()
         for p in new:
+            if args.lazy_intervals:
+                for segkey in ((p[0], p[1]), (p[2], p[3])):
+                    if segkey not in activated_intervals:
+                        for eq in interval_defs.get(segkey, []):
+                            bw.assert_formula(parser.parse_term(eq))
+                        activated_intervals.add(segkey)
             add_collision_constraint(bw, decls, p)
             added.add(p)
         t_assert = time.perf_counter() - t0
@@ -232,6 +294,10 @@ def main():
         "t_solve_s": round(t_solve_total, 3),
         "t_total_s": round(time.perf_counter() - wall0, 3),
         "near_margin": args.near_margin,
+        "batch_mode": args.batch_mode,
+        "order_mode": args.order_mode,
+        "lazy_intervals": args.lazy_intervals,
+        "options": applied_opts,
         "iterations": iters,
         "n_rounds": len(iters),
         "n_added": len(added),

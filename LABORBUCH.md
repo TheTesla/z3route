@@ -972,3 +972,80 @@ stm32 n8 (Timeouts 30/60 s in laufenden Runden); Near-Overlap-Batching ist
 verworfen. Nächste Kandidaten: selektives Net-Pair-Batching, andere
 Basismodell-Reihenfolge/Seeds, Portfolio oder längere Zeitfenster.
 
+---
+
+## V19 — Lazy-Strategien und Parallelisierungs-Check (R-A, 2026-12-19)
+
+**Annahme:** Die Lazy-CEGAR-Laufzeit lässt sich durch günstigere
+Kodierung/Assertion-Reihenfolge und durch Parallelisierung weiter senken;
+insbesondere Bitwuzla-Threads, Seed-Portfolios, Batch-Varianten und externe
+parallele SAT-Solver sind Kandidaten.
+
+**Begründung:** Die Basisformel ist klein (Kollisionsmatrix entfällt); jede
+nicht benötigte Intervallgleichheit und jede ungeschickte Constraint-Reihenfolge
+kann Bitwuzla-Preprocessing/SAT-Suche verändern. Parallelisierung muss auf
+dieser Hardware (16 Threads, 32 GB) gemessen werden, nicht angenommen werden;
+jede neue Constraint bleibt vom vollen SA9-Modell impliziert (gleiche
+Lösungsmenge), Abschluss weiter nur mit grünem `verify()`.
+
+**Versuch:** Optionen im Runner `experiments/run_bitwuzla_lazy.py` ergänzt:
+`--lazy-intervals` (Intervallgleichheiten werden nicht in die Basis-SMT2
+geschrieben, sondern per `parser.parse_term(...)` + `assert_formula` erst
+beim ersten Gebrauch eines Segments gesetzt), `--batch-mode netpair`
+(alle Segmentpaare eines verletzten Net-Paars), `--order-mode
+sorted|reverse|shuffle` (nur Assertion-Reihenfolge). Zusätzlich:
+`NTHREADS=4`, `SEED=1..6` (auch 6 parallele Läufe), Bitwuzla-CNF-Export +
+Gimsatul (`--threads=1/4/8`) auf bus6_n8; Literaturrecherche zu STP-P und
+Bitwuzllob.
+
+**Beobachtung (frische serielle Läufe, sofern nicht anders angegeben; alle SAT
+`verify_ok=True`):**
+
+| Variante | stm32 T30 n4 | stm32 T30 n5 | fanout6_n16 |
+|---|---:|---:|---:|
+| default (pair/sorted) | 4,77 s (1 Lauf; Ergebnisakte 5,13 s) | 18,63 s | 0,184 s |
+| `--lazy-intervals` | **2,99 / 3,08 / 2,96 s** | 20,86 s | **0,167 s** |
+| `--batch-mode netpair` | 4,07 s (6 Runden, 360 Paare) | 23,64 s (6 Runden, 1600 Paare) | – |
+| `--order-mode shuffle` | 4,27 s (12 Runden) | 17,82 s (17 Runden) | – |
+
+Weitere `--lazy-intervals`-Werte: stm32 n3 0,136 s (vs. 0,146 s), bus6_n8
+0,095 s (vs. 0,088 s), fanout6_n8 0,091 s (vs. 0,081 s), bus6_n32 0,540 s
+(vs. 0,581 s). `fanout6_n32` mit `--lazy-intervals` blieb nach 11 Runden /
+2013 Paaren im 60-s-Timeout.
+
+Parallelität:
+- `--opt NTHREADS=4` auf stm32 n4: 4,84 s vs. 4,77 s default → **kein Effekt**.
+- `SEED=1..6` auf stm32 n4: alle identisch 13 Runden / 289 Paare; sechs
+  parallele Läufe brauchten 10,9–13,7 s pro Prozess (Wall 13,76 s) vs. 4,8 s
+  seriell → **kein Portfolio-Gewinn**, nur Contention.
+- Gimsatul auf dem per Bitwuzla `WRITE_CNF` exportierten bus6_n8-CNF (11 MB):
+  threads=1 1,51 s, threads=4 1,51 s, threads=8 1,76 s; Bitwuzla direkt
+  0,76 s → externer paralleler SAT-Pfad langsamer, Threads ohne Skalierung.
+- Bitwuzla-Build: nur `SAT_SOLVER=cadical`; `kissat`, `gimsatul`, `cms` sind
+  nicht einkompiliert.
+- Literatur: **STP-P** (`stp-p`, paralleles Portfolio mit geforkten
+  SAT-Solvern und kurzem Clause-Sharing; SMT-COMP-2026-Parallel-Track) und
+  **Bitwuzllob** (Bitwuzla + Mallob, TACAS 2026, verteiltes inkrementelles
+  SAT; Gimsatul-Backend ohne Inkrementalität langsamer als sequentielles
+  Bitwuzla) sind die naheliegenden nächsten Kandidaten; weder `stp-p` noch
+  Mallob/Bitwuzllob sind hier installiert (STP 2.4.1 hat kein `stp-p`).
+
+**Auswertung:** `--lazy-intervals` ist auf der gedrängten stm32-n4-Instanz ein
+klarer Gewinn (~1,6×), aber nicht universell (n5 langsamer, bus/fanout
+innerhalb weniger Prozent); `netpair` hilft nur bei kleinem n4 und schadet bei
+n5/fanout; Reihenfolge-Effekte sind klein und nicht monoton. Native
+Bitwuzla-Parallelisierung/Seeds bringen auf dieser Installation nichts;
+Portfolio über identische/deterministische Läufe erzeugt nur Contention;
+Gimsatul-CNF ist langsamer. Die eigentliche Parallelisierungsrecherche zeigt
+eher STP-P/Bitwuzllob als nächste externe Kandidaten (Build/Infrastruktur
+nötig).
+
+**Conclusion:** Die sinnvollen Sofort-Optionen sind `--lazy-intervals`
+(dokumentiert, nicht Default, weil nicht universell), `--batch-mode` und
+`--order-mode` (Diagnose/Experiment). R-A1 (Recherche) ist damit für die
+lokal verfügbaren Mittel abgeschlossen; R-A2/R-A3 offen für STP-P/Bitwuzllob-
+Machbarkeit bzw. gezielte Portfolio-/Batch-Experimente auf den Härtefällen.
+Default bleibt der bewährte pair/sorted-Pfad; keine Kanäle/Envelope/Ordnung,
+kein z3, alle SAT-Modelle verifiziert.
+
+

@@ -25,7 +25,11 @@ Highlights: `../HIGHLIGHTS.md`.
   (Basisformel ohne Cross-Kollisionen, exakte `inter()`-Prüfung, verletzte
   Paare per SA9 nachladen, Abschluss mit `verify()`); **neuer bester
   allgemeiner exakter Pfad** (z. B. bus6_n8 0,088 s, fanout6_n16 0,184 s,
-  stm32 T30 n4 5,1 s; alle SAT-Modelle verifiziert).
+  stm32 T30 n4 5,1 s; alle SAT-Modelle verifiziert). Optionen:
+  `--lazy-intervals` (SA9-Intervallgleichheiten erst beim ersten Gebrauch
+  asserten; stm32 T30 n4 ~3,0 s statt ~4,8 s, nicht universell),
+  `--batch-mode pair|netpair`, `--order-mode sorted|reverse|shuffle`,
+  `--opt KEY=VALUE` für Bitwuzla-Optionen (Diagnose).
 * Board-Familien in `run_custom_cnf.make_board`: `bus`, `diagbus`, `fanout`
   (jeweils T bis 30, für T≤8/18 unverändert) und `stm32` (kleine
   30-Netz-STM32F103C8-Platine: 3V3, GND, NRST, VREF, XTAL1/2, TXD/RXD,

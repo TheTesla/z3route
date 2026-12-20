@@ -313,15 +313,32 @@ gerade · `[ ]` offen
   no_varsubst, no_embed, no_skeleton, PROP_NPROPS, Seeds) kein robuster
   Gewinn → Optionen bleiben nur als Diagnose-Flag (`--opt`).
 
-- [ ] **O44 — Allgemein & exakt: Parallelisierung recherchieren, entwickeln,
+- [>] **O44 — Allgemein & exakt: Parallelisierung recherchieren, entwickeln,
   prüfen (Workstream R-A, Details `ROADMAP.md`).** Ausgangspunkt Lazy-CEGAR +
   Bitwuzla (O42/H9); offene Härtefälle `fanout6_n32` (Timeout 30 s) und
-  `stm32 T30 n8` (Timeout 60 s). Kandidaten: Portfolio über Seeds/Optionen/
-  Backends, Parallel-CEGAR/Constraint-Batches, Cube-and-Conquer/paralleles SAT,
-  Solver-Threads/Inkrementalität; Leitplanken: keine Kanäle/Envelope/Ordnung,
-  gleiche Lösungsmenge, `verify()` Pflicht, 16 Threads/32 GB, Messhygiene.
-  Weitere Ziele (R-B 90°-Bauteilrotation, R-C Polygon-Spur, R-D
-  Trace-Verzweigungen) sind in `ROADMAP.md` und `TASKS.md` festgehalten.
+  `stm32 T30 n8` (Timeout 60 s). Zwischenstand V19: Bitwuzla-`NTHREADS` ohne
+  Effekt, Seeds deterministisch, 6er-Seed-Portfolio nur Contention, Gimsatul
+  auf Bitwuzla-CNF langsamer/ohne Thread-Skalierung; nur `SAT_SOLVER=cadical`
+  einkompiliert. Literatur: STP-P (paralleles Portfolio) und Bitwuzllob
+  (Bitwuzla + Mallob, TACAS 2026) als nächste externe Kandidaten; nicht
+  installiert. Offen: STP-P/Bitwuzllob-Machbarkeit, gezielte Portfolio-/
+  Batch-Experimente auf fanout6_n32/stm32 n8.
+
+- [x] **O45 — Lazy-Strategie-Optionen (`--lazy-intervals`, `--batch-mode`,
+  `--order-mode`).** In `experiments/run_bitwuzla_lazy.py` implementiert und
+  gemessen (LABORBUCH V19): `--lazy-intervals` stm32 n4 4,77→~3,0 s (1,6×),
+  n5 18,63→20,86 s (langsamer), bus/fanout ±wenige %; `netpair` n4 4,77→4,07 s,
+  n5 18,63→23,64 s, fanout n32 bläht auf alle 14.415 Paare auf; `shuffle` n4
+  4,27 s, n5 17,82 s (kleine, nicht monotone Effekte). Default bleibt
+  pair/sorted; alle getesteten SAT-Läufe `verify_ok=True`. Rohdaten:
+  `results/runs/bitwuzla_lazy_*_{lazyint,netpair,shuffle}.json`.
+
+- [~] **O46 — Native Bitwuzla-Parallelität/Seeds/Gimsatul (erste Probes).**
+  `NTHREADS=4` stm32 n4 4,84 vs. 4,77 s; `SEED=1..6` identisch (13 Runden/289
+  Paare), 6 parallel 10,9–13,7 s/Prozess (Wall 13,76 s) vs. 4,8 s seriell;
+  Gimsatul bus6_n8-CNF threads 1/4/8 = 1,51/1,51/1,76 s vs. Bitwuzla 0,76 s;
+  Bitwuzla nur mit CaDiCaL gebaut. Vorerst **verworfen**; STP-P/Bitwuzllob
+  bleiben als externe Kandidaten in O44.
 
 ## Verworfen / aussichtslos (Kurzliste)
 

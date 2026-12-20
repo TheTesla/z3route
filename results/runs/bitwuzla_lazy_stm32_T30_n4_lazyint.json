@@ -1,0 +1,88 @@
+{
+  "board": "stm3230_n4",
+  "family": "stm32",
+  "T": 30,
+  "n": 4,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.2,
+  "t_build_s": 0.027,
+  "t_parse_s": 0.006,
+  "t_solve_s": 2.882,
+  "t_total_s": 2.994,
+  "near_margin": 0,
+  "batch_mode": "pair",
+  "order_mode": "sorted",
+  "lazy_intervals": true,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.895,
+      "decode_s": 0.004,
+      "violated": 19,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 0.22,
+      "decode_s": 0.005,
+      "violated": 42,
+      "added_total": 19
+    },
+    {
+      "iter": 3,
+      "solve_s": 0.286,
+      "decode_s": 0.005,
+      "violated": 31,
+      "added_total": 61
+    },
+    {
+      "iter": 4,
+      "solve_s": 0.738,
+      "decode_s": 0.004,
+      "violated": 27,
+      "added_total": 92
+    },
+    {
+      "iter": 5,
+      "solve_s": 0.268,
+      "decode_s": 0.007,
+      "violated": 26,
+      "added_total": 119
+    },
+    {
+      "iter": 6,
+      "solve_s": 0.299,
+      "decode_s": 0.005,
+      "violated": 27,
+      "added_total": 145
+    },
+    {
+      "iter": 7,
+      "solve_s": 0.132,
+      "decode_s": 0.006,
+      "violated": 8,
+      "added_total": 172
+    },
+    {
+      "iter": 8,
+      "solve_s": 0.024,
+      "decode_s": 0.005,
+      "violated": 9,
+      "added_total": 180
+    },
+    {
+      "iter": 9,
+      "solve_s": 0.02,
+      "decode_s": 0.005,
+      "violated": 0,
+      "added_total": 189
+    }
+  ],
+  "n_rounds": 9,
+  "n_added": 189,
+  "n_collision_pairs_total": 3915,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": []
+}

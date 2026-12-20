@@ -56,6 +56,14 @@ wurden per Websuche am 2026-12-19 geprüft.
   Proc. SAT Competition 2020, S. 50–53** — u. a. Kissat/CaDiCaL; Kissat war
   auf der alten Formel ~105 s solve-only (Modellrekonstruktion teuer),
   CaDiCaL als inkrementeller Kandidat.
+* **Parallel solving — STP (`stp-p`)**, <https://stp.github.io/stp/parallel-solving.html>
+  — paralleles Portfolio (ein Encoding, geforkte SAT-Solver mit kurzem
+  Clause-Sharing, erster SAT/UNSAT gewinnt); SMT-COMP-2026-QF_BV-Parallel-Track.
+* **D. Schreiber, A. Niemetz, M. Preiner, „Massively Parallel Bit-Precise
+  Verification with Bitwuzla and Mallob“, TACAS 2026,
+  DOI 10.1007/978-3-032-22752-2_9** — Bitwuzllob: Bitwuzla mit verteiltem
+  inkrementellem SAT über Mallob; Gimsatul-Backend (nicht inkrementell) war
+  in den Messungen langsamer als sequentielles Bitwuzla.
 
 ## Einordnung / was davon in diesem Projekt umgesetzt wurde
 

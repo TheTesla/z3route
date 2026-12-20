@@ -65,6 +65,16 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   gezielt angehen (Portfolio/Parallelisierung/Algorithmus), Limits und
   Timeouts dokumentieren.
 
+**Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
+`run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf
+stm32 T30 n4 ~1,6× (4,77→~3,0 s), ist aber nicht universell (n5 etwas
+langsamer). Native Bitwuzla-Threads (`NTHREADS=4`) und Seeds zeigen keinen
+Effekt; 6er-Seed-Portfolio erzeugt nur Contention; Gimsatul auf Bitwuzla-CNF
+(1/4/8 Threads: 1,51/1,51/1,76 s vs. Bitwuzla 0,76 s) bringt nichts.
+Bitwuzla ist hier nur mit CaDiCaL gebaut. Literaturkandidaten für R-A2:
+STP-P (`stp-p`, paralleles Portfolio) und Bitwuzllob (Bitwuzla + Mallob,
+TACAS 2026) — Build/Infrastruktur offen; Details in `REFERENCES.md`.
+
 ---
 
 ## R-B — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)

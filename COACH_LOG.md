@@ -38,3 +38,17 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   keine Fehlerausgaben; Commit folgt.
 - Nächster Schritt: R-A/R-C/R-D parallel (mehrere Kerne), z. B. größere
   Polygon-Instanzen und Trace-Branch-Design.
+
+## 2026-12-20 — Trace-Verzweigungs-Prototyp (R-D1–R-D3)
+
+- Aufgabe: Stern-Branch-Modell mit freier Junction-Variable, SA9 über alle
+  Cross-Netz-Zweigsegmente, exakter Verifier, Tests und Demo.
+- Ergebnis: `experiments/branch_model.py`, `run_branch.py`,
+  `test_branch_model.py`, `demo_branch.py`; 2 Netze (N1 3 Pads, N2 2 Pads),
+  115 Assertions, 24 Cross-Netz-Paare, **sat in 0,034 s**, `verify_ok=True`;
+  4/4 Tests grün; Demo-SVG/PNG erzeugt.
+- Verifikation: `run_branch.py`-Lauf (JSON unter
+  `results/runs/branch_demo_20261220.json`), `test_branch_model.py`,
+  visuelle Demo-Prüfung.
+- Nächster Schritt: R-D4 (Lazy/Parallelität) und R-C größere Polygon-
+  Instanzen parallel auf mehreren Kernen.

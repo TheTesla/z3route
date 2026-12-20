@@ -150,19 +150,22 @@ gemeinsamen Junction-Punkt zusammen (Stern/T-Baum), jeder Zweig hat eigene
 Endpunkte/Pads; die elektrische Verbindung entsteht am Junction. Das ist die
 Trace-Parallelspur zu R-C.
 
-- [ ] **R-D1 — Topologie festlegen:** Stern mit gemeinsamer Junction-Variable
+- [x] **R-D1 — Topologie festlegen:** Stern mit gemeinsamer Junction-Variable
   vs. allgemeiner Baum; gemeinsamer Punkt vs. gemeinsame Kante; variabler oder
-  fester Grad; Datenstruktur und Zählung `n` pro Zweig/Trace.
-- [ ] **R-D2 — Constraints:** Segment-/Knick-/Bend-Gesetz pro Zweig;
+  fester Grad; Datenstruktur und Zählung `n` pro Zweig/Trace. *(V23: Stern mit
+  freier Junction; ein Zweig pro Pad; `n_seg` Segmente je Zweig; Same-Net-
+  Berührung erlaubt.)*
+- [x] **R-D2 — Constraints:** Segment-/Knick-/Bend-Gesetz pro Zweig;
   Junction-Gleichheit (gemeinsamer Punkt) und Connectivity; Endpunkte/Pads;
   Cross-Netz-SA9 über **alle** Segmentpaare aller Zweige; Same-Net-Regeln
   klären (Berührung nur am Junction/Pad erlaubt? Selbstschnitt innerhalb
   desselben Netzes verbieten/erlauben? Das Centerline-Modell hat bisher keine
-  Selbstkollisionschecks).
-- [ ] **R-D3 — Verifier/Tests:** exakter Verifier um Junction-Connectivity,
+  Selbstkollisionschecks). *(V23: Prototyp `experiments/branch_model.py` +
+  `run_branch.py`.)*
+- [x] **R-D3 — Verifier/Tests:** exakter Verifier um Junction-Connectivity,
   Zweig-Schnittregeln und Cross-Netz-Schnitte erweitern; Testfälle: T-/Y-Netz
   mit 3 Pads, 2 Netze mit Verzweigungen, Randfälle (Nullsegmente, gleicher
-  Startpunkt).
+  Startpunkt). *(V23: 4/4 Tests, Demo, Nullsegment im SAT-Modell akzeptiert.)*
 - [ ] **R-D4 — Allgemeine exakte Beschleunigung:** SA9/Lazy-CEGAR/Bitwuzla
   (und R-A-Parallelisierung) auf verzweigte Traces übertragen; mit R-C
   vergleichen (ein Polygon vs. verzweigte Traces).

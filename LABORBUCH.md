@@ -1197,3 +1197,46 @@ Rotationen inzwischen mit (siehe unten).
 nur der harte optionale Keepout-Fall (`OBSTACLES=True` mit Rotation).
 
 
+## V23 — Trace-Verzweigungen: Stern-Prototyp mit SA9 (R-D, 2026-12-20)
+
+**Annahme:** Ein verzweigtes Trace-Netz lässt sich als Stern aus 45°-Zweigen
+modellieren: alle Zweige eines Netzes teilen sich eine Junction-Variable
+(`p0` aller Zweige gleich), jeder Zweig läuft mit `n_seg` Segmenten zu einem
+festen Pad; Same-Net-Zweige dürfen sich berühren, Cross-Netz-Paare werden
+über **alle** Segmentpaare aller Zweige mit SA9 geprüft.
+
+**Begründung:** Das entspricht dem bestehenden Stern-Modell in der
+Blinker-Platine, ersetzt aber den festen Hub-Pad durch eine freie
+Junction-Variable und erlaubt 3+ Pads pro Netz. Die Segment-/Knickgesetze und
+SA9-Intervalle werden pro Zweig unverändert übernommen; nur die
+Kollisionsmatrix läuft über Zweig-Paare verschiedener Netze. Same-Net-Berührung
+ist elektrisch erlaubt (gleiches Netz), Selbstschnitte eines Zweigs sind wie im
+Centerline-Modell nicht separat verboten (offene Regel, dokumentiert).
+
+**Versuch:** `experiments/branch_model.py` (reiner Python-SMT2-Writer, kein z3)
+mit 2 Netzen: N1 mit 3 Pads (Junction + 3 Zweige), N2 mit 2 Pads (Junction +
+2 Zweige), `n_seg=2`, Board 80×80; `experiments/run_branch.py` (Bitwuzla,
+Modell-Recovery, exakter Verifier); `test_branch_model.py` (4 Tests);
+`demo_branch.py` -> `results/branch_demo_20261220.svg/png`.
+
+**Beobachtung:** 115 Assertions, 24 Cross-Netz-Kollisions-Constraints
+(3 N1-Zweige × 2 N2-Zweige × 2×2 Segmente), SMT2 0,03 MB; Bitwuzla:
+**sat in 0,034 s**, `verify_ok=True`. N1-Junction `(39,40)`, N2-Junction
+`(69,65)`; ein Zweig nutzt ein Nullsegment (`l=0`), der Verifier akzeptiert
+es. Tests: 4/4 grün (SMT2-Junction-Gleichheiten/24 Paare, Same-Net-Berührung
+erlaubt, Junction-Mismatch erkannt, Cross-Netz-Schnitt erkannt). Demo-Render
+visuell geprüft: zwei saubere Stern-Netze, Enden an Pads, kein Cross-Netz-
+Kontakt.
+
+**Auswertung:** Der Stern-Prototyp ist kompakt und schnell; die freie
+Junction-Variable kann im Modell mit einem Pad zusammenfallen (im Lauf N1.2),
+was geometrisch legal ist. Die Architektur ist bereit für R-D4
+(SA9/Lazy-CEGAR/Bitwuzla-Optimierung und größere Netze/mehr Zweige), braucht
+aber noch die Diskussion, ob Junction-Pad-Koinzidenz oder Selbstschnitte
+eingeschränkt werden sollen.
+
+**Conclusion:** R-D1–R-D3 sind als lauffähiger Prototyp umgesetzt und
+verifiziert; R-D4 (allgemeine exakte Beschleunigung, Lazy/Parallelität)
+bleibt offen.
+
+

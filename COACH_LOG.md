@@ -109,3 +109,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/branch_lazy_demo_20261220.json`,
   `test_branch_model.py`, Demo-SVG/PNG.
 - Nächster Schritt: größere Branch-Instanzen/Parallelität und R-C-Lazy-Pfad.
+
+## 2026-12-20 — Größere Branch-Instanz (R-D4)
+
+- Aufgabe: Layout `large` (3 Netze × 3 Pads = 9 Zweige, `n_seg=3`, 120×100)
+  mit voll-SA9 und Lazy-CEGAR vergleichen; Demo rendern.
+- Ergebnis: voll 462 Assertions/243 Paare **2,727 s**; lazy Basis 435/0,
+  4 Runden, 111/243 nachgeladen, **1,244 s** (~2,2×); beide sat,
+  `verify_ok=True`; Demo visuell geprüft.
+- Verifikation: `results/runs/branch_large_{full,lazy}_20261220.json`,
+  Demo `results/branch_large_demo_20261220.svg/png`.
+- Nächster Schritt: Parallelität/Vergleich gegen R-C-Polygon; Same-Net-Regeln
+  dokumentieren.

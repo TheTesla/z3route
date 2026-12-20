@@ -1433,3 +1433,41 @@ Branch-Instanzen und Vergleich gegen die Polygon-/Trace-Spur sowie
 Parallelisierung.
 
 
+## V29 — Größere Branch-Instanz: Lazy vs. Voll-SA9 (R-D4, 2026-12-20)
+
+**Annahme:** Der Lazy-Vorteil wächst auf einer größeren Branch-Instanz mit
+mehr Netzen, Zweigen und Segmenten; Voll-SA9 bleibt für dieselbe Instanz
+schnell genug als Referenz.
+
+**Begründung:** Neues Layout `large`: 3 Netze × 3 Pads (9 Zweige),
+`n_seg=3`, Board 120×100; damit 27 Cross-Netz-Zweig-Paare und
+27×3×3 = 243 Segmentpaare (statt 24 im Demo-Layout). Beide Varianten nutzen
+dieselbe Geometrie, Bitwuzla und den exakten Verifier.
+
+**Versuch:** `branch_model.LAYOUTS["large"]`; `run_branch.py --layout large
+--segments 3` vs. `run_branch_lazy.py --layout large --segments 3`; Demo
+`demo_branch.py` -> `results/branch_large_demo_20261220.svg/png`.
+
+**Beobachtung:**
+
+| Variante | Assertions | Cross-Netz-Paare | Solve | Runden | Ergebnis |
+|---|---:|---:|---:|---:|---|
+| voll SA9 | 462 | 243 | 2,727 s | – | sat, `verify_ok=True` |
+| Lazy-CEGAR | 435 (Basis) | 0 (Basis) | **1,244 s** | 4 | sat, `verify_ok=True` |
+
+Lazy-Runden: 105 verletzte Paare → 105 nachgeladen, dann 2 → 107, 4 → 111,
+0 → verify; insgesamt 111/243 Paare nachgeladen. Demo visuell geprüft: drei
+Stern-Netze, alle 9 Pads erreicht, kein Cross-Netz-Kontakt; ein Same-Net-
+Kreuz/Nicht-Selbstschnitt ist wie dokumentiert erlaubt.
+
+**Auswertung:** Auf der größeren Instanz ist Lazy-CEGAR ~2,2× schneller als
+das volle SA9-Modell (1,244 s vs. 2,727 s), obwohl es 111 Constraints
+nachlädt; der Vorteil kommt aus dem kleineren Basisproblem und der
+selektiven Nachladung. Same-Net-Selbstschnitte bleiben eine offene
+Modellregel (R-D1/Verifier erlauben sie).
+
+**Conclusion:** R-D4 ist auf größerer Instanz gemessen; nächste Schritte
+sind Parallelisierung der Layouts/Varianten und der Vergleich gegen die
+Polygon-Spur (R-C).
+
+

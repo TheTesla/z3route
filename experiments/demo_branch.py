@@ -19,7 +19,9 @@ def main():
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     res = json.load(open(args.result))
-    meta = {"board": bm.BOARD, "branches": res["branches"], "nets": bm.NETS}
+    meta = {"board": res.get("board", bm.BOARD),
+            "branches": res["branches"],
+            "nets": res.get("nets", bm.NETS)}
     pts_all = res["branch_pts"]
     xmin, xmax = meta["board"]["xlim"]
     ymin, ymax = meta["board"]["ylim"]

@@ -179,8 +179,10 @@ Trace-Parallelspur zu R-C.
 - [>] **R-D4 — Allgemeine exakte Beschleunigung:** SA9/Lazy-CEGAR/Bitwuzla
   (und R-A-Parallelisierung) auf verzweigte Traces übertragen; mit R-C
   vergleichen (ein Polygon vs. verzweigte Traces). *(V28: Lazy-Branch-Runner
-  `run_branch_lazy.py`: Basis 0 Kollisions-Constraints, sat 0,016 s vs.
-  voll 0,034 s; 5/5 Tests; größere Instanzen/Vergleich offen.)*
+  `run_branch_lazy.py`: Basis 0 Kollisions-Constraints, Demo sat 0,016 s vs.
+  voll 0,034 s; V29: `large` 3×3 Pads/n_seg=3: lazy 1,244 s (4 Runden,
+  111/243 Paare) vs. voll 2,727 s, beide `verify_ok=True`; Parallelität/
+  R-C-Vergleich offen.)*
 
 ---
 

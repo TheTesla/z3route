@@ -20,6 +20,14 @@ NETS = [
     ("N2", [(70, 15), (70, 65)]),
 ]
 
+LARGE_BOARD = {"xlim": (0, 120), "ylim": (0, 100)}
+LARGE_NETS = [
+    ("N1", [(15, 20), (15, 80), (55, 50)]),
+    ("N2", [(105, 15), (105, 85), (75, 50)]),
+    ("N3", [(35, 10), (35, 90), (45, 50)]),
+]
+LAYOUTS = {"demo": (NETS, BOARD), "large": (LARGE_NETS, LARGE_BOARD)}
+
 
 def branches(nets=None):
     out = []

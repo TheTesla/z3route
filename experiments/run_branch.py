@@ -76,14 +76,17 @@ def verify(meta, branch_pts, branch_drls):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--segments", type=int, default=bm.N_SEG)
+    ap.add_argument("--layout", choices=sorted(bm.LAYOUTS), default="demo")
+    ap.add_argument("--segments", type=int, default=None)
     ap.add_argument("--timeout", type=float, default=120.0)
     ap.add_argument("--smt2-dir", default="/home/stefan/.hermes/cache/scratch")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    smt2_path = os.path.join(args.smt2_dir, "branch_demo.smt2")
-    meta = bm.write_smt2(smt2_path, n_seg=args.segments)
+    nets, board = bm.LAYOUTS[args.layout]
+    n_seg = args.segments if args.segments is not None else bm.N_SEG
+    smt2_path = os.path.join(args.smt2_dir, f"branch_{args.layout}_{os.getpid()}.smt2")
+    meta = bm.write_smt2(smt2_path, n_seg=n_seg, nets=nets, board=board)
 
     opts = bitwuzla.Options()
     opts.set(bitwuzla.Option.PRODUCE_MODELS, True)
@@ -147,6 +150,8 @@ def main():
         "n_collision_constraints": meta["n_collision_constraints"],
         "n_branches": meta["n_branches"], "n_nets": meta["n_nets"],
         "n_seg": meta["n_seg"],
+        "layout": args.layout,
+        "board": meta["board"], "nets": meta["nets"],
         "branches": meta["branches"],
         "branch_pts": branch_pts_out,
         "branch_drls": branch_drls_out,

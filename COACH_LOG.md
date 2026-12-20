@@ -52,3 +52,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   visuelle Demo-Prüfung.
 - Nächster Schritt: R-D4 (Lazy/Parallelität) und R-C größere Polygon-
   Instanzen parallel auf mehreren Kernen.
+
+## 2026-12-20 — Paralleler Polygon-Benchmark (R-C)
+
+- Aufgabe: größere Polygon-Instanzen mit mehreren STP-Prozessen parallel
+  messen; Harness `experiments/bench_poly_parallel.py`.
+- Ergebnis: bus2 s10 7,39 s, bus2 s12 29,05 s, bus3 s10 61,96 s; alle sat
+  `verify_ok=True`; 3 Worker, Wall 62,59 s vs. Summe 98,40 s (~1,57×).
+- Verifikation: `results/runs/poly_parallel_20261220.json`, alle Modelle mit
+  `verify()` geprüft.
+- Nächster Schritt: Polygon-Lazy-CEGAR/Bitwuzla und R-A-Härtefälle
+  (`fanout6_n32`, `stm32 T30 n8`).

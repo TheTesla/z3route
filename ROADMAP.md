@@ -133,12 +133,16 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   (z. B. Y/T mit mehreren Pads) formulieren; 45°-Randsegmente exakt mit
   SA9; Pads/Anschlüsse im Polygon; Topologie-Constraints und exakten
   Verifier erweitern; Tests für ein Netz mit 3+ Pads und für zwei Netze.
-- [ ] **R-C3 — Allgemeine exakte Beschleunigung übertragen:** SA9,
+- [>] **R-C3 — Allgemeine exakte Beschleunigung übertragen:** SA9,
   Lazy-CEGAR/Bitwuzla und ggf. R-A-Parallelisierung auf die Polygon-Spur
   übertragen; keine Kanäle als Default; alle SAT-Modelle exakt verifizieren.
-- [ ] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
+  *(V20/O47 SA9-Raycast, O48 `--merge-same`, V24/O49 Parallel-Benchmark;
+  Lazy-CEGAR/Bitwuzla für Polygon offen.)*
+- [>] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.
+  *(V24: bus2 s10/s12, bus3 s10 parallel verifiziert; Vergleichsdoku weiter
+  ausbauen.)*
 
 ---
 

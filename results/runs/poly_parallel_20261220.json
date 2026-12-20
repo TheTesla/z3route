@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-20T14:08:01",
+  "workers": 3,
+  "timeout_s": 180.0,
+  "wall_s": 62.59,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus2_s10",
+      "nets": 2,
+      "n_seg": 10,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.53,
+      "t_solve_s": 7.392,
+      "size_mb": 27.33,
+      "smt2": "/tmp/poly_par_bus2_s10_j7_964qk.smt2"
+    },
+    {
+      "name": "bus2_s12",
+      "nets": 2,
+      "n_seg": 12,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.543,
+      "t_solve_s": 29.051,
+      "size_mb": 36.59,
+      "smt2": "/tmp/poly_par_bus2_s12_0s8dds_i.smt2"
+    },
+    {
+      "name": "bus3_s10",
+      "nets": 3,
+      "n_seg": 10,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.576,
+      "t_solve_s": 61.96,
+      "size_mb": 63.17,
+      "smt2": "/tmp/poly_par_bus3_s10_2iucpjfy.smt2"
+    }
+  ]
+}

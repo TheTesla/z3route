@@ -1240,3 +1240,44 @@ verifiziert; R-D4 (allgemeine exakte Beschleunigung, Lazy/Parallelität)
 bleibt offen.
 
 
+## V24 — Paralleler Polygon-Benchmark auf mehreren Kernen (R-C, 2026-12-20)
+
+**Annahme:** Größere Polygon-Instanzen (mehr Segmente/Netze) lassen sich mit
+mehreren unabhängigen STP-Prozessen auf mehreren Kernen parallel vermessen;
+die Einzelzeiten bleiben dabei Vergleichswerte, die Wanduhrzeit sinkt durch
+Parallelität.
+
+**Begründung:** `bus_layout`-Instanzen mit 2 Netzen/10–12 Segmenten und 3
+Netzen/10 Segmenten sind unabhängig; je Prozess eine SMT2, STP mit
+`--merge-same 1` (O48); RAM-Budget 32 GB, drei Prozesse bleiben weit darunter.
+Alle Ergebnisse werden mit `verify()` geprüft.
+
+**Versuch:** Neues Harness `experiments/bench_poly_parallel.py` (ThreadPool,
+je Fall eigener STP-Subprozess, temporäre SMT2 wird wieder gelöscht, JSON
+unter `results/runs/poly_parallel_20261220.json`); 3 Worker, Timeout 180 s.
+
+**Beobachtung (3 Prozesse gleichzeitig, Wall 62,59 s; alle `sat`,
+`verify_ok=True`):**
+
+| Instanz | Build | Solve | SMT2 | Ergebnis |
+|---|---:|---:|---:|---|
+| bus2 s10 | 0,53 s | **7,39 s** | 27,33 MB | sat, verified |
+| bus2 s12 | 0,54 s | **29,05 s** | 36,59 MB | sat, verified |
+| bus3 s10 | 0,58 s | **61,96 s** | 63,17 MB | sat, verified |
+
+Summe der Einzel-Solve-Zeiten 98,40 s vs. Wall 62,59 s (~1,57× durch
+Parallelität); historische Einzelwerte in `BENCH_POLY.md`: bus2 s10 20,5 s,
+bus2 s12 55,1 s, bus3 s10 78,6 s — die neuen Läufe sind trotz paralleler Last
+deutlich schneller (STP-Option/Lastkontext beachten, kein isolierter
+Serienvergleich).
+
+**Auswertung:** Das Harness nutzt mehrere Kerne ohne Modellannahmen; alle
+Modelle verifiziert. Die absolute Verbesserung gegenüber den historischen
+Werten passt zu O48 (`--merge-same`), der Wanduhr-Gewinn durch 3-Worker-
+Parallelität ist messbar (~1,6× bei diesen drei Fällen).
+
+**Conclusion:** R-C3/R-C4 um Parallel-Benchmark-Harness und größere Instanzen
+ergänzt; Lazy-CEGAR/Bitwuzla für die Polygon-Spur bleibt als nächster
+R-C-Punkt offen.
+
+

@@ -359,6 +359,11 @@ gerade · `[ ]` offen
   vorgerechnete Intervalle) waren trotz kleinerer SMT2 nicht stabil schneller
   und wurden verworfen.
 
+- [x] **O49 — Paralleler Polygon-Benchmark auf mehreren Kernen (R-C).**
+  `experiments/bench_poly_parallel.py`, 3 STP-Prozesse parallel, Timeout 180 s:
+  bus2 s10 7,39 s, bus2 s12 29,05 s, bus3 s10 61,96 s; alle sat
+  `verify_ok=True`; Summe 98,40 s vs. Wall 62,59 s (~1,57×) (V24).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

@@ -1,0 +1,14 @@
+{
+  "mode": "stp_full_sa9",
+  "board": "fanout6_n32",
+  "family": "fanout",
+  "T": 6,
+  "n": 32,
+  "result": "timeout/unknown",
+  "verify_ok": null,
+  "verify_problems": [],
+  "size_mb": 3.79,
+  "t_build_s": 0.163,
+  "t_solve_s": 120.298,
+  "t_total_s": 120.461
+}

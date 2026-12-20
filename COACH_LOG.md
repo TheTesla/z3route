@@ -234,3 +234,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `lazy_*_timeout300_20261220.json`, `full_sa9_*_timeout_20261220.json`.
 - Blocker: R-A4 bleibt offen; R-A3 abgeschlossen; externer Solver/Encoder
   wäre der nächste sinnvolle Schritt.
+
+## 2026-12-20 — STP voll-SA9 und STP-P-Recherche (R-A4)
+
+- Aufgabe: installierten STP als externen Backend auf dem Allgemeinmodell
+  testen (`experiments/run_stp_full.py`) und STP-P-Verfügbarkeit prüfen.
+- Ergebnis: stm32 n4 30 s timeout; stm32 T30 n8 und fanout6 n32 120 s
+  `timeout/unknown`; keine SAT-Modelle/verify; STP-P nicht vorhanden
+  (STP 2.4.1 ohne Parallel-Build/Clause-Exchange-Backends; Bitwuzllob ohne
+  Mallob nicht verfügbar).
+- Verifikation: `results/runs/stp_full_*_timeout_20261220.json`.
+- Blocker: R-A4 bleibt offen; STP-P-Build-Infrastruktur wäre der nächste
+  konkrete Schritt.

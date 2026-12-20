@@ -440,6 +440,12 @@ gerade · `[ ]` offen
   18,876 s (~1,76×); absolute Zeiten lastabhängig, Relativgewinn stabil
   (V39).
 
+- [~] **O63 — Externer Solver STP voll-SA9 (R-A4).**
+  `experiments/run_stp_full.py` (STP `--merge-same 1`): stm32 n4 30 s
+  timeout; stm32 n8/fanout6 n32 120 s timeout/unknown (SMT2 5,47/3,79 MB);
+  kein `verify_ok`. STP-P/Bitwuzllob nicht installiert; STP 2.4.1 ohne
+  Parallel-Flag/Clause-Exchange-Backends (V40).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

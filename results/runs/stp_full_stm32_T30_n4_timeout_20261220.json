@@ -1,0 +1,14 @@
+{
+  "mode": "stp_full_sa9",
+  "board": "stm3230_n4",
+  "family": "stm32",
+  "T": 30,
+  "n": 4,
+  "result": "timeout/unknown",
+  "verify_ok": null,
+  "verify_problems": [],
+  "size_mb": 1.14,
+  "t_build_s": 0.101,
+  "t_solve_s": 30.087,
+  "t_total_s": 30.189
+}

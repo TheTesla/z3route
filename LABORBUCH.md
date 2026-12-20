@@ -1849,3 +1849,45 @@ Negativresultate); R-A4 ehrlich als Blocker dokumentiert. Kein weiterer
 Fortschritt über dieselben Heuristiken ohne neuen Encoder/Algorithmus.
 
 
+## V40 — Externer Solver STP voll-SA9 auf Allgemeinmodell + STP-P-Recherche (R-A4, 2026-12-20)
+
+**Annahme:** Der bereits installierte STP-Solver könnte als externer Backend
+auf dem allgemeinen Centerline-SMT2 (voll-SA9, keine Kanäle) die Härtefälle
+lösen oder zumindest mittlere Fälle schneller machen als Lazy-Bitwuzla.
+Zusätzlich wird geprüft, ob STP-P lokal verfügbar/baubar ist.
+
+**Begründung:** Neuer Runner `experiments/run_stp_full.py` (write_smt2 +
+`(check-sat)/(get-model)`, STP `/home/stefan/tools/stp-inst/bin/stp`,
+`--merge-same 1`, Modellparse und `verify()` bei SAT). Test: stm32 n4
+(30 s), Härtefälle stm32 T30 n8 und fanout6 n32 (120 s, zwei Prozesse
+parallel). STP-P-Doku (stp.github.io/stp/parallel-solving.html) und lokale
+Installation geprüft.
+
+**Beobachtung (alle `timeout/unknown`, kein `verify_ok`, kein Modell):**
+
+| Fall | Solve/Timeout | SMT2 | Ergebnis |
+|---|---:|---:|---|
+| stm32 T30 n4 | 30,087 s | 1,14 MB | timeout/unknown |
+| stm32 T30 n8 | 120,176 s | 5,47 MB | timeout/unknown |
+| fanout6 n32 | 120,298 s | 3,79 MB | timeout/unknown |
+
+Zum Vergleich: Bitwuzla Lazy löst n4 in ~3,7 s; STP voll ist auf dieser
+allgemeinen SA9-Formel deutlich langsamer und löst auch die Härtefälle
+nicht. STP-P ist lokal nicht vorhanden: STP 2.4.1 (`/home/stefan/tools/
+stp-inst/bin/stp`) kennt kein `stp-p`/`STP_BUILD_PARALLEL`; die Doku
+verlangt einen Build mit `-DSTP_BUILD_PARALLEL=ON` und ein SAT-Backend mit
+Clause-Exchange (CaDiCaL-STP-Extension oder Kissat-Fork). Bitwuzllob
+bräuchte Mallob; beides ist hier nicht installiert. JSON:
+`results/runs/stp_full_*_timeout_20261220.json`.
+
+**Auswertung:** STP als externer Backend bringt auf dem Allgemeinmodell
+keinen Gewinn (Negativresultat); STP-P/Bitwuzllob bleiben Infrastruktur-
+Kandidaten, sind aber ohne neuen Build/Fork nicht messbar. R-A4 bleibt
+blockiert; nächster sinnvoller Schritt wäre ein separater STP-P-Build
+(STP-Parallel-Source + CaDiCaL/Kissat-Clause-Exchange), nicht weitere
+Lazy-Heuristik.
+
+**Conclusion:** Externe-Solver-Option ist geprüft und dokumentiert; STP voll
+negativ, STP-P/Bitwuzllob brauchen neue Build-Infrastruktur.
+
+

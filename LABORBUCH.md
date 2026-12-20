@@ -1149,3 +1149,50 @@ bus18, ggf. mit Grid-/Breitenstudie) und weitere STP-Optionen (z. B.
 vermessen werden.
 
 
+## V22 — 90°-Bauteilrotation im Blinker-Platzierungsmodell (R-B, 2026-12-20)
+
+**Annahme:** Die Bauteilrotation lässt sich als echte 2-Bit-Modellvariable
+`rot_<comp> ∈ {0,1,2,3}` (0°/90°/180°/270°, CCW) in dasselbe SMT-Modell wie
+Platzierung und Routing aufnehmen; Pad-Offsets, Courtyard-Halbmaße und
+optionaler Keepout werden mitrotiert, ohne den Verifier zu umgehen.
+
+**Begründung:** Die bestehende Blinker-Platine (`experiments/blinker_model.py`)
+koppelt `cx/cy` bereits an Pad-Offsets in Trace-Endpunkten. Eine Rotation ist
+eine endliche diskrete Erweiterung dieses Offsets: `(dx,dy) -> (-dy,dx)` je
+Vierteldrehung; bei ungerader Rotation tauschen `(hw,hh)`; der 2-Bit-Wert
+braucht keine zusätzliche Domänen-Constraint. Der Verifier muss dieselbe
+Rotation anwenden, sonst wären Pad-Endpunkte/Courtyards inkonsistent.
+
+**Versuch:** `rot_<comp>` (2 Bit) für alle 10 Bauteile; `_sel_rot`-Mux in
+`pad_expr`; rotierte Courtyard-Extents in Nichtüberlappung und Obstacle-
+Intervallen; `run_blinker.py --no-rotation` als Vergleich; `verify(...,
+rots)` prüft Rotationswerte, rotierte Pad-Koordinaten und Courtyards;
+Regressionstests `experiments/test_blinker_rotation.py`; Demo-Renderer
+`experiments/demo_blinker_rotation.py` -> `results/blinker_rotation_demo.svg`.
+Läufe: Bitwuzla, 16 Zweige, 2 Segmente, 120×80-Board, Timeout 180 s.
+
+**Beobachtung (seriell, gleiche Maschine; JSON unter `results/runs/`):**
+
+| Variante | Constraints | SMT2 | Solve | Ergebnis |
+|---|---:|---:|---:|---|
+| ohne Rotation (`--no-rotation`) | 841 | 0,21 MB | 11,85 s | sat, `verify_ok=True` |
+| mit Rotation (Default) | 841 | 0,24 MB | 20,66 s | sat, `verify_ok=True` |
+
+Rotation im Modell: z. B. `Q2=3 (270°)`, `C2=1 (90°)`, `D1=1 (90°)`,
+`R3=2 (180°)`; 10 zusätzliche 2-Bit-Variablen, 436 Kollisions-Constraints
+unverändert. Tests: 4/4 grün (`test_blinker_rotation.py`), Demo-Render
+visuell geprüft (rotierte Gehäuse/Pins, keine Überlappung, Leitungen an Pins).
+Der `--no-rotation`-Lauf bestätigt die Rückwärtskompatibilität.
+
+**Auswertung:** Die Rotation ist als echter Freiheitsgrad modelliert und
+verifiziert; der Zuwachs (~1,74× Solve-Zeit) ist für 4^10 zusätzliche
+Orientierungskombinationen moderat. Die Constraints-Zahl bleibt gleich, nur
+die Mux-/Extent-Ausdrücke werden größer. `OBSTACLES=True` bleibt der harte
+offene Fall; das Notebook `blinker_placement_demo.ipynb` zeigt noch die alte
+feste Orientierung (Demo als eigener Renderer vorhanden).
+
+**Conclusion:** R-B1/R-B2/R-B4 sind umgesetzt und gemessen; R-B3 ist teilweise
+erledigt (Regressionstests + Standalone-Demo), Notebook-Integration und
+optional Keepout mit Rotation bleiben offen.
+
+

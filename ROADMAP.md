@@ -86,21 +86,27 @@ erweitern: jedes Bauteil `c` erhält `rot_c ∈ {0°, 90°, 180°, 270°}`
 werden mit `rot_c` rotiert, d. h. Pad-Koordinaten und Trace-Endpunkte sind
 `(cx,cy) + R(rot_c)·(dx,dy)`.
 
-- [ ] **R-B1 — Modell:** Rotation für alle Footprints (0805, SOT-23 und
+- [x] **R-B1 — Modell:** Rotation für alle Footprints (0805, SOT-23 und
   weitere) definieren; Pad-Offsets in den vier Orientierungen; Courtyard/
   Bounding-Box bei 90°/270° tauschen (Breite/Höhe), Nichtüberlappung mit
-  Abstand 1; optionaler Körper-Keepout ebenfalls rotieren.
-- [ ] **R-B2 — Constraints/Verifier:** Platzierungs- und Routing-Constraints
+  Abstand 1; optionaler Körper-Keepout ebenfalls rotieren. *(V22: 2-Bit
+  `rot_<comp>`, CCW 0/90/180/270, Pad-/Courtyard-/Keepout-Mux.)*
+- [x] **R-B2 — Constraints/Verifier:** Platzierungs- und Routing-Constraints
   bleiben gekoppelt; `rot_c` als echte Modellvariable (keine Nachbearbeitung);
   Verifier prüft Region, Courtyard-Nichtüberlappung, Pad-Koordinaten aus
-  Rotation, Segment-/Knickgesetz und exakte Cross-Netz-Kollisionen.
-- [ ] **R-B3 — Demo/Tests:** Blinker-Beispiel mit Rotation lösen (SAT +
+  Rotation, Segment-/Knickgesetz und exakte Cross-Netz-Kollisionen. *(V22:
+  `verify(..., rots)` + 4 Regressionstests.)*
+- [>] **R-B3 — Demo/Tests:** Blinker-Beispiel mit Rotation lösen (SAT +
   `verify_ok=True`); Notebook `blinker_placement_demo.ipynb` um Rotations-
   anzeige/Tabelle erweitern; kleine Regressionsfälle (z. B. ein gedrehtes
-  0805, gedrehtes SOT-23, zwei Bauteile mit 90°-Versatz).
-- [ ] **R-B4 — Messen:** Laufzeit-/Constraint-Zuwachs gegenüber der festen
+  0805, gedrehtes SOT-23, zwei Bauteile mit 90°-Versatz). *(V22: SAT+
+  verifiziert in 20,66 s; Tests + `demo_blinker_rotation.py`/SVG fertig;
+  Notebook-Update offen.)*
+- [x] **R-B4 — Messen:** Laufzeit-/Constraint-Zuwachs gegenüber der festen
   Orientierung dokumentieren; offene Fragen: Pin-Nummerierung bei Rotation,
-  symmetrische Footprints, Wechselwirkung mit optionalem Keepout.
+  symmetrische Footprints, Wechselwirkung mit optionalem Keepout. *(V22:
+  841 Constraints unverändert, 0,21→0,24 MB, 11,85→20,66 s; Keepout mit
+  Rotation weiter offen.)*
 
 ---
 

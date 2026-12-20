@@ -1,0 +1,28 @@
+# COACH_LOG.md — autonome Arbeitsschritte
+
+Kurze Einträge (Datum, Aufgabe, Ergebnis, Verifikation, nächster Schritt).
+Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
+
+## 2026-12-20 — STP-Preprocessing im Polygon-Modell (R-C)
+
+- Aufgabe: STP-Optionen auf derselben SMT2 vergleichen (`--merge-same`,
+  `--flattening`), Mikroformel-Varianten prüfen.
+- Ergebnis: `--merge-same 1` als Default in `polyroute.solve_cmd` und im
+  Test-Harness; bus2 s8 ~1,55×, bus3 s8 ~1,42× schneller; alle SAT
+  `verify_ok=True`. Spezialisierter Ray/vorgerechnete Intervalle verworfen.
+- Verifikation: 27/27 `test_polyroute` grün; Ad-hoc `solve_cmd`-Lauf
+  bus2 s8 sat 2,7 s `verify_ok=True`; Commit `32d2b20`.
+- Nächster Schritt: größere Polygon-Instanzen / weitere STP-Optionen.
+
+## 2026-12-20 — 90°-Bauteilrotation im Blinker-Modell (R-B)
+
+- Aufgabe: `rot_<comp> ∈ {0,1,2,3}` als Modellvariable, rotierte Pad-Offsets,
+  Courtyards und Keepout; Verifier + Tests + Demo.
+- Ergebnis: Modell + Verifier implementiert; Blinker mit Rotation sat in
+  20,66 s (`verify_ok=True`), ohne Rotation 11,85 s; 841 Constraints
+  unverändert, 0,21→0,24 MB; 4/4 Rotationstests grün; Demo-SVG/PNG erzeugt.
+- Verifikation: `experiments/test_blinker_rotation.py` (4 Tests),
+  `results/runs/blinker_rotation_20261220.json` (sat, verify_ok),
+  visuelle Prüfung `results/blinker_rotation_demo.png`; Commit `10f5f99`.
+- Nächster Schritt: Notebook `blinker_placement_demo.ipynb` um Rotation
+  erweitern; danach R-C/R-D/R-A parallel weiter.

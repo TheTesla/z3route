@@ -1967,3 +1967,30 @@ geprüft). `stm32 T30 n8` bleibt auch mit 8/16 STP-P-Jobs bei 240–300 s
 in `experiments/STPP_BUILD.md`/`stpp_model_out.patch`.
 
 
+## V43 — STP-P-Seeds auf stm32 T30 n8 weiterhin unknown (R-A4, 2026-12-20)
+
+**Annahme:** Andere `--random-seed`-Werte verschieben die STP-P-Suche und
+könnten `stm32 T30 n8` mit `--encoding-groups` voranbringen.
+
+**Begründung:** Zwei unabhängige `-j8 --encoding-groups --timeout 300`-Läufe
+mit `--random-seed 1` und `42` parallel (eigene Modell-Dump-Präfixe), gleiche
+allgemeine SA9-Formel.
+
+**Beobachtung (beide `unknown`, `verify_ok=None`, keine Modelldateien):**
+
+| Seed | Jobs | Wall | Ergebnis |
+|---:|---:|---:|---|
+| 1 | 8 | 301,3 s | unknown |
+| 42 | 8 | 301,3 s | unknown |
+
+JSON: `results/runs/stpp_model_stm32_T30_n8_seeds_unknown_20261220.json`.
+
+**Auswertung:** Auch mit Seed-Variation kein Abschluss; `stm32 T30 n8` bleibt
+der einzige offene Härtefall. Die STP-P-Pipeline (`--encoding-groups`,
+GIA-high) löst `fanout6_n32`, aber nicht stm32; Bitwuzllob/Mallob oder ein
+anderer Encoder/Schicht wären der nächste strukturelle Hebel.
+
+**Conclusion:** R-A4-Blocker auf `stm32 T30 n8` eingegrenzt; keine weiteren
+Seed-Läufe, da kein Konvergenzsignal.
+
+

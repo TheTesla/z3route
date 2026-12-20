@@ -270,3 +270,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `stpp_model_stm32_T30_n8_unknown_20261220.json`,
   `experiments/stpp_model_out.patch`, `STPP_BUILD.md`.
 - Nächster Schritt: nur noch stm32 T30 n8 blockiert (Bitwuzllob/Encoder).
+
+## 2026-12-20 — STP-P-Seeds auf stm32 T30 n8 (R-A4)
+
+- Aufgabe: `--random-seed 1/42` mit `-j8 --encoding-groups --timeout 300`
+  parallel auf stm32 T30 n8 prüfen.
+- Ergebnis: beide `unknown` nach 301,3 s, keine Modell-Dateien, kein
+  `verify_ok`.
+- Verifikation: `results/runs/stpp_model_stm32_T30_n8_seeds_unknown_20261220.json`.
+- Blocker: nur noch stm32 T30 n8; Bitwuzllob/Encoder als nächster Hebel.

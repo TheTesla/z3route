@@ -458,6 +458,10 @@ gerade · `[ ]` offen
   Root 0; Modell-Dump 762 define-funs, `run_custom_cnf.verify` **verify_ok=True**
   (0 Probleme). stm32 T30 n8 bleibt `unknown` (j8/300 s, j16/240 s) (V42).
 
+- [~] **O66 — STP-P-Seeds auf stm32 T30 n8 (R-A4).**
+  Seeds 1 und 42 mit `-j8 --encoding-groups --timeout 300`: beide `unknown`
+  (301,3 s), keine Modell-Dateien, kein `verify_ok` (V43).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

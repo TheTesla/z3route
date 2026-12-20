@@ -1,0 +1,31 @@
+{
+  "mode": "stp_p_encoding_groups_with_model_dump",
+  "board": "stm3230_n8",
+  "family": "stm32",
+  "T": 30,
+  "n": 8,
+  "jobs": 8,
+  "encoding_groups": true,
+  "timeout_s": 300,
+  "seeds": [
+    1,
+    42
+  ],
+  "results": [
+    {
+      "seed": 1,
+      "result": "unknown",
+      "wall_s": 301.3,
+      "verify_ok": null,
+      "model_files": []
+    },
+    {
+      "seed": 42,
+      "result": "unknown",
+      "wall_s": 301.3,
+      "verify_ok": null,
+      "model_files": []
+    }
+  ],
+  "note": "both seeds unknown at 300 s; no model, not counted as SAT/UNSAT"
+}

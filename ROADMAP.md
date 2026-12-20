@@ -84,9 +84,10 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   CaDiCaL-Clause-Import), `-j8`: stm32 n8/fanout6 n32 120 s `unknown`, CLI
   ohne Modell; Rezept `experiments/STPP_BUILD.md`; V42/O65: Modell-Dump-Patch
   + `--encoding-groups`: **fanout6_n32 sat in 34,932 s, `verify_ok=True`**;
-  stm32 n8 auch mit 8/16 Jobs und 240–300 s `unknown`. **Blocker:** nur noch
+  stm32 n8 auch mit 8/16 Jobs und 240–300 s `unknown`; V43/O66: Seeds 1/42
+  `-j8 --encoding-groups` 300 s ebenfalls `unknown`. **Blocker:** nur noch
   `stm32 T30 n8`; nächster Schritt wäre Bitwuzllob/Mallob oder anderer
-  Encoder, kein weiterer Lazy-Lauf.)*
+  Encoder, kein weiterer Lazy-/Seed-Lauf.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

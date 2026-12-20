@@ -12,7 +12,7 @@ import unittest
 import z3
 
 from polyroute import (DIRS, Layout, Net, Pad, PinRef, Problem, TextBuilder, Z3Builder,
-                       edge_crosses_ray, parse_model_text, point_in_poly_f, seg_collision_free,
+                       edge_crosses_ray, edge_crosses_ray_sa9, parse_model_text, point_in_poly_f, seg_collision_free,
                        seg_touch, verify)
 
 W = 8
@@ -116,6 +116,30 @@ class TestPredicates(unittest.TestCase):
             for x0, y0, dr, l in edges:
                 e = edge_crosses_ray(b, b.const(px, W), b.const(py, W), b.const(x0, W),
                                      b.const(y0, W), b.const(dr, 3), b.const(l, W), W)
+                hit ^= z3.is_true(z3.simplify(e.x))
+            if hit != point_in_poly_f(px, py, poly):
+                bad.append((px, py))
+        self.assertEqual(bad, [])
+
+    def test_ray_sa9_matches_pnpoly_reference(self):
+        poly = [(1, 1), (7, 1), (7, 7), (4, 7), (4, 3), (1, 3)]  # concave L
+        n = len(poly)
+        edges = []
+        for i in range(n):
+            x0, y0 = poly[i]
+            x1, y1 = poly[(i + 1) % n]
+            dx, dy = x1 - x0, y1 - y0
+            step = max(abs(dx), abs(dy))
+            dr = [d for d, v in DIRS.items() if v == (dx // step, dy // step)][0]
+            edges.append((x0, y0, dr, step))
+        b = Z3Builder()
+        bad = []
+        for px, py in itertools.product(range(-1, 10), range(-1, 10)):
+            hit = False
+            for x0, y0, dr, l in edges:
+                e = edge_crosses_ray_sa9(b, b.const(px, W), b.const(py, W),
+                                         b.const(x0, W), b.const(y0, W),
+                                         b.const(dr, 3), b.const(l, W), W)
                 hit ^= z3.is_true(z3.simplify(e.x))
             if hit != point_in_poly_f(px, py, poly):
                 bad.append((px, py))

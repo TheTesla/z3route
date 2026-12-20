@@ -1049,3 +1049,47 @@ Default bleibt der bewährte pair/sorted-Pfad; keine Kanäle/Envelope/Ordnung,
 kein z3, alle SAT-Modelle verifiziert.
 
 
+## V20 — SA9-Raycast im Polygon-Modell (R-C, 2026-12-20)
+
+**Annahme:** Der teure Pad-Raycast in `polyroute.py` ist ein Artefakt der
+`edge_crosses_ray`-Formulierung (x_cross-Adder pro Kante), nicht des
+Raycast-Konzepts; ein Strahlsegment pro Pad, geprüft über die vorhandene
+SA9-Paarprädikatsfunktion, ist billiger und exakt.
+
+**Begründung:** Ein Pad-in-Polygon-Test ist ein Strahl vom Pad nach außen
+gegen jede Konturkante; die Schnittbedingung ist genau der Segment/Segment-Test
+(`seg_collision_free` negiert). Um PNPOLYs Halbseitenregel exakt zu treffen,
+wird in verdoppelten Koordinaten gearbeitet: der Strahl liegt auf einer
+ungeraden y-Linie (`2*py+1`), alle Gitterknoten und horizontalen Kanten auf
+geraden y-Linien; vertikale Kanten auf der Startlinie `x=px` werden wie bei
+PNPOLY (`px < x_cross`) maskiert. Zusätzlich wird der Padmittelpunkt strikt
+innen verlangt: `_on_oct_edge` schließt Punkte auf dem Konturrand aus
+(verhindert Grenzfall-Pads wie `(40,0)` auf einer Diagonalkante). Alle
+Operationen bleiben multiplikationsfrei.
+
+**Versuch:** `edge_crosses_ray_sa9`, `_on_oct_edge` und die Umstellung von
+`point_in_polygon`/`point_in_net` in `polyroute.py`; neuer Referenztest
+`test_ray_sa9_matches_pnpoly_reference` (L-Polygon, 11×11-Gitter inkl. Rand);
+komplette Testsuite `test_polyroute` (27 Tests); Mikrobench und
+`bus_layout(2, pitch=8), n_seg=8` mit STP 2.4.1.
+
+**Beobachtung:**
+- `edge_crosses_ray_sa9` stimmt auf dem 11×11-Gitter exakt mit PNPOLY überein;
+  alle 27 Tests `test_polyroute` grün (347 s), inkl. `test_pads_are_inside_not_on`.
+- Mikrobench (ein Pad-Kanten-Paar, `simplify → bit-blast → tseitin-cnf`,
+  W=8): alt `edge_crosses_ray` 573 Variablen / 2.819 Klauseln, SA9-Konstantstrahl
+  366 / 1.903 Klauseln (~1,48× kleiner).
+- `bus_layout(2, pitch=8), n_seg=8`: **sat in 1,86 s**, Build 0,07 s,
+  SMT2 19,46 MB, `verify_ok=True`; in `BENCH_POLY.md` war für dieselbe Zelle
+  zuvor 5,4 s dokumentiert (historische Messung, nicht gleiche Minute).
+
+**Auswertung:** Die SA9-Raycast-Variante ist im Modell tatsächlich kleiner und
+schneller; der Zusatz `_on_oct_edge` kostet wenig und stellt sicher, dass Pads
+nicht auf dem Konturrand landen. Die alte Funktion bleibt als Referenz für
+Vergleichstests erhalten.
+
+**Conclusion:** `polyroute.py` nutzt jetzt SA9-Raycasts als Default; nächster
+Schritt ist die Übertragung auf die anderen Polygon-Kopien (`routecontour3.py`
+etc.) und größere Benchmarks (R-C1/R-C3).
+
+

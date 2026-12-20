@@ -293,7 +293,7 @@ def _step(b, dr, labs, W):
     dx, dy are in {-1, 0, 1}, so |l| * dx is a select between labs, -labs and
     zero instead of a product.
     """
-    zero = b.const(0, W)
+    zero = b.const(0, labs.w)
     nl = -labs
     dx = b.ite(dr == 2, labs, b.ite(dr == 1, labs, b.ite(dr == 3, labs,
          b.ite(dr == 6, nl, b.ite(dr == 5, nl, b.ite(dr == 7, nl, zero))))))
@@ -328,22 +328,85 @@ def edge_crosses_ray(b, px, py, x0, y0, dr, labs, W):
     return b.AND(straddle, b.sext(px, W) < x_cross)
 
 
-def point_in_polygon(b, px, py, cont, W):
-    """Even-odd ray casting over one closed contour."""
+def edge_crosses_ray_sa9(b, px, py, x0, y0, dr, labs, W):
+    """Raycast crossing via the SA9 segment-pair predicate.
+
+    One horizontal ray per pad: from (px, py + 1/2) to the right edge of the
+    doubled coordinate range.  Doubling all coordinates puts the ray on an odd
+    y line and all lattice vertices/horizontal edges on even y lines, so the
+    SA9 test is a strict transversal crossing (no vertex double-counting, no
+    touching at the ray start).  Horizontal edges cannot meet the odd-y ray,
+    matching PNPOLY's half-open ray rule.  All arithmetic stays in the existing
+    multiplication-free SA9 predicate.
+    """
+    Wd = W + 1
+    # doubled ray: (2*px, 2*py+1) -> (2^W - 1, 2*py+1)
+    px2 = b.sext(px, 1) + b.sext(px, 1)
+    py2 = b.sext(py, 1) + b.sext(py, 1) + b.const(1, Wd)
+    xtop = b.const((1 << W) - 1, Wd)
+    ray_l = xtop - px2
+    ray_free = seg_collision_free(b, px2, py2, b.const(2, 3), ray_l,
+                                  b.sext(x0, 1) + b.sext(x0, 1),
+                                  b.sext(y0, 1) + b.sext(y0, 1),
+                                  dr, b.sext(labs, 1) + b.sext(labs, 1))
+    # PNPOLY uses a strict x comparison (px < x_cross): a vertical edge on the
+    # ray's own start line x = px must not count as a hit.
+    vertical_at_start = b.AND(b.OR(dr == b.const(0, 3), dr == b.const(4, 3)),
+                              x0 == px)
+    return b.AND(b.NOT(ray_free), b.NOT(vertical_at_start))
+
+
+def _on_oct_edge(b, px, py, x0, y0, dr, labs):
+    """True iff lattice point (px,py) lies on the octilinear edge (closed)."""
+    x0e, y0e = b.sext(x0, 1), b.sext(y0, 1)
+    pxe, pye = b.sext(px, 1), b.sext(py, 1)
+    dx, dy = _step(b, dr, labs, x0.w)
+    x1e, y1e = x0e + b.sext(dx, 1), y0e + b.sext(dy, 1)
+
+    def between(v, a, c):
+        lo, hi = _lo_hi(b, a, c)
+        return b.AND(lo <= v, v <= hi)
+
+    horiz = b.OR(dr == b.const(2, 3), dr == b.const(6, 3))
+    vert = b.OR(dr == b.const(0, 3), dr == b.const(4, 3))
+    diagp = b.OR(dr == b.const(1, 3), dr == b.const(5, 3))
+    diagm = b.OR(dr == b.const(3, 3), dr == b.const(7, 3))
+    return b.OR(
+        b.AND(horiz, pye == y0e, between(pxe, x0e, x1e)),
+        b.AND(vert, pxe == x0e, between(pye, y0e, y1e)),
+        b.AND(diagp, pxe - pye == x0e - y0e, between(pxe, x0e, x1e)),
+        b.AND(diagm, pxe + pye == x0e + y0e, between(pxe, x0e, x1e)),
+    )
+
+
+def _point_relation_polygon(b, px, py, cont, W):
+    """(strict-inside parity, on-boundary) for one closed contour."""
     crossing = b.FALSE()
+    on_edge = b.FALSE()
     for k in range(len(cont["pts"])):
         p = cont["pts"][k]
-        crossing = b.XOR(crossing, edge_crosses_ray(b, px, py, p[0], p[1],
-                                                    cont["dr"][k], cont["labs"][k], W))
-    return crossing
+        crossing = b.XOR(crossing, edge_crosses_ray_sa9(
+            b, px, py, p[0], p[1], cont["dr"][k], cont["labs"][k], W))
+        on_edge = b.OR(on_edge, _on_oct_edge(
+            b, px, py, p[0], p[1], cont["dr"][k], cont["labs"][k]))
+    return b.AND(crossing, b.NOT(on_edge)), on_edge
+
+
+def point_in_polygon(b, px, py, cont, W):
+    """Strictly-inside test for one closed contour (SA9 ray crossings)."""
+    inside, _ = _point_relation_polygon(b, px, py, cont, W)
+    return inside
 
 
 def point_in_net(b, px, py, contours, W):
-    """Copper test: inside the outer contour XOR inside any island."""
-    copper = point_in_polygon(b, px, py, contours[0], W)
+    """Copper test: strictly inside outer contour XOR inside any island;
+    points on any contour boundary are excluded."""
+    copper, on_edge = _point_relation_polygon(b, px, py, contours[0], W)
     for hole in contours[1:]:
-        copper = b.XOR(copper, point_in_polygon(b, px, py, hole, W))
-    return copper
+        h_inside, h_edge = _point_relation_polygon(b, px, py, hole, W)
+        copper = b.XOR(copper, h_inside)
+        on_edge = b.OR(on_edge, h_edge)
+    return b.AND(copper, b.NOT(on_edge))
 
 
 # --------------------------------------------------------------------------

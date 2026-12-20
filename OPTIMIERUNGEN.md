@@ -334,11 +334,21 @@ gerade · `[ ]` offen
   `results/runs/bitwuzla_lazy_*_{lazyint,netpair,shuffle}.json`.
 
 - [~] **O46 — Native Bitwuzla-Parallelität/Seeds/Gimsatul (erste Probes).**
+  (Details in V19)
   `NTHREADS=4` stm32 n4 4,84 vs. 4,77 s; `SEED=1..6` identisch (13 Runden/289
   Paare), 6 parallel 10,9–13,7 s/Prozess (Wall 13,76 s) vs. 4,8 s seriell;
   Gimsatul bus6_n8-CNF threads 1/4/8 = 1,51/1,51/1,76 s vs. Bitwuzla 0,76 s;
   Bitwuzla nur mit CaDiCaL gebaut. Vorerst **verworfen**; STP-P/Bitwuzllob
   bleiben als externe Kandidaten in O44.
+
+- [x] **O47 — SA9-Raycast für Pad-in-Polygon in `polyroute.py`.**
+  Ein Strahlsegment pro Pad (horizontal, verdoppelte Koordinaten, ungerade
+  y-Linie), Schnitt mit jeder Konturkante über `seg_collision_free` statt
+  `x_cross`-Adder; `_on_oct_edge` erzwingt strikt innen (kein Pad auf dem
+  Rand). Mikrobench pro Pad-Kante: 573 Vars/2.819 Klauseln → 366/1.903;
+  `bus_layout(2,8), n_seg=8`: sat 1,86 s (historisch 5,4 s), Build 0,07 s,
+  19,46 MB, `verify_ok=True`; 27/27 Tests grün (V20). Alte
+  `edge_crosses_ray` bleibt als Referenz.
 
 ## Verworfen / aussichtslos (Kurzliste)
 

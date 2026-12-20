@@ -418,6 +418,12 @@ gerade · `[ ]` offen
   aber STP voll bleibt schneller (1,024/5,096 s), daher kein neuer Default
   (V36).
 
+- [~] **O59 — Portfolio-Runner (R-A2/R-A3).**
+  `experiments/run_portfolio.py` mit 4 Lazy-Konfigurationen; stm32 T30 n5:
+  Gewinner `cap32`, Wall 31,63 s (Solve 30,83 s), sequenziell Cap32 12,694 s;
+  n4: Gewinner `cap32_shuffle`, Wall 9,49 s; alle Gewinner `verify_ok=True`.
+  Funktioniert, aber kein Wall-Gewinn durch 4-Kern-Contention (V37).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

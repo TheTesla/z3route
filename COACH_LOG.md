@@ -200,3 +200,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/poly_lazy_bitwuzla_bus{2,3}_s8_20261220.json`,
   `poly_lazy_z3_bus2_s8_20261220.json`.
 - Nächster Schritt: R-A4-Härtefälle bzw. weitere Batch-/Selektionskriterien.
+
+## 2026-12-20 — Portfolio-Runner (R-A2/R-A3)
+
+- Aufgabe: parallelen Portfolio-Runner für Lazy-Konfigurationen entwickeln
+  und auf stm32 T30 n5/n4 messen.
+- Ergebnis: `experiments/run_portfolio.py` (4 Konfigurationen, erster
+  verifizierter Treffer gewinnt, Prozessabbruch, JSON); n5 Gewinner cap32
+  Wall 31,63 s (Solve 30,83 s), n4 cap32_shuffle Wall 9,49 s; alle
+  `verify_ok=True`; 4-Kern-Contention frisst den Vorteil (sequenziell cap32
+  12,694 s).
+- Verifikation: `results/runs/portfolio_stm32_T30_n{4,5}_20261220.json`.
+- Nächster Schritt: weitere Batch-/Selektionskriterien bzw. Härtefälle.

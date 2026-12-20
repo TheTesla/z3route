@@ -1730,3 +1730,41 @@ Parallelität) gemessen und verifiziert; R-C1–C4 abgeschlossen. Offen bleibt
 R-A4 (Härtefälle) mit dokumentierten Timeouts.
 
 
+## V37 — Portfolio-Runner für Lazy-Konfigurationen (R-A2/R-A3, 2026-12-20)
+
+**Annahme:** Ein Portfolio unabhängiger Lazy-Konfigurationen (Default, Cap 32,
+Cap 32 + Shuffle, Cap 32 + Lazy-Intervalle) liefert auf mittleren Instanzen
+schneller ein verifiziertes Ergebnis als ein einzelner Default-Lauf; erster
+verifizierter SAT/UNSAT gewinnt, übrige Prozesse werden beendet.
+
+**Begründung:** Neuer Runner `experiments/run_portfolio.py` startet die
+Konfigurationen als getrennte Prozesse (eigene SMT2/JSON-Pfade), prüft
+`verify_ok` bzw. UNSAT, beendet Verlierer und protokolliert alle Laufzeiten.
+Test auf `stm32 T30 n5` und `n4` mit 4 Prozessen und 60 s/20 s Timeout.
+
+**Beobachtung (alle Gewinner `sat`, `verify_ok=True`):**
+
+| Fall | Gewinner | Portfolio-Wall | Gewinner-Solve | Runden | nachgeladen |
+|---|---|---:|---:|---:|---:|
+| stm32 T30 n5 | `cap32` | 31,63 s | 30,83 s | 17 | 475 |
+| stm32 T30 n4 | `cap32_shuffle` | 9,49 s | 9,038 s | 8 | 185 |
+
+Zum Vergleich sequenziell (V34): n5 Default 23,4 s / Cap32 12,694 s;
+n4 Default 3,709 s. Unter 4-fach paralleler Last sind die Gewinner-Solves
+deutlich langsamer (Contention; n5 Cap32 30,8 s statt 12,7 s); die
+Portfolio-Wanduhr gewinnt daher gegenüber dem besten Einzellauf nicht.
+Die übrigen Konfigurationen wurden nach dem Gewinner abgebrochen; JSON:
+`results/runs/portfolio_stm32_T30_n{4,5}_20261220.json`.
+
+**Auswertung:** Portfolio-Runner funktioniert (Abbruch, JSON, verify-Pflicht)
+und wählt die passende Konfiguration, bringt aber auf diesen kleinen/ mittleren
+Instanzen keinen Wall-Clock-Gewinn gegenüber dem besten Einzellauf; die
+Kernlast/Contention dominiert. Auf Härtefällen bleibt es bei den Timeouts aus
+V34 (keine ungemessene Behauptung). R-A2-Prototyp steht; R-A3-Messung
+dokumentiert den Negativbefund.
+
+**Conclusion:** Portfolio als Option prototypisiert und gemessen; Einzel-
+konfiguration `--max-new 32` bleibt praktischer für n5. Nächste Schritte:
+weitere Batch-/Selektionskriterien oder Härtefall-Grenzen festhalten.
+
+

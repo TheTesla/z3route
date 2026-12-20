@@ -49,19 +49,24 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
     Ordnungsbeschränkungen einführen; Ergebnisse müssen reproduzierbar
     vergleichbar bleiben.
 
-- [ ] **R-A2 — Entwickeln.** Prototypen für die vielversprechendsten Hebel:
+- [x] **R-A2 — Entwickeln.** Prototypen für die vielversprechendsten Hebel:
   Portfolio-Runner (mehrere Seeds/Optionen, Abbruch bei erstem Ergebnis,
   `verify()` pro Modell), selektives Net-Pair-Batching, ggf.
   Cube-and-Conquer-Anbindung; saubere CLI/JSON-Metriken, Abbruch- und
-  Speichergrenzen.
+  Speichergrenzen. *(V37: `experiments/run_portfolio.py` mit vier
+  Lazy-Konfigurationen, erstem verifiziertem Ergebnis, Prozessabbruch und
+  JSON; V34: `--max-new`-Batchgröße; V25/V26: Net-Pair-/Order-Experimente.)*
 
-- [ ] **R-A3 — Prüfen und messen.** Serielle vs. parallele Messungen mit
+- [>] **R-A3 — Prüfen und messen.** Serielle vs. parallele Messungen mit
   dokumentierter Last, Wiederholungen/Median, alle SAT-Modelle verifiziert;
   Erfolgskriterien: messbarer Wall-Clock-Gewinn bei allgemeiner exakter Formel,
   kein falsches SAT, RAM < 32 GB; Negativresultate in `OPTIMIERUNGEN.md`.
   Zusätzlich weitere Formel-/CEGAR-Hebel prüfen: Basismodell-Reihenfolge,
   Constraint-Selektion, Batch-Größen, ggf. stärkere Redundanz-/Implikat-
-  Constraints (nur wenn nachweislich äquivalent).
+  Constraints (nur wenn nachweislich äquivalent). *(V34/O56: `--max-new 32`
+  bringt auf stm32 T30 n5 1,84×; V37/O59: Portfolio 4 Prozesse wählt gute
+  Konfiguration, aber 31,6 s Wall auf n5 vs. 12,7 s bester Einzellauf
+  (Contention); Wiederholungen/Median und Härtefälle offen.)*
 
 - [>] **R-A4 — Härtefälle abschließen.** `fanout6_n32` und `stm32 T30 n8`
   gezielt angehen (Portfolio/Parallelisierung/Algorithmus), Limits und

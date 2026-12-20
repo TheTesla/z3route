@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-20T15:22:22",
+  "family": "stm32",
+  "T": 30,
+  "n": 4,
+  "timeout_s": 20.0,
+  "workers": 4,
+  "winner": "cap32_shuffle",
+  "wall_s": 9.49,
+  "results": [
+    {
+      "config": "default",
+      "result": "aborted/timeout",
+      "verify_ok": null,
+      "t_solve_s": null,
+      "t_total_s": null,
+      "n_rounds": null,
+      "n_added": null
+    },
+    {
+      "config": "cap32",
+      "result": "aborted/timeout",
+      "verify_ok": null,
+      "t_solve_s": null,
+      "t_total_s": null,
+      "n_rounds": null,
+      "n_added": null
+    },
+    {
+      "config": "cap32_shuffle",
+      "result": "sat",
+      "verify_ok": true,
+      "t_solve_s": 9.038,
+      "t_total_s": 9.207,
+      "n_rounds": 8,
+      "n_added": 185
+    },
+    {
+      "config": "cap32_lazyiv",
+      "result": "aborted/timeout",
+      "verify_ok": null,
+      "t_solve_s": null,
+      "t_total_s": null,
+      "n_rounds": null,
+      "n_added": null
+    }
+  ]
+}

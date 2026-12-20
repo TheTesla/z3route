@@ -1659,3 +1659,34 @@ Kein neuer Default; als optionaler Batch-Hebel dokumentiert.
 oder Polygon-Lazy.
 
 
+## V35 — Größere Polygon-Instanzen bus4/bus5 (`pitch=8, n_seg=8`) (R-C, 2026-12-20)
+
+**Annahme:** Die bestehende Polygon-Spur skaliert mit STP (`--merge-same 1`)
+auf größere Bust-Instanzen; bus4/bus5 sollen sat und exakt verifiziert lösbar
+sein, mit dokumentierter Modellgröße und Laufzeit.
+
+**Begründung:** `bus_layout(4/5, pitch=8), n_seg=8` mit `Problem.to_smt2`,
+STP und `verify()`; beide Läufe parallel auf zwei Prozessen, Timeout 150 s.
+Damit ist die Polygon-Spur auch auf größeren Netzzahlen belegt (R-C1/C2-
+Abgrenzung und R-C3-Benchmark).
+
+**Beobachtung (beide `sat`, `verify_ok=True`):**
+
+| Instanz | SMT2 | Build | Solve (STP) | Ergebnis |
+|---|---:|---:|---:|---|
+| bus4 pitch8 s8 | 81,41 MB | 0,907 s | **15,444 s** | sat, verify |
+| bus5 pitch8 s8 | 128,31 MB | 1,214 s | **29,332 s** | sat, verify |
+
+Historischer bus5-Wert in `BENCH_POLY.md`/V18: 105 s; der aktuelle Lauf ist
+deutlich schneller (STP-Defaults/Last nicht isoliert). JSON:
+`results/runs/poly_large_bus4_bus5_s8_20261220.json`.
+
+**Auswertung:** bus4/bus5 sind mit ~81 bzw. 128 MB SMT2 in 15 bzw. 29 s
+verifiziert lösbar; die Raycast-/SA9-Optimierungen und STP-Defaults tragen
+auf größeren Instanzen. R-C-Lazy-CEGAR bleibt der nächste offene Hebel.
+
+**Conclusion:** R-C1/C2 durch bestehendes `polyroute.py` + `SPEC.md`/`DESIGN.md`
+und Tests abgedeckt; größere Instanzen gemessen. Nächste Schritte:
+Polygon-Lazy oder R-A-Selektionskriterium.
+
+

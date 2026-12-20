@@ -406,6 +406,11 @@ gerade · `[ ]` offen
   dagegen 3,709→4,280 s; Härtefälle stm32 T30 n8 und fanout6 n32 bleiben
   mit 120 s Timeout `unknown` (V34). Optional, kein Default.
 
+- [x] **O57 — Größere Polygon-Instanzen bus4/bus5 (R-C).**
+  STP `--merge-same 1`, pitch8/n_seg8: bus4 81,41 MB, Build 0,907 s, Solve
+  **15,444 s**; bus5 128,31 MB, Build 1,214 s, Solve **29,332 s**; beide sat
+  `verify_ok=True` (V35).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

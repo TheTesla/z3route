@@ -176,3 +176,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/lazy_stm32_T30_n5_{default,cap32}_20261220.json`
   und Timeout-JSONs; keine neuen Defaults.
 - Nächster Schritt: anderes Selektionskriterium/Polygon-Lazy.
+
+## 2026-12-20 — Größere Polygon-Instanzen bus4/bus5 (R-C)
+
+- Aufgabe: `bus_layout(4/5, pitch=8), n_seg=8` mit STP lösen und exakt
+  verifizieren; zwei Prozesse parallel.
+- Ergebnis: bus4 81,41 MB, Build 0,907 s, Solve **15,444 s**; bus5 128,31 MB,
+  Build 1,214 s, Solve **29,332 s**; beide `sat`, `verify_ok=True`.
+- Verifikation: `results/runs/poly_large_bus4_bus5_s8_20261220.json`; R-C1/C2
+  im Roadmap-Tracker mit Belegen geschlossen.
+- Nächster Schritt: Polygon-Lazy-CEGAR bzw. R-A-Selektionskriterium.

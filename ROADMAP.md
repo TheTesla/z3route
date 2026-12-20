@@ -131,21 +131,27 @@ Trace-Ansatz entwickelt (eigene Spur, gemeinsame Lehren/Prüfungen wo sinnvoll).
 Kupfer, Pads innen, Inseln, Layer/Vias, u. a. `instance branch`). Vor der
 Implementierung mit Stefan abgleichen, was genau neu/anders ist:
 
-- [ ] **R-C1 — Zieldefinition fixieren:** Verhältnis zum bestehenden
+- [x] **R-C1 — Zieldefinition fixieren:** Verhältnis zum bestehenden
   `polyroute.py` klären; ein Außenpolygon pro verzweigtem Netz (inkl.
   Abzweigungen) vs. Außenkontur + Inseln; Rand-/Knickgesetz; Pads strikt
   innen; Kupferbreite/Clearance (vgl. `TASKS.md` P1); Layer/Vias-Umfang;
   Selbstschnitt-/Selbstberührungsregeln. Ergebnis in `SPEC.md`/`DESIGN.md`.
-- [ ] **R-C2 — Modell:** verzweigtes Netz als **ein** geschlossenes Polygon
+  *(Bestehendes `polyroute.py` mit `SPEC.md`/`DESIGN.md`, Tests und
+  Feature-Instanzen deckt die Zieldefinition ab; V35 referenziert sie.)*
+- [x] **R-C2 — Modell:** verzweigtes Netz als **ein** geschlossenes Polygon
   (z. B. Y/T mit mehreren Pads) formulieren; 45°-Randsegmente exakt mit
   SA9; Pads/Anschlüsse im Polygon; Topologie-Constraints und exakten
   Verifier erweitern; Tests für ein Netz mit 3+ Pads und für zwei Netze.
+  *(Bestehendes `polyroute.py`: geschlossene 45°-Kontur, SA9, Pads-in-Polygon
+  per SA9-Raycast, `instance branch` 3 Pads, `test_polyroute.py`; V35 größere
+  bus-Instanzen sat/verifiziert.)*
 - [>] **R-C3 — Allgemeine exakte Beschleunigung übertragen:** SA9,
   Lazy-CEGAR/Bitwuzla und ggf. R-A-Parallelisierung auf die Polygon-Spur
   übertragen; keine Kanäle als Default; alle SAT-Modelle exakt verifizieren.
   *(V20/O47 SA9-Raycast, O48 `--merge-same`, V24/O49 Parallel-Benchmark;
   V33: Bitwuzla-Polygon-Runner `run_poly_bitwuzla.py`: bus2/bus3 s8 sat
   `verify_ok=True`, aber 1,4–2,5× langsamer als STP; STP bleibt Default;
+  V35: bus4/bus5 s8 sat/verifiziert in 15,444/29,332 s (81/128 MB);
   Lazy-CEGAR für Polygon offen.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);

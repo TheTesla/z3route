@@ -50,6 +50,35 @@ class TestBranchModel(unittest.TestCase):
         probs = rb.verify(meta, pts, drls)
         self.assertTrue(any("cross_net_collisions=1" == p for p in probs), probs)
 
+    def test_same_net_same_direction_overlap_rejected_only_when_strict(self):
+        meta = self._meta([("N1", (10, 10)), ("N1", (7, 10))])
+        pts = [[(5, 10), (10, 10)], [(5, 10), (7, 10)]]
+        drls = [([2], [5]), ([2], [2])]
+        self.assertEqual(rb.verify(meta, pts, drls), [])
+        meta["same_net_disjoint"] = True
+        probs = rb.verify(meta, pts, drls)
+        self.assertTrue(any("same_net_collisions=1" == p for p in probs), probs)
+
+    def test_same_net_opposite_first_segments_allowed_when_strict(self):
+        meta = self._meta([("N1", (10, 10)), ("N1", (0, 10))])
+        meta["same_net_disjoint"] = True
+        pts = [[(5, 10), (10, 10)], [(5, 10), (0, 10)]]
+        drls = [([2], [5]), ([6], [5])]
+        self.assertEqual(rb.verify(meta, pts, drls), [])
+
+    def test_strict_writer_adds_same_net_constraints(self):
+        fd, path = tempfile.mkstemp(suffix=".smt2", dir="/tmp")
+        os.close(fd)
+        try:
+            meta = bm.write_smt2(path, n_seg=2, same_net_disjoint=True)
+            txt = open(path).read()
+            self.assertTrue(meta["same_net_disjoint"])
+            self.assertEqual(meta["n_same_net_constraints"], 16)
+            # N1 has 3 branches -> 3 first-segment direction clauses
+            self.assertIn("(not (and (= dr_b00_00 dr_b01_00)", txt)
+        finally:
+            os.unlink(path)
+
     def test_lazy_writer_omits_collision_constraints(self):
         fd, path = tempfile.mkstemp(suffix=".smt2", dir="/tmp")
         os.close(fd)

@@ -172,7 +172,10 @@ Trace-Parallelspur zu R-C.
   klären (Berührung nur am Junction/Pad erlaubt? Selbstschnitt innerhalb
   desselben Netzes verbieten/erlauben? Das Centerline-Modell hat bisher keine
   Selbstkollisionschecks). *(V23: Prototyp `experiments/branch_model.py` +
-  `run_branch.py`.)*
+  `run_branch.py`; V32: optionale strenge Same-Net-Regel
+  `same_net_disjoint`/`--same-net-disjoint`: Zweige gleichen Netzes nur am
+  Junction, erste Segmente nicht gleichgerichtet überlappend;
+  Gegenrichtung/Default permissiv, Verifier + 8/8 Tests.)*
 - [x] **R-D3 — Verifier/Tests:** exakter Verifier um Junction-Connectivity,
   Zweig-Schnittregeln und Cross-Netz-Schnitte erweitern; Testfälle: T-/Y-Netz
   mit 3 Pads, 2 Netze mit Verzweigungen, Randfälle (Nullsegmente, gleicher
@@ -184,7 +187,8 @@ Trace-Parallelspur zu R-C.
   voll 0,034 s; V29: `large` 3×3 Pads/n_seg=3: lazy 1,244 s (4 Runden,
   111/243 Paare) vs. voll 2,727 s, beide `verify_ok=True`; V30: 4 Läufe
   parallel, Wall 3,07 s, alle verifiziert; V31: R-C-Vergleich 3-Pad-Stern
-  0,012 s vs. 1,82 s; Same-Net-Selbstschnitt-Regel offen.)*
+  0,012 s vs. 1,82 s; V32: optionale Same-Net-Regel, demo/large streng
+  verifiziert (large voll 5,977 s, lazy 5,195 s; 81 Same-Net-Constraints).)*
 
 ---
 

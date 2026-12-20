@@ -16,7 +16,12 @@ DIRS = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
 
 
 def verify(meta, branch_pts, branch_drls):
-    """Exact geometric verifier for branched traces (same-net touching allowed)."""
+    """Exact geometric verifier for branched traces.
+
+    Same-net touching is allowed by default; with meta["same_net_disjoint"]
+    branches of one net may only meet at the shared junction, and their
+    first segments must not overlap in the same direction.
+    """
     problems = []
     brs = meta["branches"]
     n_seg = meta["n_seg"]
@@ -69,6 +74,29 @@ def verify(meta, branch_pts, branch_drls):
                 for sb in range(n_seg):
                     if inter(A[sa], A[sa + 1], B[sb], B[sb + 1]):
                         cross += 1
+    if meta.get("same_net_disjoint"):
+        same = 0
+        for a in range(len(brs)):
+            for b in range(a + 1, len(brs)):
+                if brs[a]["net"] != brs[b]["net"]:
+                    continue
+                A, B = branch_pts[a], branch_pts[b]
+                for sa in range(n_seg):
+                    for sb in range(n_seg):
+                        if not inter(A[sa], A[sa + 1], B[sb], B[sb + 1]):
+                            continue
+                        allowed = False
+                        if sa == 0 and sb == 0 and A[0] == B[0]:
+                            v1 = (A[1][0] - A[0][0], A[1][1] - A[0][1])
+                            v2 = (B[1][0] - B[0][0], B[1][1] - B[0][1])
+                            cross_v = v1[0] * v2[1] - v1[1] * v2[0]
+                            dot = v1[0] * v2[0] + v1[1] * v2[1]
+                            if cross_v != 0 or dot <= 0:
+                                allowed = True
+                        if not allowed:
+                            same += 1
+        if same:
+            problems.append(f"same_net_collisions={same}")
     if cross:
         problems.append(f"cross_net_collisions={cross}")
     return problems
@@ -80,13 +108,15 @@ def main():
     ap.add_argument("--segments", type=int, default=None)
     ap.add_argument("--timeout", type=float, default=120.0)
     ap.add_argument("--smt2-dir", default="/home/stefan/.hermes/cache/scratch")
+    ap.add_argument("--same-net-disjoint", action="store_true")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
     nets, board = bm.LAYOUTS[args.layout]
     n_seg = args.segments if args.segments is not None else bm.N_SEG
     smt2_path = os.path.join(args.smt2_dir, f"branch_{args.layout}_{os.getpid()}.smt2")
-    meta = bm.write_smt2(smt2_path, n_seg=n_seg, nets=nets, board=board)
+    meta = bm.write_smt2(smt2_path, n_seg=n_seg, nets=nets, board=board,
+                         same_net_disjoint=args.same_net_disjoint)
 
     opts = bitwuzla.Options()
     opts.set(bitwuzla.Option.PRODUCE_MODELS, True)
@@ -148,6 +178,8 @@ def main():
                            t_solve + (t_rec or 0.0), 3),
         "n_constraints": meta["n_constraints"],
         "n_collision_constraints": meta["n_collision_constraints"],
+        "same_net_disjoint": meta.get("same_net_disjoint", False),
+        "n_same_net_constraints": meta.get("n_same_net_constraints", 0),
         "n_branches": meta["n_branches"], "n_nets": meta["n_nets"],
         "n_seg": meta["n_seg"],
         "layout": args.layout,

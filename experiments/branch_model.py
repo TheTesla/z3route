@@ -42,7 +42,8 @@ def branches(nets=None):
     return out
 
 
-def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None, lazy=False):
+def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None, lazy=False,
+               same_net_disjoint=False):
     t0 = time.perf_counter()
     nets = nets or NETS
     board = board or BOARD
@@ -158,6 +159,36 @@ def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None, lazy=False):
                         assert_("(or " + " ".join(parts) + ")")
                         n_coll += 1
 
+    # optional strict same-net rule: branches of a net may only meet at the
+    # shared junction between their first segments (and must not overlap there)
+    n_same = 0
+    if same_net_disjoint:
+        z8 = "#b00000000"
+        for a in range(len(brs)):
+            for b in range(a + 1, len(brs)):
+                if brs[a]["net"] != brs[b]["net"]:
+                    continue
+                for sa in range(n_seg):
+                    for sb in range(n_seg):
+                        if sa == 0 and sb == 0:
+                            dra = f"dr_b{a:02d}_00"
+                            drb = f"dr_b{b:02d}_00"
+                            la = f"lab_{a}_0"
+                            lb = f"lab_{b}_0"
+                            forbidden = (f"(and (= {dra} {drb}) "
+                                         f"(distinct {la} {z8}) "
+                                         f"(distinct {lb} {z8}))")
+                            assert_(f"(not {forbidden})")
+                        else:
+                            parts = []
+                            for k in range(4):
+                                amin, amax = f"s{a}_{sa}_{k}lo", f"s{a}_{sa}_{k}hi"
+                                bmin, bmax = f"s{b}_{sb}_{k}lo", f"s{b}_{sb}_{k}hi"
+                                parts.append(f"(bvslt {amax} {bmin})")
+                                parts.append(f"(bvslt {bmax} {amin})")
+                            assert_("(or " + " ".join(parts) + ")")
+                        n_same += 1
+
     t_build = time.perf_counter() - t0
     text = "\n".join(lines) + "\n"
     t0 = time.perf_counter()
@@ -171,6 +202,8 @@ def write_smt2(out_path, n_seg=N_SEG, nets=None, board=None, lazy=False):
         "t_build_s": round(t_build, 3), "t_write_s": round(t_write, 3),
         "n_constraints": n_assert, "n_collision_constraints": n_coll,
         "lazy": lazy,
+        "same_net_disjoint": same_net_disjoint,
+        "n_same_net_constraints": n_same,
         "n_seg": n_seg, "n_points": n_points,
         "n_branches": len(brs), "n_nets": len(nets),
         "board": board, "nets": nets, "branches": brs,

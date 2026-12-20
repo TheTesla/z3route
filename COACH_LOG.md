@@ -143,3 +143,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `branch_vs_poly_branch.json`.
 - Nächster Schritt: Same-Net-Selbstschnitt-Regel klären bzw. Polygon-Lazy/
   R-A-Härtefälle weiterführen.
+
+## 2026-12-20 — Optionale strenge Same-Net-Regel (R-D2/R-D4)
+
+- Aufgabe: Same-Net-Berührung optional auf Junction beschränken; Modell,
+  Verifier, Runner und Tests erweitern.
+- Ergebnis: `--same-net-disjoint`; demo streng voll 0,083 s/lazy 0,309 s,
+  large streng voll 5,977 s/lazy 5,195 s (20 Runden, 88 Cross-Paare, 81
+  Same-Net-Constraints), alle sat `verify_ok=True`; Tests 8/8.
+- Verifikation: `results/runs/branch_large_same_net_{full,lazy}_20261220.json`;
+  Demo `results/branch_large_same_net_demo_20261220.svg/png`.
+- Nächster Schritt: Polygon-Lazy/Bitwuzla bzw. R-A-Härtefälle.

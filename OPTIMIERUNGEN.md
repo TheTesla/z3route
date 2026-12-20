@@ -389,6 +389,12 @@ gerade · `[ ]` offen
   `verify_ok=True`; ~140×/1000× kompakter/f schneller für reine
   Konnektivität; Polygon bleibt für Kupferfläche (V31).
 
+- [x] **O54 — Optionale strenge Same-Net-Regel (R-D2/R-D4).**
+  `same_net_disjoint`/`--same-net-disjoint`: 16 (demo) bzw. 81 (large)
+  Constraints; demo voll 0,083 s, lazy 0,309 s; large voll 5,977 s, lazy
+  5,195 s (20 Runden/88 Cross-Paare), alle `verify_ok=True`; Default bleibt
+  permissiv; Tests 8/8 (V32).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

@@ -1544,3 +1544,46 @@ Konnektivität/Verzweigungen die kompakte Spur, Polygon für Kupferfläche.
 Nächste Schritte: Polygon-Lazy/Bitwuzla bzw. R-A-Härtefälle.
 
 
+## V32 — Optionale strenge Same-Net-Regel für Branch-Traces (R-D2/R-D4, 2026-12-20)
+
+**Annahme:** Same-Net-Selbstschnitte lassen sich optional exakt verbieten,
+ohne die Standard-Semantik zu ändern: Zweige eines Netzes dürfen sich nur am
+gemeinsamen Junction treffen, und ihre ersten Segmente dürfen dort nicht in
+dieselbe Richtung überlappen; entgegengesetzte kollineare erste Segmente
+(Strahl durch den Junction) bleiben erlaubt. Der Verifier muss dieselbe Regel
+spiegeln.
+
+**Begründung:** Bisher erlaubte das Branch-Modell Same-Net-Berührung
+vollständig (dokumentiert V23). Neue Modelloption `same_net_disjoint` /
+CLI-Flag `--same-net-disjoint` in `branch_model.py`, `run_branch.py`,
+`run_branch_lazy.py`; Default bleibt `False` (kompatibel). Constraint:
+für gleiche-Netz-Zweigpaare (a,b) alle Segmentpaare SA9-disjunkt, außer
+erste Segmente: `not(dr_a==dr_b and |l_a|!=0 and |l_b|!=0)`.
+
+**Versuch:** Tests in `experiments/test_branch_model.py`; Solverläufe mit
+`--same-net-disjoint` für `demo` (`n_seg=2`) und `large` (`n_seg=3`), voll
+und Lazy-CEGAR; Demo-Render `results/branch_large_same_net_demo_20261220.svg/png`.
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Fall | Variante | Solve | Runden | Same-Net-Constraints | Ergebnis |
+|---|---|---:|---:|---:|---|
+| demo, streng | voll | 0,083 s | – | 16 | sat, verify |
+| demo, streng | Lazy | 0,309 s | 2 | 16 (+2 Cross nachgeladen) | sat, verify |
+| large, streng | voll | 5,977 s | – | 81 | sat, verify |
+| large, streng | Lazy | 5,195 s | 20 | 81 (+88 Cross nachgeladen) | sat, verify |
+
+Tests: **8/8 grün** (neu: Verifier lehnt gleichgerichtete Überlappung nur bei
+`same_net_disjoint` ab, erlaubt Gegenrichtung, Writer erzeugt 16 Constraints).
+Large-streng ist teurer als die permissive Variante (5,98 s vs. 2,73 s voll;
+5,20 s vs. 1,24 s lazy), verifiziert aber eine strikte Geometrie.
+
+**Auswertung:** Die strenge Regel ist als Option sauber modelliert und
+getestet; der Verifier erkennt Same-Net-Verletzungen exakt (inkl. erlaubter
+Gegenrichtung). Der Demo-Render zeigt dicht parallele Zweige (Abstand 2
+Gitter), aber keine Überlappung; Geometrie per Verifier bestätigt.
+
+**Conclusion:** R-D2/R-D4 um optionale Same-Net-Regel erweitert; Default
+bleibt permissiv. Nächste Schritte: Polygon-Lazy/Bitwuzla bzw. R-A-Härtefälle.
+
+

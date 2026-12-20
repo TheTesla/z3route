@@ -23,6 +23,8 @@ def main():
     ap.add_argument("--T", type=int, default=30)
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--timeout", type=float, default=120.0)
+    ap.add_argument("--stp-bin", default=STP)
+    ap.add_argument("--stp-arg", action="append", default=[])
     ap.add_argument("--smt2-dir", default="/home/stefan/.hermes/cache/scratch/stp_full")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -38,8 +40,8 @@ def main():
     size_mb = round(os.path.getsize(path) / 1e6, 2)
     t0 = time.perf_counter()
     try:
-        p = subprocess.run([STP, *STP_ARGS, path], capture_output=True,
-                           text=True, timeout=args.timeout)
+        p = subprocess.run([args.stp_bin, *STP_ARGS, *args.stp_arg, path],
+                           capture_output=True, text=True, timeout=args.timeout)
         out = p.stdout + p.stderr
         dt = time.perf_counter() - t0
         first = out.strip().splitlines()[0].strip() if out.strip() else ""

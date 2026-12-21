@@ -370,3 +370,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   720/735 Paare (near1+cap192).
 - Verifikation: `results/runs/shuffle6_n8_lazy_adaptive_cap192_20261221.json`.
 - Nächster Schritt: Faktor-100-Referenz/weitere Hebel.
+
+## 2026-12-21 — Negativbefunde Near2/Caps T4/T5 (R-E)
+
+- Aufgabe: Near2 und Caps auf tangle4/shuffle5 testen.
+- Ergebnis: Near2 21,4 s/43,0 s; Caps auf T4 13,0 s, T5 `unknown` 47,3 s —
+  kein Gewinn gegenüber Near1-uncapped (12,2 s/21,0 s). `--adaptive-batch`-
+  Hilfetext präzisiert; ROADMAP R-E auf `[>]`.
+- Verifikation: `results/runs/` (V48/V52-Referenzen), Code kompiliert.
+- Nächster Schritt: Faktor-100/weitere Hebel.

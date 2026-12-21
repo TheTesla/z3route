@@ -2279,3 +2279,31 @@ neue Defaults für andere Größen; T=6 ist damit von 78,964 s auf 35,463 s
 uncapped, T≥6 Near1+Cap192 ab; verifiziert auf shuffle6_n8.
 
 
+## V53 — Negativbefunde zu Near2/Caps auf T4/T5 (R-E, 2026-12-21)
+
+**Annahme:** Zusätzliche Constraints durch `--near-margin 2` oder Caps auf
+T=4/5 könnten die Runden weiter senken.
+
+**Begründung:** Parallele Bitwuzla-Lazy-Läufe (Timeouts 50 s):
+`tangle4_n8` Near2/uncapped, `shuffle5_n8` Near2/uncapped; Caps 64/128/192
+auf tangle4; Cap192 auf shuffle5.
+
+**Beobachtung (alle `sat`/`verify_ok=True`, außer shuffle5 Cap192):**
+
+| Instanz | Variante | Solve | Runden | Paare |
+|---|---|---:|---:|---:|
+| tangle4_n8 | Near1/uncapped (V48) | 12,198 s | 5 | 289/294 |
+| tangle4_n8 | Near2/uncapped | 21,397 s | 6 | 294/294 |
+| tangle4_n8 | Near1/Cap192 | 13,033 s | 4 | 273/294 |
+| shuffle5_n8 | Near1/uncapped (V48) | 21,026 s | 4 | 472/490 |
+| shuffle5_n8 | Near2/uncapped | 43,026 s | 4 | 480/490 |
+| shuffle5_n8 | Near1/Cap192 | `unknown` (timeout) | 6 | 486/490 |
+
+**Auswertung:** Near2 und Caps auf T=4/5 sind kein Gewinn; Near1-uncapped
+bleibt die beste Politik für T=4/5, Cap192 bleibt auf T≥6 beschränkt.
+`--adaptive-batch`-Hilfetext angepasst; ROADMAP R-E auf `[>]` gesetzt.
+
+**Conclusion:** Negative Ergebnisse dokumentiert, R-E-Status präzisiert;
+nächste Schritte: Faktor-100-Referenz/weitere Hebel.
+
+

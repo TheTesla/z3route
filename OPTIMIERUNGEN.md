@@ -509,6 +509,11 @@ gerade · `[ ]` offen
   frischer shuffle6_n8-Lauf sat + `verify_ok=True` in **35,463 s**, 7 Runden,
   720/735 Paare (V52).
 
+- [x] **O76 — Negativergebnisse Near-Margin/Cap auf T4/T5 (R-E).**
+  Near2 (T4 21,4 s, T5 43,0 s) und Cap192 auf T4 (13,0 s) bzw. T5
+  (`unknown` 47,3 s) sind nicht besser als Near1-uncapped (T4 12,2 s, T5
+  21,0 s); Caps bleiben auf T≥6 beschränkt (V53).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

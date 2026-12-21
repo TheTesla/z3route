@@ -88,7 +88,7 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   `-j8 --encoding-groups` 300 s ebenfalls `unknown`. **Blocker:** nur noch
   `stm32 T30 n8`; nächster Schritt wäre Bitwuzllob/Mallob oder anderer
   Encoder, kein weiterer Lazy-/Seed-Lauf.)*
-- [ ] **R-E — Echte Entflechtungs-Instanzen:** Anschlüsse in nicht-trivialer
+- [>] **R-E — Echte Entflechtungs-Instanzen:** Anschlüsse in nicht-trivialer
   Reihenfolge (Permutation/Derangement, Kreuzungen), allgemeine exakte Modelle
   lösen/verifizieren und Demos bauen. *(V44: `shuffle` T=3/4 n=8
   sat/verifiziert in 1,116 s / 7,249 s, Demos; V45: `T=5 n=8` Lazy

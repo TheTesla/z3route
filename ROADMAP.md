@@ -97,6 +97,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   27,523 s (40/65 Runden), Demos; V48: Near-Margin-Batching (`--near-margin
   1 --max-new 0`) halbiert shuffle5/tangle4 auf 21,026 s/12,198 s (4/5
   Runden); größere/STP-P-Vergleich offen.)*
+  *(Nachtrag V49: `--adaptive-batch` setzt für T≥4 automatisch Near1/uncapped,
+  für T≤3 Default; shuffle3 0,837 s/22 Runden, tangle4 7,558 s/5 Runden,
+  beide `verify_ok=True`.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

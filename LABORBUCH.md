@@ -2162,3 +2162,36 @@ nächste Schritte: adaptive Batch-Größe (klein für T≤3, voll für T≥4/5) 
 Faktor-100-Referenz auf größeren Instanzen.
 
 
+## V49 — Adaptive Batch-Strategie `--adaptive-batch` (R-E, 2026-12-21)
+
+**Annahme:** Die Near-Margin-Erkenntnis aus V48 lässt sich als Option
+automatisieren: für `T>=4` near-margin 1 mit ungedeckelten Batches, für
+`T<=3` die bisherigen Defaults (Cap0/near0), weil dort sofortiges Nachladen
+aller Paare schadet.
+
+**Begründung:** Neuer Schalter `--adaptive-batch` in
+`experiments/run_bitwuzla_lazy.py`; er setzt bei `T>=4` und
+`near_margin==0 && max_new==0` intern `near_margin=1`. Tests frisch:
+`shuffle3_n8` (T=3) und `tangle4_n8` (T=4), beide `verify_ok=True`.
+
+**Beobachtung:**
+
+| Instanz | adaptive Einstellung | Solve | Runden | Paare |
+|---|---|---:|---:|---:|
+| shuffle3_n8 | T=3 → default (near0, uncapped) | 0,837 s | 22 | 47/147 |
+| tangle4_n8 | T=4 → near1, uncapped | 7,558 s | 5 | 289/294 |
+
+JSON: `results/runs/{shuffle3,tangle4}_n8_lazy_adaptive_20261221.json`.
+Damit bekommt T=4 die schnelle Near-Margin-Route (vorher 27,5 s/65 Runden)
+und T=3 bleibt bei der schnellen Default-Route (nicht 2,9 s/3 Runden mit
+Near-Margin).
+
+**Auswertung:** `--adaptive-batch` vereinigt die Vorteile beider Strategien
+ohne globalen Default zu ändern; Faktor-100 für Entflechtung bleibt offen,
+aber die praktische Laufzeit großer Entflechtungen sinkt deutlich.
+
+**Conclusion:** Adaptive Batch-Option implementiert/getestet; nächste
+Schritte: Faktor-100-Referenz für größere Shuffle/Tangle-Instanzen und
+weitere formale Hebel.
+
+

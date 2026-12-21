@@ -489,6 +489,11 @@ gerade · `[ ]` offen
   6,685 s (3 Runden); shuffle3 dagegen langsamer (2,946 s, alle 146 Paare);
   alle `verify_ok=True` (V48).
 
+- [x] **O72 — Adaptive Batch-Strategie `--adaptive-batch` (R-E).**
+  T≥4 → Near1/uncapped, T≤3 → Default: shuffle3 0,837 s/22 Runden, tangle4
+  7,558 s/5 Runden, beide `verify_ok=True`; Option ändert keinen Default
+  (V49).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

@@ -334,3 +334,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   langsamer (2,946 s, alle 146 Paare); alle sat `verify_ok=True`.
 - Verifikation: `results/runs/{shuffle4,shuffle5,tangle4}_n8_lazy_near1_cap0_20261221.json`.
 - Nächster Schritt: adaptive Batch-Größe/Faktor-100-Referenz größer.
+
+## 2026-12-21 — Adaptive Batch-Strategie `--adaptive-batch` (R-E)
+
+- Aufgabe: Near-Margin-Regel als Option automatisieren (T≥4 near1/uncapped,
+  T≤3 default).
+- Ergebnis: shuffle3 0,837 s/22 Runden (default), tangle4 7,558 s/5 Runden
+  (near1), beide sat `verify_ok=True`.
+- Verifikation: `results/runs/{shuffle3,tangle4}_n8_lazy_adaptive_20261221.json`.
+- Nächster Schritt: Faktor-100-Referenz größer/weitere Hebel.

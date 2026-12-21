@@ -152,6 +152,8 @@ def main():
                     help="ordering of newly asserted constraints (changes solver trajectory only)")
     ap.add_argument("--max-new", type=int, default=0,
                     help="cap newly asserted pairs per round (0 = all)")
+    ap.add_argument("--adaptive-batch", action="store_true",
+                    help="use near-margin 1 with uncapped batches for T>=4, defaults for T<=3")
     ap.add_argument("--lazy-intervals", action="store_true",
                     help="assert SA9 interval definitions only when a segment is first used")
     ap.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
@@ -162,6 +164,9 @@ def main():
 
     wall0 = time.perf_counter()
     board = make_board(args.family, args.T, args.n)
+    if (args.adaptive_batch and board.T >= 4 and args.near_margin == 0
+            and args.max_new == 0):
+        args.near_margin = 1
     os.makedirs(args.smt2_dir, exist_ok=True)
     smt2_path = os.path.join(args.smt2_dir, f"{board.name}_lazy_{os.getpid()}.smt2")
     t0 = time.perf_counter()
@@ -299,6 +304,7 @@ def main():
         "t_solve_s": round(t_solve_total, 3),
         "t_total_s": round(time.perf_counter() - wall0, 3),
         "near_margin": args.near_margin,
+        "adaptive_batch": args.adaptive_batch,
         "batch_mode": args.batch_mode,
         "order_mode": args.order_mode,
         "max_new": args.max_new,

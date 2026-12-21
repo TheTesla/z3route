@@ -1,0 +1,285 @@
+{
+  "board": "shuffle3_n8",
+  "family": "shuffle",
+  "T": 3,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.05,
+  "t_build_s": 0.002,
+  "t_parse_s": 0.002,
+  "t_solve_s": 0.837,
+  "t_total_s": 0.872,
+  "near_margin": 0,
+  "adaptive_batch": true,
+  "batch_mode": "pair",
+  "order_mode": "sorted",
+  "max_new": 0,
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.039,
+      "decode_s": 0.001,
+      "violated": 1,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 0.015,
+      "decode_s": 0.001,
+      "violated": 1,
+      "added_total": 1
+    },
+    {
+      "iter": 3,
+      "solve_s": 0.002,
+      "decode_s": 0.001,
+      "violated": 1,
+      "added_total": 2
+    },
+    {
+      "iter": 4,
+      "solve_s": 0.001,
+      "decode_s": 0.001,
+      "violated": 1,
+      "added_total": 3
+    },
+    {
+      "iter": 5,
+      "solve_s": 0.001,
+      "decode_s": 0.0,
+      "violated": 1,
+      "added_total": 4
+    },
+    {
+      "iter": 6,
+      "solve_s": 0.012,
+      "decode_s": 0.001,
+      "violated": 4,
+      "added_total": 5
+    },
+    {
+      "iter": 7,
+      "solve_s": 0.144,
+      "decode_s": 0.001,
+      "violated": 5,
+      "added_total": 9
+    },
+    {
+      "iter": 8,
+      "solve_s": 0.015,
+      "decode_s": 0.001,
+      "violated": 1,
+      "added_total": 14
+    },
+    {
+      "iter": 9,
+      "solve_s": 0.125,
+      "decode_s": 0.001,
+      "violated": 3,
+      "added_total": 15
+    },
+    {
+      "iter": 10,
+      "solve_s": 0.022,
+      "decode_s": 0.002,
+      "violated": 2,
+      "added_total": 18
+    },
+    {
+      "iter": 11,
+      "solve_s": 0.047,
+      "decode_s": 0.001,
+      "violated": 1,
+      "added_total": 20
+    },
+    {
+      "iter": 12,
+      "solve_s": 0.014,
+      "decode_s": 0.001,
+      "violated": 2,
+      "added_total": 21
+    },
+    {
+      "iter": 13,
+      "solve_s": 0.033,
+      "decode_s": 0.001,
+      "violated": 3,
+      "added_total": 23
+    },
+    {
+      "iter": 14,
+      "solve_s": 0.01,
+      "decode_s": 0.001,
+      "violated": 1,
+      "added_total": 26
+    },
+    {
+      "iter": 15,
+      "solve_s": 0.007,
+      "decode_s": 0.001,
+      "violated": 3,
+      "added_total": 27
+    },
+    {
+      "iter": 16,
+      "solve_s": 0.1,
+      "decode_s": 0.001,
+      "violated": 2,
+      "added_total": 30
+    },
+    {
+      "iter": 17,
+      "solve_s": 0.01,
+      "decode_s": 0.001,
+      "violated": 2,
+      "added_total": 32
+    },
+    {
+      "iter": 18,
+      "solve_s": 0.015,
+      "decode_s": 0.001,
+      "violated": 1,
+      "added_total": 34
+    },
+    {
+      "iter": 19,
+      "solve_s": 0.026,
+      "decode_s": 0.001,
+      "violated": 5,
+      "added_total": 35
+    },
+    {
+      "iter": 20,
+      "solve_s": 0.108,
+      "decode_s": 0.001,
+      "violated": 4,
+      "added_total": 40
+    },
+    {
+      "iter": 21,
+      "solve_s": 0.075,
+      "decode_s": 0.002,
+      "violated": 3,
+      "added_total": 44
+    },
+    {
+      "iter": 22,
+      "solve_s": 0.015,
+      "decode_s": 0.002,
+      "violated": 0,
+      "added_total": 47
+    }
+  ],
+  "n_rounds": 22,
+  "n_added": 47,
+  "n_collision_pairs_total": 147,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "polys": [
+    [
+      [
+        6,
+        10
+      ],
+      [
+        47,
+        10
+      ],
+      [
+        57,
+        0
+      ],
+      [
+        57,
+        0
+      ],
+      [
+        58,
+        0
+      ],
+      [
+        60,
+        2
+      ],
+      [
+        60,
+        16
+      ],
+      [
+        54,
+        22
+      ]
+    ],
+    [
+      [
+        6,
+        22
+      ],
+      [
+        17,
+        33
+      ],
+      [
+        41,
+        33
+      ],
+      [
+        59,
+        15
+      ],
+      [
+        59,
+        11
+      ],
+      [
+        58,
+        10
+      ],
+      [
+        58,
+        10
+      ],
+      [
+        54,
+        10
+      ]
+    ],
+    [
+      [
+        6,
+        34
+      ],
+      [
+        55,
+        34
+      ],
+      [
+        60,
+        39
+      ],
+      [
+        60,
+        41
+      ],
+      [
+        57,
+        44
+      ],
+      [
+        56,
+        44
+      ],
+      [
+        54,
+        42
+      ],
+      [
+        54,
+        34
+      ]
+    ]
+  ]
+}

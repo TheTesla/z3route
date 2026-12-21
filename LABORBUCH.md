@@ -2626,3 +2626,26 @@ STP voll 240 s timeout, Lazy-Bitwuzla 240 s unknown, STP-P 180 s unknown —
 Schritte: Selektion/Encoder oder andere Heuristik.
 
 
+## V67 — STP-P-Portfolio auf Polygon bus2_s24 (R-C, 2026-12-21)
+
+**Annahme:** Das STP-P-Portfolio (`stpp-drive -j7 --portfolio` mit sieben
+Konfigurationen) kann `poly bus2_s24` im Verbund lösen.
+
+**Begründung:** Voll-SMT2 ohne `get-model` mit `(check-sat)` an
+`stpp-drive` (`default,seed1,seed2,seed3,cnf-gia-high,cnf-new-low,no-factor`,
+`--timeout 150`); Hinweis: `--portfolio` verlangt `-j` gleich der Anzahl der
+Konfigurationen (erster Versuch mit `-j12` abgelehnt).
+
+**Beobachtung:** Ergebnis **`unknown`** nach 150,043 s Wall
+(user 17m0,75s), kein Modell, `verify_ok=None`. JSON:
+`results/runs/poly_stpp_portfolio_bus2_s24_unknown_20261221.json`.
+
+**Auswertung:** Auch sieben parallele Portfolio-Strategien lösen `bus2_s24`
+nicht in 150 s; die Grenze bleibt die riesige Polygonformel mit `n_seg=24`.
+Damit sind STP, Lazy-Bitwuzla, STP-P und STP-P-Portfolio negativ dokumentiert;
+nächste Ansätze müssen Modell/Selektion vereinfachen.
+
+**Conclusion:** Portfolio-Negativbefund für `bus2_s24`; nächste Schritte:
+bessere Constraint-Selektion/Encoder oder Layout-Heuristik.
+
+

@@ -530,6 +530,10 @@ gerade · `[ ]` offen
   (voll-SMT2 118,41 MB; `(get-model)` im single-query-Modus entfernt);
   `verify_ok=None` (V66).
 
+- [~] **O88 — STP-P-Portfolio auf Polygon bus2_s24 (R-C).**
+  `stpp-drive -j7 --portfolio` (7 Konfigurationen), Timeout 150 s:
+  `unknown` (Wall 150,043 s), kein Modell; `verify_ok=None` (V67).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

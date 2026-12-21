@@ -1,0 +1,9 @@
+{
+  "solver": "stpp-drive -j7 --portfolio default,seed1,seed2,seed3,cnf-gia-high,cnf-new-low,no-factor",
+  "instance": "poly bus2_s24",
+  "result": "unknown",
+  "timeout_s": 150,
+  "wall_s": 150.043,
+  "verify_ok": null,
+  "note": "no model; portfolio requires -j equal config count"
+}

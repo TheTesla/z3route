@@ -492,3 +492,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Ergebnis: `unknown` (Timeout 180 s), kein Modell, `verify_ok=None`.
 - Verifikation: `results/runs/poly_stpp_bus2_s24_unknown_20261221.json`.
 - Nächster Schritt: Selektion/Encoder/andere Heuristik.
+
+## 2026-12-21 — STP-P-Portfolio auf Polygon bus2_s24 (R-C)
+
+- Aufgabe: `stpp-drive -j7 --portfolio` auf bus2_s24 testen.
+- Ergebnis: `unknown` nach 150 s Wall, kein Modell; `verify_ok=None`.
+- Verifikation: `results/runs/poly_stpp_portfolio_bus2_s24_unknown_20261221.json`.
+- Nächster Schritt: Selektion/Encoder/Heuristik.

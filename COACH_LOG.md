@@ -387,3 +387,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   verletzte; kein Sat-Modell. T=6 bleibt verifiziert bei 35,463 s.
 - Verifikation: `results/runs/shuffle7_n8_lazy_adaptive_timeout_20261221.json`.
 - Nächster Schritt: T=7 längerer Timeout/Cap-Variante oder Faktor-100-Referenz.
+
+## 2026-12-21 — Sieben-Netz-Entflechtung `shuffle7_n8` gelöst (R-E)
+
+- Aufgabe: T=7 n=8 mit Timeout 240 s, Near1/Cap192 lösen und rendern.
+- Ergebnis: **sat + `verify_ok=True` in 143,122 s**, 8 Runden, 1022/1029
+  Paare; Demo visuell geprüft (umgekehrte Reihenfolge, Rand-/Diagonalrouten,
+  keine Kreuzung).
+- Verifikation: `results/runs/shuffle7_n8_lazy_adaptive_20261221.json`,
+  `results/shuffle7_n8_lazy_demo_20261221.svg/png`.
+- Nächster Schritt: T=7-Beschleunigung/Faktor-100.

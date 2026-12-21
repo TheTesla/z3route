@@ -2329,3 +2329,26 @@ Encoder wären nötig. Kein SAT/UNSAT behauptet.
 T=7 mit längerem Timeout/Cap-Variante oder Faktor-100-Referenz.
 
 
+## V55 — Sieben-Netz-Entflechtung `shuffle7_n8` gelöst (R-E, 2026-12-21)
+
+**Annahme:** Der `shuffle7_n8`-Lauf aus V54 (120 s Timeout, 2 verletzte
+Paare übrig) ist mit längerem Timeout 240 s lösbar.
+
+**Begründung:** Lazy-Bitwuzla `--adaptive-batch` (Near1, Cap192) auf
+`shuffle T=7 n=8`, Timeout 240 s; Demo-Render.
+
+**Beobachtung:** **sat + `verify_ok=True` in 143,122 s**, 8 Runden,
+1022/1029 Paare, keine Verify-Probleme. Demo
+`results/shuffle7_n8_lazy_demo_20261221.svg/png` (visuell geprüft: links
+ENA/RST/GND/MFP/SDA/SCL/VCC, rechts exakt umgekehrt; Randkorridore oben/
+unten, verschachtelte Diagonalrampen, keine Kreuzung). JSON:
+`results/runs/shuffle7_n8_lazy_adaptive_20261221.json`.
+
+**Auswertung:** T=7 ist mit ~143 s verifiziert lösbar; T=6 bleibt mit 35,5 s
+deutlich günstiger. Skalierung T=7 zeigt weiterhin den Bedarf an Cap-/Encoder-
+Optimierung, aber die Near1/Cap192-Politik skaliert grundsätzlich.
+
+**Conclusion:** R-E um verifiziertes T=7 erweitert (Doku/JSON/Demo); nächste
+Schritte: Faktor-100-Referenz oder T=7-Beschleunigung.
+
+

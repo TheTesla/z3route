@@ -2795,3 +2795,28 @@ bus2_s16 um ~1,83×; bus2_s24 bleibt bei 240 s Timeout.
 Schritte: bus2_s24 weitere Modellreduktion/Encoder.
 
 
+## V73 — Alternative Orientierungsfixierung getestet (R-C, 2026-12-21)
+
+**Annahme:** Statt `p1 <= p_{n-1}` (V70) plus Drehungszahl ±8 (V72) könnte
+man die Traversierungsrichtung direkt über `sum(sign(l)) == +8` (CCW)
+fixieren und die p1-Bedingung weglassen.
+
+**Begründung:** `polyroute.py` temporär umgebaut (nur `tot == +8`, p1-Bedingung
+entfernt), `test_polyroute.TestBuilders` und frische Läufe bus1_s24/bus2_s12.
+
+**Beobachtung:**
+
+| Instanz | V72 (p1 + ±8) | nur tot=+8 |
+|---|---:|---:|
+| bus1_s24 | **1,722 s** | 3,322 s (langsamer) |
+| bus2_s12 | 3,845 s | 3,384 s (leicht schneller) |
+
+Beide `verify_ok=True`; TestBuilders 4/4 OK. Gemischtes Ergebnis, bus1
+deutlich schlechter → Änderung zurückgenommen (Code entspricht V72).
+
+**Auswertung:** Die p1-plus-±8-Variante bleibt der Default; die
+CCW-Fixierung ist keine Verbesserung.
+
+**Conclusion:** Negative Alternative dokumentiert; V72 bleibt Stand.
+
+

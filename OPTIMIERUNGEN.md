@@ -558,6 +558,11 @@ gerade · `[ ]` offen
   **1,722 s**, bus2_s12 **3,845 s** (~3,9×), bus2_s16 **35,383 s** (~1,83×),
   alle `verify_ok=True`; bus2_s24 weiter 240 s Timeout (V72).
 
+- [~] **O94 — Alternative CCW-Fixierung (R-C).**
+  `sum(sign(l))==+8` ohne p1-Bedingung: bus1_s24 3,322 s (schlechter als
+  1,722 s), bus2_s12 3,384 s (leicht besser als 3,845 s); gemischt, reverted
+  (V73).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

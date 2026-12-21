@@ -543,3 +543,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   (alle `verify_ok=True`); bus2_s24 weiter 240 s Timeout; TestBuilders 4/4.
 - Verifikation: `results/poly_bus{1_s24,2_s12,2_s16}_demo_turn_20261221.json`.
 - Nächster Schritt: bus2_s24-Modellreduktion/Encoder.
+
+## 2026-12-21 — Alternative CCW-Fixierung getestet (R-C)
+
+- Aufgabe: `sum(sign(l))==+8` ohne p1-Bedingung gegen V72 testen.
+- Ergebnis: bus1_s24 3,322 s (schlechter), bus2_s12 3,384 s (leicht besser);
+  gemischt, zurückgenommen; TestBuilders 4/4.
+- Verifikation: frische `demo_poly_instance.py`-Läufe, Code = V72.
+- Nächster Schritt: bus2_s24-Modellreduktion/Encoder.

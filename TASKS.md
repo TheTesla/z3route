@@ -14,9 +14,11 @@ Akzeptanzkriterien in `ROADMAP.md`.
   `verify_ok=True`); stm32 T30 n8 weiter blockiert (8/16 Jobs 240–300 s
   `unknown`), externer Solver/Encoder nötig. Zusatz-GOAL: allgemeines
   exaktes Routing ≥ Faktor 100 schneller als Ausgangsmodell.)*
-- [>] **R-E** — echte Entflechtungs-Instanzen (permutierte Anschlüsse,
+- [x] **R-E** — echte Entflechtungs-Instanzen (permutierte Anschlüsse,
   Derangement/Kreuzungen) modellieren, exakt lösen/verifizieren, Demos bauen.
-  *(V44: `shuffle` T=3/4 n=8 sat/verifiziert in 1,116 s / 7,249 s, Demos.)*
+  *(crossing T=2/4, shuffle T=3–7 (bis 82,022 s), tangle T=3/4 (0,721 s/
+  5,026 s) alle sat/`verify_ok=True` mit Demos; V44–V78. Faktor-100-Ziel
+  separat in O69 offen.)*
 - [x] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
 - [x] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
   (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)

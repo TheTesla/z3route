@@ -3010,3 +3010,27 @@ Default.
 nächste Schritte: bus3_s16/Encoder.
 
 
+## V82 — R-E als eigener Arbeitsstrang abgeschlossen (2026-12-21)
+
+**Annahme:** R-E (echte Entflechtungs-Instanzen modellieren, exakt
+lösen/verifizieren, Demos bauen) ist mit crossing/shuffle/tangle vollständig
+abgedeckt.
+
+**Begründung:** Übersicht der verifizierten R-E-Läufe und Markierung in
+`ROADMAP.md`/`TASKS.md`; bus3_s16-Gegenprobe mit 240 s (weiter Timeout).
+
+**Beobachtung:**
+- crossing: T=2 (0,927 s, 19 Runden), T=4 (10,798 s, 6 Runden), je Demo.
+- shuffle: T=3 0,837 s, T=4 6,685 s, T=5 21,026 s, T=6 35,463 s,
+  T=7 82,022 s; alle `sat`/`verify_ok=True`, Demos für T5–T7.
+- tangle: T=3 0,721 s, T=4 5,026 s (adaptive Order-Mode), Demos.
+- `bus3_s16`: auch mit 240 s Timeout (135,16 MB), kein Modell.
+
+**Auswertung:** R-E ist inhaltlich erfüllt (alle Familien modelliert,
+verifiziert, Demos); der separate Faktor-100-Anspruch für Entflechtung
+bleibt in `OPTIMIERUNGEN.md` O69 offen und ist kein R-E-Blocker.
+
+**Conclusion:** R-E in ROADMAP/TASKS auf `[x]` gesetzt; nächste Schritte:
+R-A4 stm32 n8 (blockiert) bzw. Faktor-100/Encoder-Experimente.
+
+

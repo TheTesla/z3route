@@ -620,3 +620,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Probleme); langsamer als STP voll 99,868 s.
 - Verifikation: `results/runs/poly_stpp_bus2_s24_sat_20261221.json`.
 - Nächster Schritt: bus3_s16/Encoder.
+
+## 2026-12-21 — R-E abgeschlossen (Arbeitsstrang)
+
+- Aufgabe: R-E-Status prüfen und in ROADMAP/TASKS markieren; bus3_s16
+  Gegenprobe 240 s.
+- Ergebnis: R-E `[x]` (crossing T2/4, shuffle T3–7, tangle T3/4 alle
+  verifiziert + Demos); bus3_s16 auch 240 s Timeout; Faktor-100 separat offen.
+- Verifikation: R-E-JSONs/Demos V44–V78; `demo_poly_instance.py`.
+- Nächster Schritt: R-A4/Faktor-100/Encoder.

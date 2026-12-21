@@ -153,7 +153,7 @@ def main():
     ap.add_argument("--max-new", type=int, default=0,
                     help="cap newly asserted pairs per round (0 = all)")
     ap.add_argument("--adaptive-batch", action="store_true",
-                    help="T<=3 defaults; T>=4 near-margin 1; T=6 cap 192; T>=7 cap 128")
+                    help="T<=3 defaults; T>=4 near-margin 1; T=6 cap 192; T>=7 cap 128; tangle order shuffle")
     ap.add_argument("--lazy-intervals", action="store_true",
                     help="assert SA9 interval definitions only when a segment is first used")
     ap.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
@@ -169,6 +169,8 @@ def main():
             args.near_margin = 1
         if board.T >= 6 and args.near_margin == 1 and args.max_new == 0:
             args.max_new = 192 if board.T == 6 else 128
+    if args.adaptive_batch and board.family == "tangle":
+        args.order_mode = "shuffle"
     os.makedirs(args.smt2_dir, exist_ok=True)
     smt2_path = os.path.join(args.smt2_dir, f"{board.name}_lazy_{os.getpid()}.smt2")
     t0 = time.perf_counter()

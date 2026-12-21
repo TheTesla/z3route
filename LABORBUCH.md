@@ -2444,3 +2444,31 @@ Default; als instanzabhängiger Hebel dokumentiert.
 optional.
 
 
+## V59 — Adaptive Order-Mode für Tangle (R-E, 2026-12-21)
+
+**Annahme:** `--order-mode shuffle` ist für die Tangle-Familie generell
+besser (T3 deutlich, T4 bekannt) und kann in `--adaptive-batch` automatisch
+gesetzt werden, ohne andere Familien zu beeinflussen.
+
+**Begründung:** `run_bitwuzla_lazy.py`: bei `adaptive_batch` und
+`family=="tangle"` wird `order_mode="shuffle"` gesetzt; frische Läufe
+tangle3_n8 (Near0, 11 Runden) und tangle4_n8 (Near1, 4 Runden).
+
+**Beobachtung (beide `sat`, `verify_ok=True`):**
+
+| Instanz | alt (V48/V49) | adaptiv V59 | Runden | Paare |
+|---|---:|---:|---:|---:|
+| tangle3_n8 | 3,184 s (Near0) | **0,721 s** | 11 | 28/147 |
+| tangle4_n8 | 7,558 s (Near1) | **5,026 s** | 4 | 279/294 |
+
+JSON: `results/runs/tangle{3,4}_n8_lazy_adaptive_v59_20261221.json`;
+`factor100_status_20261221.json` aktualisiert.
+
+**Auswertung:** Tangle3 profitiert ~4,4× von der Constraint-Reihenfolge,
+Tangle4 ~1,5×; die adaptive Option setzt das ohne globale Änderung für
+andere Familien.
+
+**Conclusion:** Tangle-Familie per adaptiver Order-Mode beschleunigt;
+nächste Schritte: Faktor-100/weitere Hebel.
+
+

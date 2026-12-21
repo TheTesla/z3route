@@ -427,3 +427,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/tangle{3,4}_n8_lazy_near1_order_shuffle_20261221.json`,
   `results/tangle4_n8_order_shuffle_demo_20261221.svg/png`.
 - Nächster Schritt: Faktor-100/weitere Hebel.
+
+## 2026-12-21 — Adaptive Order-Mode für Tangle (R-E)
+
+- Aufgabe: `--adaptive-batch` für `family=tangle` auf `order_mode=shuffle`
+  setzen und frisch testen.
+- Ergebnis: tangle3 **0,721 s**/11 Runden, tangle4 **5,026 s**/4 Runden;
+  beide `sat`/`verify_ok=True`.
+- Verifikation: `results/runs/tangle{3,4}_n8_lazy_adaptive_v59_20261221.json`.
+- Nächster Schritt: Faktor-100/weitere Hebel.

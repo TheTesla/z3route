@@ -51,14 +51,14 @@
       "rounds": 10
     },
     "tangle3_n8": {
-      "lazy_s": 3.184,
+      "lazy_s": 0.721,
       "verify_ok": true,
-      "rounds": 40
+      "rounds": 11
     },
     "tangle4_n8": {
-      "lazy_s": 12.198,
+      "lazy_s": 5.026,
       "verify_ok": true,
-      "rounds": 5
+      "rounds": 4
     }
   }
 }

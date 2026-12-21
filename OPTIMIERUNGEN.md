@@ -489,6 +489,11 @@ gerade · `[ ]` offen
   tangle4 7,558→**4,881 s** (4 Runden, 279/294); tangle3 3,091 s;
   shuffle5 dagegen 53,899 s (schlechter); alle `verify_ok=True` (V58).
 
+- [x] **O80 — Adaptive Order-Mode `shuffle` für Tangle (R-E).**
+  `--adaptive-batch` setzt für family tangle automatisch shuffle:
+  tangle3 **0,721 s**/11 Runden (28/147), tangle4 **5,026 s**/4 Runden
+  (279/294); beide `verify_ok=True` (V59).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

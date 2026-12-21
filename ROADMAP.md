@@ -113,7 +113,8 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   V57/O78: adaptive Cap-Regel T=6→192, T≥7→128; shuffle7_n8 frisch
   **82,022 s**/10 Runden, `verify_ok=True`. V58/O79: `--order-mode shuffle`
   tangle4 **4,881 s**/4 Runden (statt 7,558 s), tangle3 3,091 s, shuffle5
-  schlechter 53,899 s.)*
+  schlechter 53,899 s. V59/O80: adaptive Order-Mode für tangle: tangle3
+  **0,721 s**/11 Runden, tangle4 **5,026 s**/4 Runden, beide verifiziert.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

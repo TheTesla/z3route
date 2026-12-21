@@ -567,6 +567,11 @@ gerade · `[ ]` offen
   bus8_s8 77,418→**38,703 s** (~2×), bus4_s8 15,444→**8,024 s** (3 Worker);
   alle `verify_ok=True` (V74).
 
+- [x] **O96 — Anchor-Kantenrichtungen + bus2_s24 gelöst (R-C).**
+  `dr_0 ∈ {0..3}`, `dr_{n-1} ∈ {4..7}` (aus lexmin Anchor): bus2_s16
+  35,383→**8,194 s**, bus2_s24 erstmals **99,868 s sat/`verify_ok=True`**
+  (118,41 MB); bus1_s24 2,308 s (leicht langsamer) (V75).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

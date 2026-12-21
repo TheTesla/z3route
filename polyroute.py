@@ -661,6 +661,11 @@ class Problem:
             for t in turns[1:]:
                 tot = tot + t
             cons.append(b.OR(tot == b.const(8, 8), tot == b.const(-8, 8)))
+            # anchor at lexicographic min also bounds first/last edge direction
+            cons.append(b.OR(drs[0] == b.const(0, 3), drs[0] == b.const(1, 3),
+                             drs[0] == b.const(2, 3), drs[0] == b.const(3, 3)))
+            cons.append(b.OR(drs[nseg - 1] == b.const(4, 3), drs[nseg - 1] == b.const(5, 3),
+                             drs[nseg - 1] == b.const(6, 3), drs[nseg - 1] == b.const(7, 3)))
         for p in pts:
             cons.append(p[0] >= self.layout.xlim[0])
             cons.append(p[0] <= self.layout.xlim[1])

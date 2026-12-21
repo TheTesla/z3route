@@ -1,0 +1,25 @@
+{
+  "result": "sat",
+  "verify_ok": true,
+  "problems": [],
+  "nets": 2,
+  "n_seg": 12,
+  "t_build_s": 0.236,
+  "t_solve_s": 4.096,
+  "size_mb": 36.6,
+  "metrics": {
+    "net0_area": 318.0,
+    "net0_neck": 1.0,
+    "net0_padcov": 1.0,
+    "net0_width": 8.0,
+    "net0_islands": 0,
+    "net1_area": 281.0,
+    "net1_neck": 1.0,
+    "net1_padcov": 1.0,
+    "net1_width": 6.0,
+    "net1_islands": 0,
+    "nets": 2,
+    "layers": 1
+  },
+  "out": "results/poly_bus2_s12_demo_dir_20261221.svg"
+}

@@ -559,3 +559,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   alle `verify_ok=True`.
 - Verifikation: `results/runs/poly_bus8_s8_after_sym_20261221.json`.
 - Nächster Schritt: bus2_s24/Encoder.
+
+## 2026-12-21 — Anchor-Kantenrichtungen + bus2_s24 gelöst (R-C)
+
+- Aufgabe: erste/letzte Kantenrichtung aus lexikographischem Anchor
+  beschränken, bus2_s12/16/24 testen.
+- Ergebnis: bus2_s16 **8,194 s**; bus2_s24 **99,868 s sat/`verify_ok=True`**
+  (118,41 MB); bus1_s24 2,308 s; TestBuilders 4/4.
+- Verifikation: `results/poly_bus2_s12_demo_dir_20261221.json`,
+  `results/poly_bus2_s16_demo_dir_20261221.json`,
+  `results/poly_bus2_s24_demo_20261221.json`.
+- Nächster Schritt: bus2_s24 weiter beschleunigen/größere Instanzen.

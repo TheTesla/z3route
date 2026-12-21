@@ -2848,3 +2848,37 @@ Bereich. Die `n_seg=24`-Härte bleibt dennoch bestehen (bus2_s24 >240 s).
 bus2_s24 weiter reduzieren oder andere Encoder.
 
 
+## V75 — Erste/letzte-Kantenrichtung am Anchor + bus2_s24 gelöst (R-C, 2026-12-21)
+
+**Annahme:** Aus dem lexikographisch minimalen Anchor folgt direkt, dass die
+erste Kante nicht nach Westen/Süden zeigen kann (`dr_0 ∈ {0,1,2,3}`) und die
+letzte Kante von Osten/Norden her kommen muss (`dr_{n-1} ∈ {4,5,6,7}`).
+Diese billigen Richtungsbeschränkungen prunen die Suche zusätzlich.
+
+**Begründung:** `polyroute.py` `_contour_cons`: zwei OR-Constraints auf
+`drs[0]`/`drs[nseg-1]`; frische Läufe bus1_s24, bus2_s12/16/24 und
+`test_polyroute.TestBuilders`.
+
+**Beobachtung:**
+
+| Instanz | vorher (V72) | mit Anchor-Richtungen |
+|---|---:|---:|
+| bus1_s24 | **1,722 s** | 2,308 s (langsamer) |
+| bus2_s12 | 3,845 s | 4,096 s (ähnlich) |
+| bus2_s16 | 35,383 s | **8,194 s** (~4,3×) |
+| bus2_s24 | 240 s timeout | **99,868 s sat/`verify_ok=True`** |
+
+Alle Läufe `verify_ok=True`; `test_polyroute.TestBuilders`: 4/4 OK. Demos:
+`results/poly_bus2_s12_demo_dir_20261221.svg/png`,
+`results/poly_bus2_s16_demo_dir_20261221.svg/png`,
+`results/poly_bus2_s24_demo_20261221.svg/png` (24 Segmente, 118,41 MB).
+
+**Auswertung:** Die Richtungsbeschränkungen beschleunigen bus2_s16 um ~4,3×
+und lösen erstmals `bus2_s24` (realistische 24 Segmente) verifiziert in
+~100 s; bus1_s24 wird leicht langsamer. Der Gewinn bei Netzen mit
+Mehrfachkonturen überwiegt.
+
+**Conclusion:** `bus2_s24` erstmals verifiziert gelöst; nächste Schritte:
+bus2_s24 weiter beschleunigen / größere Polygon-Instanzen.
+
+

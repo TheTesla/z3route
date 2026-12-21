@@ -462,6 +462,12 @@ gerade · `[ ]` offen
   Seeds 1 und 42 mit `-j8 --encoding-groups --timeout 300`: beide `unknown`
   (301,3 s), keine Modell-Dateien, kein `verify_ok` (V43).
 
+- [x] **O67 — Echte Entflechtungs-Instanzen (`shuffle`, R-E).**
+  Familie `shuffle` in `run_custom_cnf.py`; T=3 Permutation (1,0,2) und T=4
+  Permutation (2,0,3,1): sat + `verify_ok=True` in **1,116 s / 7,249 s**
+  (22/39 Lazy-Runden, 47/147 bzw. 184/294 Paare); Demos
+  `results/shuffle{3,4}_n8_lazy_demo_20261220.svg/png` (V44).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

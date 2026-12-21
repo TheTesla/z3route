@@ -12,7 +12,11 @@ Akzeptanzkriterien in `ROADMAP.md`.
   *(R-A1–A3 erledigt: Cap32-Median 1,76× auf stm32 T30 n5; R-A4: fanout6_n32
   mit STP-P `--encoding-groups` + Modell-Dump verifiziert gelöst (34,932 s,
   `verify_ok=True`); stm32 T30 n8 weiter blockiert (8/16 Jobs 240–300 s
-  `unknown`), externer Solver/Encoder nötig.)*
+  `unknown`), externer Solver/Encoder nötig. Zusatz-GOAL: allgemeines
+  exaktes Routing ≥ Faktor 100 schneller als Ausgangsmodell.)*
+- [>] **R-E** — echte Entflechtungs-Instanzen (permutierte Anschlüsse,
+  Derangement/Kreuzungen) modellieren, exakt lösen/verifizieren, Demos bauen.
+  *(V44: `shuffle` T=3/4 n=8 sat/verifiziert in 1,116 s / 7,249 s, Demos.)*
 - [x] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
 - [x] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
   (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)

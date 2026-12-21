@@ -88,6 +88,10 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   `-j8 --encoding-groups` 300 s ebenfalls `unknown`. **Blocker:** nur noch
   `stm32 T30 n8`; nächster Schritt wäre Bitwuzllob/Mallob oder anderer
   Encoder, kein weiterer Lazy-/Seed-Lauf.)*
+- [ ] **R-E — Echte Entflechtungs-Instanzen:** Anschlüsse in nicht-trivialer
+  Reihenfolge (Permutation/Derangement, Kreuzungen), allgemeine exakte Modelle
+  lösen/verifizieren und Demos bauen. *(V44: `shuffle` T=3/4 n=8
+  sat/verifiziert in 1,116 s / 7,249 s, Demos; größere/STP-Vergleich offen.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf
@@ -98,6 +102,12 @@ Effekt; 6er-Seed-Portfolio erzeugt nur Contention; Gimsatul auf Bitwuzla-CNF
 Bitwuzla ist hier nur mit CaDiCaL gebaut. Literaturkandidaten für R-A2:
 STP-P (`stp-p`, paralleles Portfolio) und Bitwuzllob (Bitwuzla + Mallob,
 TACAS 2026) — Build/Infrastruktur offen; Details in `REFERENCES.md`.
+
+**Faktor-100-Ziel (2026-12-21 ergänzt):** Die Geschwindigkeit für das
+allgemeine exakte Routing muss mindestens **Faktor 100** gegenüber dem
+Ausgangsmodell steigen; Fortschritt mit gemessenen Laufzeiten/Referenz und
+ehrlichen Blockern dokumentieren (nicht mit Kanälen/Envelope/Ordnung als
+Allgemein-Optimierung).
 
 ---
 

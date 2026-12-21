@@ -279,3 +279,16 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `verify_ok`.
 - Verifikation: `results/runs/stpp_model_stm32_T30_n8_seeds_unknown_20261220.json`.
 - Blocker: nur noch stm32 T30 n8; Bitwuzllob/Encoder als nächster Hebel.
+
+## 2026-12-21 — Echte Entflechtungs-Instanzen `shuffle` (R-E) + Goal-Faktor-100
+
+- Aufgabe: nicht-triviale Anschlussreihenfolge modellieren/lösen/rendern;
+  Goal-Contract um echte Entflechtung und Faktor-100-Ziel ergänzt
+  (`goal:20261219_171708_0cc637` wieder aktiv).
+- Ergebnis: `shuffle` T=3/4 n=8 sat + `verify_ok=True` in 1,116 s / 7,249 s
+  (Lazy-Cap32, 22/39 Runden); Demos
+  `results/shuffle{3,4}_n8_lazy_demo_20261220.svg/png`; JSON in `results/runs`.
+- Verifikation: Ad-hoc/visual; visuelle Prüfung shuffle4 bestätigt Derangement
+  und Rand-Routing ohne Kreuzung.
+- Nächster Schritt: T=5/größer, STP/STP-P-Vergleich und Faktor-100-Messung
+  gegen das Originalmodell.

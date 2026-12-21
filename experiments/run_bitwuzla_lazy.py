@@ -209,6 +209,7 @@ def main():
 
     iters = []
     added = set()
+    polys, drls = None, None
     activated_intervals = set()
     verify_ok = None
     problems = []
@@ -309,6 +310,8 @@ def main():
         "n_collision_pairs_total": total_pairs,
         "result": status, "verify_ok": verify_ok,
         "verify_problems": problems[:5],
+        "polys": ([[list(p) for p in poly] for poly in polys]
+                  if status == "sat" and verify_ok else None),
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as f:

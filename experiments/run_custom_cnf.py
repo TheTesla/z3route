@@ -77,6 +77,23 @@ def make_board(family, T, n):
             b.ends = [(56, 56 - c) for c in cs]
             b.xlim, b.ylim = (0, 60), (0, 60)
         b.names = BASE_NAMES[:T]
+    elif family == "shuffle":
+        # Cross-ordered connector ("entflechtung"): pads are ordered on the
+        # left but permuted on the right, so nets must swap past each other
+        # using the board margins rather than trivial parallel bands.
+        if T == 3:
+            perm, y0, pitch, lim, ymax = (1, 0, 2), 10, 12, 60, 44
+        elif T == 4:
+            perm, y0, pitch, lim, ymax = (2, 0, 3, 1), 10, 12, 70, 56
+        elif T == 5:
+            perm, y0, pitch, lim, ymax = (2, 4, 0, 3, 1), 10, 10, 80, 58
+        else:
+            perm = tuple(reversed(range(T)))
+            y0, pitch, lim, ymax = 10, 10, max(70, 20 + 12 * T), 10 + 10 * (T - 1) + 10
+        b.starts = [(6, y0 + pitch * i) for i in range(T)]
+        b.ends = [(lim - 6, y0 + pitch * perm[i]) for i in range(T)]
+        b.xlim, b.ylim = (0, lim), (0, ymax)
+        b.names = BASE_NAMES[:T]
     elif family == "stm32":
         # Small STM32F103C8 breakout/sensor board (2x15 MCU pads + peripherals)
         deltas = (2, -2, 0, 1, -1, 2, -2, 0, 1, -1, 2, -2, 0, 1, -1)

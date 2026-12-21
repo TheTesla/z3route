@@ -1994,3 +1994,40 @@ anderer Encoder/Schicht wären der nächste strukturelle Hebel.
 Seed-Läufe, da kein Konvergenzsignal.
 
 
+## V44 — Echte Entflechtungs-Instanzen (`shuffle`) (R-E, 2026-12-21)
+
+**Annahme:** Boards mit nicht-trivialer Anschlussreihenfolge (links geordnet,
+rechts permutiert) sind mit dem allgemeinen exakten Modell lösbar und
+verifizierbar; die Traces müssen um die Board-Ränder herum entflechten, statt
+triviale parallele Bänder zu bilden.
+
+**Begründung:** Neue Familie `shuffle` in `experiments/run_custom_cnf.py`:
+- `T=3`: links y=10,22,34, rechts Permutation `(1,0,2)`, Board 0..60×0..44;
+- `T=4`: Permutation `(2,0,3,1)` (Derangement, jeder Rang wechselt), Board
+  0..70×0..56; Pads bei x=6 bzw. x=64.
+- `T=5`: Permutation `(2,4,0,3,1)`; T>5: Umkehrung.
+Gelöst mit Lazy-Bitwuzla (`--max-new 32`), exaktem `verify()` und neuer
+Render-Datei `experiments/demo_routing_instance.py`.
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | Permutation | Solve | Runden | Paare nachgeladen | Demo |
+|---|---|---:|---:|---:|---|
+| shuffle3_n8 | (1,0,2) | 1,116 s | 22 | 47/147 | `results/shuffle3_n8_lazy_demo_20261220.svg/png` |
+| shuffle4_n8 | (2,0,3,1) | 7,249 s | 39 | 184/294 | `results/shuffle4_n8_lazy_demo_20261220.svg/png` |
+
+Visuelle Prüfung shuffle4: vier Netze, linke Reihenfolge MFP/SDA/SCL/VCC,
+rechte Reihenfolge SDA/VCC/MFP/SCL; äußere Traces laufen über obere/rechte
+bzw. untere/linke Ränder, innere verschachtelt; keine Kreuzung. JSON:
+`results/runs/shuffle{3,4}_n8_lazy_20261220.json`.
+
+**Auswertung:** Die allgemeine exakte Pipeline löst echte Entflechtungen mit
+Derangement-Anschlüssen und verifiziert sie; die Lazy-Runden (22/39) zeigen,
+dass hier mehr Kollisionsaufwand als bei trivialen Busse nötig ist. Faktor-100-
+Ziel für allgemeines Routing ist im Goal ergänzt und noch offen.
+
+**Conclusion:** R-E-Instanzen und Demos stehen; nächste Schritte: größere
+Entflechtungs-Instanzen (T=5), Vergleich mit STP/STP-P und Faktor-100-
+Messungen gegen das Originalmodell.
+
+

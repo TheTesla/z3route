@@ -217,7 +217,8 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   (8 Runden, 98/576, Basis 74,11 MB). V65/O86: auch 240 s: STP timeout,
   Lazy `unknown` (12 Runden, 126/576), kein Modell. V66/O87: STP-P -j8
   --encoding-groups 180 s ebenfalls `unknown` (kein Modell). V67/O88:
-  STP-P-Portfolio -j7 150 s `unknown` (kein Modell).)*
+  STP-P-Portfolio -j7 150 s `unknown` (kein Modell). V68/O89: Polygon-
+  Lazy-Cap16/32 90 s `unknown` (59/87 Paare).)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

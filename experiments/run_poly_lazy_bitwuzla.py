@@ -52,6 +52,8 @@ def main():
     ap.add_argument("--pitch", type=int, default=8)
     ap.add_argument("--segments", type=int, default=8)
     ap.add_argument("--timeout", type=float, default=60.0)
+    ap.add_argument("--max-new", type=int, default=0,
+                    help="cap newly asserted segment pairs per round (0 = all)")
     ap.add_argument("--smt2-dir", default="/home/stefan/.hermes/cache/scratch")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -123,6 +125,8 @@ def main():
                                 if seg_touch(a0, a1, b0, b1):
                                     violated.add((i, ci, k, j, cj, l))
         new = sorted(violated - added)
+        if args.max_new > 0 and len(new) > args.max_new:
+            new = new[:args.max_new]
         iters.append({"iter": it, "solve_s": round(solve_s, 3),
                       "violated": len(violated),
                       "added_total": len(added)})
@@ -156,6 +160,7 @@ def main():
         "n_collision_constraints_total": (args.nets * (args.nets - 1) // 2
                                           * args.segments * args.segments),
         "n_added": len(added), "n_rounds": len(iters),
+        "max_new": args.max_new,
         "size_mb": size_mb,
         "t_build_s": round(t_build, 3), "t_parse_s": round(t_parse, 3),
         "t_solve_s": round(t_solve_total, 3),

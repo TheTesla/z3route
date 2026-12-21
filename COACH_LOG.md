@@ -499,3 +499,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Ergebnis: `unknown` nach 150 s Wall, kein Modell; `verify_ok=None`.
 - Verifikation: `results/runs/poly_stpp_portfolio_bus2_s24_unknown_20261221.json`.
 - Nächster Schritt: Selektion/Encoder/Heuristik.
+
+## 2026-12-21 — Polygon-Lazy-Batchcap (R-C)
+
+- Aufgabe: `--max-new` in `run_poly_lazy_bitwuzla.py` ergänzen und auf
+  bus2_s24 testen.
+- Ergebnis: Cap16/32 nach 90 s `unknown` (6/7 Runden, 59/87 Paare), kein
+  Modell; Option Default 0 bleibt.
+- Verifikation: `results/runs/poly_lazy_bw_bus2_s24_cap{16,32}_20261221.json`.
+- Nächster Schritt: Modell-/Selektionsreduktion.

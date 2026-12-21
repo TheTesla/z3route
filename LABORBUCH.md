@@ -2649,3 +2649,31 @@ nächste Ansätze müssen Modell/Selektion vereinfachen.
 bessere Constraint-Selektion/Encoder oder Layout-Heuristik.
 
 
+## V68 — Polygon-Lazy-Batchcap `--max-new` (R-C, 2026-12-21)
+
+**Annahme:** Ein Batch-Cap im Polygon-Lazy-CEGAR (wie beim Centerline-Modell)
+kann `bus2_s24` durch kleinere Zwischenschritte beschleunigen.
+
+**Begründung:** `run_poly_lazy_bitwuzla.py` um `--max-new` erweitert und
+`bus2_s24` mit Cap16/32 (Timeout 90 s) getestet.
+
+**Beobachtung:**
+
+| Variante | Solve | Runden | Paare | Ergebnis |
+|---|---:|---:|---:|---|
+| uncapped (V64) | 89,7 s | 8 | 98/576 | `unknown` |
+| Cap16 | 89,762 s | 6 | 59/576 | `unknown` |
+| Cap32 | 89,679 s | 7 | 87/576 | `unknown` |
+
+Beide Caps: kein verifiziertes Modell; JSON:
+`results/runs/poly_lazy_bw_bus2_s24_cap16_20261221.json` und
+`..._cap32_20261221.json`.
+
+**Auswertung:** Der Batch-Cap verändert die Runden/Pair-Zahl, löst aber in
+90 s nicht; die Polygon-Lazy-Konvergenz bei `n_seg=24` bleibt der Engpass.
+Die Option ist implementiert (Default unverändert 0 = alle).
+
+**Conclusion:** Batch-Cap-Negativbefund bei `bus2_s24`; nächste Schritte:
+stärkere Modell-/Selektionsreduktion.
+
+

@@ -534,6 +534,10 @@ gerade · `[ ]` offen
   `stpp-drive -j7 --portfolio` (7 Konfigurationen), Timeout 150 s:
   `unknown` (Wall 150,043 s), kein Modell; `verify_ok=None` (V67).
 
+- [~] **O89 — Polygon-Lazy-Batchcap `--max-new` (R-C).**
+  `--max-new {16,32}` auf bus2_s24, 90 s: `unknown` (6/7 Runden, 59/87
+  Paare); Cap verändert Trajektorie, löst aber nicht (V68).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

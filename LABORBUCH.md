@@ -2512,3 +2512,22 @@ Modellgröße weiter ~linear (185,8→254,0 MB).
 oder weitere Hebel.
 
 
+## V62 — Polygon-Instanz bus8_s8 (R-C, 2026-12-21)
+
+**Annahme:** STP-Polygon-Flow skaliert auf bus8 (8 Netze, n_seg=8, pitch8).
+
+**Begründung:** `bench_poly_parallel.py --workers 1 --timeout 180
+--cases bus8_s8:8:8`; STP Default `--merge-same 1`.
+
+**Beobachtung:** `bus8_s8`: **sat + `verify_ok=True` in 77,418 s**; SMT2
+332,74 MB, Build 1,762 s, Wall 79,25 s. JSON:
+`results/runs/poly_bus8_s8_20261221.json`.
+
+**Auswertung:** bus8 (332,74 MB) ist die neue größte verifizierte
+Polygon-Instanz; Modellgröße ~linear (bus7 254,0 → bus8 332,7 MB), Solve-Zeit
+steigt (44,7→77,4 s). STP bleibt der Polygon-Default.
+
+**Conclusion:** R-C bis bus8_s8 verifiziert; nächste Schritte: bus9/Demo
+oder andere Hebel.
+
+

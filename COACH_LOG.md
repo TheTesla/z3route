@@ -452,3 +452,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   1,552 s; größte verifizierte Polygon-Instanz.
 - Verifikation: `results/runs/poly_bus7_s8_20261221.json`.
 - Nächster Schritt: bus8/Demo/weitere Hebel.
+
+## 2026-12-21 — Polygon-Instanz bus8_s8 (R-C)
+
+- Aufgabe: STP-Polygon-Flow auf bus8_s8 testen.
+- Ergebnis: **sat + `verify_ok=True` in 77,418 s**, 332,74 MB SMT2, Build
+  1,762 s; größte verifizierte Polygon-Instanz.
+- Verifikation: `results/runs/poly_bus8_s8_20261221.json`.
+- Nächster Schritt: bus9/Demo/weitere Hebel.

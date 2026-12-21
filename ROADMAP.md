@@ -222,7 +222,9 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   n_seg=8 1,024 s, n_seg=12 22,046 s sat/verifiziert, n_seg=16/24 Timeout
   (60/240 s); Demo bus2_s12. V70/O91: Traversierungs-Symmetriebrechung
   `p1<=p_{n-1}` in polyroute.py: bus1_s24 2,035 s, bus2_s12 15,000 s,
-  beide `verify_ok=True`; bus2_s24 weiter 120 s Timeout.)*
+  beide `verify_ok=True`; bus2_s24 weiter 120 s Timeout. V71/O92:
+  bus2_s16 mit Symmetriebrechung 64,679 s sat/verifiziert; bus2_s24 auch
+  mit 240 s Timeout.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

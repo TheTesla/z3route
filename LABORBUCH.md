@@ -2739,3 +2739,25 @@ Polygon-Instanzen deutlich; `bus2_s24` bleibt bei 120 s noch offen.
 weitere Modellreduktion oder längere bus2_s24-Läufe.
 
 
+## V71 — bus2_s16 nach Symmetriebrechung gelöst (R-C, 2026-12-21)
+
+**Annahme:** Mit der Traversierungs-Symmetriebrechung (V70) ist auch
+`bus2_s16` lösbar (vorher 60 s timeout).
+
+**Begründung:** `demo_poly_instance.py --nets 2 --n-seg 16 --timeout 120`;
+Gegenprobe `bus2_s24 --timeout 240`.
+
+**Beobachtung:**
+- `bus2_s16`: **sat + `verify_ok=True` in 64,679 s**, 58,86 MB; Demo
+  `results/poly_bus2_s16_demo_20261221.svg/png/json`.
+- `bus2_s24`: Timeout 240 s (118,41 MB), weiterhin kein Modell.
+
+**Auswertung:** Die Symmetriebrechung hebt `bus2_s16` über die
+Verifizierbarkeitsschwelle; `bus2_s24` bleibt auch mit 240 s offen. Die
+Segmentzahl-Schwelle bei bus2 ist damit: 8 ≈1 s, 12 =15 s (sym), 16 =64,7 s
+(sym), 24 >240 s.
+
+**Conclusion:** bus2_s16 verifiziert gelöst und Demo ergänzt; bus2_s24 bleibt
+mit >240 s ehrlich blockiert.
+
+

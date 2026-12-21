@@ -526,3 +526,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/poly_bus1_s24_demo_symbreak_20261221.json`,
   `results/poly_bus2_s12_demo_symbreak_20261221.json`.
 - Nächster Schritt: weitere Modellreduktion/bus2_s24.
+
+## 2026-12-21 — bus2_s16 nach Symmetriebrechung gelöst (R-C)
+
+- Aufgabe: bus2_s16 mit 120 s, bus2_s24 mit 240 s testen.
+- Ergebnis: bus2_s16 **sat/`verify_ok=True` in 64,679 s** (58,86 MB); bus2_s24
+  Timeout 240 s.
+- Verifikation: `results/poly_bus2_s16_demo_20261221.json`.
+- Nächster Schritt: bus2_s24-Modellreduktion/Encoder.

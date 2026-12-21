@@ -548,6 +548,11 @@ gerade · `[ ]` offen
   bus1_s24 9,239→**2,035 s** (~4,5×), bus2_s12 22,046→**15,000 s** (~1,47×),
   beide `verify_ok=True`; bus2_s16/24 weiter Timeout (V70).
 
+- [~] **O92 — bus2_s16 mit Symmetriebrechung gelöst (R-C).**
+  `bus2_s16`: **sat + `verify_ok=True` in 64,679 s** (58,86 MB); Demo
+  `results/poly_bus2_s16_demo_*.svg/png`; `bus2_s24` auch mit 240 s Timeout
+  (118,41 MB) (V71).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

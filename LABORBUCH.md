@@ -2195,3 +2195,30 @@ Schritte: Faktor-100-Referenz für größere Shuffle/Tangle-Instanzen und
 weitere formale Hebel.
 
 
+## V50 — Sechs-Netz-Entflechtung `shuffle6_n8` mit adaptiven Batches (R-E, 2026-12-21)
+
+**Annahme:** Die adaptive Batch-Strategie (T≥4: Near-Margin 1 + ungedeckelte
+Batches) skaliert auf sechs Netze mit vollständig umgekehrter Anschlussreihenfolge
+(`T=6, n=8`; Permutation reversal, Board 0..90×0..70).
+
+**Begründung:** Lazy-Bitwuzla `--adaptive-batch` (near1/uncapped), Timeout
+90 s; Demo-Render `demo_routing_instance.py`.
+
+**Beobachtung:** `shuffle6_n8`: **sat + `verify_ok=True` in 78,964 s**,
+6 Lazy-Runden, 727/735 Paare nachgeladen. Demo
+`results/shuffle6_n8_lazy_demo_20261221.svg/png`: linke Reihenfolge
+VCC/SCL/SDA/MFP/GND/RST, rechte vollständig umgekehrt; Traces weichen auf
+verschachtelte linke/untere/rechte Rand- und Innenkorridore aus, keine
+Kreuzung (visuell geprüft). JSON:
+`results/runs/shuffle6_n8_lazy_adaptive_20261221.json`.
+
+**Auswertung:** Sechs-Netz-Entflechtung ist mit der adaptiven Lazy-Pipeline
+verifiziert lösbar; die ungedeckelte Near-Margin-Strategie braucht nur 6
+Runden, lädt aber fast alle Paare (727/735). Laufzeit 79 s — Faktor-100 für
+Entflechtung weiterhin offen; nächste Hebel: adaptive Teilbatches (z. B.
+Cap 64/128), STP-P-Portfolio oder stärkere Encoder-Optimierung.
+
+**Conclusion:** R-E auf T=6 erweitert; Demos/JSON stehen, Faktor-100-Ziel
+bleibt dokumentiert offen.
+
+

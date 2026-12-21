@@ -99,7 +99,8 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   Runden); größere/STP-P-Vergleich offen.)*
   *(Nachtrag V49: `--adaptive-batch` setzt für T≥4 automatisch Near1/uncapped,
   für T≤3 Default; shuffle3 0,837 s/22 Runden, tangle4 7,558 s/5 Runden,
-  beide `verify_ok=True`.)*
+  beide `verify_ok=True`. V50: `shuffle6_n8` (T=6, reversal) sat/verifiziert
+  in 78,964 s, 6 Runden, 727/735 Paare, Demo.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

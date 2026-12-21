@@ -494,6 +494,11 @@ gerade · `[ ]` offen
   7,558 s/5 Runden, beide `verify_ok=True`; Option ändert keinen Default
   (V49).
 
+- [x] **O73 — Sechs-Netz-Entflechtung `shuffle6_n8` (R-E).**
+  T=6, n=8, vollständige Umkehrpermutation; adaptiv near1/uncapped: sat +
+  `verify_ok=True` in **78,964 s**, 6 Runden, 727/735 Paare; Demo
+  `results/shuffle6_n8_lazy_demo_20261221.svg/png` (V50).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

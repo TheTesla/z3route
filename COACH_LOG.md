@@ -343,3 +343,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   (near1), beide sat `verify_ok=True`.
 - Verifikation: `results/runs/{shuffle3,tangle4}_n8_lazy_adaptive_20261221.json`.
 - Nächster Schritt: Faktor-100-Referenz größer/weitere Hebel.
+
+## 2026-12-21 — Sechs-Netz-Entflechtung `shuffle6_n8` (R-E)
+
+- Aufgabe: `shuffle T=6 n=8` (reversed permutation) mit `--adaptive-batch`
+  lösen, verifizieren, rendern.
+- Ergebnis: sat + `verify_ok=True` in **78,964 s**, 6 Runden, 727/735 Paare;
+  Demo visuell geprüft (Rand-/Innenkorridore, keine Kreuzung).
+- Verifikation: `results/runs/shuffle6_n8_lazy_adaptive_20261221.json`,
+  `results/shuffle6_n8_lazy_demo_20261221.svg/png`.
+- Nächster Schritt: adaptive Teilbatches/STP-P/Faktor-100.

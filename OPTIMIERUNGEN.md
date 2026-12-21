@@ -586,6 +586,10 @@ gerade · `[ ]` offen
   STP voll: sat + `verify_ok=True` in **70,536 s**, 84,35 MB SMT2;
   Demo `results/poly_bus3_s12_demo_20261221.svg/png` (V78).
 
+- [~] **O100 — bus3_s16 Timeout (R-C).**
+  STP voll Timeout 120 s, 135,16 MB, kein Modell; Test-Smoke
+  `TestBuilders` 4/4 + zwei `TestModel`-Fälle OK (V79).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

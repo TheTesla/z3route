@@ -2947,3 +2947,25 @@ getestet.
 bus3_s24/bus4_s12 oder weitere Modellhebel.
 
 
+## V79 — bus3_s16 Timeout + Poly-Test-Smoke (R-C, 2026-12-21)
+
+**Annahme:** bus3_s16 ist mit den Kontur-Constraints in 120 s lösbar.
+
+**Begründung:** `demo_poly_instance.py --nets 3 --n-seg 16 --timeout 120`;
+danach Test-Smoke `test_polyroute.TestBuilders` und schnelle `TestModel`-
+Fälle nach den Modelländerungen.
+
+**Beobachtung:**
+- `bus3_s16`: Timeout 120 s, SMT2 135,16 MB, kein Modell.
+- Tests: `TestBuilders` 4/4 OK; `TestModel.test_pad_radius_covered` und
+  `test_branch_three_pads` OK (nach Symmetrie-/Drehungs-/Anchor-Constraints).
+
+**Auswertung:** Bei 3 Netzen liegt die STP-Grenze zwischen `n_seg=12`
+(70,5 s sat) und `n_seg=16` (>120 s). Die kleinen Poly-Tests bleiben grün;
+der große Kollektor `test_layers_let_nets_overlap` ist weiterhin langsam
+(300-s-Solver-Timeout pro Fall) und wurde nicht erneut voll durchlaufen.
+
+**Conclusion:** bus3_s16 ehrlich als Timeout dokumentiert; Inkonsistenzen
+keine gefunden.
+
+

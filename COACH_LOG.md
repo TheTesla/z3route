@@ -595,3 +595,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `results/poly_bus3_s12_demo_20261221.svg/png`.
 - Verifikation: `results/poly_bus3_s12_demo_20261221.json`.
 - Nächster Schritt: bus3_s24/bus4_s12.
+
+## 2026-12-21 — bus3_s16 Timeout + Poly-Test-Smoke (R-C)
+
+- Aufgabe: bus3_s16 (120 s) testen; schnelle Poly-Tests prüfen.
+- Ergebnis: bus3_s16 Timeout 120 s (135,16 MB); TestBuilders 4/4 und zwei
+  TestModel-Fälle OK.
+- Verifikation: `demo_poly_instance.py`, `python -m unittest ...`.
+- Nächster Schritt: bus3_s16-Modellreduktion.

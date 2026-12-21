@@ -2383,3 +2383,31 @@ entsprechend höheren Originalzeiten.
 T=7-Beschleunigung, Encoder-Idee oder größere Referenzmessungen.
 
 
+## V57 — Sieben-Netz-Teilbatch Cap128 (R-E, 2026-12-21)
+
+**Annahme:** Für T=7 ist Cap 128 (statt 192) schneller; adaptive Regel
+T=6→192, T≥7→128.
+
+**Begründung:** `run_bitwuzla_lazy.py --family shuffle --T 7 --n 8
+--near-margin 1 --max-new {128,256}` (Timeouts 240 s, parallel), danach
+frischer `--adaptive-batch`-Lauf mit der neuen Regel T=7→128.
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | Variante | Solve | Runden | Paare |
+|---|---|---:|---:|---:|
+| shuffle7_n8 | Near1/Cap192 (V55) | 143,122 s | 8 | 1022/1029 |
+| shuffle7_n8 | Near1/Cap128 | **82,022 s** (frisch, adaptiv) | 10 | 1002/1029 |
+| shuffle7_n8 | Near1/Cap256 | 149,945 s (parallel) | 9 | 1024/1029 |
+
+JSON: `results/runs/shuffle7_n8_lazy_adaptive_cap128_20261221.json`,
+`..._near1_cap256_20261221.json`; `factor100_status_20261221.json`
+aktualisiert. `--adaptive-batch` setzt nun T=6→192, T≥7→128.
+
+**Auswertung:** Cap 128 beschleunigt T=7 um ~1,74×; die Wahl ist wie bei T=6
+empirisch und nicht monoton (Cap256 schlechter).
+
+**Conclusion:** T=7 von 143,122 s auf 82,022 s verbessert; nächste Schritte:
+Faktor-100/Encoder/weitere Skalierung.
+
+

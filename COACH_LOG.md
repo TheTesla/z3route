@@ -409,3 +409,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `shuffle3_n12_{orig,lazy_adaptive}_20261221.json`,
   `shuffle3_n16_lazy_adaptive_20261221.json`.
 - Nächster Schritt: T=7/Encoder/größere Referenz.
+
+## 2026-12-21 — Sieben-Netz-Cap128 und adaptive Regel T≥7→128 (R-E)
+
+- Aufgabe: Cap-Sweep T=7 (128/256) und adaptive Regel erweitern.
+- Ergebnis: Cap128 **82,022 s**/10 Runden (frisch adaptiv), Cap256 149,9 s;
+  T=7 um ~1,74× gegenüber V55 (143,122 s) verbessert; `verify_ok=True`.
+- Verifikation: `results/runs/shuffle7_n8_lazy_adaptive_cap128_20261221.json`,
+  `shuffle7_n8_lazy_near1_cap256_20261221.json`.
+- Nächster Schritt: Faktor-100/Encoder/weitere Skalierung.

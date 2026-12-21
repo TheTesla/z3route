@@ -478,7 +478,12 @@ gerade · `[ ]` offen
   `shuffle3_n8` Lazy 0,837 s vs. frisches Original 6,261 s = **7,48×**;
   `shuffle3_n12` Lazy 5,652 s vs. Original 36,14 s = **6,39×**;
   `shuffle3_n16` Lazy 11,342 s; verifizierte Entflechtungsbestwerte bis
-  `shuffle7_n8` 143,122 s. Faktor 100 für Entflechtung offen (V46/V56).
+  `shuffle7_n8` 82,022 s. Faktor 100 für Entflechtung offen (V46/V56/V57).
+
+- [x] **O78 — Adaptive Cap-Regel T=6→192, T≥7→128 (R-E).**
+  T=7-Cap-Sweep: Cap128 **82,022 s**/10 Runden (frisch adaptiv), Cap192
+  143,122 s, Cap256 149,945 s; alle `sat`/`verify_ok=True`; Cap128 ~1,74×
+  schneller als V55 (V57).
 
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);

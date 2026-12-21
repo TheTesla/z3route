@@ -16,7 +16,7 @@
     "factor_lazy_vs_original": 7.48,
     "factor_stp_vs_original": 5.42
   },
-  "note": "Faktor 100 ist auf bus6_n8 allgemein-exakt belegt (3294x vs historischem Original). Auf echter Entflechtung bleibt er offen: shuffle3_n8 ~7.5x, shuffle3_n12 ~6.4x vs frischem Original; Lazy-CEGAR skaliert bis shuffle7_n8 verifiziert.",
+  "note": "Faktor 100 ist auf bus6_n8 allgemein-exakt belegt (3294x vs historischem Original). Auf echter Entflechtung bleibt er offen: shuffle3_n8 ~7.5x, shuffle3_n12 ~6.4x vs frischem Original; Lazy-CEGAR skaliert bis shuffle7_n8 (82,022 s) verifiziert.",
   "entanglement_shuffle3_n12": {
     "original_z3_orig_s": 36.14,
     "lazy_bitwuzla_s": 5.652,
@@ -46,9 +46,9 @@
       "rounds": 7
     },
     "shuffle7_n8": {
-      "lazy_s": 143.122,
+      "lazy_s": 82.022,
       "verify_ok": true,
-      "rounds": 8
+      "rounds": 10
     },
     "tangle3_n8": {
       "lazy_s": 3.184,

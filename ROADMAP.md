@@ -109,7 +109,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   `verify_ok=True` in **143,122 s**/8 Runden, 1022/1029 Paare, Demo.
   V56/O69: Faktor-100-Status aktualisiert: allgemein bus6_n8 3294×;
   Entflechtung shuffle3_n8 7,48×, shuffle3_n12 6,39× (Original 36,14 s vs.
-  Lazy 5,652 s), shuffle3_n16 Lazy 11,342 s — Faktor 100 dort offen.)*
+  Lazy 5,652 s), shuffle3_n16 Lazy 11,342 s — Faktor 100 dort offen.
+  V57/O78: adaptive Cap-Regel T=6→192, T≥7→128; shuffle7_n8 frisch
+  **82,022 s**/10 Runden, `verify_ok=True`.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

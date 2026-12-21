@@ -637,3 +637,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Schwelle gelockert (2×), schnelle Tests 5/5 OK; 2-Layer-Test weiter langsam.
 - Verifikation: `python -m unittest ...` (TestBuilders + island).
 - Nächster Schritt: langsame Tests/R-A4/Encoder.
+
+## 2026-12-21 — STP-P auf Polygon bus3_s16 (R-C)
+
+- Aufgabe: STP-P -j8 auf bus3_s16 (120 s) testen.
+- Ergebnis: `unknown`, Wall 120,067 s, kein Modell; STP voll 240 s Timeout.
+- Verifikation: `results/runs/poly_stpp_bus3_s16_unknown_20261221.json`.
+- Nächster Schritt: Modellreduktion/Encoder.

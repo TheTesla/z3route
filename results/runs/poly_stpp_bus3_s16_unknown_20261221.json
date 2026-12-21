@@ -1,0 +1,9 @@
+{
+  "solver": "stp-p -j8 --encoding-groups",
+  "instance": "poly bus3_s16",
+  "result": "unknown",
+  "timeout_s": 120,
+  "wall_s": 120.067,
+  "verify_ok": null,
+  "note": "no model; STP-P parallel also times out on 3-net polygon 16 segments"
+}

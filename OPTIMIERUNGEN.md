@@ -604,6 +604,11 @@ gerade · `[ ]` offen
   1536), `verify_ok=True`; Schwelle auf 2× gelockert, 5/5 schnelle Tests OK;
   `test_layers_let_nets_overlap` weiter langsam (V83).
 
+- [~] **O104 — STP-P auf Polygon bus3_s16 (R-C).**
+  STP-P `-j8 --encoding-groups`, 120 s: `unknown` (Wall 120,067 s), kein
+  Modell; STP voll 240 s Timeout; Grenze bei 3 Netzen bleibt 12↔16 Segmente
+  (V84).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

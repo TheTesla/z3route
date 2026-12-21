@@ -3060,3 +3060,23 @@ separater Prüfstand (nicht durch die neuen Constraints verursacht).
 Poly-Tests grün.
 
 
+## V84 — STP-P auf Polygon bus3_s16 (R-C, 2026-12-21)
+
+**Annahme:** STP-P `-j8 --encoding-groups` kann `bus3_s16` lösen, wo STP
+voll bei 240 s timeout hatte.
+
+**Begründung:** Voll-SMT2 129/135 MB ohne `get-model` mit `(check-sat)` an
+STP-P (`--timeout 120`, `STPP_MODEL_OUT`).
+
+**Beobachtung:** `unknown` nach 120,067 s Wall (user 14m29s), kein Modell,
+`verify_ok=None`. STP voll: 240 s Timeout (V82). JSON:
+`results/runs/poly_stpp_bus3_s16_unknown_20261221.json`.
+
+**Auswertung:** Auch parallel STP-P löst die 3-Netz-Polygoninstanz mit 16
+Segmenten nicht in 120 s; die Grenze bleibt wie bei STP voll zwischen 12 und
+16 Segmenten (bus3_s12 sat in 70,5 s).
+
+**Conclusion:** STP-P-Negativbefund bus3_s16; nächste Schritte: weitere
+Modellreduktion/Encoder.
+
+

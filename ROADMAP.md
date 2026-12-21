@@ -230,6 +230,7 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   Minimal-Segment-Fällen bus4_s8 8,024 s, bus8_s8 38,703 s (~2×).
   V83/O103: `test_island_keeps_pad_out` Area-Schwelle an neue SAT-Lösung
   (1665) gelockert; schnelle Poly-Tests grün; 2-Layer-Test langsam.
+  V84/O104: STP-P -j8 bus3_s16 120 s `unknown` (kein Modell).)*
   V75/O96: Anchor-Richtungsbeschränkungen für erste/letzte Kante: bus2_s16
   8,194 s, **bus2_s24 99,868 s sat/`verify_ok=True`** (erste realistische
   24-Segment-Lösung). V76/O97: minimale `crossing`-Familie (T=2 X) sat/

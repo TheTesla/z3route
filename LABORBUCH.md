@@ -2255,3 +2255,27 @@ Faktor-100 für Entflechtung weiter offen.
 und weitere Härtefall-/Faktor-100-Messungen.
 
 
+## V52 — Adaptive Cap-Regel für T≥6 (R-E, 2026-12-21)
+
+**Annahme:** Die `--adaptive-batch`-Option soll den empirisch besten
+Teilbatch für große T nutzen: T≥4 Near1, T≥6 zusätzlich Cap 192 (sonst
+ungedeckelt).
+
+**Begründung:** `run_bitwuzla_lazy.py`: bei `adaptive_batch` und `T>=6`
+wird `max_new=192` gesetzt, falls `near_margin==1` und `max_new==0`;
+T=4/5 bleiben ungedeckelt, T≤3 Default. Frischer Lauf `shuffle6_n8`
+(`--adaptive-batch`, Timeout 100 s).
+
+**Beobachtung:** `shuffle6_n8` **sat + `verify_ok=True` in 35,463 s**,
+`near_margin=1`, `max_new=192`, 7 Runden, 720/735 Paare. (Schneller als der
+frühere Sweep-Wert 53,0 s; Last/Sequenz unterschiedlich.) JSON:
+`results/runs/shuffle6_n8_lazy_adaptive_cap192_20261221.json`.
+
+**Auswertung:** Die adaptive Cap-Regel vereinigt Default/Near1/Cap192 ohne
+neue Defaults für andere Größen; T=6 ist damit von 78,964 s auf 35,463 s
+(~2,2×) verbessert. Faktor-100 für Entflechtung bleibt offen.
+
+**Conclusion:** `--adaptive-batch` deckt jetzt T≤3 Default, T=4/5 Near1-
+uncapped, T≥6 Near1+Cap192 ab; verifiziert auf shuffle6_n8.
+
+

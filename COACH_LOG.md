@@ -361,3 +361,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Cap64 102,7 s, Cap256 103,4 s; alle sat `verify_ok=True`.
 - Verifikation: `results/runs/shuffle6_n8_lazy_near1_cap{128,192}_20261221.json`.
 - Nächster Schritt: adaptive Cap-Regel/Faktor-100.
+
+## 2026-12-21 — Adaptive Cap-Regel T≥6→192 (R-E)
+
+- Aufgabe: `--adaptive-batch` für T≥6 um Cap 192 erweitern und shuffle6
+  frisch testen.
+- Ergebnis: `shuffle6_n8` sat + `verify_ok=True` in **35,463 s**, 7 Runden,
+  720/735 Paare (near1+cap192).
+- Verifikation: `results/runs/shuffle6_n8_lazy_adaptive_cap192_20261221.json`.
+- Nächster Schritt: Faktor-100-Referenz/weitere Hebel.

@@ -504,6 +504,11 @@ gerade · `[ ]` offen
   720/735), Cap256 103,4 s; alle `sat`/`verify_ok=True`; Cap192 ~1,49×
   schneller als V50, nicht monoton (V51).
 
+- [x] **O75 — Adaptive Cap-Regel T≥6→192 (R-E).**
+  `--adaptive-batch`: T≤3 Default, T=4/5 Near1-uncapped, T≥6 Near1+Cap192;
+  frischer shuffle6_n8-Lauf sat + `verify_ok=True` in **35,463 s**, 7 Runden,
+  720/735 Paare (V52).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

@@ -102,7 +102,8 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   beide `verify_ok=True`. V50: `shuffle6_n8` (T=6, reversal) sat/verifiziert
   in 78,964 s, 6 Runden, 727/735 Paare, Demo. V51: Near1-Cap-Sweep T6:
   Cap192 **53,002 s** (7 Runden), Cap128 64,358 s, Cap64/256 >100 s;
-  Teilbatch-Hebel bestätigt.)*
+  Teilbatch-Hebel bestätigt. V52/O75: adaptive Cap-Regel T≥6→192:
+  shuffle6 frisch **35,463 s**/7 Runden, `verify_ok=True`.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

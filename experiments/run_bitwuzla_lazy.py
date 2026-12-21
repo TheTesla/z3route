@@ -164,9 +164,11 @@ def main():
 
     wall0 = time.perf_counter()
     board = make_board(args.family, args.T, args.n)
-    if (args.adaptive_batch and board.T >= 4 and args.near_margin == 0
-            and args.max_new == 0):
-        args.near_margin = 1
+    if args.adaptive_batch and board.T >= 4:
+        if args.near_margin == 0 and args.max_new == 0:
+            args.near_margin = 1
+        if board.T >= 6 and args.near_margin == 1 and args.max_new == 0:
+            args.max_new = 192
     os.makedirs(args.smt2_dir, exist_ok=True)
     smt2_path = os.path.join(args.smt2_dir, f"{board.name}_lazy_{os.getpid()}.smt2")
     t0 = time.perf_counter()

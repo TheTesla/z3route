@@ -2307,3 +2307,25 @@ bleibt die beste Politik für T=4/5, Cap192 bleibt auf T≥6 beschränkt.
 nächste Schritte: Faktor-100-Referenz/weitere Hebel.
 
 
+## V54 — Sieben-Netz-Grenze `shuffle7_n8` (R-E, 2026-12-21)
+
+**Annahme:** `shuffle` mit T=7 (Rotation/Umkehrpermutation mit Mittelnetz,
+n=8) ist mit der adaptiven Near1/Cap192-Politik in 120 s lösbar.
+
+**Begründung:** Lazy-Bitwuzla `--family shuffle --T 7 --n 8
+--adaptive-batch --timeout 120`; Timer-Abbruch während des 7. Solve.
+
+**Beobachtung:** Ergebnis **`unknown` (Timeout 120 s, `verify_ok=None`)**;
+6 Runden, 999/1029 Paare nachgeladen, Iterationen:
+0,118 s → 2,902 s → 4,865 s → 8,963 s → 9,049 s → 32,738 s (Timer).
+Letzter Stand 2 verletzte Paare, aber kein verifiziertes Modell. JSON:
+`results/runs/shuffle7_n8_lazy_adaptive_timeout_20261221.json`.
+
+**Auswertung:** T=6 ist verifiziert lösbar (35,463 s), T=7 ist bei 120 s
+noch nicht abgeschlossen; längere Timeouts/andere Caps oder ein stärkerer
+Encoder wären nötig. Kein SAT/UNSAT behauptet.
+
+**Conclusion:** Skalierungsgrenze ehrlich dokumentiert; nächste Schritte:
+T=7 mit längerem Timeout/Cap-Variante oder Faktor-100-Referenz.
+
+

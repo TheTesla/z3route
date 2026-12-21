@@ -103,7 +103,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   in 78,964 s, 6 Runden, 727/735 Paare, Demo. V51: Near1-Cap-Sweep T6:
   Cap192 **53,002 s** (7 Runden), Cap128 64,358 s, Cap64/256 >100 s;
   Teilbatch-Hebel bestätigt. V52/O75: adaptive Cap-Regel T≥6→192:
-  shuffle6 frisch **35,463 s**/7 Runden, `verify_ok=True`.)*
+  shuffle6 frisch **35,463 s**/7 Runden, `verify_ok=True`. V54/O77:
+  `shuffle7_n8` (T=7) nach 120 s `unknown` (6 Runden, 999/1029 Paare,
+  letzter Stand 2 verletzte; kein Modell).)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

@@ -379,3 +379,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Hilfetext präzisiert; ROADMAP R-E auf `[>]`.
 - Verifikation: `results/runs/` (V48/V52-Referenzen), Code kompiliert.
 - Nächster Schritt: Faktor-100/weitere Hebel.
+
+## 2026-12-21 — Skalierungsgrenze `shuffle7_n8` (R-E)
+
+- Aufgabe: T=7 n=8 mit adaptiver Politik (Near1/Cap192) in 120 s testen.
+- Ergebnis: `unknown` (Timeout), 6 Runden, 999/1029 Paare, letzter Stand 2
+  verletzte; kein Sat-Modell. T=6 bleibt verifiziert bei 35,463 s.
+- Verifikation: `results/runs/shuffle7_n8_lazy_adaptive_timeout_20261221.json`.
+- Nächster Schritt: T=7 längerer Timeout/Cap-Variante oder Faktor-100-Referenz.

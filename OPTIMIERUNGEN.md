@@ -514,6 +514,11 @@ gerade · `[ ]` offen
   (`unknown` 47,3 s) sind nicht besser als Near1-uncapped (T4 12,2 s, T5
   21,0 s); Caps bleiben auf T≥6 beschränkt (V53).
 
+- [~] **O77 — Skalierungsgrenze `shuffle7_n8` (R-E).**
+  T=7, n=8 mit adaptiv Near1/Cap192, Timeout 120 s: `unknown`, 6 Runden,
+  999/1029 Paare, letzter Stand 2 verletzte; kein verifiziertes Modell
+  (V54). Nächster Versuch: längerer Timeout/andere Cap-Wahl.
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

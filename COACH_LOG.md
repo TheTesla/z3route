@@ -603,3 +603,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   TestModel-Fälle OK.
 - Verifikation: `demo_poly_instance.py`, `python -m unittest ...`.
 - Nächster Schritt: bus3_s16-Modellreduktion.
+
+## 2026-12-21 — Polygon-Lazy auf bus2_s24 nach Kontur-Constraints (R-C)
+
+- Aufgabe: Lazy-Bitwuzla bus2_s24 (120 s) mit neuen Constraints testen.
+- Ergebnis: `unknown` nach 119,571 s, 11 Runden, 131/576 Paare; STP voll
+  bleibt mit 99,868 s besser.
+- Verifikation: `results/runs/poly_lazy_bw_bus2_s24_new_20261221.json`.
+- Nächster Schritt: bus3_s16/STP-P/Encoder.

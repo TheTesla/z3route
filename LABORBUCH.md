@@ -2969,3 +2969,23 @@ der große Kollektor `test_layers_let_nets_overlap` ist weiterhin langsam
 keine gefunden.
 
 
+## V80 — Polygon-Lazy auf bus2_s24 nach Kontur-Constraints (R-C, 2026-12-21)
+
+**Annahme:** Die neuen Kontur-Constraints (V70–V75) beschleunigen auch den
+Lazy-Bitwuzla-Pfad auf `bus2_s24`.
+
+**Begründung:** `run_poly_lazy_bitwuzla.py --nets 2 --segments 24
+--timeout 120` (Basis mit `skip_cross_net`, 74,11 MB).
+
+**Beobachtung:** Ergebnis `unknown` nach 119,571 s, 11 Runden, 131/576 Paare,
+`verify_ok=None`; STP voll löst dasselbe Modell in 99,868 s (V75). JSON:
+`results/runs/poly_lazy_bw_bus2_s24_new_20261221.json`.
+
+**Auswertung:** Lazy-Bitwuzla bleibt auf `bus2_s24` langsamer als STP voll;
+STP voll bleibt der Polygon-Default. Die Kontur-Constraints ändern daran
+nichts.
+
+**Conclusion:** Lazy-Pfad negativ auf bus2_s24 dokumentiert; STP-Default
+bleibt.
+
+

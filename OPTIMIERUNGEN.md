@@ -590,6 +590,10 @@ gerade · `[ ]` offen
   STP voll Timeout 120 s, 135,16 MB, kein Modell; Test-Smoke
   `TestBuilders` 4/4 + zwei `TestModel`-Fälle OK (V79).
 
+- [~] **O101 — Polygon-Lazy auf bus2_s24 nach Kontur-Constraints (R-C).**
+  Lazy-Bitwuzla Timeout 120 s: `unknown` (11 Runden, 131/576 Paare, Basis
+  74,11 MB); STP voll 99,868 s bleibt Default (V80).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

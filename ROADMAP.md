@@ -234,7 +234,9 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   verifiziert in 0,927 s, Demo. V77/O98: `crossing4_n8` (zwei
   Kreuzungspaare) 10,798 s/6 Runden, `verify_ok=True`, Demo. V78/O99:
   Polygon bus3_s12 sat/`verify_ok=True` in 70,536 s (84,35 MB), Demo.
-  V79/O100: bus3_s16 120 s Timeout (135,16 MB); Test-Smoke grün.)*
+  V79/O100: bus3_s16 120 s Timeout (135,16 MB); Test-Smoke grün.
+  V80/O101: Polygon-Lazy bus2_s24 120 s `unknown` (11 Runden, 131/576);
+  STP voll bleibt Default (99,868 s).)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

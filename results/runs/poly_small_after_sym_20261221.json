@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-21T18:16:32",
+  "workers": 2,
+  "timeout_s": 30.0,
+  "wall_s": 10.77,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus2_s8",
+      "nets": 2,
+      "n_seg": 8,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.321,
+      "t_solve_s": 1.766,
+      "size_mb": 19.46,
+      "smt2": "/tmp/poly_par_bus2_s8_r3m3bkfo.smt2"
+    },
+    {
+      "name": "bus3_s8",
+      "nets": 3,
+      "n_seg": 8,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.356,
+      "t_solve_s": 5.298,
+      "size_mb": 45.13,
+      "smt2": "/tmp/poly_par_bus3_s8_op7meq_x.smt2"
+    },
+    {
+      "name": "bus4_s8",
+      "nets": 4,
+      "n_seg": 8,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.609,
+      "t_solve_s": 8.024,
+      "size_mb": 81.41,
+      "smt2": "/tmp/poly_par_bus4_s8_qf91__xk.smt2"
+    }
+  ]
+}

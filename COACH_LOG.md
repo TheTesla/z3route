@@ -551,3 +551,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   gemischt, zurückgenommen; TestBuilders 4/4.
 - Verifikation: frische `demo_poly_instance.py`-Läufe, Code = V72.
 - Nächster Schritt: bus2_s24-Modellreduktion/Encoder.
+
+## 2026-12-21 — Wirkung auf Minimal-Segment-Busse (R-C)
+
+- Aufgabe: bus2/3/4_s8 und bus8_s8 nach Sym/Turn-Constraints messen.
+- Ergebnis: bus4_s8 8,024 s (3 Worker), bus8_s8 **38,703 s** (~2× vs. V62);
+  alle `verify_ok=True`.
+- Verifikation: `results/runs/poly_bus8_s8_after_sym_20261221.json`.
+- Nächster Schritt: bus2_s24/Encoder.

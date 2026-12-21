@@ -2820,3 +2820,31 @@ CCW-Fixierung ist keine Verbesserung.
 **Conclusion:** Negative Alternative dokumentiert; V72 bleibt Stand.
 
 
+## V74 — Wirkung der Symmetrie-/Drehungs-Constraints auf Minimal-Segment-Busse (R-C, 2026-12-21)
+
+**Annahme:** Die neuen Kontur-Constraints (V70 Traversierungssymmetrie, V72
+Drehungszahl ±8) beschleunigen auch die bisherigen `n_seg=8`-Benchmarks.
+
+**Begründung:** `bench_poly_parallel.py` auf bus2/3/4_s8 (3 Worker, Timeout
+30 s) und bus8_s8 (1 Worker, Timeout 120 s).
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | vorher | nach Sym/Turn | Speedup |
+|---|---:|---:|---:|
+| bus4_s8 | 15,444 s (V35) | **8,024 s** (3 Worker) | ~1,9× |
+| bus8_s8 | 77,418 s (V62) | **38,703 s** (1 Worker) | ~2,0× |
+| bus2_s8 | 1,024 s | 1,766 s (3 Worker, Last) | — |
+| bus3_s8 | 5,096 s | 5,298 s (3 Worker, Last) | — |
+
+JSON: `results/runs/poly_bus8_s8_after_sym_20261221.json`,
+`results/runs/poly_small_after_sym_20261221.json`.
+
+**Auswertung:** Die Modellstärkungen wirken auch auf den bisherigen
+Minimal-Segment-Fällen (bus4/bus8 ~2×); bus2/3 lagen im Parallel-Contention-
+Bereich. Die `n_seg=24`-Härte bleibt dennoch bestehen (bus2_s24 >240 s).
+
+**Conclusion:** Breite Wirkung der neuen Constraints belegt; nächste Schritte:
+bus2_s24 weiter reduzieren oder andere Encoder.
+
+

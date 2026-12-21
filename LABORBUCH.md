@@ -2493,3 +2493,22 @@ bislang langsamer.
 größere/Demo-Polygon-Sicht oder weitere R-E-Hebel.
 
 
+## V61 — Polygon-Instanz bus7_s8 (R-C, 2026-12-21)
+
+**Annahme:** STP-Polygon-Flow skaliert auf bus7 (7 Netze, n_seg=8, pitch8).
+
+**Begründung:** `bench_poly_parallel.py --workers 1 --timeout 150
+--cases bus7_s8:7:8`; STP Default `--merge-same 1`.
+
+**Beobachtung:** `bus7_s8`: **sat + `verify_ok=True` in 44,728 s**; SMT2
+253,97 MB, Build 1,552 s, Wall 46,33 s. JSON:
+`results/runs/poly_bus7_s8_20261221.json`.
+
+**Auswertung:** bus7 (253,97 MB) ist die größte verifizierte
+Polygon-Instanz; die Solve-Zeit steigt moderat (37,3→44,7 s), die
+Modellgröße weiter ~linear (185,8→254,0 MB).
+
+**Conclusion:** R-C bis bus7_s8 verifiziert; nächste Schritte: bus8/Demo
+oder weitere Hebel.
+
+

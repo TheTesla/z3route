@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-21T17:23:38",
+  "workers": 1,
+  "timeout_s": 150.0,
+  "wall_s": 46.33,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus7_s8",
+      "nets": 7,
+      "n_seg": 8,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 1.552,
+      "t_solve_s": 44.728,
+      "size_mb": 253.97,
+      "smt2": "/tmp/poly_par_bus7_s8_wiowu51x.smt2"
+    }
+  ]
+}

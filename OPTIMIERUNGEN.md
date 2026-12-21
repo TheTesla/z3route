@@ -499,6 +499,11 @@ gerade · `[ ]` offen
   **37,260 s**, `sat`/`verify_ok=True`; bus4 15,444 s, bus5 29,332 s,
   bus6 37,260 s (V60).
 
+- [x] **O82 — Polygon-Instanz bus7_s8 (R-C).**
+  STP `--merge-same 1`, pitch8/n_seg8: 253,97 MB, Build 1,552 s, Solve
+  **44,728 s**, `sat`/`verify_ok=True`; größte verifizierte Polygon-Instanz
+  (V61).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

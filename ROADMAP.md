@@ -208,7 +208,8 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   V36/O58: exakte Lazy-CEGAR-Runner für Bitwuzla und z3 implementiert und
   verifiziert (bus2/bus3), aber langsamer als STP voll; kein Kanal-Default.
   V60/O81: Polygon bus6_s8 sat/verifiziert in 37,26 s (185,83 MB); größere
-  Instanz bus6 bestätigt STP-Skalierung.)*
+  Instanz bus6 bestätigt STP-Skalierung. V61/O82: bus7_s8 sat/verifiziert in
+  44,728 s (253,97 MB); bislang größte Polygon-Instanz.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

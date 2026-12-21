@@ -106,7 +106,10 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   shuffle6 frisch **35,463 s**/7 Runden, `verify_ok=True`. V54/O77:
   `shuffle7_n8` (T=7) nach 120 s `unknown` (6 Runden, 999/1029 Paare,
   letzter Stand 2 verletzte; kein Modell). V55: mit Timeout 240 s sat +
-  `verify_ok=True` in **143,122 s**/8 Runden, 1022/1029 Paare, Demo.)*
+  `verify_ok=True` in **143,122 s**/8 Runden, 1022/1029 Paare, Demo.
+  V56/O69: Faktor-100-Status aktualisiert: allgemein bus6_n8 3294×;
+  Entflechtung shuffle3_n8 7,48×, shuffle3_n12 6,39× (Original 36,14 s vs.
+  Lazy 5,652 s), shuffle3_n16 Lazy 11,342 s — Faktor 100 dort offen.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

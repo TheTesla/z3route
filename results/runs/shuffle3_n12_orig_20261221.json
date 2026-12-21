@@ -1,0 +1,18 @@
+{
+  "board": "shuffle3_n12",
+  "family": "shuffle",
+  "T": 3,
+  "n": 12,
+  "mode": "orig",
+  "solver": "z3",
+  "t_build_s": 0.929,
+  "t_add_s": 0.007,
+  "t_solve_s": 36.14,
+  "result": "sat",
+  "channels": null,
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_cons": 0,
+  "constraints": 585,
+  "n_collision_pairs": 363
+}

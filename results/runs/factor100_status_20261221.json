@@ -9,12 +9,56 @@
   },
   "entanglement_shuffle3_n8": {
     "original_z3_orig_s": 6.261,
-    "lazy_bitwuzla_s": 1.116,
+    "lazy_bitwuzla_s": 0.837,
     "stp_full_s": 1.155,
     "verify_ok_lazy": true,
     "verify_ok_stp": true,
-    "factor_lazy_vs_original": 5.61,
+    "factor_lazy_vs_original": 7.48,
     "factor_stp_vs_original": 5.42
   },
-  "note": "Faktor 100 ist auf bus6_n8 allgemein-exakt belegt (>3000x vs historischem Original); auf der echten Entflechtung shuffle3_n8 nur ~5-7x gegen frisches Original. Faktor-100-Ziel fuer allgemeines Routing/Entflechtung bleibt offen."
+  "note": "Faktor 100 ist auf bus6_n8 allgemein-exakt belegt (3294x vs historischem Original). Auf echter Entflechtung bleibt er offen: shuffle3_n8 ~7.5x, shuffle3_n12 ~6.4x vs frischem Original; Lazy-CEGAR skaliert bis shuffle7_n8 verifiziert.",
+  "entanglement_shuffle3_n12": {
+    "original_z3_orig_s": 36.14,
+    "lazy_bitwuzla_s": 5.652,
+    "verify_ok_lazy": true,
+    "factor_lazy_vs_original": 6.39
+  },
+  "entanglement_shuffle3_n16_lazy_s": 11.342,
+  "entanglement_status": {
+    "shuffle3_n8": {
+      "lazy_s": 0.837,
+      "verify_ok": true,
+      "rounds": 22
+    },
+    "shuffle4_n8": {
+      "lazy_s": 6.685,
+      "verify_ok": true,
+      "rounds": 3
+    },
+    "shuffle5_n8": {
+      "lazy_s": 21.026,
+      "verify_ok": true,
+      "rounds": 4
+    },
+    "shuffle6_n8": {
+      "lazy_s": 35.463,
+      "verify_ok": true,
+      "rounds": 7
+    },
+    "shuffle7_n8": {
+      "lazy_s": 143.122,
+      "verify_ok": true,
+      "rounds": 8
+    },
+    "tangle3_n8": {
+      "lazy_s": 3.184,
+      "verify_ok": true,
+      "rounds": 40
+    },
+    "tangle4_n8": {
+      "lazy_s": 12.198,
+      "verify_ok": true,
+      "rounds": 5
+    }
+  }
 }

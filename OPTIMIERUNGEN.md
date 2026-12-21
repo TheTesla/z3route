@@ -475,8 +475,10 @@ gerade · `[ ]` offen
 
 - [~] **O69 — Faktor-100-Status allgemein vs. Entflechtung.**
   `bus6_n8` allgemein-exakt Lazy 0,067 s vs. Original 220,70 s = **3294×**;
-  `shuffle3_n8` Lazy 1,116 s / STP 1,155 s vs. frisches Original 6,261 s
-  = **5,61× / 5,42×**; Faktor 100 für Entflechtung offen (V46).
+  `shuffle3_n8` Lazy 0,837 s vs. frisches Original 6,261 s = **7,48×**;
+  `shuffle3_n12` Lazy 5,652 s vs. Original 36,14 s = **6,39×**;
+  `shuffle3_n16` Lazy 11,342 s; verifizierte Entflechtungsbestwerte bis
+  `shuffle7_n8` 143,122 s. Faktor 100 für Entflechtung offen (V46/V56).
 
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);

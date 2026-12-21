@@ -397,3 +397,15 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/shuffle7_n8_lazy_adaptive_20261221.json`,
   `results/shuffle7_n8_lazy_demo_20261221.svg/png`.
 - Nächster Schritt: T=7-Beschleunigung/Faktor-100.
+
+## 2026-12-21 — Faktor-100-Status aktualisiert (V56)
+
+- Aufgabe: Entflechtungs-Bestwerte + Skalierung shuffle3 n=12/16 versus
+  Original messen und Statusdatei aktualisieren.
+- Ergebnis: shuffle3_n12 Original 36,14 s vs. Lazy 5,652 s = 6,39×;
+  shuffle3_n16 Lazy 11,342 s; shuffle3_n8 Faktor 7,48×; allgemein bus6_n8
+  3294×. Faktor 100 bei Entflechtung bleibt offen.
+- Verifikation: `results/runs/factor100_status_20261221.json`,
+  `shuffle3_n12_{orig,lazy_adaptive}_20261221.json`,
+  `shuffle3_n16_lazy_adaptive_20261221.json`.
+- Nächster Schritt: T=7/Encoder/größere Referenz.

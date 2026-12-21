@@ -2352,3 +2352,34 @@ Optimierung, aber die Near1/Cap192-Politik skaliert grundsätzlich.
 Schritte: Faktor-100-Referenz oder T=7-Beschleunigung.
 
 
+## V56 — Faktor-100-Status aktualisiert (allgemein vs. Entflechtung, 2026-12-21)
+
+**Annahme:** Die aktuellen Entflechtungs-Bestwerte (adaptive Batches) und
+eine Skalierungsprobe `shuffle3 n=12/16` präzisieren den Faktor-100-Stand.
+
+**Begründung:** Lazy-Bitwuzla auf `shuffle3_n12` (5,652 s) und
+`shuffle3_n16` (11,342 s); Original z3 `run_board --mode orig` auf
+`shuffle3_n12` (36,14 s); `factor100_status_20261221.json` aktualisiert.
+
+**Beobachtung:**
+- Allgemein-exakt: `bus6_n8` Original 220,70 s vs. Lazy 0,067 s = **3294×**
+  (historische Referenz, `verify_ok=True`).
+- Entflechtung `shuffle3_n8`: Original 6,261 s vs. Lazy **0,837 s** = **7,48×**;
+  `shuffle3_n12`: Original 36,14 s vs. Lazy 5,652 s = **6,39×**;
+  `shuffle3_n16`: Lazy 11,342 s (Original nicht gemessen).
+- Verifizierte Entflechtungsbestwerte: shuffle4 6,685 s, shuffle5 21,026 s,
+  shuffle6 35,463 s, shuffle7 143,122 s; tangle3 3,184 s, tangle4 12,198 s
+  (alle `sat`, `verify_ok=True`).
+
+**Auswertung:** Faktor 100 ist auf der allgemeinen Standardinstanz belegt;
+bei echter Entflechtung bleibt der Faktor gegen das Original bei ~6–8× —
+die Lazy-Strategie reduziert zwar Runden/Constraints, aber kleine
+Entflechtungsinstanzen haben nur wenige Klauseln, und die Originalzeit ist
+entsprechend klein. Für Faktor 100 dort bräuchte es einen grundsätzlich
+anderen Encoder/Solver-Ansatz oder deutlich größere Instanzen mit
+entsprechend höheren Originalzeiten.
+
+**Conclusion:** Faktor-100-Fortschritt ehrlich aktualisiert; nächste Schritte:
+T=7-Beschleunigung, Encoder-Idee oder größere Referenzmessungen.
+
+

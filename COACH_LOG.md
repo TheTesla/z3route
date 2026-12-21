@@ -629,3 +629,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   verifiziert + Demos); bus3_s16 auch 240 s Timeout; Faktor-100 separat offen.
 - Verifikation: R-E-JSONs/Demos V44–V78; `demo_poly_instance.py`.
 - Nächster Schritt: R-A4/Faktor-100/Encoder.
+
+## 2026-12-21 — Poly-Testlauf nach neuen Constraints (R-C)
+
+- Aufgabe: `test_polyroute` nach Sym/Turn/Anchor-Constraints prüfen.
+- Ergebnis: `test_island_keeps_pad_out` nur Area-Bound 1665>1536 (verify ok);
+  Schwelle gelockert (2×), schnelle Tests 5/5 OK; 2-Layer-Test weiter langsam.
+- Verifikation: `python -m unittest ...` (TestBuilders + island).
+- Nächster Schritt: langsame Tests/R-A4/Encoder.

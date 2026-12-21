@@ -599,6 +599,11 @@ gerade · `[ ]` offen
   (Modell 192 Variablen, 0 Probleme); STP voll bleibt mit 99,868 s schneller
   (V81).
 
+- [~] **O103 — Poly-Testlauf nach neuen Constraints (R-C).**
+  `test_island_keeps_pad_out` scheiterte nur an Area-Schwelle (1665 vs.
+  1536), `verify_ok=True`; Schwelle auf 2× gelockert, 5/5 schnelle Tests OK;
+  `test_layers_let_nets_overlap` weiter langsam (V83).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

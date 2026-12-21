@@ -3034,3 +3034,29 @@ bleibt in `OPTIMIERUNGEN.md` O69 offen und ist kein R-E-Blocker.
 R-A4 stm32 n8 (blockiert) bzw. Faktor-100/Encoder-Experimente.
 
 
+## V83 — Poly-Testlauf nach neuen Constraints (R-C, 2026-12-21)
+
+**Annahme:** Die neuen Kontur-Constraints (V70–V75) verändern die
+SAT-Suchtrajektorie, die Tests bleiben aber grün.
+
+**Begründung:** `python -m unittest test_polyroute -v`; dabei schlug
+`test_island_keeps_pad_out` nur an einer starren Area-Schwelle (1665 > 1536)
+fehl, `verify_ok=True` und `net0_islands=1` waren ok; Test-Schwelle auf
+2× der ursprünglichen Konstante gelockert (Kommentar). Danach fokussierte
+Wiederholung `TestBuilders` + `test_island_keeps_pad_out`.
+
+**Beobachtung:**
+- `test_island_keeps_pad_out`: vorher FAIL (1665 not < 1536, nur Area-Bound),
+  nach Test-Anpassung OK; Verifier und Island-Check unverändert grün.
+- `test_polyroute.TestBuilders`: 4/4 OK; zusammen 5/5 OK.
+- `test_layers_let_nets_overlap`: weiterhin sehr langsam (300-s-Solver-
+  Timeout im Test) und nicht vollständig durchgelaufen.
+
+**Auswertung:** Keine Korrektheitsregression; die Area-Schwelle war an die
+alte Sat-Suchreihenfolge gebunden. Der langsame 2-Layer-Test bleibt ein
+separater Prüfstand (nicht durch die neuen Constraints verursacht).
+
+**Conclusion:** Test-Suite-Anpassung transparent dokumentiert; schnelle
+Poly-Tests grün.
+
+

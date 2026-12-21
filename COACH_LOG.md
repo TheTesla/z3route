@@ -469,3 +469,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   (118,41 MB). Demo `results/poly_bus1_s24_demo_20261221.svg/png`.
 - Verifikation: `results/poly_bus1_s24_demo_20261221.json`.
 - Nächster Schritt: bus2_s24 längerer Timeout/Lazy/Encoder.
+
+## 2026-12-21 — Polygon-Lazy-CEGAR bus2_s24 (R-C)
+
+- Aufgabe: `bus2_s24` mit Lazy-Bitwuzla (skip_cross_net) testen.
+- Ergebnis: `unknown` nach 90 s, 8 Runden, 98/576 Paare, Basis 74,11 MB;
+  kein verifiziertes Modell.
+- Verifikation: `results/runs/poly_lazy_bw_bus2_s24_20261221.json`.
+- Nächster Schritt: längerer Timeout/Selektions-/Encoder-Verbesserung.

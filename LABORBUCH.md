@@ -2558,3 +2558,25 @@ Minimal-Segment-Referenz gültig, sind aber nicht „normal".
 bus2_s24 mit längerem Timeout/Lazy oder Demo-Pipeline weiter untersuchen.
 
 
+## V64 — Polygon-Lazy-CEGAR auf bus2_s24 (R-C, 2026-12-21)
+
+**Annahme:** Lazy-CEGAR mit Bitwuzla (Basis ohne Cross-Netz-Constraints)
+kann `bus2_s24` lösen, wo STP voll nach 120 s timeout hatte.
+
+**Begründung:** `run_poly_lazy_bitwuzla.py --nets 2 --segments 24
+--timeout 90`; Basis 74,11 MB (skip_cross_net), 576 mögliche Paare.
+
+**Beobachtung:** Ergebnis **`unknown` (Timeout 90 s, `verify_ok=None`)**;
+8 Lazy-Runden, 98/576 Paare, t_parse 2,067 s, t_build 0,727 s, Solve-Summe
+89,737 s. Iterationen: 16,09 → 13,03 → 7,96 → 6,46 → 3,30 → 0,88 → 38,65 →
+3,36 s (Timer). JSON: `results/runs/poly_lazy_bw_bus2_s24_20261221.json`.
+
+**Auswertung:** Lazy-CEGAR reduziert die Basismodellgröße (74,1 vs. 118,4 MB)
+und findet Zwischenlösungen, konvergiert aber bei `n_seg=24` in 90 s nicht;
+STP voll (120 s timeout) und Lazy-Bitwuzla (90 s timeout) sind beide noch
+nicht ausreichend — längere Timeouts oder stärkere Selektion/Heuristik nötig.
+
+**Conclusion:** `bus2_s24` bleibt offen (ehrlich blockiert bei 120/90 s);
+nächste Schritte: längere Läufe oder Encoder-/Selektionsverbesserung.
+
+

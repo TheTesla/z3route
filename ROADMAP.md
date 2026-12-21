@@ -213,7 +213,8 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   sat/verifiziert in 77,418 s (332,74 MB). V63: Nutzerkorrektur n_seg=8 ist
   Minimum, 24 normal; neues Demo-Skript, bus1_s24 9,239 s sat/verifiziert,
   bus2_s24 120 s Timeout (118,41 MB); bus4–bus8 bleiben Minimal-Segment-
-  Benchmarks.)*
+  Benchmarks. V64/O85: Lazy-Bitwuzla bus2_s24 nach 90 s `unknown`
+  (8 Runden, 98/576, Basis 74,11 MB).)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

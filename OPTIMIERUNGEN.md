@@ -515,6 +515,11 @@ gerade · `[ ]` offen
   120 s (118,41 MB), kein Modell; Demo `results/poly_bus1_s24_demo_*.svg/png`
   (V63).
 
+- [~] **O85 — Polygon-Lazy-CEGAR bus2_s24 (R-C).**
+  Bitwuzla lazy, 90 s: `unknown` (8 Runden, 98/576 Paare, Basis 74,11 MB,
+  Parse 2,067 s, Solve 89,737 s); STP voll 120 s timeout; `bus2_s24` weiter
+  offen (V64).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

@@ -224,7 +224,9 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   `p1<=p_{n-1}` in polyroute.py: bus1_s24 2,035 s, bus2_s12 15,000 s,
   beide `verify_ok=True`; bus2_s24 weiter 120 s Timeout. V71/O92:
   bus2_s16 mit Symmetriebrechung 64,679 s sat/verifiziert; bus2_s24 auch
-  mit 240 s Timeout.)*
+  mit 240 s Timeout. V72/O93: Gesamtdrehungszahl ±8 als Kontur-Constraint:
+  bus1_s24 1,722 s, bus2_s12 3,845 s, bus2_s16 35,383 s (alle
+  `verify_ok=True`); bus2_s24 weiter 240 s Timeout.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

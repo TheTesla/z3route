@@ -2761,3 +2761,37 @@ Segmentzahl-Schwelle bei bus2 ist damit: 8 ≈1 s, 12 =15 s (sym), 16 =64,7 s
 mit >240 s ehrlich blockiert.
 
 
+## V72 — Gesamt-Drehungszahl ±8 als Kontur-Constraint (R-C, 2026-12-21)
+
+**Annahme:** Ein einfaches geschlossenes 45°-Polygon hat Gesamtdrehung ±360°
+(±8 Schritte à ±45°); diese aus der Geometrie folgende Bedingung explizit
+als BitVec-Summe der Vorzeichen von `l` hinzuzufügen prunt unnötige
+Drehungsmuster und beschleunigt die Suche.
+
+**Begründung:** `polyroute.py` `_contour_cons` im `sym_break`-Block:
+`sum(ite(l>0, +1, -1)) == ±8` (8-Bit-Summe, sound für einfache geschlossene
+45°-Polygone); Tests `test_polyroute.TestBuilders` (4/4) und frische
+`demo_poly_instance.py`-Läufe.
+
+**Beobachtung:**
+
+| Instanz | vorher (Symbreak V70/71) | mit Drehungszahl ±8 |
+|---|---:|---:|
+| bus1_s24 | 2,035 s | **1,722 s** |
+| bus2_s12 | 15,000 s | **3,845 s** (~3,9×) |
+| bus2_s16 | 64,679 s | **35,383 s** (~1,83×) |
+| bus2_s24 | 240 s timeout | 120/240 s timeout |
+
+Demos: `results/poly_bus1_s24_demo_turn_20261221.svg/png`,
+`results/poly_bus2_s12_demo_turn_20261221.svg/png`,
+`results/poly_bus2_s16_demo_turn_20261221.svg/png` (alle `verify_ok=True`);
+`test_polyroute.TestBuilders`: 4/4 OK.
+
+**Auswertung:** Die explizite Drehungszahl-Bedingung ist eine weitere
+billige, sounde Modellstärkung und beschleunigt bus2_s12 um ~3,9×,
+bus2_s16 um ~1,83×; bus2_s24 bleibt bei 240 s Timeout.
+
+**Conclusion:** Drehungszahl-Constraint implementiert/verifiziert; nächste
+Schritte: bus2_s24 weitere Modellreduktion/Encoder.
+
+

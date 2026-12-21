@@ -654,6 +654,13 @@ class Problem:
             cons.append(b.OR(pts[1][0] < pts[nseg - 1][0],
                              b.AND(pts[1][0] == pts[nseg - 1][0],
                                    pts[1][1] <= pts[nseg - 1][1])))
+            # a simple closed 45-degree polygon has total turning +-8
+            # (each segment turns exactly +-45 degrees; turning number +-1)
+            turns = [b.ite(x > 0, b.const(1, 8), b.const(-1, 8)) for x in ls]
+            tot = turns[0]
+            for t in turns[1:]:
+                tot = tot + t
+            cons.append(b.OR(tot == b.const(8, 8), tot == b.const(-8, 8)))
         for p in pts:
             cons.append(p[0] >= self.layout.xlim[0])
             cons.append(p[0] <= self.layout.xlim[1])

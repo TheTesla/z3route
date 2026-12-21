@@ -534,3 +534,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Timeout 240 s.
 - Verifikation: `results/poly_bus2_s16_demo_20261221.json`.
 - Nächster Schritt: bus2_s24-Modellreduktion/Encoder.
+
+## 2026-12-21 — Gesamtdrehungszahl ±8 als Kontur-Constraint (R-C)
+
+- Aufgabe: Summe der l-Vorzeichen `== ±8` als sounden Constraint ergänzen,
+  TestBuilders + frische Läufe.
+- Ergebnis: bus1_s24 1,722 s; bus2_s12 **3,845 s**; bus2_s16 **35,383 s**
+  (alle `verify_ok=True`); bus2_s24 weiter 240 s Timeout; TestBuilders 4/4.
+- Verifikation: `results/poly_bus{1_s24,2_s12,2_s16}_demo_turn_20261221.json`.
+- Nächster Schritt: bus2_s24-Modellreduktion/Encoder.

@@ -232,7 +232,8 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   8,194 s, **bus2_s24 99,868 s sat/`verify_ok=True`** (erste realistische
   24-Segment-Lösung). V76/O97: minimale `crossing`-Familie (T=2 X) sat/
   verifiziert in 0,927 s, Demo. V77/O98: `crossing4_n8` (zwei
-  Kreuzungspaare) 10,798 s/6 Runden, `verify_ok=True`, Demo.)*
+  Kreuzungspaare) 10,798 s/6 Runden, `verify_ok=True`, Demo. V78/O99:
+  Polygon bus3_s12 sat/`verify_ok=True` in 70,536 s (84,35 MB), Demo.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

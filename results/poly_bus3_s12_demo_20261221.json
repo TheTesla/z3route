@@ -1,0 +1,30 @@
+{
+  "result": "sat",
+  "verify_ok": true,
+  "problems": [],
+  "nets": 3,
+  "n_seg": 12,
+  "t_build_s": 0.527,
+  "t_solve_s": 70.536,
+  "size_mb": 84.35,
+  "metrics": {
+    "net0_area": 415.0,
+    "net0_neck": 1.41,
+    "net0_padcov": 1.0,
+    "net0_width": 10.0,
+    "net0_islands": 0,
+    "net1_area": 360.5,
+    "net1_neck": 1.0,
+    "net1_padcov": 1.0,
+    "net1_width": 9.9,
+    "net1_islands": 0,
+    "net2_area": 113.0,
+    "net2_neck": 1.0,
+    "net2_padcov": 1.0,
+    "net2_width": 4.24,
+    "net2_islands": 0,
+    "nets": 3,
+    "layers": 1
+  },
+  "out": "results/poly_bus3_s12_demo_20261221.svg"
+}

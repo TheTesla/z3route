@@ -587,3 +587,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Demo `results/crossing4_n8_lazy_demo_20261221.svg/png`.
 - Verifikation: `results/runs/crossing4_n8_lazy_20261221.json`.
 - Nächster Schritt: weitere Hebel.
+
+## 2026-12-21 — Polygon bus3_s12 verifiziert (R-C)
+
+- Aufgabe: bus3_s12 mit den neuen Kontur-Constraints lösen.
+- Ergebnis: **sat/`verify_ok=True` in 70,536 s**, 84,35 MB; Demo
+  `results/poly_bus3_s12_demo_20261221.svg/png`.
+- Verifikation: `results/poly_bus3_s12_demo_20261221.json`.
+- Nächster Schritt: bus3_s24/bus4_s12.

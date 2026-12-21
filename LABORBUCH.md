@@ -2926,3 +2926,24 @@ crossing T=2/4, shuffle T=3–7 und tangle T=3/4 mit Demos ab.
 Kreuzungsfall erweitert.
 
 
+## V78 — Polygon bus3_s12 verifiziert (R-C, 2026-12-21)
+
+**Annahme:** Mit den neuen Kontur-Constraints (Symmetrie, Drehungszahl,
+Anchor-Richtungen) ist auch eine Polygon-Instanz mit 3 Netzen und 12
+Segmenten lösbar.
+
+**Begründung:** `demo_poly_instance.py --nets 3 --n-seg 12 --timeout 90`.
+
+**Beobachtung:** `bus3_s12`: **sat + `verify_ok=True` in 70,536 s**, SMT2
+84,35 MB, Build 0,527 s; Demo
+`results/poly_bus3_s12_demo_20261221.svg/png/json`.
+
+**Auswertung:** 3-Netz-Polygon mit 12 Segmenten ist verifiziert lösbar;
+zusammen mit bus2_s24 (99,9 s) zeigt sich, dass die Modellstärkungen auch
+bei steigender Netzanzahl greifen. `n_seg=24` mit 3 Netzen ist noch nicht
+getestet.
+
+**Conclusion:** R-C um verifiziertes bus3_s12 erweitert; nächste Schritte:
+bus3_s24/bus4_s12 oder weitere Modellhebel.
+
+

@@ -460,3 +460,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   1,762 s; größte verifizierte Polygon-Instanz.
 - Verifikation: `results/runs/poly_bus8_s8_20261221.json`.
 - Nächster Schritt: bus9/Demo/weitere Hebel.
+
+## 2026-12-21 — n_seg=24-Korrektur + Polygon-Demo (R-C)
+
+- Nutzerkorrektur: bei Polygonen ist 8 Segmente Minimum, 24 normal.
+- Ergebnis: neues `experiments/demo_poly_instance.py`; `bus1_s24` sat +
+  `verify_ok=True` in 9,239 s (28,24 MB); `bus2_s24` Timeout 120 s
+  (118,41 MB). Demo `results/poly_bus1_s24_demo_20261221.svg/png`.
+- Verifikation: `results/poly_bus1_s24_demo_20261221.json`.
+- Nächster Schritt: bus2_s24 längerer Timeout/Lazy/Encoder.

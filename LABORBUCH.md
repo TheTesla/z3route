@@ -2531,3 +2531,30 @@ steigt (44,7→77,4 s). STP bleibt der Polygon-Default.
 oder andere Hebel.
 
 
+## V63 — Nutzerkorrektur Segmentzahl + Polygon-Demo (R-C, 2026-12-21)
+
+**Korrektur (Stefan):** Bei Polygonen sind 8 Segmente das absolute Minimum;
+24 Segmente sind eher normal. Die bisherigen bus4–bus8-Instanzen mit
+`n_seg=8` sind daher Minimal-Segment-Benchmarks, keine realistischen
+Standardfälle.
+
+**Begründung:** Neues Demo-/Solve-Skript `experiments/demo_poly_instance.py`
+(STP, Modell speichern, `verify`, SVG/PNG mit Polygon-Konturen und Pads);
+Test mit `bus1_s24` (1 Netz, 24 Segmente) und `bus2_s24`.
+
+**Beobachtung:**
+- `bus1_s24`: **sat + `verify_ok=True` in 9,239 s**, 28,24 MB SMT2;
+  Demo `results/poly_bus1_s24_demo_20261221.svg/png/json`.
+- `bus2_s24`: Timeout 120 s, 118,41 MB SMT2, kein Modell
+  (`verify_ok=None`); deutlich härter als `n_seg=8`.
+- `bus4`–`bus8` (`n_seg=8`): 15,4–77,4 s, 81–333 MB (Minimal-Segment-Fälle).
+
+**Auswertung:** Mit realistischem `n_seg=24` steigen Modellgröße und Härte
+deutlich; `bus1_s24` ist verifiziert lösbar, `bus2_s24` braucht mehr Zeit
+oder bessere Encoder/Heuristiken. Die bisherigen Polygon-Zahlen bleiben als
+Minimal-Segment-Referenz gültig, sind aber nicht „normal".
+
+**Conclusion:** Segmentzahl-Korrektur dokumentiert; nächste Schritte:
+bus2_s24 mit längerem Timeout/Lazy oder Demo-Pipeline weiter untersuchen.
+
+

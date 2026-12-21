@@ -1,0 +1,20 @@
+{
+  "result": "sat",
+  "verify_ok": true,
+  "problems": [],
+  "nets": 1,
+  "n_seg": 24,
+  "t_build_s": 0.244,
+  "t_solve_s": 9.239,
+  "size_mb": 28.24,
+  "metrics": {
+    "net0_area": 578.5,
+    "net0_neck": 1.0,
+    "net0_padcov": 1.0,
+    "net0_width": 14.0,
+    "net0_islands": 0,
+    "nets": 1,
+    "layers": 1
+  },
+  "out": "results/poly_bus1_s24_demo_20261221.svg"
+}

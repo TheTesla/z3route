@@ -509,6 +509,12 @@ gerade · `[ ]` offen
   **77,418 s**, `sat`/`verify_ok=True`; größte verifizierte Polygon-Instanz
   (V62).
 
+- [~] **O84 — Realistische Polygon-Segmentzahl n_seg=24 (R-C).**
+  Nutzerkorrektur: 8 = Minimum, 24 normal. `demo_poly_instance.py`:
+  `bus1_s24` sat/`verify_ok=True` 9,239 s (28,24 MB); `bus2_s24` Timeout
+  120 s (118,41 MB), kein Modell; Demo `results/poly_bus1_s24_demo_*.svg/png`
+  (V63).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

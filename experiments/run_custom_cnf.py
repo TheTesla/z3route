@@ -94,6 +94,19 @@ def make_board(family, T, n):
         b.ends = [(lim - 6, y0 + pitch * perm[i]) for i in range(T)]
         b.xlim, b.ylim = (0, lim), (0, ymax)
         b.names = BASE_NAMES[:T]
+    elif family == "tangle":
+        # Four-side tangle ("kreuz und quer"): horizontal crossing pair plus
+        # vertical nets from bottom to top; all nets must weave around margins.
+        if T == 3:
+            b.starts = [(6, 18), (6, 58), (40, 6)]
+            b.ends = [(74, 58), (74, 18), (40, 74)]
+        elif T == 4:
+            b.starts = [(6, 18), (6, 58), (40, 6), (74, 40)]
+            b.ends = [(74, 58), (74, 18), (40, 74), (6, 40)]
+        else:
+            raise ValueError("tangle supports T=3 or T=4")
+        b.xlim, b.ylim = (0, 80), (0, 80)
+        b.names = BASE_NAMES[:T]
     elif family == "stm32":
         # Small STM32F103C8 breakout/sensor board (2x15 MCU pads + peripherals)
         deltas = (2, -2, 0, 1, -1, 2, -2, 0, 1, -1, 2, -2, 0, 1, -1)

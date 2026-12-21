@@ -313,3 +313,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/factor100_status_20261221.json` und
   Einzel-JSONs.
 - Nächster Schritt: Entflechtung beschleunigen (Batch/STP-P/Encoder).
+
+## 2026-12-21 — Vierseitige Tangle-Instanzen (R-E)
+
+- Aufgabe: `tangle` T=3/4 n=8 (vier Boardseiten, horizontales Kreuzungspaar
+  plus vertikale Netze) modellieren, lösen, verifizieren, rendern.
+- Ergebnis: tangle3 sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
+  tangle4 **27,523 s** (65 Runden, 273/294); Demos visuell geprüft.
+- Verifikation: `results/runs/tangle{3,4}_n8_lazy_20261221.json`,
+  `results/tangle{3,4}_n8_lazy_demo_20261221.svg/png`.
+- Nächster Schritt: Tangle/Shuffle beschleunigen (Lazy-Runden reduzieren,
+  STP-P-Portfolio).

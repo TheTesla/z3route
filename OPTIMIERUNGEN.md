@@ -478,6 +478,11 @@ gerade · `[ ]` offen
   `shuffle3_n8` Lazy 1,116 s / STP 1,155 s vs. frisches Original 6,261 s
   = **5,61× / 5,42×**; Faktor 100 für Entflechtung offen (V46).
 
+- [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
+  `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
+  `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos
+  `results/tangle{3,4}_n8_lazy_demo_20261221.svg/png` (V47).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

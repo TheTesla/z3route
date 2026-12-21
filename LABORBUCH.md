@@ -2096,3 +2096,34 @@ für echte Entflechtung/größere Instanzen bleibt es offen (weitere Hebel wie
 bessere Batch-/Selektionsstrategien, STP-P-Portfolio, Bitwuzllob).
 
 
+## V47 — Vierseitige Tangle-Instanzen `tangle3/4_n8` (R-E, 2026-12-21)
+
+**Annahme:** Auch echte „kreuz-und-quer“-Verdrahtung mit Anschlüssen auf vier
+Boardseiten (horizontales Kreuzungspaar + vertikale Netze) ist mit dem
+allgemeinen exakten Lazy-Modell lösbar und verifizierbar.
+
+**Begründung:** Neue Familie `tangle` in `experiments/run_custom_cnf.py`:
+- T=3: Starts `(6,18),(6,58),(40,6)`, Enden `(74,58),(74,18),(40,74)`;
+- T=4: zusätzlich Start `(74,40)` → Ende `(6,40)`;
+- Board 0..80×0..80; Lazy-Bitwuzla Cap32, Demo `demo_routing_instance.py`.
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | Solve | Runden | Paare | Demo |
+|---|---:|---:|---:|---|
+| tangle3_n8 | 3,184 s | 40 | 99/147 | `results/tangle3_n8_lazy_demo_20261221.svg/png` |
+| tangle4_n8 | 27,523 s | 65 | 273/294 | `results/tangle4_n8_lazy_demo_20261221.svg/png` |
+
+Visuelle Prüfung tangle4: horizontales Kreuzungspaar (links-unten→rechts-oben,
+links-oben→rechts-unten) plus vertikales Netz (unten→oben) und ein weiteres
+Quernetz; Traces weichen auf verschachtelte Randkorridore aus, keine Kreuzung.
+JSON: `results/runs/tangle{3,4}_n8_lazy_20261221.json`.
+
+**Auswertung:** Tangle-Instanzen sind deutlich aufwendiger als shuffle (T=4:
+65 Runden/273 Paare, 27,5 s), aber verifiziert lösbar. Die Lazy-Runden zeigen
+den verbleibenden Hebel für das Faktor-100-Ziel bei echten Entflechtungen.
+
+**Conclusion:** R-E um vierseitige Tangle-Fälle erweitert; nächste Schritte:
+Tangle mit mehr Netzen/STP-P-Portfolio und gezielte Reduktion der Lazy-Runden.
+
+

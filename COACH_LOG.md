@@ -353,3 +353,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/shuffle6_n8_lazy_adaptive_20261221.json`,
   `results/shuffle6_n8_lazy_demo_20261221.svg/png`.
 - Nächster Schritt: adaptive Teilbatches/STP-P/Faktor-100.
+
+## 2026-12-21 — Near1-Cap-Sweep für `shuffle6_n8` (R-E)
+
+- Aufgabe: `--near-margin 1 --max-new {64,128,192,256}` auf T=6 n=8.
+- Ergebnis: Cap192 **53,002 s** (7 Runden, 720/735), Cap128 64,358 s,
+  Cap64 102,7 s, Cap256 103,4 s; alle sat `verify_ok=True`.
+- Verifikation: `results/runs/shuffle6_n8_lazy_near1_cap{128,192}_20261221.json`.
+- Nächster Schritt: adaptive Cap-Regel/Faktor-100.

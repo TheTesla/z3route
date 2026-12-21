@@ -499,6 +499,11 @@ gerade · `[ ]` offen
   `verify_ok=True` in **78,964 s**, 6 Runden, 727/735 Paare; Demo
   `results/shuffle6_n8_lazy_demo_20261221.svg/png` (V50).
 
+- [x] **O74 — Adaptive Teilbatches `shuffle6_n8` (R-E).**
+  Near1-Cap-Sweep: Cap64 102,7 s, Cap128 64,4 s, **Cap192 53,0 s** (7 Runden,
+  720/735), Cap256 103,4 s; alle `sat`/`verify_ok=True`; Cap192 ~1,49×
+  schneller als V50, nicht monoton (V51).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

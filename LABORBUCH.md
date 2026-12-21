@@ -2222,3 +2222,36 @@ Cap 64/128), STP-P-Portfolio oder stärkere Encoder-Optimierung.
 bleibt dokumentiert offen.
 
 
+## V51 — Adaptive Teilbatches für `shuffle6_n8` (R-E, 2026-12-21)
+
+**Annahme:** Auf T=6 ist das ungedeckelte Near-Margin-Batching (727/735
+Paare) nicht optimal; ein Cap pro Runde (z. B. 128/192) kann die großen
+Zwischenschritte verkleinern und die Gesamtzeit senken.
+
+**Begründung:** `run_bitwuzla_lazy.py --family shuffle --T 6 --n 8
+--near-margin 1 --max-new {64,128,192,256}` (Timeouts 120 s; 64/128 und
+192/256 jeweils parallel).
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Cap | Solve | Runden | Paare | Bemerkung |
+|---:|---:|---:|---:|---|
+| 0 (Near1 full) | 78,964 s | 6 | 727 | V50 |
+| 64 | 102,720 s | 14 | 728 | langsamer |
+| 128 | 64,358 s | 9 | 724 | schneller |
+| **192** | **53,002 s** | 7 | 720 | bester Wert |
+| 256 | 103,379 s | 8 | 732 | parallel mit 192, Contention möglich |
+
+JSON: `results/runs/shuffle6_n8_lazy_near1_cap{128,192}_20261221.json`.
+Nicht monoton: die SAT-Suche ist pfadabhängig; Cap 192 war im Sweep am
+schnellsten (~1,49× vs. V50), Cap 256 deutlich schlechter.
+
+**Auswertung:** Teilbatches mit Near-Margin sind ein weiterer R-E-Hebel für
+große Entflechtungen; den besten Cap pro Instanz zu wählen bleibt empirisch.
+Faktor-100 für Entflechtung weiter offen.
+
+**Conclusion:** `shuffle6_n8` von 78,964 s auf 53,002 s verbessert
+(Cap 192, 7 Runden); nächste Schritte: adaptive Cap-Regel (z. B. T=6→192)
+und weitere Härtefall-/Faktor-100-Messungen.
+
+

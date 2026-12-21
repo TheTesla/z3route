@@ -215,7 +215,8 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   bus2_s24 120 s Timeout (118,41 MB); bus4–bus8 bleiben Minimal-Segment-
   Benchmarks. V64/O85: Lazy-Bitwuzla bus2_s24 nach 90 s `unknown`
   (8 Runden, 98/576, Basis 74,11 MB). V65/O86: auch 240 s: STP timeout,
-  Lazy `unknown` (12 Runden, 126/576), kein Modell.)*
+  Lazy `unknown` (12 Runden, 126/576), kein Modell. V66/O87: STP-P -j8
+  --encoding-groups 180 s ebenfalls `unknown` (kein Modell).)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

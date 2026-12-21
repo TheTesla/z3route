@@ -1,0 +1,8 @@
+{
+  "solver": "stp-p -j8 --encoding-groups",
+  "instance": "poly bus2_s24",
+  "result": "unknown",
+  "timeout_s": 180,
+  "verify_ok": null,
+  "note": "no model; stp-p backend on full polygon SMT2 (118.41 MB)"
+}

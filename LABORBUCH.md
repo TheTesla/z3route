@@ -2603,3 +2603,26 @@ Alternative-Solver-Portfolio (z. B. STP-P/Bitwuzla mit anderen Optionen).
 Selektions-/Encoder-Verbesserung oder Parallel-Portfolio.
 
 
+## V66 — STP-P auf Polygon bus2_s24 (R-C, 2026-12-21)
+
+**Annahme:** Der parallele STP-P-Build (`-j8 --encoding-groups`, CaDiCaL)
+kann das voll-SA9-Polygonmodell `bus2_s24` schneller lösen als STP.
+
+**Begründung:** Voll-SMT2 (113 MB / 118,41 MB) ohne `get-model` mit
+`(check-sat)` an STP-P übergeben (`STPP_MODEL_OUT=/tmp/polymodel`,
+`--timeout 180`).
+
+**Beobachtung:** Ergebnis **`unknown`** (Timeout 180 s, kein Modell,
+`verify_ok=None`); STP-P verweigert zunächst `(get-model)` im
+single-query-Modus, nach Entfernen lief der Solve bis Timeout. JSON:
+`results/runs/poly_stpp_bus2_s24_unknown_20261221.json`.
+
+**Auswertung:** Auch paralleles STP-P löst `bus2_s24` nicht in 180 s;
+Modellgröße/Dichte des Polygonmodells mit `n_seg=24` bleibt der Engpass.
+STP voll 240 s timeout, Lazy-Bitwuzla 240 s unknown, STP-P 180 s unknown —
+`bus2_s24` braucht bessere Modell-/Selektionsansätze.
+
+**Conclusion:** STP-P-Portfolio für `bus2_s24` negativ dokumentiert; nächste
+Schritte: Selektion/Encoder oder andere Heuristik.
+
+

@@ -525,6 +525,11 @@ gerade · `[ ]` offen
   (12 Runden, 126/576, Basis 74,11 MB); kein verifiziertes Modell; Selektion/
   Encoder/Portfolio nötig (V65).
 
+- [~] **O87 — STP-P auf Polygon bus2_s24 (R-C).**
+  STP-P `-j8 --encoding-groups --timeout 180`: `unknown`, kein Modell
+  (voll-SMT2 118,41 MB; `(get-model)` im single-query-Modus entfernt);
+  `verify_ok=None` (V66).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

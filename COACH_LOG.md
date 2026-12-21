@@ -485,3 +485,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   126/576 Paare; kein Modell.
 - Verifikation: `results/runs/poly_lazy_bw_bus2_s24_240s_20261221.json`.
 - Nächster Schritt: Selektion/Encoder/STP-P-Portfolio.
+
+## 2026-12-21 — STP-P auf Polygon bus2_s24 (R-C)
+
+- Aufgabe: STP-P `-j8 --encoding-groups` auf voll-SMT2 bus2_s24 testen.
+- Ergebnis: `unknown` (Timeout 180 s), kein Modell, `verify_ok=None`.
+- Verifikation: `results/runs/poly_stpp_bus2_s24_unknown_20261221.json`.
+- Nächster Schritt: Selektion/Encoder/andere Heuristik.

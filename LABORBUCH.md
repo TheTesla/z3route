@@ -2031,3 +2031,34 @@ Entflechtungs-Instanzen (T=5), Vergleich mit STP/STP-P und Faktor-100-
 Messungen gegen das Originalmodell.
 
 
+## V45 — Größere Entflechtung `shuffle5_n8` (R-E, 2026-12-21)
+
+**Annahme:** Auch fünf Netze mit Permutation `(2,4,0,3,1)` (mehrere Ränge
+wechseln, kleine Derangement-Struktur) sind mit der allgemeinen exakten
+Lazy-Bitwuzla-Pipeline in vertretbarer Zeit verifiziert lösbar.
+
+**Begründung:** `shuffle T=5, n=8` (Board 0..80×0..58, 5 Pads je Seite,
+Permutation `(2,4,0,3,1)`) mit Lazy-Cap32 (90 s Timeout) und STP-voll
+(90 s Timeout) parallel; Demo-Render via `demo_routing_instance.py`.
+
+**Beobachtung:**
+
+| Variante | Solve | Wall | Runden | Paare | Ergebnis |
+|---|---:|---:|---:|---:|---|
+| Lazy-Bitwuzla Cap32 | **38,024 s** | 38,5 s | 57 | 367/490 | sat, `verify_ok=True` |
+| STP voll-SA9 | – | 90,07 s | – | – | timeout/unknown |
+
+Demo: `results/shuffle5_n8_lazy_demo_20261220.svg/png`; visuelle Prüfung
+bestätigt nicht-triviale Permutation (GND 50→20, MFP 40→40, SDA 30→10,
+SCL 20→50, VCC 10→30; rechte Rangfolge `[4,2,5,1,3]`), Randrouting ohne
+Kreuzung. JSON: `results/runs/shuffle5_n8_lazy_20261220.json`.
+
+**Auswertung:** Fünf-Netz-Entflechtung ist verifiziert lösbar; Lazy braucht
+deutlich mehr Runden/Zeit als T=4 (39→57 Runden, 7,2→38 s), STP voll kommt
+hier nicht mit. Das Faktor-100-Ziel für allgemeines Routing bleibt offen
+(Referenz-/Originalvergleich und weitere Hebel nötig).
+
+**Conclusion:** R-E auf T=5 erweitert und visualisiert; nächste Schritte:
+T=6/größere, STP-P-Vergleich, Faktor-100-Messung.
+
+

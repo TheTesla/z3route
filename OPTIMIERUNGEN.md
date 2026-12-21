@@ -468,6 +468,11 @@ gerade · `[ ]` offen
   (22/39 Lazy-Runden, 47/147 bzw. 184/294 Paare); Demos
   `results/shuffle{3,4}_n8_lazy_demo_20261220.svg/png` (V44).
 
+- [x] **O68 — Entflechtung T=5 (`shuffle5_n8`, R-E).**
+  Lazy-Cap32: sat + `verify_ok=True` in **38,024 s**, 57 Runden, 367/490
+  Paare; STP voll timeout 90 s; Demo
+  `results/shuffle5_n8_lazy_demo_20261220.svg/png` (V45).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

@@ -91,7 +91,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
 - [ ] **R-E — Echte Entflechtungs-Instanzen:** Anschlüsse in nicht-trivialer
   Reihenfolge (Permutation/Derangement, Kreuzungen), allgemeine exakte Modelle
   lösen/verifizieren und Demos bauen. *(V44: `shuffle` T=3/4 n=8
-  sat/verifiziert in 1,116 s / 7,249 s, Demos; größere/STP-Vergleich offen.)*
+  sat/verifiziert in 1,116 s / 7,249 s, Demos; V45: `T=5 n=8` Lazy
+  38,024 s/57 Runden sat+`verify_ok=True`, STP voll timeout 90 s; größere/
+  STP-P-Vergleich offen.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

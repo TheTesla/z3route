@@ -292,3 +292,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   und Rand-Routing ohne Kreuzung.
 - Nächster Schritt: T=5/größer, STP/STP-P-Vergleich und Faktor-100-Messung
   gegen das Originalmodell.
+
+## 2026-12-21 — Entflechtung T=5 (`shuffle5_n8`, R-E)
+
+- Aufgabe: `shuffle T=5 n=8` (Permutation (2,4,0,3,1)) lazy/STP parallel
+  lösen, verifizieren und rendern.
+- Ergebnis: Lazy-Cap32 sat + `verify_ok=True` in **38,024 s** (57 Runden,
+  367/490 Paare); STP voll timeout 90 s.
+- Verifikation: `results/runs/shuffle5_n8_lazy_20261220.json`; Demo
+  `results/shuffle5_n8_lazy_demo_20261220.svg/png` visuell geprüft.
+- Nächster Schritt: größere Entflechtung/STP-P-Vergleich/Faktor-100-Messung.

@@ -2472,3 +2472,24 @@ andere Familien.
 nächste Schritte: Faktor-100/weitere Hebel.
 
 
+## V60 — Größere Polygon-Instanz bus6_s8 (R-C, 2026-12-21)
+
+**Annahme:** Der STP-Polygon-Flow skaliert von bus4/bus5 auf bus6 (6 Netze,
+n_seg=8, pitch8).
+
+**Begründung:** `experiments/bench_poly_parallel.py --workers 1 --timeout 120
+--cases bus6_s8:6:8`; STP Default (`--merge-same 1`).
+
+**Beobachtung:** `bus6_s8`: **sat + `verify_ok=True` in 37,260 s**; SMT2
+185,83 MB, Build 0,893 s, Wall 38,2 s. Bus4/Bus5 früher 15,444 s/29,332 s
+(V35). JSON: `results/runs/poly_bus6_s8_20261221.json`.
+
+**Auswertung:** Polygon-Spur skaliert weiter mit STP; bus6 ist die bislang
+größte verifizierte Polygon-Instanz (185,83 MB), aber Modellgröße/Lösezeit
+steigen linear bis überproportional — Lazy/Bitwuzla bleibt für Polygon
+bislang langsamer.
+
+**Conclusion:** R-C um verifizierte bus6-Instanz erweitert; nächste Schritte:
+größere/Demo-Polygon-Sicht oder weitere R-E-Hebel.
+
+

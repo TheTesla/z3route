@@ -206,7 +206,9 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   `verify_ok=True`, aber 1,4–2,5× langsamer als STP; STP bleibt Default;
   V35: bus4/bus5 s8 sat/verifiziert in 15,444/29,332 s (81/128 MB);
   V36/O58: exakte Lazy-CEGAR-Runner für Bitwuzla und z3 implementiert und
-  verifiziert (bus2/bus3), aber langsamer als STP voll; kein Kanal-Default.)*
+  verifiziert (bus2/bus3), aber langsamer als STP voll; kein Kanal-Default.
+  V60/O81: Polygon bus6_s8 sat/verifiziert in 37,26 s (185,83 MB); größere
+  Instanz bus6 bestätigt STP-Skalierung.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

@@ -436,3 +436,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   beide `sat`/`verify_ok=True`.
 - Verifikation: `results/runs/tangle{3,4}_n8_lazy_adaptive_v59_20261221.json`.
 - Nächster Schritt: Faktor-100/weitere Hebel.
+
+## 2026-12-21 — Größere Polygon-Instanz bus6_s8 (R-C)
+
+- Aufgabe: STP-Polygon-Flow auf bus6_s8 testen.
+- Ergebnis: **sat + `verify_ok=True` in 37,260 s**, 185,83 MB SMT2, Build
+  0,893 s; größte verifizierte Polygon-Instanz.
+- Verifikation: `results/runs/poly_bus6_s8_20261221.json`.
+- Nächster Schritt: Polygon-Demo/weitere R-E-Hebel.

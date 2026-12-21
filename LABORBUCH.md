@@ -2989,3 +2989,24 @@ nichts.
 bleibt.
 
 
+## V81 — STP-P auf bus2_s24 mit Kontur-Constraints (R-C, 2026-12-21)
+
+**Annahme:** STP-P `-j8 --encoding-groups` kann das nun stärkere
+Polygonmodell `bus2_s24` schneller lösen als STP voll.
+
+**Begründung:** Voll-SMT2 ohne `get-model` mit `(check-sat)` an STP-P
+(`STPP_MODEL_OUT`, `--timeout 120`); Modell mit `parse_model_text` geladen
+und mit `verify()` exakt geprüft.
+
+**Beobachtung:** **sat in 104,84 s Wall** (user 12m40s), Modell-Dump 8,1 KB,
+192 definierte Variablen; `verify_ok=True`, 0 Probleme. STP voll war
+99,868 s (V75). JSON: `results/runs/poly_stpp_bus2_s24_sat_20261221.json`.
+
+**Auswertung:** STP-P löst `bus2_s24` jetzt ebenfalls verifiziert, ist aber
+mit 8 Jobs etwas langsamer als STP voll (104,8 vs. 99,9 s); STP voll bleibt
+Default.
+
+**Conclusion:** STP-P-Erfolg verifiziert, aber kein Geschwindigkeitsgewinn;
+nächste Schritte: bus3_s16/Encoder.
+
+

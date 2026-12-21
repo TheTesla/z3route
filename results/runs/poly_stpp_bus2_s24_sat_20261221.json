@@ -1,0 +1,8 @@
+{
+  "solver": "stp-p -j8 --encoding-groups",
+  "instance": "poly bus2_s24",
+  "result": "sat",
+  "verify_ok": true,
+  "wall_s": 104.84,
+  "problems": []
+}

@@ -611,3 +611,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   bleibt mit 99,868 s besser.
 - Verifikation: `results/runs/poly_lazy_bw_bus2_s24_new_20261221.json`.
 - Nächster Schritt: bus3_s16/STP-P/Encoder.
+
+## 2026-12-21 — STP-P auf bus2_s24 mit Kontur-Constraints (R-C)
+
+- Aufgabe: STP-P -j8 --encoding-groups auf bus2_s24 testen, Modell
+  verifizieren.
+- Ergebnis: sat in 104,84 s Wall, `verify_ok=True` (192 Variablen, 0
+  Probleme); langsamer als STP voll 99,868 s.
+- Verifikation: `results/runs/poly_stpp_bus2_s24_sat_20261221.json`.
+- Nächster Schritt: bus3_s16/Encoder.

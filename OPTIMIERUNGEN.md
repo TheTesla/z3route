@@ -483,6 +483,12 @@ gerade · `[ ]` offen
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos
   `results/tangle{3,4}_n8_lazy_demo_20261221.svg/png` (V47).
 
+- [x] **O71 — Near-Margin-Batching für große Entflechtungen (R-E).**
+  `--near-margin 1 --max-new 0`: shuffle5_n8 38,024→**21,026 s** (57→4
+  Runden), tangle4_n8 27,523→**12,198 s** (65→5 Runden), shuffle4 7,249→
+  6,685 s (3 Runden); shuffle3 dagegen langsamer (2,946 s, alle 146 Paare);
+  alle `verify_ok=True` (V48).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

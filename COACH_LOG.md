@@ -324,3 +324,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `results/tangle{3,4}_n8_lazy_demo_20261221.svg/png`.
 - Nächster Schritt: Tangle/Shuffle beschleunigen (Lazy-Runden reduzieren,
   STP-P-Portfolio).
+
+## 2026-12-21 — Near-Margin-Batching für Entflechtung (R-E)
+
+- Aufgabe: `--near-margin 1 --max-new 0` gegen Default/Cap32 auf shuffle4/5
+  und tangle4 testen.
+- Ergebnis: shuffle5 **38,024→21,026 s** (57→4 Runden), tangle4
+  **27,523→12,198 s** (65→5 Runden), shuffle4 7,249→6,685 s; shuffle3
+  langsamer (2,946 s, alle 146 Paare); alle sat `verify_ok=True`.
+- Verifikation: `results/runs/{shuffle4,shuffle5,tangle4}_n8_lazy_near1_cap0_20261221.json`.
+- Nächster Schritt: adaptive Batch-Größe/Faktor-100-Referenz größer.

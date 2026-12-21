@@ -94,7 +94,9 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   sat/verifiziert in 1,116 s / 7,249 s, Demos; V45: `T=5 n=8` Lazy
   38,024 s/57 Runden sat+`verify_ok=True`, STP voll timeout 90 s;
   V47: `tangle` T=3/4 (vier Boardseiten) sat/verifiziert in 3,184 s /
-  27,523 s (40/65 Runden), Demos; größere/STP-P-Vergleich offen.)*
+  27,523 s (40/65 Runden), Demos; V48: Near-Margin-Batching (`--near-margin
+  1 --max-new 0`) halbiert shuffle5/tangle4 auf 21,026 s/12,198 s (4/5
+  Runden); größere/STP-P-Vergleich offen.)*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

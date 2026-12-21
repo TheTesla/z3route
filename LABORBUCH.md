@@ -2127,3 +2127,38 @@ den verbleibenden Hebel für das Faktor-100-Ziel bei echten Entflechtungen.
 Tangle mit mehr Netzen/STP-P-Portfolio und gezielte Reduktion der Lazy-Runden.
 
 
+## V48 — Weniger Lazy-Runden durch Near-Margin-Batching (R-E-Beschleunigung, 2026-12-21)
+
+**Annahme:** Bei großen Entflechtungen (T=5/Tangle4) kostet jede Lazy-Runde
+einen vollen Solve+Decode+Increment-Zyklus. Wenn der batch-Modus zusätzlich
+knapp verfehlende Paare (`--near-margin 1`) ohne Cap (`--max-new 0`) sofort
+mitlädt, sinken die Runden drastisch und die Gesamtzeit.
+
+**Begründung:** Lazy-Bitwuzla mit `--near-margin 1 --max-new 0` (alle
+verletzten + grenznahen Paare pro Runde) gegen die bisherigen Bestwerte
+(Default bzw. Cap32) auf shuffle4/5 und tangle4.
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | bisherige Variante | Near1-Cap0 | Runden (vorher→nachher) | Speedup |
+|---|---:|---:|---:|---:|
+| shuffle5_n8 | 38,024 s Cap32 | **21,026 s** | 57→4 | ~1,81× |
+| tangle4_n8 | 27,523 s Cap32 | **12,198 s** | 65→5 | ~2,26× |
+| shuffle4_n8 | 7,249 s Default | 6,685 s (2 Proz. parallel) | 39→3 | ~1,08× |
+| shuffle3_n8 | 0,905–1,116 s | 2,946 s (2 Proz. parallel) | 22→3 | langsamer (alle 146 Paare sofort) |
+
+JSON: `results/runs/{shuffle4,shuffle5,tangle4}_n8_lazy_near1_cap0_20261221.json`.
+Auf kleinen Instanzen lohnt sich Near-Margin nicht (zu viele Constraints auf
+einmal); auf T=5/Tangle4 halbiert es die Zeit und reduziert 57/65 Runden auf
+4/5.
+
+**Auswertung:** Near-Margin-Batching ist ein wirksamer R-E-Hebel für größere
+Entflechtungen, aber kein allgemeiner Default: auf shuffle3 ist es langsamer.
+Faktor-100 für Entflechtung bleibt offen (shuffle3 weiter ~0,9 s vs. 6,26 s
+Original), aber shuffle5/tangle4 sind nun deutlich schneller verifiziert.
+
+**Conclusion:** R-E-Beschleunigung per Near-Margin-Batching dokumentiert;
+nächste Schritte: adaptive Batch-Größe (klein für T≤3, voll für T≥4/5) und
+Faktor-100-Referenz auf größeren Instanzen.
+
+

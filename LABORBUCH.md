@@ -2580,3 +2580,26 @@ nicht ausreichend — längere Timeouts oder stärkere Selektion/Heuristik nöti
 nächste Schritte: längere Läufe oder Encoder-/Selektionsverbesserung.
 
 
+## V65 — bus2_s24 mit 240-s-Timeouts (R-C, 2026-12-21)
+
+**Annahme:** Längere Timeouts (240 s) lösen `bus2_s24` mit STP voll oder
+Lazy-Bitwuzla.
+
+**Begründung:** `demo_poly_instance.py --nets 2 --n-seg 24 --timeout 240`
+(STP) und `run_poly_lazy_bitwuzla.py --nets 2 --segments 24 --timeout 240`.
+
+**Beobachtung:**
+- STP voll: Timeout 240 s, SMT2 118,41 MB, kein Modell.
+- Lazy-Bitwuzla: `unknown` nach 239,6 s, 12 Runden, 126/576 Paare, Basis
+  74,11 MB, `verify_ok=None`. JSON:
+  `results/runs/poly_lazy_bw_bus2_s24_240s_20261221.json`.
+
+**Auswertung:** `bus2_s24` ist deutlich härter als die Minimal-Segment-Fälle
+`n_seg=8`; auch 240 s reichen weder für STP voll noch für die aktuelle
+Lazy-Selektion. Nötig sind bessere Constraint-Selektion/Encoder oder
+Alternative-Solver-Portfolio (z. B. STP-P/Bitwuzla mit anderen Optionen).
+
+**Conclusion:** `bus2_s24` bleibt ehrlich blockiert (>240 s); nächste Schritte:
+Selektions-/Encoder-Verbesserung oder Parallel-Portfolio.
+
+

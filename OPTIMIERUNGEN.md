@@ -520,6 +520,11 @@ gerade · `[ ]` offen
   Parse 2,067 s, Solve 89,737 s); STP voll 120 s timeout; `bus2_s24` weiter
   offen (V64).
 
+- [~] **O86 — bus2_s24 mit 240-s-Timeouts (R-C).**
+  STP voll Timeout 240 s (118,41 MB); Lazy-Bitwuzla `unknown` 239,6 s
+  (12 Runden, 126/576, Basis 74,11 MB); kein verifiziertes Modell; Selektion/
+  Encoder/Portfolio nötig (V65).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

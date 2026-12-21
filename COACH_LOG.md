@@ -477,3 +477,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   kein verifiziertes Modell.
 - Verifikation: `results/runs/poly_lazy_bw_bus2_s24_20261221.json`.
 - Nächster Schritt: längerer Timeout/Selektions-/Encoder-Verbesserung.
+
+## 2026-12-21 — bus2_s24 mit 240-s-Timeouts (R-C)
+
+- Aufgabe: bus2_s24 mit STP voll und Lazy-Bitwuzla je 240 s testen.
+- Ergebnis: STP timeout (118,41 MB); Lazy `unknown` 239,6 s, 12 Runden,
+  126/576 Paare; kein Modell.
+- Verifikation: `results/runs/poly_lazy_bw_bus2_s24_240s_20261221.json`.
+- Nächster Schritt: Selektion/Encoder/STP-P-Portfolio.

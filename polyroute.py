@@ -648,6 +648,12 @@ class Problem:
             for k in range(1, nseg):
                 cons.append(b.OR(pts[0][0] < pts[k][0],
                                  b.AND(pts[0][0] == pts[k][0], pts[0][1] <= pts[k][1])))
+            # also break traversal-direction symmetry: reversing the contour
+            # swaps the two neighbours of the anchor, so require
+            # pts[1] <= pts[nseg-1] lexicographically (sound for simple polygons)
+            cons.append(b.OR(pts[1][0] < pts[nseg - 1][0],
+                             b.AND(pts[1][0] == pts[nseg - 1][0],
+                                   pts[1][1] <= pts[nseg - 1][1])))
         for p in pts:
             cons.append(p[0] >= self.layout.xlim[0])
             cons.append(p[0] <= self.layout.xlim[1])

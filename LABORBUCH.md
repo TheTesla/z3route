@@ -2707,3 +2707,35 @@ also mit der Segmentzahl, nicht nur mit der Netzanzahl — die bisherigen
 durch Selektion/Encoder handhabbar machen.
 
 
+## V70 — Traversierungs-Symmetriebrechung in `polyroute.py` (R-C, 2026-12-21)
+
+**Annahme:** Jede Kontur kann in zwei Traversierungsrichtungen dargestellt
+werden; die bisherige Anchor-Symmetriebrechung (Vertex 0 lexikographisch
+minimal) lässt diese Richtungs-Symmetrie offen. Zusätzlich `p1 <= p_{n-1}`
+lexikographisch halbiert die Suche (sound: Umkehrung der Kontur vertauscht
+die beiden Nachbarn des Anchors).
+
+**Begründung:** `polyroute.py` `_contour_cons` erweitert; frische Läufe mit
+`demo_poly_instance.py` und `test_polyroute.TestBuilders`.
+
+**Beobachtung:**
+
+| Instanz | vorher | mit Richtungs-Symmetriebrechung |
+|---|---:|---:|
+| bus1_s24 | 9,239 s | **2,035 s** (~4,5×) |
+| bus2_s12 | 22,046 s | **15,000 s** (~1,47×) |
+| bus2_s16 | 60 s timeout | 60 s timeout |
+| bus2_s24 | 240 s timeout | 120 s timeout (getestet) |
+
+Demos: `results/poly_bus1_s24_demo_symbreak_20261221.svg/png`,
+`results/poly_bus2_s12_demo_symbreak_20261221.svg/png` (beide
+`verify_ok=True`). `test_polyroute.TestBuilders`: 4/4 OK.
+
+**Auswertung:** Die zweite Symmetriebrechung ist eine billige, sounde
+Modellverbesserung (kleinere Suchtiefe) und beschleunigt die verifizierten
+Polygon-Instanzen deutlich; `bus2_s24` bleibt bei 120 s noch offen.
+
+**Conclusion:** Symmetriebrechung implementiert/verifiziert; nächste Schritte:
+weitere Modellreduktion oder längere bus2_s24-Läufe.
+
+

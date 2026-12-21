@@ -543,6 +543,11 @@ gerade · `[ ]` offen
   (36,59 MB); n_seg=16 Timeout 60 s; n_seg=24 Timeout 240 s; Demo
   `results/poly_bus2_s12_demo_*.svg/png` (V69).
 
+- [x] **O91 — Traversierungs-Symmetriebrechung in `polyroute.py` (R-C).**
+  Zusätzlich `p1 <= p_{n-1}` lexikographisch (sound bei einfachen Polygonen):
+  bus1_s24 9,239→**2,035 s** (~4,5×), bus2_s12 22,046→**15,000 s** (~1,47×),
+  beide `verify_ok=True`; bus2_s16/24 weiter Timeout (V70).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

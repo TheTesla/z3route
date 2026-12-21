@@ -220,7 +220,9 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   STP-P-Portfolio -j7 150 s `unknown` (kein Modell). V68/O89: Polygon-
   Lazy-Cap16/32 90 s `unknown` (59/87 Paare). V69/O90: Schwelle bus2:
   n_seg=8 1,024 s, n_seg=12 22,046 s sat/verifiziert, n_seg=16/24 Timeout
-  (60/240 s); Demo bus2_s12.)*
+  (60/240 s); Demo bus2_s12. V70/O91: Traversierungs-Symmetriebrechung
+  `p1<=p_{n-1}` in polyroute.py: bus1_s24 2,035 s, bus2_s12 15,000 s,
+  beide `verify_ok=True`; bus2_s24 weiter 120 s Timeout.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

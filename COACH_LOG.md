@@ -516,3 +516,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   60 s; n_seg=24 Timeout 240 s; Demo `results/poly_bus2_s12_demo_*.svg/png`.
 - Verifikation: `results/poly_bus2_s12_demo_20261221.json`.
 - Nächster Schritt: 24-Segment-Modell handhabbar machen.
+
+## 2026-12-21 — Traversierungs-Symmetriebrechung in polyroute.py (R-C)
+
+- Aufgabe: Kontur-Richtungssymmetrie `p1 <= p_{n-1}` als zweite
+  Symmetriebrechung ergänzen, frische Läufe + TestBuilders.
+- Ergebnis: bus1_s24 **2,035 s**, bus2_s12 **15,000 s** (beide
+  `verify_ok=True`); bus2_s16/24 Timeout; TestBuilders 4/4 OK.
+- Verifikation: `results/poly_bus1_s24_demo_symbreak_20261221.json`,
+  `results/poly_bus2_s12_demo_symbreak_20261221.json`.
+- Nächster Schritt: weitere Modellreduktion/bus2_s24.

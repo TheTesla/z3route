@@ -107,6 +107,15 @@ def make_board(family, T, n):
             raise ValueError("tangle supports T=3 or T=4")
         b.xlim, b.ylim = (0, 80), (0, 80)
         b.names = BASE_NAMES[:T]
+    elif family == "crossing":
+        # Minimal two-net crossing: the direct X would intersect, so both
+        # traces must detour around opposite board margins.
+        if T != 2:
+            raise ValueError("crossing supports T=2")
+        b.starts = [(6, 10), (6, 70)]
+        b.ends = [(74, 70), (74, 10)]
+        b.xlim, b.ylim = (0, 80), (0, 80)
+        b.names = BASE_NAMES[:T]
     elif family == "stm32":
         # Small STM32F103C8 breakout/sensor board (2x15 MCU pads + peripherals)
         deltas = (2, -2, 0, 1, -1, 2, -2, 0, 1, -1, 2, -2, 0, 1, -1)

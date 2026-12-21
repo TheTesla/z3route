@@ -2882,3 +2882,26 @@ Mehrfachkonturen überwiegt.
 bus2_s24 weiter beschleunigen / größere Polygon-Instanzen.
 
 
+## V76 — Minimale Kreuzungs-Familie `crossing` (R-E, 2026-12-21)
+
+**Annahme:** Neben shuffle/tangle fehlt eine explizite minimale
+X-Kreuzungs-Familie als Referenz-/Demo-Fall.
+
+**Begründung:** `experiments/run_custom_cnf.py`: `crossing` T=2, n=8:
+Starts (6,10),(6,70) → Enden (74,70),(74,10) auf 0..80²; Lazy-Bitwuzla
+`--adaptive-batch`; Demo-Render.
+
+**Beobachtung:** `crossing2_n8`: **sat + `verify_ok=True` in 0,927 s**,
+19 Lazy-Runden, 21/49 Paare; Demo
+`results/crossing2_n8_lazy_demo_20261221.svg/png` (visuell geprüft: X wird
+durch Korridore oben/links bzw. unten/innen aufgelöst; die Läufe liegen
+1 Gittereinheit parallel, exakter Verifier bestätigt kollisionsfrei). JSON:
+`results/runs/crossing2_n8_lazy_20261221.json`.
+
+**Auswertung:** Minimaler Kreuzungsfall sauber verifiziert und als Demo
+verfügbar; ergänzt shuffle/tangle für R-E.
+
+**Conclusion:** `crossing`-Familie implementiert/verifiziert; R-E um
+expliziten Minimalfall erweitert.
+
+

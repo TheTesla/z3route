@@ -230,7 +230,8 @@ Implementierung mit Stefan abgleichen, was genau neu/anders ist:
   Minimal-Segment-Fällen bus4_s8 8,024 s, bus8_s8 38,703 s (~2×).
   V75/O96: Anchor-Richtungsbeschränkungen für erste/letzte Kante: bus2_s16
   8,194 s, **bus2_s24 99,868 s sat/`verify_ok=True`** (erste realistische
-  24-Segment-Lösung).)*
+  24-Segment-Lösung). V76/O97: minimale `crossing`-Familie (T=2 X) sat/
+  verifiziert in 0,927 s, Demo.)*
 - [x] **R-C4 — Parallelität dokumentieren:** Trace- und Polygon-Spur getrennt
   benchmarken und vergleichen (Ausdrucksstärke, Laufzeit, Modellgröße);
   Demos/Notebooks und `LABORBUCH`/`OPTIMIERUNGEN`/`HIGHLIGHTS` pflegen.

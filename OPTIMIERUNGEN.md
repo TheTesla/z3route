@@ -572,6 +572,11 @@ gerade · `[ ]` offen
   35,383→**8,194 s**, bus2_s24 erstmals **99,868 s sat/`verify_ok=True`**
   (118,41 MB); bus1_s24 2,308 s (leicht langsamer) (V75).
 
+- [x] **O97 — Minimale `crossing`-Familie (R-E).**
+  `crossing2_n8` (2-Netz-X): sat + `verify_ok=True` in **0,927 s**,
+  19 Runden, 21/49 Paare; Demo
+  `results/crossing2_n8_lazy_demo_20261221.svg/png` (V76).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

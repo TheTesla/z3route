@@ -570,3 +570,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `results/poly_bus2_s16_demo_dir_20261221.json`,
   `results/poly_bus2_s24_demo_20261221.json`.
 - Nächster Schritt: bus2_s24 weiter beschleunigen/größere Instanzen.
+
+## 2026-12-21 — Minimale Kreuzungs-Familie crossing (R-E)
+
+- Aufgabe: `crossing` T=2 n=8 in `run_custom_cnf.py` ergänzen, lösen,
+  verifizieren, rendern.
+- Ergebnis: **sat/`verify_ok=True` in 0,927 s**, 19 Runden, 21/49 Paare;
+  Demo `results/crossing2_n8_lazy_demo_20261221.svg/png`.
+- Verifikation: `results/runs/crossing2_n8_lazy_20261221.json`.
+- Nächster Schritt: weitere Entflechtungs-/Polygon-Hebel.

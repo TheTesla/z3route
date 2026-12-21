@@ -579,3 +579,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Demo `results/crossing2_n8_lazy_demo_20261221.svg/png`.
 - Verifikation: `results/runs/crossing2_n8_lazy_20261221.json`.
 - Nächster Schritt: weitere Entflechtungs-/Polygon-Hebel.
+
+## 2026-12-21 — Vier-Netz-Kreuzungspaar crossing4_n8 (R-E)
+
+- Aufgabe: `crossing` T=4 ergänzen, lösen, verifizieren, rendern.
+- Ergebnis: **sat/`verify_ok=True` in 10,798 s**, 6 Runden, 293/294 Paare;
+  Demo `results/crossing4_n8_lazy_demo_20261221.svg/png`.
+- Verifikation: `results/runs/crossing4_n8_lazy_20261221.json`.
+- Nächster Schritt: weitere Hebel.

@@ -2905,3 +2905,24 @@ verfügbar; ergänzt shuffle/tangle für R-E.
 expliziten Minimalfall erweitert.
 
 
+## V77 — Vier-Netz-Kreuzungspaar `crossing4_n8` (R-E, 2026-12-21)
+
+**Annahme:** `crossing` lässt sich auf zwei gekreuzte Netpaare erweitern
+(VCC/SDA und SCL/MFP auf 0..80²), die jeweils um die Ränder ausweichen.
+
+**Begründung:** `run_custom_cnf.py` `crossing` T=4 ergänzt; Lazy-Bitwuzla
+`--adaptive-batch` (Near1, 60 s); Demo-Render.
+
+**Beobachtung:** `crossing4_n8`: **sat + `verify_ok=True` in 10,798 s**,
+6 Lazy-Runden, 293/294 Paare; Demo
+`results/crossing4_n8_lazy_demo_20261221.svg/png` (visuell geprüft: VCC/SDA
+als zentrales SW-NE-Bündel, SCL oben/rechts, MFP links/unten, keine
+Kreuzung). JSON: `results/runs/crossing4_n8_lazy_20261221.json`.
+
+**Auswertung:** Vier-Netz-Kreuzungspaar sauber verifiziert; R-E deckt jetzt
+crossing T=2/4, shuffle T=3–7 und tangle T=3/4 mit Demos ab.
+
+**Conclusion:** `crossing4_n8` gelöst/dokumentiert; R-E um zweiten
+Kreuzungsfall erweitert.
+
+

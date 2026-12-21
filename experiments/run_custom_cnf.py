@@ -108,12 +108,16 @@ def make_board(family, T, n):
         b.xlim, b.ylim = (0, 80), (0, 80)
         b.names = BASE_NAMES[:T]
     elif family == "crossing":
-        # Minimal two-net crossing: the direct X would intersect, so both
+        # Minimal crossing pairs: direct X connections would intersect, so
         # traces must detour around opposite board margins.
-        if T != 2:
-            raise ValueError("crossing supports T=2")
-        b.starts = [(6, 10), (6, 70)]
-        b.ends = [(74, 70), (74, 10)]
+        if T == 2:
+            b.starts = [(6, 10), (6, 70)]
+            b.ends = [(74, 70), (74, 10)]
+        elif T == 4:
+            b.starts = [(6, 10), (6, 70), (10, 6), (70, 6)]
+            b.ends = [(74, 70), (74, 10), (70, 74), (10, 74)]
+        else:
+            raise ValueError("crossing supports T=2 or T=4")
         b.xlim, b.ylim = (0, 80), (0, 80)
         b.names = BASE_NAMES[:T]
     elif family == "stm32":

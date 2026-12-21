@@ -2062,3 +2062,37 @@ hier nicht mit. Das Faktor-100-Ziel für allgemeines Routing bleibt offen
 T=6/größere, STP-P-Vergleich, Faktor-100-Messung.
 
 
+## V46 — Faktor-100-Status: allgemein vs. echte Entflechtung (R-E/R-A-Faktor100, 2026-12-21)
+
+**Annahme:** Der Vergleich gegen das Originalmodell zeigt, ob die ≥100×-
+Forderung für allgemeines exaktes Routing erfüllt ist oder wo sie noch
+scheitert.
+
+**Begründung:** `run_board.py` um `shuffle`-Familie erweitert (Originalmodell
+`mode=orig`, z3-Pipeline); `bus6_n8` allgemein-exakt mit Lazy-Bitwuzla frisch
+gemessen; `shuffle3_n8` mit Original, Lazy-Bitwuzla und STP-voll verglichen.
+
+**Beobachtung (alle SAT-Modelle `verify_ok=True`):**
+
+| Instanz | Original-Referenz | aktuell allgemein | Faktor |
+|---|---:|---:|---:|
+| bus6_n8 (allgemein exakt) | 220,70 s (V10, z3 orig) | **0,067 s** Lazy-Bitwuzla | **3294×** |
+| shuffle3_n8 (Entflechtung) | **6,261 s** (frisches z3 orig) | 1,116 s Lazy / 1,155 s STP voll | **5,61× / 5,42×** |
+
+JSON: `results/runs/factor100_status_20261221.json`,
+`bus6_n8_lazy_general_20261221.json`, `shuffle3_n8_orig_ref_20261221.json`,
+`shuffle3_n8_stp_full_20261221.json`.
+
+**Auswertung:** Auf dem klassischen allgemeinen `bus6_n8` ist die
+Faktor-100-Schwelle gegenüber der historischen Originalpipeline klar
+übertroffen (3294×, ohne Kanäle/Envelope). Auf der echten Entflechtung
+`shuffle3_n8` beträgt der Vorsprung gegen ein frisches Originalmodell nur
+~5,5× — die Faktor-100-Forderung ist dort **nicht** erfüllt. Ursache: Die
+Entflechtung erzeugt viele Lazy-Runden/Nachlade-Paare; Original und
+optimiertes Modell liegen hier näher beieinander.
+
+**Conclusion:** Faktor-100-Teilziel für allgemeine Standardinstanzen belegt;
+für echte Entflechtung/größere Instanzen bleibt es offen (weitere Hebel wie
+bessere Batch-/Selektionsstrategien, STP-P-Portfolio, Bitwuzllob).
+
+

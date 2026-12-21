@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-20/21",
+  "general_exact_bus6_n8": {
+    "original_reference_s": 220.7,
+    "original_reference_source": "LABORBUCH V10 original z3 pipeline, bus6_n8 orig 220.70 s",
+    "current_lazy_bitwuzla_s": 0.067,
+    "verify_ok": true,
+    "factor_vs_original": 3294.0
+  },
+  "entanglement_shuffle3_n8": {
+    "original_z3_orig_s": 6.261,
+    "lazy_bitwuzla_s": 1.116,
+    "stp_full_s": 1.155,
+    "verify_ok_lazy": true,
+    "verify_ok_stp": true,
+    "factor_lazy_vs_original": 5.61,
+    "factor_stp_vs_original": 5.42
+  },
+  "note": "Faktor 100 ist auf bus6_n8 allgemein-exakt belegt (>3000x vs historischem Original); auf der echten Entflechtung shuffle3_n8 nur ~5-7x gegen frisches Original. Faktor-100-Ziel fuer allgemeines Routing/Entflechtung bleibt offen."
+}

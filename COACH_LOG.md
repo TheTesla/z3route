@@ -302,3 +302,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/shuffle5_n8_lazy_20261220.json`; Demo
   `results/shuffle5_n8_lazy_demo_20261220.svg/png` visuell geprüft.
 - Nächster Schritt: größere Entflechtung/STP-P-Vergleich/Faktor-100-Messung.
+
+## 2026-12-21 — Faktor-100-Status (allgemein vs. Entflechtung)
+
+- Aufgabe: Original-Referenz gegen aktuelle allgemeine exakte Pipeline messen;
+  `run_board.py` um `shuffle`-Familie erweitert.
+- Ergebnis: `bus6_n8` allgemein Lazy 0,067 s vs. Original 220,70 s = 3294×
+  (`verify_ok=True`); `shuffle3_n8` Original 6,261 s vs. Lazy 1,116 s/STP
+  1,155 s = 5,61×/5,42×; Entflechtung-Faktor-100 offen.
+- Verifikation: `results/runs/factor100_status_20261221.json` und
+  Einzel-JSONs.
+- Nächster Schritt: Entflechtung beschleunigen (Batch/STP-P/Encoder).

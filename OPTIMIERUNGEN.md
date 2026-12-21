@@ -473,6 +473,11 @@ gerade · `[ ]` offen
   Paare; STP voll timeout 90 s; Demo
   `results/shuffle5_n8_lazy_demo_20261220.svg/png` (V45).
 
+- [~] **O69 — Faktor-100-Status allgemein vs. Entflechtung.**
+  `bus6_n8` allgemein-exakt Lazy 0,067 s vs. Original 220,70 s = **3294×**;
+  `shuffle3_n8` Lazy 1,116 s / STP 1,155 s vs. frisches Original 6,261 s
+  = **5,61× / 5,42×**; Faktor 100 für Entflechtung offen (V46).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

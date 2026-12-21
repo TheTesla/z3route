@@ -23,6 +23,9 @@ def make_board(family, T, n):
         return cl.board_bus(f"bus{T}_n{n}", T=T, n=n)
     if family == "diagbus":
         return cl.board_diagbus(f"diagbus{T}_n{n}", T=T, n=n)
+    if family == "shuffle":
+        from run_custom_cnf import make_board as _mb
+        return _mb(family, T, n)
     raise SystemExit("unknown family " + family)
 
 

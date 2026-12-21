@@ -109,7 +109,9 @@ TACAS 2026) — Build/Infrastruktur offen; Details in `REFERENCES.md`.
 allgemeine exakte Routing muss mindestens **Faktor 100** gegenüber dem
 Ausgangsmodell steigen; Fortschritt mit gemessenen Laufzeiten/Referenz und
 ehrlichen Blockern dokumentieren (nicht mit Kanälen/Envelope/Ordnung als
-Allgemein-Optimierung).
+Allgemein-Optimierung). *(V46: bus6_n8 allgemein-exakt 0,067 s vs. Original
+220,70 s = 3294×; echte Entflechtung shuffle3_n8 1,116 s vs. frisches
+Original 6,261 s = nur 5,61× → für Entflechtung noch offen.)*
 
 ---
 

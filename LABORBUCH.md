@@ -2677,3 +2677,33 @@ Die Option ist implementiert (Default unverändert 0 = alle).
 stärkere Modell-/Selektionsreduktion.
 
 
+## V69 — Polygon-Segmentzahl-Schwelle bus2 (R-C, 2026-12-21)
+
+**Annahme:** Zwischen dem Minimalfall `n_seg=8` und dem realistischen
+`n_seg=24` liegt bei `bus2` ein steiler Härteanstieg; eine Schwelle lässt
+sich mit `demo_poly_instance.py` messen.
+
+**Begründung:** STP voll auf `bus2` mit `n_seg=8/12/16/24` (Timeouts
+30/60/240 s).
+
+**Beobachtung:**
+
+| Instanz | n_seg | SMT2 | Solve | Ergebnis |
+|---|---:|---:|---:|---|
+| bus2 | 8 | — | 1,024 s (V33) | sat, `verify_ok=True` |
+| bus2 | 12 | 36,59 MB | **22,046 s** | sat, `verify_ok=True` |
+| bus2 | 16 | 58,86 MB | 60 s | `timeout` |
+| bus2 | 24 | 118,41 MB | 240 s | `timeout` |
+
+Demo: `results/poly_bus2_s12_demo_20261221.svg/png/json` (2 Netze, 12
+Segmente, `verify_ok=True`).
+
+**Auswertung:** Der Sprung von 8→12 Segmenten allein kostet ~22×; bei 16/24
+Segmenten reicht STP voll nicht mehr. Die Polygon-Schwierigkeit explodiert
+also mit der Segmentzahl, nicht nur mit der Netzanzahl — die bisherigen
+`n_seg=8`-Bus-Instanzen unterschätzen das Problem erheblich.
+
+**Conclusion:** Schwelle dokumentiert; nächste Schritte: 24-Segment-Modell
+durch Selektion/Encoder handhabbar machen.
+
+

@@ -538,6 +538,11 @@ gerade · `[ ]` offen
   `--max-new {16,32}` auf bus2_s24, 90 s: `unknown` (6/7 Runden, 59/87
   Paare); Cap verändert Trajektorie, löst aber nicht (V68).
 
+- [~] **O90 — Polygon-Segmentzahl-Schwelle bus2 (R-C).**
+  bus2: n_seg=8 1,024 s; n_seg=12 **22,046 s sat/`verify_ok=True`**
+  (36,59 MB); n_seg=16 Timeout 60 s; n_seg=24 Timeout 240 s; Demo
+  `results/poly_bus2_s12_demo_*.svg/png` (V69).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

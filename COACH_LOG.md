@@ -508,3 +508,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Modell; Option Default 0 bleibt.
 - Verifikation: `results/runs/poly_lazy_bw_bus2_s24_cap{16,32}_20261221.json`.
 - Nächster Schritt: Modell-/Selektionsreduktion.
+
+## 2026-12-21 — Polygon-Segmentzahl-Schwelle bus2 (R-C)
+
+- Aufgabe: STP voll auf bus2 mit n_seg=12/16/24 testen.
+- Ergebnis: n_seg=12 **22,046 s sat/`verify_ok=True`**; n_seg=16 Timeout
+  60 s; n_seg=24 Timeout 240 s; Demo `results/poly_bus2_s12_demo_*.svg/png`.
+- Verifikation: `results/poly_bus2_s12_demo_20261221.json`.
+- Nächster Schritt: 24-Segment-Modell handhabbar machen.

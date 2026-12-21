@@ -1,0 +1,241 @@
+{
+  "board": "shuffle5_n8",
+  "family": "shuffle",
+  "T": 5,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.09,
+  "t_build_s": 0.005,
+  "t_parse_s": 0.003,
+  "t_solve_s": 53.899,
+  "t_total_s": 53.96,
+  "near_margin": 1,
+  "adaptive_batch": false,
+  "batch_mode": "pair",
+  "order_mode": "shuffle",
+  "max_new": 0,
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.065,
+      "decode_s": 0.002,
+      "violated": 7,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 6.027,
+      "decode_s": 0.005,
+      "violated": 1,
+      "added_total": 362
+    },
+    {
+      "iter": 3,
+      "solve_s": 11.742,
+      "decode_s": 0.006,
+      "violated": 1,
+      "added_total": 440
+    },
+    {
+      "iter": 4,
+      "solve_s": 2.776,
+      "decode_s": 0.006,
+      "violated": 1,
+      "added_total": 471
+    },
+    {
+      "iter": 5,
+      "solve_s": 8.052,
+      "decode_s": 0.006,
+      "violated": 1,
+      "added_total": 477
+    },
+    {
+      "iter": 6,
+      "solve_s": 25.237,
+      "decode_s": 0.006,
+      "violated": 0,
+      "added_total": 489
+    }
+  ],
+  "n_rounds": 6,
+  "n_added": 489,
+  "n_collision_pairs_total": 490,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "polys": [
+    [
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        34,
+        18
+      ],
+      [
+        36,
+        16
+      ],
+      [
+        51,
+        16
+      ],
+      [
+        65,
+        30
+      ],
+      [
+        74,
+        30
+      ]
+    ],
+    [
+      [
+        6,
+        20
+      ],
+      [
+        16,
+        30
+      ],
+      [
+        16,
+        46
+      ],
+      [
+        16,
+        46
+      ],
+      [
+        15,
+        47
+      ],
+      [
+        15,
+        49
+      ],
+      [
+        16,
+        50
+      ],
+      [
+        74,
+        50
+      ]
+    ],
+    [
+      [
+        6,
+        30
+      ],
+      [
+        6,
+        23
+      ],
+      [
+        3,
+        20
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        65,
+        1
+      ],
+      [
+        74,
+        10
+      ]
+    ],
+    [
+      [
+        6,
+        40
+      ],
+      [
+        6,
+        46
+      ],
+      [
+        16,
+        56
+      ],
+      [
+        69,
+        56
+      ],
+      [
+        75,
+        50
+      ],
+      [
+        75,
+        45
+      ],
+      [
+        74,
+        44
+      ],
+      [
+        74,
+        40
+      ]
+    ],
+    [
+      [
+        6,
+        50
+      ],
+      [
+        13,
+        57
+      ],
+      [
+        77,
+        57
+      ],
+      [
+        79,
+        55
+      ],
+      [
+        79,
+        20
+      ],
+      [
+        78,
+        19
+      ],
+      [
+        75,
+        19
+      ],
+      [
+        74,
+        20
+      ]
+    ]
+  ]
+}

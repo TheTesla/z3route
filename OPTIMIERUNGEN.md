@@ -485,6 +485,10 @@ gerade · `[ ]` offen
   143,122 s, Cap256 149,945 s; alle `sat`/`verify_ok=True`; Cap128 ~1,74×
   schneller als V55 (V57).
 
+- [x] **O79 — `--order-mode shuffle` für Tangle4 (R-E).**
+  tangle4 7,558→**4,881 s** (4 Runden, 279/294); tangle3 3,091 s;
+  shuffle5 dagegen 53,899 s (schlechter); alle `verify_ok=True` (V58).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

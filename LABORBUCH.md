@@ -2411,3 +2411,36 @@ empirisch und nicht monoton (Cap256 schlechter).
 Faktor-100/Encoder/weitere Skalierung.
 
 
+## V58 — Order-Mode `shuffle` für Tangle4 (R-E, 2026-12-21)
+
+**Annahme:** Die Reihenfolge der neu zugewiesenen SA9-Constraints
+(`--order-mode shuffle` statt `sorted`) ändert die Solver-Trajektorie und
+kann tangle4 beschleunigen.
+
+**Begründung:** Vergleich `sorted`/`reverse`/`shuffle` auf tangle4_n8 mit
+Near1/uncapped (parallel), danach Einzelläufe shuffle für tangle4/tangle3
+und shuffle5 (Gegenprobe).
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | Order-Mode | Solve | Runden | Paare |
+|---|---|---:|---:|---:|
+| tangle4_n8 | sorted (V49) | 7,558 s | 5 | 289/294 |
+| tangle4_n8 | **shuffle** | **4,881 s** | 4 | 279/294 |
+| tangle3_n8 | shuffle | 3,091 s | 6 | 147/147 |
+| shuffle5_n8 | shuffle | 53,899 s | 6 | 489/490 (schlechter als 21,026 s) |
+
+Demo `results/tangle4_n8_order_shuffle_demo_20261221.svg/png` (visuell
+geprüft: Kreuzungspaar VCC/SCL getrennt, SDA/MFP-Kreuzung über Korridore
+vermieden). JSON:
+`results/runs/tangle{3,4}_n8_lazy_near1_order_shuffle_20261221.json`,
+`shuffle5_n8_lazy_near1_order_shuffle_20261221.json`.
+
+**Auswertung:** `--order-mode shuffle` ist für tangle4 ~1,55× schneller,
+für tangle3 ähnlich und für shuffle5 deutlich schlechter — kein globaler
+Default; als instanzabhängiger Hebel dokumentiert.
+
+**Conclusion:** Tangle4 von 7,558 s auf 4,881 s verbessert; Order-Mode bleibt
+optional.
+
+

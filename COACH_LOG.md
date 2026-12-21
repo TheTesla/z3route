@@ -418,3 +418,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/shuffle7_n8_lazy_adaptive_cap128_20261221.json`,
   `shuffle7_n8_lazy_near1_cap256_20261221.json`.
 - Nächster Schritt: Faktor-100/Encoder/weitere Skalierung.
+
+## 2026-12-21 — Order-Mode shuffle für Tangle4 (R-E)
+
+- Aufgabe: Order-Modes auf tangle4/tangle3/shuffle5 testen.
+- Ergebnis: tangle4 **4,881 s**/4 Runden (vs. 7,558 s sorted), tangle3
+  3,091 s, shuffle5 53,899 s (schlechter); alle `sat`/`verify_ok=True`.
+- Verifikation: `results/runs/tangle{3,4}_n8_lazy_near1_order_shuffle_20261221.json`,
+  `results/tangle4_n8_order_shuffle_demo_20261221.svg/png`.
+- Nächster Schritt: Faktor-100/weitere Hebel.

@@ -856,6 +856,10 @@ gerade · `[ ]` offen
   `--tactic`: two45 clearance no-pinch 0,356→0,093 s (3,8×), shuffle3_45
   no-pinch 1,966→9,579 s (langsamer); Tests 9/9 OK (V142).
 
+- [x] **O159 — R-F 4-Layer random 600/700 verifiziert (R-F).**
+  600: 41,853 s, 3 Runden, 6170 Vias; 700: 58,297 s, 6 Runden, 8848 Vias;
+  beide 100 %, verify; 800/900 >100 s Timeout (V143).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

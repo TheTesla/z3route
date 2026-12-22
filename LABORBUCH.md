@@ -4193,6 +4193,26 @@ bei größeren langsamer. Test `test_two45_clearance_no_pinch_tactic` ergänzt;
 (testen statt raten, AGENTS.md P7).
 
 
+## V143 — R-F: 4-Layer random 600/700 verifiziert (2026-12-22)
+
+**Beobachtung:** `grid_router.py --mode random --layers 4 --width 300
+--height 300 --via-cost 5 --conflict-penalty 20 --max-passes 12`:
+
+| Netze | Ergebnis | Wall | Rip-up | Länge | Vias |
+|---:|---|---:|---:|---:|---:|
+| 600 | 600/600, `verify_ok=True` | 41,853 s | 3 | 100101,92 | 6170 |
+| 700 | 700/700, `verify_ok=True` | 58,297 s | 6 | 110732,16 | 8848 |
+| 800 | timeout >100 s | – | – | – | – |
+| 900 | timeout >100 s | – | – | – | – |
+| 1000 | timeout >300 s | – | – | – | – |
+
+JSONs `results/runs/grid_random{600,700}_l4_vc5_cp20_p12_20261222.json`.
+
+**Conclusion:** 4-Layer-Skalierungsgrenze auf 700 Netze verifiziert
+verschoben (vorher 500); 800 timeoutet bei 100 s.
+
+
+
 
 
 

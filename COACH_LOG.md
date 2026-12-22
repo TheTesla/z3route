@@ -988,6 +988,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - `--tactic`: two45 clearance 0,356→0,093 s, shuffle3 1,966→9,579 s;
   Tests 9/9; Doku V142/O158.
 
+## 2026-12-22 — R-F 4L 600/700
+
+- random600/700 4L verifiziert in 41,853/58,297 s (6170/8848 Vias);
+  800/900 >100 s Timeout; Doku V143/O159.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

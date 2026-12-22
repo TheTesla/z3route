@@ -381,3 +381,5 @@ Paar-/Clearance-Constraints entfällt.
 - V141/O157: bus1_s42 sat 4,216 s; Segmentrekord 42; s44/s46 timeout 40 s.
 - V142/O158: `--tactic` in isolation_45: two45 0,093 s vs 0,356 s; shuffle3
   langsamer; Tests 9/9.
+- V143/O159: R-F random 600/700 auf 4L verifiziert (41,853/58,297 s);
+  800/900 >100 s Timeout.

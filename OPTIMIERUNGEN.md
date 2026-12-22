@@ -806,6 +806,10 @@ gerade · `[ ]` offen
   bus2_s26: timeout 180,11 s (SMT2 136,42 MB); bus2_s24 99,868 s bleibt
   Bestwert, Segmentgrenze 24↔26 (V129).
 
+- [x] **O147 — R-C Polygon bus3/4/5_s10 verifiziert (R-C).**
+  bus3_s10 41,212 s (63,17 MB), bus4_s10 42,203 s (113,79 MB), bus5_s10
+  99,805 s (179,18 MB), alle sat/`verify_ok=True` (V130).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

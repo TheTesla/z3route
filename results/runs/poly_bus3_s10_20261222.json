@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T12:09:25",
+  "workers": 1,
+  "timeout_s": 120.0,
+  "wall_s": 41.59,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus3_s10",
+      "nets": 3,
+      "n_seg": 10,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.324,
+      "t_solve_s": 41.212,
+      "size_mb": 63.17,
+      "smt2": "/tmp/poly_par_bus3_s10_b3r3_swv.smt2"
+    }
+  ]
+}

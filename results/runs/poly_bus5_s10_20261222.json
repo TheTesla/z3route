@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T12:10:24",
+  "workers": 1,
+  "timeout_s": 120.0,
+  "wall_s": 100.66,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus5_s10",
+      "nets": 5,
+      "n_seg": 10,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.81,
+      "t_solve_s": 99.805,
+      "size_mb": 179.18,
+      "smt2": "/tmp/poly_par_bus5_s10_x799_zed.smt2"
+    }
+  ]
+}

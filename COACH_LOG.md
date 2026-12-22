@@ -922,6 +922,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - bus2_s26: timeout 180,11 s, SMT2 136,42 MB, verify_ok=None;
   `results/runs/poly_bus2_s26_20261222.json`; Doku V129/O146.
 
+## 2026-12-22 — R-C bus3/4/5_s10 verifiziert
+
+- bus3_s10 41,212 s, bus4_s10 42,203 s, bus5_s10 99,805 s,
+  alle sat/verify_ok=True; JSONs; Doku V130/O147.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

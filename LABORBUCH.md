@@ -3995,3 +3995,18 @@ verifiziert; die Segmentgrenze liegt damit zwischen 24 und 26.
 **Conclusion:** bus2_s26 ehrlich als Timeout dokumentiert.
 
 
+## V130 — R-C: Polygon bus3/4/5_s10 verifiziert (2026-12-22)
+
+**Beobachtung:** 3 Fälle parallel (`bench_poly_parallel.py --timeout 120`):
+
+| Fall | Ergebnis | Solve | SMT2 |
+|---|---|---:|---:|
+| `bus3_s10` | sat, `verify_ok=True` | 41,212 s | 63,17 MB |
+| `bus4_s10` | sat, `verify_ok=True` | 42,203 s | 113,79 MB |
+| `bus5_s10` | sat, `verify_ok=True` | 99,805 s | 179,18 MB |
+
+JSONs `results/runs/poly_bus{3,4,5}_s10_20261222.json`.
+
+**Conclusion:** Polygon-Spur schafft 5 Netze mit 10 Segmenten verifiziert.
+
+

@@ -428,3 +428,5 @@ Paar-/Clearance-Constraints entfällt.
   V128/O145: Gesamtsuite 57/57 OK (Wall 50,37 s).
   V129/O146: Polygon bus2_s26 Timeout 180 s (136,42 MB); bus2_s24 bleibt
   Bestwert (Segmentgrenze 24↔26).
+  V130/O147: Polygon bus3_s10 41,212 s, bus4_s10 42,203 s, bus5_s10
+  99,805 s, alle sat/verifiziert (5 Netze mit 10 Segmenten).

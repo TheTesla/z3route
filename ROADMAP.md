@@ -415,3 +415,5 @@ Paar-/Clearance-Constraints entfällt.
   V121/O138: bus16_s8 auch nach 250 s Timeout (1405,66 MB); bus15 bleibt Bestwert.
   V122/O139: Gesamtsuite 55/55 OK (Wall 49,55 s); R-F random 1000/4L auch
   mit max-passes 30 >180 s Timeout; 6L 109,232 s bleibt verifiziert.
+  V123/O140: `verify_board` meldet fehlende Netze selbst; `test_grid_router`
+  6/6 OK (Gesamtzahl Tests 56).

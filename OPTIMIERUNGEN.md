@@ -777,6 +777,10 @@ gerade · `[ ]` offen
   300×300, vc5 cp20 max-passes 30: >180 s Timeout; 4-Layer-Dichte bleibt
   offener Performance-Punkt, 6 Layer 109,232 s verifiziert (V122).
 
+- [x] **O140 — R-F `verify_board` Vollständigkeitsprüfung (R-F).**
+  `verify_board` meldet fehlende Netze selbst; Test
+  `test_verify_board_reports_missing_net`; `test_grid_router` 6/6 OK (V123).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

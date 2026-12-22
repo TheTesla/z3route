@@ -250,6 +250,10 @@ def verify_board(width, height, layers, nets, paths):
     problems = []
     used_nodes = {}
     used_diag = {}
+    net_ids = nets.keys() if isinstance(nets, dict) else range(len(nets))
+    for nid in net_ids:
+        if nid not in paths:
+            problems.append(f"net {nid}: not routed")
     for nid, path in paths.items():
         if not path:
             problems.append(f"net {nid}: empty")

@@ -884,6 +884,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `results/runs/test_suite_20261222_extended.json`.
 - R-F random 1000/4L max-passes 30: >180 s Timeout; Doku V122/O139.
 
+## 2026-12-22 — R-F verify_board Vollständigkeitsprüfung
+
+- `verify_board` meldet fehlende Netze; Test ergänzt; `test_grid_router`
+  6/6 OK in 1,343 s; Doku V123/O140.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

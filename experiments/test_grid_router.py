@@ -28,6 +28,13 @@ class TestGridRouter(unittest.TestCase):
         self.assertEqual(res["routed"], 100)
         self.assertTrue(res["verify_ok"], res["problems"])
 
+    def test_verify_board_reports_missing_net(self):
+        width = height = 6
+        nets = {0: ((0, 1, 1), (0, 3, 1)), 1: ((0, 1, 4), (0, 3, 4))}
+        paths = {0: [(0, 1, 1), (0, 2, 1), (0, 3, 1)]}
+        probs = gr.verify_board(width, height, 1, nets, paths)
+        self.assertTrue(any("net 1: not routed" in p for p in probs), probs)
+
 
 if __name__ == "__main__":
     unittest.main()

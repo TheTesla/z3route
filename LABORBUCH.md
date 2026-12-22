@@ -3896,3 +3896,17 @@ Performance-Punkt. 6 Layer bleiben mit 109,232 s (4 Runden) verifiziert.
 **Conclusion:** Suite 55/55 grün; R-F-4L-Grenze dokumentiert.
 
 
+## V123 — R-F: `verify_board` meldet fehlende Netze selbst (2026-12-22)
+
+**Umsetzung:** `verify_board` prüft jetzt alle Netze (`len(nets)` bzw.
+Dict-Keys) und meldet `net <id>: not routed`, statt sich nur auf
+`routed == len(nets)` in `run()` zu verlassen; Test
+`test_verify_board_reports_missing_net` ergänzt.
+
+**Beobachtung:** `python -m unittest test_grid_router -v`: **6/6 OK** in
+1,343 s (bisher 5 Tests).
+
+**Conclusion:** Verifikation ist auch direkt auf Board-Ebene vollständig;
+Gesamtzahl Tests jetzt 56 (Suite-Update bei nächstem Lauf).
+
+

@@ -401,3 +401,4 @@ Paar-/Clearance-Constraints entfällt.
   147,263 s); 900-Meilenstein.
 - V154/O170: long-first p40: 920/4L verifiziert in 154,509 s; 950 >185 s
   Timeout.
+- V155/O171: 930/940/4L p40 long-first timeout >185 s; 920 bleibt Bestwert.

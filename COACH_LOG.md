@@ -1046,6 +1046,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - random920 920/920 in 154,509 s (16 Runden, 19800 Vias); 950 >185 s;
   Doku V154/O170.
 
+## 2026-12-22 — R-F 4L 930/940
+
+- 930/940 p40 long-first timeout >185 s; 920 bleibt Bestwert;
+  Doku V155/O171.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

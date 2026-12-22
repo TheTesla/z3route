@@ -4354,6 +4354,17 @@ JSON `results/runs/grid_random920_l4_vc3_cp20_p40_longfirst_20261222.json`.
 **Conclusion:** 4-Layer-Bestwert auf 920 Netze; 950 timeoutet >185 s.
 
 
+## V155 — R-F: 4-Layer 930/940 Timeout-Grenze (2026-12-22)
+
+**Beobachtung:** `random 930/4L` und `random 940/4L` mit vc3, cp20, p40,
+`--long-first`: beide timeout >185 s (kein JSON). Damit bleibt 920
+(154,509 s, 100 % verifiziert) der höchste vollständige 4-Layer-Wert.
+
+**Conclusion:** 4-Layer-Grenze liegt zwischen 920 (sat) und 930 (timeout
+>185 s).
+
+
+
 
 
 

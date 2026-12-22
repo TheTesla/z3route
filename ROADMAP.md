@@ -403,3 +403,5 @@ Paar-/Clearance-Constraints entfällt.
   Timeout.
 - V155/O171: 930/940/4L p40 long-first timeout >185 s; 920 bleibt Bestwert.
 - V156/O172: R-F random 925/4L verifiziert in 136,936 s; 930 bleibt Timeout.
+- V157/O173: random 930/940 auf 4L verifiziert (193,605/143,810 s);
+  950 >230 s Timeout.

@@ -4375,6 +4375,19 @@ JSON `results/runs/grid_random925_l4_vc3_cp20_p40_longfirst_20261222.json`.
 **Conclusion:** 4-Layer-Bestwert auf 925 Netze; 930 bleibt Timeout >185 s.
 
 
+## V157 — R-F: 4-Layer random 930/940 verifiziert (2026-12-22)
+
+**Beobachtung:** `random .../4L/300×300`, vc3, cp20, p40, `--long-first`:
+- 930: **930/930, `verify_ok=True`**, 20 Runden, 193,605 s, 21672 Vias;
+- 940: **940/940, `verify_ok=True`**, 11 Runden, 143,810 s, 20430 Vias;
+- 950: timeout >230 s.
+
+JSONs `results/runs/grid_random{930,940}_l4_vc3_cp20_p40_longfirst_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 940 Netze; 950 timeoutet >230 s.
+
+
+
 
 
 

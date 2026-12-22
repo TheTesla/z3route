@@ -1,0 +1,92 @@
+[
+  {
+    "T": 2,
+    "n_seg": 8,
+    "constraints": 278,
+    "decls": 64,
+    "stats": {
+      "self": 40,
+      "inter": 64,
+      "pad": 4,
+      "cross_pad": 4,
+      "skipped": 0,
+      "holes": 0,
+      "via": 0,
+      "sel": 0,
+      "group_unsound": 0
+    },
+    "build_s": 0.048
+  },
+  {
+    "T": 3,
+    "n_seg": 8,
+    "constraints": 519,
+    "decls": 96,
+    "stats": {
+      "self": 60,
+      "inter": 192,
+      "pad": 6,
+      "cross_pad": 12,
+      "skipped": 0,
+      "holes": 0,
+      "via": 0,
+      "sel": 0,
+      "group_unsound": 0
+    },
+    "build_s": 0.102
+  },
+  {
+    "T": 4,
+    "n_seg": 8,
+    "constraints": 828,
+    "decls": 128,
+    "stats": {
+      "self": 80,
+      "inter": 384,
+      "pad": 8,
+      "cross_pad": 24,
+      "skipped": 0,
+      "holes": 0,
+      "via": 0,
+      "sel": 0,
+      "group_unsound": 0
+    },
+    "build_s": 0.178
+  },
+  {
+    "T": 6,
+    "n_seg": 8,
+    "constraints": 1650,
+    "decls": 192,
+    "stats": {
+      "self": 120,
+      "inter": 960,
+      "pad": 12,
+      "cross_pad": 60,
+      "skipped": 0,
+      "holes": 0,
+      "via": 0,
+      "sel": 0,
+      "group_unsound": 0
+    },
+    "build_s": 0.427
+  },
+  {
+    "T": 8,
+    "n_seg": 8,
+    "constraints": 2744,
+    "decls": 256,
+    "stats": {
+      "self": 160,
+      "inter": 1792,
+      "pad": 16,
+      "cross_pad": 112,
+      "skipped": 0,
+      "holes": 0,
+      "via": 0,
+      "sel": 0,
+      "group_unsound": 0
+    },
+    "build_s": 0.734
+  }
+]

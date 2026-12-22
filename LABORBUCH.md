@@ -3773,3 +3773,30 @@ unittest-Module: **54/54 Tests OK**, Wall 49,76 s (centerline 3, polyroute
 **Conclusion:** Gesamtsuite inklusive R-G-Prototypen grün.
 
 
+## V116 — R-G: Gemessene Constraint-Zahlen Polygon vs. Dual-Partition (2026-12-22)
+
+**Zweck:** Erster Apples-to-Apples-Ansatz für die Redundanzfrage: Constraints
+des SA9-Polygonmodells (`Problem.build`, TextBuilder) auf `bus_layout(T,pitch=8,
+n_seg=8)` vs. Dual-Partition-Prototypen.
+
+| Netze T | Polygon Constraints | davon inter | davon self | Dual-Prototyp |
+|---:|---:|---:|---:|---|
+| 2 | 278 | 64 | 40 | `two45`: 296 Constraints / 13 Separatorkanten; `two` (Zellen): 182 / 36 |
+| 3 | 519 | 192 | 60 | `shuffle3_45`: 792 / 46; `shuffle3` (Zellen): 390 / 43 |
+| 4 | 828 | 384 | 80 | `shuffle4` (Zellen): 608 / 71 |
+| 6 | 1650 | 960 | 120 | — |
+| 8 | 2744 | 1792 | 160 | — |
+
+JSON: `results/runs/poly_constraint_counts_20261222.json`.
+
+**Auswertung:** Die Inter-Netz-Paarprüfungen wachsen quadratisch (T=8: 1792),
+die Dual-Partition teilt jede Separatorkante nur einmal. Auf kleinen Gittern
+sind die Gesamt-Constraint-Zahlen aber noch ähnlich (z. B. T=4: 828 vs. 608);
+ein echter Geschwindigkeits-/Klauselvorteil ist erst auf größeren Netzzahlen
+und mit derselben Geometrie (freie 45°-Konturen) zu erwarten und muss dann
+gemessen werden.
+
+**Conclusion:** Redundanzrichtung sichtbar, aber noch kein belegter
+Speedup; Geometrie-Äquivalenz bleibt der nächste kritische Schritt.
+
+

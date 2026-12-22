@@ -399,3 +399,7 @@ Paar-/Clearance-Constraints entfällt.
   Verifier-Negativfälle).
   V113/O130: Unit-Tests `test_isolation_proto.py` 3/3 OK (Zellprototyp +
   Verifier-Negativfälle).
+  V116/O133: Gemessene Constraint-Zahlen Polygon vs. Dual
+  (`poly_constraint_counts_20261222.json`): bus T=2/3/4/6/8 n=8 →
+  278/519/828/1650/2744 Constraints, inter 64/192/384/960/1792; Dual T=4
+  608/71 Separatoren; Redundanzrichtung sichtbar, aber noch kein Speedup.

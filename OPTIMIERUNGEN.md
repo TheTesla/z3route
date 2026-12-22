@@ -745,6 +745,12 @@ gerade · `[ ]` offen
  Gesamtsuite 54/54 OK, Wall 49,76 s
   (`results/runs/test_suite_20261222_extended.json`, V115).
 
+- [x] **O133 — R-G gemessene Constraint-Zahlen Polygon vs. Dual (R-G).**
+  `poly_constraint_counts_20261222.json`: bus T=2/3/4/6/8 n=8 →
+  Constraints 278/519/828/1650/2744, inter 64/192/384/960/1792. Dual:
+  T4 608 Constraints/71 Separatoren; Vorteil auf kleinen Gittern noch klein,
+  kein gemessener Speedup (V116).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

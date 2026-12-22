@@ -843,6 +843,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   paralleler Gesamtlauf 54/54 OK (Wall 49,76 s).
 - Verifikation: `results/runs/test_suite_20261222_extended.json`; Doku V115/O132.
 
+## 2026-12-22 — R-G gemessene Constraint-Zahlen Polygon vs. Dual
+
+- `poly_constraint_counts_20261222.json`: bus_layout n_seg=8, T=2..8,
+  Constraints 278..2744, inter 64..1792; Dual T4 608 Constraints/71
+  Separatorkanten; kein Speedup-Vorteil auf kleinen Gittern, aber
+  Redundanzrichtung gemessen; Doku V116/O133.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

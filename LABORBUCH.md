@@ -3934,3 +3934,27 @@ Eckpunkte je Schleife/Netz und berechnet die Kupferfläche per Shoelace
 (Flächenerhalt) und sind derzeit eindeutig/schleifenfrei.
 
 
+## V126 — R-G: Vorzeichenrichtige Flächen (Löcher) + Pinch-Hinweis (2026-12-22)
+
+**Umsetzung:** Shoelace-Flächen in `extract_region_boundaries()` jetzt
+vorzeichenrichtig summiert (Außenkontur positiv, Löcher negativ) statt
+`abs()` pro Schleife.
+
+**Beobachtung:**
+
+| Fall | Flächen | Summe | Board | `unique_vertices` |
+|---|---:|---:|---:|---|
+| `two45` | [13.5, 10.5] | 24.0 | 24 | [True, True] |
+| `shuffle3_45` | [26.0, 8.25, 13.75] | 48.0 | 48 | [True, True, True] |
+| `two45 --clearance` | [1.0, 16.25] | 17.25 | 24 | [True, False] |
+
+Beim Clearance-Fall bleiben 6.75 Flächeneinheiten Isolationskorridor, die
+Netzflächen sind korrekt; `unique_vertices=False` zeigt einen Pinch
+(Kontakt zweier Regionsteile in einem Gitterpunkt), den der Verifier nicht
+als Fehler wertet, der aber für ein einzelnes einfaches Polygon aufgelöst
+werden müsste. Tests 5/5 OK.
+
+**Conclusion:** Flächenberechnung korrigiert; Pinch-Grenze der
+Regionengrenzen-Extraktion ehrlich dokumentiert.
+
+

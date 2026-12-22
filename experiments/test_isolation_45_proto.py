@@ -30,6 +30,7 @@ class TestIsolation45Proto(unittest.TestCase):
             self.assertTrue(bnd[t]["loops"])
             self.assertTrue(bnd[t]["all_45"], bnd[t])
             self.assertTrue(bnd[t]["unique_vertices"], bnd[t])
+            self.assertGreater(bnd[t]["area"], 0)
             self.assertEqual(bnd[t]["problems"], [])
         # full partition: net areas sum to the board area
         self.assertAlmostEqual(sum(bnd[t]["area"] for t in range(T)), W * H, places=6)

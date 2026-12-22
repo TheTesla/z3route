@@ -203,7 +203,7 @@ def extract_region_boundaries(faces, edges, labels, T):
         all45 = True
         unique_vertices = True
         scaled_loops = []
-        area2 = 0.0
+        area_signed = 0.0
         seen_vertices = set()
         for loop in loops:
             if len(set(loop)) != len(loop):
@@ -227,10 +227,10 @@ def extract_region_boundaries(faces, edges, labels, T):
                 x1, y1 = poly[i]
                 x2, y2 = poly[(i + 1) % len(poly)]
                 a += x1 * y2 - x2 * y1
-            area2 += abs(a) / 2.0
+            area_signed += a / 8.0
         out[t] = {"loops": scaled_loops, "problems": problems,
                   "all_45": all45, "unique_vertices": unique_vertices,
-                  "area": round(area2 / 4.0, 3)}
+                  "area": round(area_signed, 3)}
     return out
 
 def render(W, H, T, faces, edges, labels, pads, out_prefix, clearance=False):

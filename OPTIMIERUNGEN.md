@@ -789,6 +789,11 @@ gerade · `[ ]` offen
   two45 `[13.5,10.5]=24` (=6×4), shuffle3_45 `[26,8.25,13.75]=48` (=8×6);
   Tests 5/5 OK (V125).
 
+- [x] **O143 — R-G vorzeichenrichtige Flächen + Pinch-Befund (R-G).**
+  Shoelace vorzeichenrichtig (Löcher): `two45 --clearance` Flächen
+  [1.0, 16.25] Summe 17.25 (<24, Rest Korridor); net1 Pinch
+  (`unique_vertices=False`) als Extraktionsgrenze dokumentiert (V126).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

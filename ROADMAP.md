@@ -420,3 +420,6 @@ Paar-/Clearance-Constraints entfällt.
   V124/O141: Gesamtsuite 56/56 OK (Wall 49,75 s).
   V125/O142: Regionengrenzen zusätzlich mit Fläche/Unique-Vertex-Checks;
   two45 Summe 24 (=6×4), shuffle3_45 Summe 48 (=8×6), Tests 5/5.
+  V126/O143: vorzeichenrichtige Flächen: `two45 --clearance` [1.0,16.25]
+  Summe 17.25 (<24, Korridor 6.75); Pinch in net1 (`unique_vertices=False`)
+  als Extraktionsgrenze dokumentiert.

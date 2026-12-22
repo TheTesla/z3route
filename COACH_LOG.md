@@ -900,6 +900,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `[26,8.25,13.75]` Summe 48 (=8×6), unique_vertices True, Tests 5/5;
   Doku V125/O142.
 
+## 2026-12-22 — R-G vorzeichenrichtige Flächen + Pinch-Befund
+
+- `two45 --clearance`: Flächen [1.0,16.25] Summe 17.25 (Rest Korridor 6.75);
+  net1 Pinch (`unique_vertices=False`) als Extraktionsgrenze notiert;
+  Tests 5/5; Doku V126/O143.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

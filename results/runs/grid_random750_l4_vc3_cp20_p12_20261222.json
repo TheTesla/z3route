@@ -1,0 +1,15 @@
+{
+  "mode": "random",
+  "nets": 750,
+  "routed": 750,
+  "layers": 4,
+  "width": 300,
+  "height": 300,
+  "wall_s": 67.048,
+  "ripup_passes": 5,
+  "failed": [],
+  "verify_ok": true,
+  "problems": [],
+  "total_length": 125498.54,
+  "vias": 12582
+}

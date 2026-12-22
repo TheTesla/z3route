@@ -4212,6 +4212,22 @@ JSONs `results/runs/grid_random{600,700}_l4_vc5_cp20_p12_20261222.json`.
 verschoben (vorher 500); 800 timeoutet bei 100 s.
 
 
+## V144 — R-F: 4-Layer random 750 verifiziert (vc3) (2026-12-22)
+
+**Beobachtung:** `random 750/4L/300×300`, cp20, p12:
+- `via-cost 5`: 749/750 (nicht vollständig) nach 12 Runden, 71,85 s;
+  mit p24 weiterhin 749/750, 79,43 s;
+- `via-cost 3`: **750/750, `verify_ok=True`**, 5 Runden, **67,048 s**,
+  Länge 125498,54, 12582 Vias;
+- `via-cost 10`: timeout >85 s.
+
+JSON `results/runs/grid_random750_l4_vc3_cp20_p12_20261222.json`.
+
+**Conclusion:** Neuer 4-Layer-Bestwert 750 Netze mit etwas günstigeren Vias
+(vc3); 1000/4L bleibt außerhalb.
+
+
+
 
 
 

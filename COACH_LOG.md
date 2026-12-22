@@ -993,6 +993,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - random600/700 4L verifiziert in 41,853/58,297 s (6170/8848 Vias);
   800/900 >100 s Timeout; Doku V143/O159.
 
+## 2026-12-22 — R-F 4L 750
+
+- random750/4L vc3 750/750 in 67,048 s (5 Runden, 12582 Vias);
+  vc5 749/750; Doku V144/O160.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

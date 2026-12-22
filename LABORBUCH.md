@@ -4331,6 +4331,19 @@ JSONs `results/runs/grid_random{860,870,880}_l4_vc3_cp20_p30_longfirst_20261222.
 **Conclusion:** 4-Layer-Bestwert auf 880 Netze; 900 timeoutet >135 s.
 
 
+## V153 — R-F: 4-Layer random 890–900 verifiziert (2026-12-22)
+
+**Beobachtung:** `random .../4L/300×300`, vc3, cp20, p30, `--long-first`:
+- 890: **890/890, `verify_ok=True`**, 9 Runden, 128,186 s, 16970 Vias;
+- 895: **895/895, `verify_ok=True`**, 12 Runden, 131,668 s, 17704 Vias;
+- 900: **900/900, `verify_ok=True`**, 14 Runden, 147,263 s, 19196 Vias.
+
+JSONs `results/runs/grid_random{890,895,900}_l4_vc3_cp20_p30_longfirst_20261222.json`.
+
+**Conclusion:** 4-Layer-Meilenstein 900 Netze vollständig verifiziert.
+
+
+
 
 
 

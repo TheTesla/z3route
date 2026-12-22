@@ -1012,6 +1012,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - random785 103,002 s (7 Runden), random790 114,841 s (9 Runden), beide
   100 % verify; 800 >115 s; Doku V147/O163.
 
+## 2026-12-22 — R-F 4L 800–840
+
+- p20 vc3: 800 127,853 s, 810 106,268 s, 820 105,498 s, 840 125,117 s,
+  alle 100 % verify; 860 >130 s; Doku V148/O164.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

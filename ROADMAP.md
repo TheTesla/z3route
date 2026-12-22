@@ -389,3 +389,5 @@ Paar-/Clearance-Constraints entfällt.
 - V146/O162: Gesamtsuite 62/62 OK (Wall 44,47 s).
 - V147/O163: R-F random 785/790 auf 4L verifiziert (103,002/114,841 s);
   800 >115 s Timeout.
+- V148/O164: R-F random 800–840 auf 4L mit p20 verifiziert; Bestwert 840
+  (125,117 s), 860 >130 s Timeout.

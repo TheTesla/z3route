@@ -4263,6 +4263,22 @@ JSONs `results/runs/grid_random{785,790}_l4_vc3_cp20_p12_20261222.json`.
 **Conclusion:** 4-Layer-Bestwert auf 790 Netze; 800 bleibt Timeout.
 
 
+## V148 — R-F: 4-Layer random 800–840 verifiziert (p20) (2026-12-22)
+
+**Beobachtung:** `random .../4L/300×300`, vc3, cp20:
+- 795 p12: 795/795, 122,197 s, 9 Runden;
+- 800 p20: **800/800, `verify_ok=True`**, 9 Runden, 127,853 s, 16666 Vias;
+- 810 p20: **810/810, `verify_ok=True`**, 7 Runden, 106,268 s, 15974 Vias;
+- 820 p20: **820/820, `verify_ok=True`**, 8 Runden, 105,498 s, 16008 Vias;
+- 840 p20: **840/840, `verify_ok=True`**, 7 Runden, 125,117 s, 17856 Vias;
+- 860 p20: timeout >130 s.
+
+JSONs `results/runs/grid_random{795,800,810,820,840}_l4_vc3_cp20_p*_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 840 Netze (105–128 s); 860 timeoutet.
+
+
+
 
 
 

@@ -3882,3 +3882,17 @@ SMT2 1405,66 MB, `verify_ok=None`; JSON
 Timeout-Verlängerung gelöst.
 
 
+## V122 — Gesamtsuite 55/55 + R-F 4L-1000-Grenze bestätigt (2026-12-22)
+
+**Testsuite:** 7 unittest-Module parallel: **55/55 OK**, Wall 49,55 s
+(centerline 3, polyroute 27, grid_router 5, blinker 4, branch 8,
+isolation_proto 3, isolation_45 5); JSON
+`results/runs/test_suite_20261222_extended.json`.
+
+**R-F:** `random 1000 / 4 Layer / 300×300`, vc5 cp20, `--max-passes 30`:
+>180 s Timeout (kein Ergebnis); die 4-Layer-Dichte bleibt der offene
+Performance-Punkt. 6 Layer bleiben mit 109,232 s (4 Runden) verifiziert.
+
+**Conclusion:** Suite 55/55 grün; R-F-4L-Grenze dokumentiert.
+
+

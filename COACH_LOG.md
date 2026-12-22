@@ -878,6 +878,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - bus16_s8: timeout 250,19 s, SMT2 1405,66 MB, verify_ok=None;
   `results/runs/poly_bus16_s8_t250_20261222.json`; Doku V121/O138.
 
+## 2026-12-22 — Gesamtsuite 55/55 + R-F 4L-Grenze
+
+- 7 unittest-Module parallel: 55/55 OK, Wall 49,55 s;
+  `results/runs/test_suite_20261222_extended.json`.
+- R-F random 1000/4L max-passes 30: >180 s Timeout; Doku V122/O139.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

@@ -625,6 +625,11 @@ gerade · `[ ]` offen
   random 300: 11,458 s, aber 298/300 statt 300/300. Default bleibt 1,0;
   optional nur für schnelle Vorab-Routen (V88).
 
+- [x] **O107 — R-F Qualitätsmetriken + Demo (R-F).**
+  `total_length`/`vias` im Grid-Router-JSON; `experiments/demo_grid_router.py`
+  zeichnet Layer farbig, Vias und Pads. random 50/4 Layer/120×120: 50/50
+  verifiziert, 0,903 s, Länge 3394,92, 94 Vias (V89); Tests 5/5.
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

@@ -684,3 +684,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `grid_random100_l4_w2_20261222.json`.
 - Nächster Schritt: echte 500-Netz-Performance (Datenstrukturen/C++-Pfad?),
   Via-/Layer-Qualität.
+
+## 2026-12-22 — R-F Qualitätsmetriken + Multi-Layer-Demo
+
+- Ergebnis: `total_length`/`vias` in `grid_router.py`; Demo
+  `demo_grid_router.py` → random 50/4 Layer/120×120: 50/50 verifiziert,
+  0,903 s, Länge 3394,92, 94 Vias, visuell geprüft; Tests 5/5.
+- Verifikation: `results/grid_random50_l4_demo_20261222.{svg,png,json}`.
+- Nächster Schritt: random-500-Performance.

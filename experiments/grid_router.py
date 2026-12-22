@@ -291,6 +291,14 @@ def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0):
     wall = time.perf_counter() - t0
     full_paths = {i: list(p) for i, p in r.paths.items()}
     paths = {i: compress_path(p) for i, p in r.paths.items()}
+    total_length = 0.0
+    vias = 0
+    for path in full_paths.values():
+        for p, q in zip(path, path[1:]):
+            if p[0] != q[0]:
+                vias += 1
+            else:
+                total_length += math.hypot(q[1] - p[1], q[2] - p[2])
     # verify exact unit-step paths before compression (same geometry)
     probs = verify_board(width, height, layers, nets, full_paths)
     return {
@@ -298,6 +306,7 @@ def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0):
         "width": width, "height": height, "wall_s": round(wall, 3),
         "ripup_passes": passes, "failed": failed[:8],
         "verify_ok": not probs, "problems": probs[:8],
+        "total_length": round(total_length, 2), "vias": vias,
         "paths": paths,
     }
 

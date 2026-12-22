@@ -3208,3 +3208,22 @@ Gewicht 2,0 ist auf 100 Netzen 3,4× schneller, verliert auf 300 Netzen aber
 **Conclusion:** R-F-Großbus demonstriert; Weight-Option dokumentiert.
 
 
+## V89 — R-F Qualitätsmetriken + Multi-Layer-Demo (2026-12-22)
+
+**Annahme:** Für den Vergleich mit bestehenden Lösungen braucht R-F
+Wirelength-/Via-Metriken und eine visuell geprüfte Demo.
+
+**Beobachtung:** `grid_router.py` liefert `total_length` (Euklidische
+Gitterlänge) und `vias` (Layerwechsel); `demo_grid_router.py` zeichnet
+Segmente layerweise farbig plus Vias/Pads. Lauf random 50 Netze / 4 Layer /
+120×120: **50/50**, `verify_ok=True`, Wall **0,903 s**, Länge **3394,92**,
+**94 Vias**, 1 Rip-up-Runde; Tests 5/5 OK. Die Demo nutzt visuell 3 der 4
+Layer (Layer 3 unbenutzt), alle Segmente orthogonal/45°.
+
+**Auswertung:** Jeder Lauf ist nun qualitativ messbar (Länge/Vias) und für
+den späteren Benchmark-Vergleich dokumentierbar.
+
+**Conclusion:** R-F-Metriken + Demo verifiziert; offene Performance bei
+random 500 bleibt.
+
+

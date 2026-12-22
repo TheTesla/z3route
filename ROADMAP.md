@@ -325,5 +325,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   random 100/100 (4 Layer, 1,591 s), Tests 5/5; random 500 nach 60 s Timeout.
   V88: Bus 5000 Netze in 54,538 s verifiziert; `--weight 2.0` random 100 in
   0,473 s, aber random 300 nur 298/300 (Default Weight 1,0).
+  V89: Qualitätsmetriken (`total_length`, `vias`) + Multi-Layer-Demo
+  (`demo_grid_router.py`): random 50/4 Layer 50/50, 0,903 s, 94 Vias.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

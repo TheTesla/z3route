@@ -3109,3 +3109,40 @@ schnell. Test-/Doku-Anpassungen sind transparent begründet.
 **Conclusion:** O13 umgesetzt; Trace-Referenz und Layer-Test verifiziert.
 
 
+## V86 — Neue Skalierungsspur R-F: Grid-Router für tausende Netze (2026-12-22)
+
+**Annahme (Stefan):** Das Ziel ist Konkurrenzfähigkeit mit bestehenden
+Lösungen; auch ein Board mit tausenden Netzen muss routbar sein. Der exakte
+SA9-/Polygon-Ansatz skaliert wegen aller Netzpairs nicht dorthin; eine
+heuristische Raster-/A*-Spur (Ordnung/Raster erlaubt, klar kein exakter
+Ersatz) schließt die Lücke.
+
+**Begründung:** Neuer Prototyp `experiments/grid_router.py`:
+8-Nachbar-A* sequenziell, Knoten- und Diagonal-Kantenbelegung (keine
+Kreuzung diagonaler Kanten), optionale Layer/Vias, exakter Geometrie-
+Verifier, deterministische Modi `crossing`/`bus`/`random`; Tests in
+`experiments/test_grid_router.py`.
+
+**Beobachtung (alle `verify_ok=True`):**
+
+| Instanz | Layer | Grid | Netz | Wall | geroutet |
+|---|---:|---|---:|---:|---:|
+| crossing 2 Netze | 1 | 80×80 | 2 | 0,013 s | 2/2 |
+| crossing 2 Netze | 2 | 80×80 | 2 | 0,006 s | 2/2 |
+| bus | 1 | 80×4004 | 1000 | **1,779 s** | 1000/1000 |
+| bus | 1 | 80×8004 | 2000 | **7,214 s** | 2000/2000 |
+| random | 2 | 60×60 | 20 | 0,028 s | 19/20 |
+
+JSON: `results/runs/grid_bus1000_20261221.json`,
+`grid_bus2000_20261221.json`, `grid_cross1/2_20261221.json`;
+Tests `experiments/test_grid_router.py`: 4/4 OK.
+
+**Auswertung:** Der Prototyp zeigt, dass tausende Netze auf einem großen
+Parallel-Bus in Sekunden verifiziert routbar sind; die allgemeine
+Multi-Layer-Qualität (Rip-up/Reroute, Via-Optimierung) ist der nächste
+Ausbau. R-F bleibt ausdrücklich eine heuristische Spur neben dem exakten
+Modell.
+
+**Conclusion:** R-F gestartet; Raster-/A*-Prototyp verifiziert und getestet.
+
+

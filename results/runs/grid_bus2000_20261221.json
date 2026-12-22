@@ -1,0 +1,11 @@
+{
+ "mode": "bus",
+ "nets": 2000,
+ "routed": 2000,
+ "layers": 1,
+ "width": 80,
+ "height": 8004,
+ "wall_s": 7.214,
+ "verify_ok": true,
+ "problems": []
+}

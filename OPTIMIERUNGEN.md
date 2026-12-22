@@ -610,6 +610,12 @@ gerade · `[ ]` offen
   Modell; STP voll 240 s Timeout; Grenze bei 3 Netzen bleibt 12↔16 Segmente
   (V84).
 
+- [>] **O105 — R-F Grid-Router-Prototyp für tausende Netze (R-F).**
+  `experiments/grid_router.py` (heuristisch, A* 8-Nachbarn, Layer/Vias,
+  Verifier): crossing 1/2 Layer verifiziert; Bus 1000 Netze 1,779 s, Bus 2000
+  Netze 7,214 s, alle `verify_ok=True`; Tests 4/4 (V86). Nächste Schritte:
+  Rip-up/Reroute, Via-/Layer-Qualität, Vergleich mit bestehenden Lösungen.
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

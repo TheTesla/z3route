@@ -302,3 +302,24 @@ Trace-Parallelspur zu R-C.
 3. **R-B** (Bauteilrotation) unabhängig davon; nutzt die bestehende
    Platzierungs-/Blinker-Infrastruktur.
 4. Danach Implementierung/Benchmarks R-C2–C4 und R-D2–D4 parallel.
+
+---
+
+## R-F — Skalierung auf tausende Netze (neu, 2026-12-22)
+
+**Ziel (Stefan):** Konkurrenzfähigkeit mit bestehenden Routing-Lösungen; ein
+Board mit **tausenden Netzen** muss routbar sein. Der bisherige exakte
+SA9-/Polygon-Ansatz prüft alle Netzpairs und skaliert nicht dorthin.
+
+**Abgrenzung:** R-F ist eine **heuristische Skalierungsspur** (darf
+Ordnung/Sequenz/Raster nutzen), ausdrücklich **kein** Ersatz für den
+allgemeinen exakten Löser; Ergebnisse werden in eigenen Benchmarks geführt,
+nicht als allgemeiner Exaktheits-Speedup gezählt.
+
+- [>] **R-F1 — Grid-Router-Prototyp für große Boards.** Sequenzieller
+  8-Nachbar-A* mit Knoten-/Diagonal-Kollisionsbelegung, optionalen Layern/Vias
+  und exaktem Geometrie-Verifier (`experiments/grid_router.py`).
+  *(2026-12-22: 2-Netz-Kreuzung 1/2 Layer verifiziert; Bus 1000 Netze in
+  1,78 s, Bus 2000 Netze in 7,21 s, alle `verify_ok=True`; Tests 4/4.
+  Nächste Schritte: Rip-up/Reroute, Via-Kosten, realistische Multi-Layer-
+  Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

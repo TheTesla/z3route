@@ -654,3 +654,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: headless Zelle 0 + `centerline_lib.verify_points`,
   `test_polyroute...test_layers_let_nets_overlap`.
 - Nächster Schritt: weitere Trace-/Polygon-Optimierungen.
+
+## 2026-12-22 — R-F gestartet: Grid-Router-Prototyp (tausende Netze)
+
+- Nutzerziel: konkurrenzfähig mit bestehenden Lösungen, Boards mit tausenden
+  Netzen routbar; neue heuristische Skalierungsspur R-F (kein exakter Ersatz).
+- Ergebnis: `experiments/grid_router.py`: crossing 1/2 Layer verifiziert;
+  Bus 1000 Netze 1,779 s, Bus 2000 Netze 7,214 s, `verify_ok=True`; Tests 4/4.
+- Verifikation: `results/runs/grid_bus{1000,2000}_20261221.json`,
+  `experiments/test_grid_router.py`.
+- Nächster Schritt: Rip-up/Reroute + Multi-Layer-Qualität.

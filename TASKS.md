@@ -19,6 +19,9 @@ Akzeptanzkriterien in `ROADMAP.md`.
   *(crossing T=2/4, shuffle T=3–7 (bis 82,022 s), tangle T=3/4 (0,721 s/
   5,026 s) alle sat/`verify_ok=True` mit Demos; V44–V78. Faktor-100-Ziel
   separat in O69 offen.)*
+- [>] **R-F** — Skalierung auf tausende Netze (heuristische Grid-Router-Spur,
+  kein exakter Ersatz): Prototyp `experiments/grid_router.py`, Bus 2000 Netze
+  7,21 s `verify_ok=True`; Rip-up/Reroute und Multi-Layer-Qualität offen.
 - [x] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
 - [x] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
   (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)

@@ -4442,6 +4442,18 @@ JSON `results/runs/grid_random949_l4_vc4_cp20_p40_longfirst_20261222.json`.
 zu routen; 949 bleibt Bestwert.
 
 
+## V163 — R-F: 4-Layer random 950 verifiziert (vc5) (2026-12-22)
+
+**Beobachtung:** `random 950/4L/300×300`, **vc5**, cp20, p40,
+`--long-first`: **950/950, `verify_ok=True`**, 19 Runden, **182,899 s**,
+Länge 181188,94, 18824 Vias. `random 960/4L` mit vc5/p40 timeout >230 s.
+
+JSON `results/runs/grid_random950_l4_vc5_cp20_p40_longfirst_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 950 Netze; 960 timeoutet >230 s.
+
+
+
 
 
 

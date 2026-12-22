@@ -83,6 +83,16 @@ class Rules:
 
 
 @dataclass
+class Zone:
+    net: str
+    layers: frozenset
+    pts: list
+    clearance: float
+    width: float             # minimum width of the copper
+    priority: int
+
+
+@dataclass
 class Board:
     text: str
     copper: list             # copper layer names, front to back
@@ -92,6 +102,7 @@ class Board:
     planes: list             # [(net, layer)]
     rules: Rules
     warnings: list
+    zones: list = field(default_factory=list)     # [Zone], all copper zones with a net
 
 
 STD = {"width": 0.2, "clearance": 0.2, "via": 0.6, "drill": 0.3}
@@ -156,7 +167,7 @@ def arc_points(s, m, e, n=16):
     sweep = (w[2] - w[0]) % t
     if (w[1] - w[0]) % t > sweep:
         sweep -= t
-    return [(ox + R * math.cos(w[0] + sweep * k / n), oy + R * math.sin(w[0] + sweep * k / n)) for k in range(n + 1)]
+    return [tuple(s)] + [(ox + R * math.cos(w[0] + sweep * k / n), oy + R * math.sin(w[0] + sweep * k / n)) for k in range(1, n)] + [tuple(e)]      # exact ends, so outlines close
 
 
 def outline(e, at=(0, 0, 0)):
@@ -177,6 +188,23 @@ def outline(e, at=(0, 0, 0)):
         ps = [place([float(v) for v in xy[1:3]], at) for xy in kids(kid(e, "pts"), "xy")]
         return ps + ps[:1]
     raise ValueError(kind)
+
+
+def text_box(e, at, text):
+    """Corners of a box around a text, rather too large (the fonts are not read)."""
+    pos, eff = nums(e, "at"), kid(e, "effects") or []
+    font = kid(eff, "font") or []
+    h, w = (nums(font, "size") or [1.27, 1.27])[:2]
+    t = (nums(font, "thickness") or [0.15 * h])[0]
+    just = {str(v) for v in (kid(eff, "justify") or [])[1:]}
+    lines = text.replace("\\n", "\n").split("\n")
+    W, H = max(map(len, lines)) * 1.1 * w + t, (1.7 * len(lines) - 0.3) * h + t
+    x = 0 if "left" in just else -W if "right" in just else -W / 2
+    y = 0 if "top" in just else -H if "bottom" in just else -H / 2
+    if "mirror" in just:
+        x = -W - x
+    here = (*place(pos[:2], at), pos[2] if len(pos) > 2 else 0)      # the angle of footprint texts is absolute
+    return [place(q, here) for q in ((x, y), (x + W, y), (x + W, y + H), (x, y + H))]
 
 
 def pad_item(p, at, ref, copper, net):
@@ -229,8 +257,15 @@ def load(path):
             nets.setdefault(name, None)
         return name
 
-    def graphic(e, at):
+    def graphic(e, at, ref=""):
         layer = str((kid(e, "layer") or ["", ""])[1])
+        if e[0] in ("gr_text", "fp_text", "property"):       # letters on copper are copper
+            hide = kid(e, "hide")
+            if layer in copper and not (hide and str(hide[1]) != "no") and "hide" not in e:
+                text = str(e[1] if e[0] == "gr_text" else e[2]).replace("${REFERENCE}", ref)
+                if text.strip():
+                    items.append(Item("graphic", "", frozenset([layer]), text_box(e, at, text), 0.0, "text"))
+            return
         if e[0].split("_")[1] not in ("line", "rect", "arc", "circle", "poly"):
             if layer.endswith(".Cu"):
                 warn.append(f"{e[0]} on {layer} ignored")
@@ -254,8 +289,8 @@ def load(path):
             if it.layers:
                 items.append(it)
         for e in fp:
-            if isinstance(e, list) and e and e[0].startswith("fp_") and e[0] != "fp_text":
-                graphic(e, at)
+            if isinstance(e, list) and e and (e[0].startswith("fp_") or (e[0] == "property" and kid(e, "at"))):
+                graphic(e, at, ref)
     for s in kids(t, "segment") + kids(t, "arc"):
         a, b = tuple(nums(s, "start")[:2]), tuple(nums(s, "end")[:2])
         pts = arc_points(a, tuple(nums(s, "mid")[:2]), b) if s[0] == "arc" else [a, b]
@@ -271,18 +306,25 @@ def load(path):
     if not edges:
         raise ValueError("board has no outline on Edge.Cuts")
     size = (max(xs) - min(xs)) * (max(ys) - min(ys))
+    zones = []
     for z in kids(t, "zone"):
         ls = [str(v) for v in (kid(z, "layers") or kid(z, "layer"))[1:]]
         ls = [l for l in copper if l in ls or "*.Cu" in ls or ("F&B.Cu" in ls and l in ("F.Cu", "B.Cu"))]
         ps = [tuple(float(v) for v in xy[1:3]) for xy in kids(kid(kid(z, "polygon"), "pts"), "xy")]
         area = abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(ps, ps[1:] + ps[:1]))) / 2
+        if net_of(z) and not kid(z, "keepout"):
+            cp = kid(z, "connect_pads") or []
+            zones.append(Zone(net_of(z), frozenset(ls), ps, (nums(cp, "clearance") or [0])[0], (nums(z, "min_thickness") or [0.25])[0], int((nums(z, "priority") or [0])[0])))
         if kid(z, "keepout"):
+            rule = {str(r[0]): str(r[1]) for r in kid(z, "keepout")[1:] if isinstance(r, list) and len(r) > 1}
+            if rule.get("tracks") == rule.get("vias") == "allowed":
+                continue                                     # forbids only pads, footprints or zones
             items.append(Item("keepout", "", frozenset(ls), ps, 0.0, "keepout"))
         elif net_of(z) and area > 0.8 * size:
             planes += [(net_of(z), l) for l in ls]
         else:
             warn.append(f"zone of {net_of(z) or 'no net'} is not used as a connection")
-    return Board(text, copper, nets, items, edges, planes, load_rules(path, t, warn), warn)
+    return Board(text, copper, nets, items, edges, planes, load_rules(path, t, warn), warn, zones)
 
 
 def fmt(v):

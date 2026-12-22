@@ -70,6 +70,38 @@ class IoTest(unittest.TestCase):
         self.assertEqual(c.text.count("(segment"), 1)
 
 
+class ImportTest(unittest.TestCase):
+    """Found on real boards: KiCad saw errors that the own check missed."""
+
+    def test_copper_text_is_an_obstacle(self):
+        text = '(gr_text "1=>>" (at 10 5 {}) (layer "F.Cu") (effects (font (size 1 1) (thickness 0.2))))'
+        for ang, size in ((0, (4.6, 1.6)), (90, (1.6, 4.6))):
+            it = [i for i in load(text.format(ang)).items if i.name == "text"][0]
+            for k in (0, 1):
+                v = [p[k] for p in it.pts]
+                self.assertAlmostEqual((min(v) + max(v)) / 2, (10, 5)[k], 6)
+                self.assertAlmostEqual(max(v) - min(v), size[k], 6)
+        self.assertFalse([i for i in load(text.format(0).replace("F.Cu", "F.SilkS")).items])
+
+    def test_rule_area_that_allows_tracks(self):
+        z = '(zone (net 0) (net_name "") (layers "F.Cu") (keepout (tracks {0}) (vias {0}) (pads allowed)) (polygon (pts (xy 1 1) (xy 9 1) (xy 9 9))))'
+        self.assertEqual([len(load(z.format(w)).items) for w in ("allowed", "not_allowed")], [0, 1])
+
+    def test_arc_ends_are_exact(self):
+        s, m, e = (0.1, 0.2), (1.3, 0.7), (1.9, 2.1)
+        pts = kio.arc_points(s, m, e)
+        self.assertEqual((pts[0], pts[-1]), (s, e))
+
+    def test_cut_plane_is_noticed(self):
+        zone = '(zone (net 1) (net_name "A") (layer "F.Cu") (connect_pads (clearance 0.2)) (min_thickness 0.2) (polygon (pts (xy 0 0) (xy 20 0) (xy 20 10) (xy 0 10))))'
+        b = load(pad("R1", 3, 5, '(net 1 "A")') + pad("R2", 15, 5, '(net 1 "A")') + zone)
+        wall = lambda y: kio.Item("track", "VCC", frozenset(["F.Cu"]), [(10, 0.7), (10, y)], 0.1)
+        pieces = lambda new: [p for p in kr.check(b, new)[0] if p.startswith("A:")]
+        self.assertEqual(pieces([]), [])
+        self.assertEqual(pieces([wall(6)]), [])              # the copper flows around the end
+        self.assertEqual(pieces([wall(9.3)]), ["A: 2 pieces"])
+
+
 class CheckTest(unittest.TestCase):
     body = pad("R1", 2, 5, '(net 1 "A")') + pad("R2", 12, 5, '(net 1 "A")') + pad("R3", 7, 5, '(net 2 "VCC")')
 

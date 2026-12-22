@@ -50,7 +50,7 @@ def problem(board, a, seed):
     for n in names:
         if not wanted(n):
             continue
-        ls = [l for x, l in board.planes if x == n]
+        ls = [l for x, l in board.planes if x == n and n not in getattr(a, "cut", ())]
         comps = kr.components([i for i in board.items if i.net == n and i.kind in ("pad", "track", "via")], ls)
         if ls:
             comps = [c for c in comps if not any(kr.on_plane(i, ls) for i in c)]

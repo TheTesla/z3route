@@ -34,8 +34,8 @@ from itertools import combinations
 
 import bitwuzla
 from bitwuzla import Kind
-from shapely import STRtree
-from shapely.geometry import LineString, MultiPoint, Point
+from shapely import STRtree, set_precision
+from shapely.geometry import LineString, MultiPoint, Point, Polygon
 from shapely.ops import polygonize, unary_union
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -445,8 +445,41 @@ def on_plane(it, planes):
     return any(l in it.layers for l in planes)
 
 
-def components(items, planes=()):
-    """Connected pieces by true shapes; a plane joins everything touching its layer."""
+def fills(board, items, net):
+    """[(layer, polygon)]: copper islands of the zones of a net between the given items."""
+    out, area = [], max(polygonize(unary_union([LineString(e) for e in board.edges])), key=lambda p: p.area, default=None)
+    if area is None:
+        return out
+    mins, own = board.rules.minimum, board.rules.of(net)["clearance"]
+    inside = area.buffer(0)
+    for p in polygonize(unary_union([LineString(e) for e in board.edges])):
+        if p.area < area.area:
+            inside = inside.difference(p)                    # cutouts
+    inside = inside.buffer(-mins["edge"])
+    shp = [shape(i) for i in items]
+    for z in board.zones:
+        if z.net != net or len(z.pts) < 3:
+            continue
+        for l in z.layers:
+            cut = []
+            for i, s in zip(items, shp):
+                if l in i.layers and (i.net != net or not net):
+                    c = 0 if i.kind == "keepout" else max(z.clearance, own, i.clr, board.rules.of(i.net)["clearance"] if i.net else 0, mins["hole"] if i.kind == "hole" else 0)
+                    cut.append(s.buffer(c) if c else s)
+            for y in board.zones:                            # zones of other nets with higher priority
+                if y.net != net and l in y.layers and y.priority > z.priority and len(y.pts) > 2:
+                    cut.append(Polygon(y.pts).buffer(0).buffer(max(z.clearance, y.clearance, own)))
+            c = set_precision(Polygon(z.pts).buffer(0).intersection(inside).difference(unary_union(cut)), 1e-5)
+            c = set_precision(c.buffer(-z.width / 2), 1e-5).buffer(z.width / 2)   # too narrow necks are not filled
+            out += [(l, g) for g in getattr(c, "geoms", [c]) if g.geom_type == "Polygon" and g.area > 1e-6]
+    return out
+
+
+def components(items, planes=(), islands=None):
+    """Connected pieces by true shapes.  A plane joins everything touching its
+    layer; with islands (see fills) only what touches the same island."""
+    if islands is not None:
+        planes = ()
     shp = [shape(i) for i in items]
     par = list(range(len(items)))
 
@@ -464,6 +497,12 @@ def components(items, planes=()):
         for i, j in STRtree(shp).query(shp, predicate="intersects").T.tolist():
             if j < i and items[i].layers & items[j].layers:
                 par[find(i)] = find(j)
+    if islands and items:
+        tree = STRtree(shp)
+        for l, g in islands:
+            on = [i for i in tree.query(g, predicate="intersects").tolist() if l in items[i].layers]
+            for i in on[1:]:
+                par[find(i)] = find(on[0])
     out = {}
     for i, a in enumerate(items):
         out.setdefault(find(i), []).append(a)
@@ -511,8 +550,10 @@ def check(board, new):
             if d < need - 1e-4 or (need == 0 and shp[i].intersects(shp[j])):
                 bad.append(f"{a.net}/{b.net or b.kind}: {d:.3f} < {need} mm")
     for net in {i.net for i in board.items if i.kind == "pad" and i.net}:
-        n = len(components([i for i in items if i.net == net and i.kind in ("pad", "track", "via")],
-                           [l for x, l in board.planes if x == net]))
+        mine = [i for i in items if i.net == net and i.kind in ("pad", "track", "via")]
+        n = len(components(mine))
+        if n > 1 and any(z.net == net for z in board.zones):
+            n = len(components(mine, (), fills(board, items, net)))
         if n > 1:
             bad.append(f"{net}: {n} pieces")
     return bad, best
@@ -787,11 +828,22 @@ def main(engine="sat"):
         print("warning:", w, file=sys.stderr)
     if a.engine == "negotiate":
         import board_engine
+        a.cut = set()
         hit, dt = board_engine.route(a.pcb, a)
+        while hit and not hit["missing"]:                    # planes cut into pieces by the tracks: connect these nets by tracks
+            left = {b.partition(":")[0] for b in check(board, hit["items"])[0] if b.endswith(" pieces")} & {n for n, _ in board.planes} - a.cut
+            if not left:
+                break
+            a.cut |= left
+            print("plane cut, routed with tracks:", *sorted(left), file=sys.stderr)
+            hit, t = board_engine.route(a.pcb, a)
+            dt += t
     else:
         hit, dt = route(a.pcb, a)
     res = {"board": os.path.basename(a.pcb), "mode": "kicad_route", "engine": a.engine, "jobs": a.jobs, "seed_arg": a.seed, "grid_mm": a.grid,
            "result": "unknown", "verify_ok": None, "t_total_s": round(dt, 3), "warnings": sorted(set(board.warnings))}
+    if getattr(a, "cut", None):
+        res["planes_cut"] = sorted(a.cut)
     if hit:
         new = hit.pop("items")
         bad, best = check(board, new)

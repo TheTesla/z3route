@@ -400,7 +400,7 @@ def strip_tracks(text):
 def write(path, board, zones=None, tracks=None, arcs=()):
     b = board
     if tracks is not None:
-        b = kio.Board(strip_tracks(board.text), *[getattr(board, k) for k in ("copper", "nets", "items", "edges", "planes", "rules", "warnings")])
+        b = kio.Board(strip_tracks(board.text), *[getattr(board, k) for k in ("copper", "nets", "items", "edges", "planes", "rules", "warnings", "zones")])
     zs = sorted(zones or [], key=lambda z: -Polygon(z[2].exterior).area)      # inner areas get the higher priority
     text = kio.add_routes(b, tracks or [], [], arcs, [(n, l, list(g.exterior.coords)[:-1], b.rules.of(n)["clearance"]) for n, l, g in zs])
     with open(path + ".kicad_pcb", "w", encoding="utf-8") as f:
@@ -480,7 +480,7 @@ def main():
     straight, arcs, items = arc_tracks(b, layers, tracks)
     import kicad_route as kr
     vias = [i for i in b.items if i.kind == "via"]
-    rest = kio.Board(b.text, b.copper, b.nets, [i for i in b.items if i.kind not in ("track", "via")], b.edges, b.planes, b.rules, b.warnings)
+    rest = kio.Board(b.text, b.copper, b.nets, [i for i in b.items if i.kind not in ("track", "via")], b.edges, b.planes, b.rules, b.warnings, b.zones)
     bad, best = kr.check(rest, items + vias)
     shp = {L.name: [(n, g) for n in {i.net for i in items if L.name in i.layers} for g in polygons(unary_union([shape(i) for i in items if i.net == n and L.name in i.layers]))] for L in layers}
     done("arc", t0, bad, {"arcs": len(arcs), "min_clearance_mm": round(best, 3)}, shp, tracks=straight, arcs=arcs)

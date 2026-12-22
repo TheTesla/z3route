@@ -369,3 +369,5 @@ Paar-/Clearance-Constraints entfällt.
   >135 s Timeout; Goal entblockt.
 - V135/O151: Gimsatul 8 Threads stm32 T30 n8 timeout 180,7 s (CNF 7,46M/23,98M);
   Grid-Via-Kosten-Sweep 1/2 und 320×320 timeout.
+- V136/O152: `--no-pinch` in `isolation_45_proto.py`: two45 clearance sat
+  0,33 s, einfache Schleifen, `unique_vertices=True`; Test 6/6.

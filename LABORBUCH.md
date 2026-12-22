@@ -4093,6 +4093,28 @@ Vars / 23.980.658 Clauses (507 MB), Gimsatul **timeout** nach 180,742 s,
 nächste Hebel sind CNF-Komprimierung/Encoder und bessere Rip-up-Strategie.
 
 
+## V136 — R-G2: `--no-pinch` für einfache Polygongrenzen (2026-12-22)
+
+**Umsetzung:** `isolation_45_proto.py`:
+- Boundary-Loop-Traversal wählt am Pinch den nächsten Rand clockwise ab
+  Rückkante (einfache Schleifen statt Zickzack);
+- neues optionales `--no-pinch`: an jedem Gittervertex bilden die Flächen
+  eines Netzes eine zusammenhängende Fan-Folge (Randvertices linear statt
+  zyklisch, da außerhalb des Boards keine Fläche liegt).
+
+**Beobachtung:** `two45 --clearance --no-pinch`: **sat** in 0,33 s, 1686
+Constraints, `verify_ok=True`, 35 Separatorkanten; Netze [3.5, 7.5] (Summe
+11.0 < 24 wegen Isolationskorridor), beide **eine einfache Schleife**,
+`unique_vertices=True`, `problems=[]`. Neuer Test
+`test_two45_clearance_no_pinch_simple_loops`; `test_isolation_45_proto`
+**6/6 OK**. `shuffle3_45 --clearance --no-pinch` timeout >45 s (nicht
+abgeschlossen).
+
+**Conclusion:** Pinch-Problem für den kleinen Clearance-Fall gelöst und
+verifiziert; größere no-pinch-Fälle bleiben Skalierungsgrenze.
+
+
+
 
 
 

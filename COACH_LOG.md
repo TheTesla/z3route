@@ -951,6 +951,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Gimsatul t8 stm32 T30 n8 timeout 180,7 s (527 MB CNF); Grid via_cost
   1/2 und 320×320 timeout 125–130 s; Doku V135/O151.
 
+## 2026-12-22 — R-G2 no-pinch
+
+- `--no-pinch` + clockwise Loop-Traversal: two45 clearance sat 0,33 s,
+  Netze 3.5+7.5, unique_vertices=True, problems=[]; Test 6/6;
+  shuffle3_45 no-pinch >45 s Timeout; Doku V136/O152.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

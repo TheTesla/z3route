@@ -827,6 +827,11 @@ gerade · `[ ]` offen
   stm32 T30 n8 Gimsatul-t8 timeout 180,742 s (CNF 7,46M Vars/23,98M Clauses);
   Grid via_cost 1/2 und 320×320 timeout 125–130 s (V135).
 
+- [x] **O152 — R-G2 no-pinch + einfache Löschschleifen (R-G).**
+  `--no-pinch`: two45 clearance sat 0,33 s/verify, Netze 3.5+7.5=11.0,
+  unique_vertices True, problems []; Test 6/6 OK; shuffle3_45 >45 s Timeout
+  (V136).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

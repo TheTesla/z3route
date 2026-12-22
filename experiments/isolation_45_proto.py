@@ -70,7 +70,7 @@ def build_faces(W, H):
     return faces, face_square, face_side, edges, nbrs
 
 
-def solve_case(W, H, T, pads, timeout=40.0, clearance=False):
+def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False):
     faces, fsq, fside, edges, nbrs = build_faces(W, H)
     N = len(faces)
     iso = T if clearance else None
@@ -106,6 +106,43 @@ def solve_case(W, H, T, pads, timeout=40.0, clearance=False):
             conds = [z3.And(lab[n] == z3.BitVecVal(t, lab_w),
                             z3.ULT(dist[n], dist[i])) for n in nbrs[i]]
             s.add(z3.Implies(lab[i] == z3.BitVecVal(t, lab_w), z3.Or(conds)))
+    if no_pinch:
+        import math
+        from collections import defaultdict
+        around = defaultdict(list)
+        for fi, tri in enumerate(faces):
+            for v in tri:
+                around[v].append(fi)
+        for v, fis in around.items():
+            if len(fis) < 4:
+                continue
+            def ang(fi):
+                tri = faces[fi]
+                cx = sum(p[0] for p in tri) / 3.0 - v[0]
+                cy = sum(p[1] for p in tri) / 3.0 - v[1]
+                return math.atan2(cy, cx)
+            fis = sorted(fis, key=ang)
+            d = len(fis)
+            border = (v[0] in (0, W) or v[1] in (0, H))
+            for t in range(T):
+                tv = z3.BitVecVal(t, lab_w)
+                if border:
+                    # outside the board there is no face: linear contiguity
+                    # (forbid t, not-t, t in the sorted interior fan)
+                    for i in range(d):
+                        for j in range(i + 1, d):
+                            for k in range(j + 1, d):
+                                s.add(z3.Not(z3.And(lab[fis[i]] == tv,
+                                                    lab[fis[j]] != tv,
+                                                    lab[fis[k]] == tv)))
+                else:
+                    trs = []
+                    for k in range(d):
+                        a = fis[k]; b = fis[(k + 1) % d]
+                        trs.append(z3.And(lab[a] == tv, lab[b] != tv))
+                    for i in range(d):
+                        for j in range(i + 1, d):
+                            s.add(z3.Not(z3.And(trs[i], trs[j])))
     t0 = time.perf_counter()
     r = s.check()
     wall = time.perf_counter() - t0
@@ -177,25 +214,41 @@ def extract_region_boundaries(faces, edges, labels, T):
                         if not others or labels[others[0]] != t:
                             dir_edges.append((a, b))
                         break
-        nxt = defaultdict(list)
+        import math
+        out_edges = defaultdict(list)
         for a, b in dir_edges:
-            nxt[a].append(b)
+            out_edges[a].append(b)
         loops, problems = [], []
-        while any(nxt.values()):
-            start = next(a for a, bs in nxt.items() if bs)
-            cur = start
-            loop = [cur]
+        remaining = set(dir_edges)
+        while remaining:
+            a, b = next(iter(remaining))
+            remaining.remove((a, b))
+            start_v = a
+            cur = b
+            prev = a
+            loop = [a]
             while True:
-                if not nxt.get(cur):
+                if cur == start_v:
+                    break
+                loop.append(cur)
+                cands = [nb for nb in out_edges.get(cur, []) if (cur, nb) in remaining]
+                if not cands:
                     problems.append(["open", cur])
                     break
-                if len(nxt[cur]) > 1:
-                    problems.append(["pinch", cur, len(nxt[cur])])
-                nb = nxt[cur].pop(0)
-                if nb == start:
-                    break
-                loop.append(nb)
-                cur = nb
+                # choose the first outgoing edge clockwise from the reverse edge
+                # (keeps the net region on the left and resolves pinches into
+                # simple loops instead of arbitrary zig-zags)
+                vx, vy = cur[0] - prev[0], cur[1] - prev[1]
+                rev_ang = math.atan2(-vy, -vx)
+                def cw_delta(nb):
+                    ang = math.atan2(nb[1] - cur[1], nb[0] - cur[0])
+                    d = (rev_ang - ang) % (2 * math.pi)
+                    return 2 * math.pi if d == 0 else d
+                nb = min(cands, key=cw_delta)
+                remaining.remove((cur, nb))
+                if len(out_edges[cur]) > 1:
+                    problems.append(["pinch", cur, len(out_edges[cur])])
+                prev, cur = cur, nb
                 if len(loop) > 10000:
                     problems.append(["too_long"])
                     break
@@ -276,9 +329,11 @@ def main():
     ap.add_argument("--case", default="shuffle3_45", choices=["two45", "shuffle3_45", "shuffle3_big", "shuffle4_45"])
     ap.add_argument("--out", default="results/isolation45_shuffle3_demo_20261222")
     ap.add_argument("--clearance", action="store_true")
+    ap.add_argument("--no-pinch", action="store_true")
     args = ap.parse_args()
     W, H, T, pads = make_case(args.case)
-    meta, labels, edges, faces = solve_case(W, H, T, pads, clearance=args.clearance)
+    meta, labels, edges, faces = solve_case(W, H, T, pads, clearance=args.clearance,
+                                            no_pinch=args.no_pinch)
     if meta["result"] == "sat":
         _, fsq, _, _, nbrs = build_faces(W, H)
         probs = verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels,

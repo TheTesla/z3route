@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T14:09:24",
+  "workers": 1,
+  "timeout_s": 60.0,
+  "wall_s": 60.56,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus1_s48",
+      "nets": 1,
+      "n_seg": 48,
+      "pitch": 8,
+      "result": "timeout",
+      "verify_ok": null,
+      "problems": [],
+      "t_build_s": 0.476,
+      "t_solve_s": 60.075,
+      "size_mb": 101.53,
+      "smt2": "/tmp/poly_par_bus1_s48__0qotjjw.smt2"
+    }
+  ]
+}

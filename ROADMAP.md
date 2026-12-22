@@ -376,3 +376,5 @@ Paar-/Clearance-Constraints entfällt.
 - V138/O154: Gesamtsuite 61/61 OK (Wall 41,80 s).
 - V139/O155: `no_pinch` in JSON-Metadaten; Tests 8/8; shuffle3_big/shuffle4_45
   no-pinch timeout >65 s.
+- V140/O156: Polygon bus1_s40 sat 8,267 s (Padcov 1, Islands 0); bus1_s48/s64
+  timeout 60 s; Segmentrekord 40.

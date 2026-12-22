@@ -844,6 +844,10 @@ gerade · `[ ]` offen
   JSON-Metadaten enthalten `no_pinch`; Tests 8/8 OK; shuffle3_big/shuffle4_45
   no-pinch timeout >65 s (V139).
 
+- [x] **O156 — R-C Polygon-Segmentrekord bus1_s40 (R-C).**
+  bus1_s32 3,672 s, bus1_s40 8,267 s sat/`verify_ok=True`; bus1_s48/s64
+  timeout 60 s; Demo bus1_s40 (padcov=1, islands=0) (V140).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

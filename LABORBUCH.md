@@ -4149,6 +4149,21 @@ und `shuffle4_45 --no-pinch` timeout >65 s.
 bleiben Skalierungsgrenze.
 
 
+## V140 — R-C: Polygon-Segmentrekord bus1_s40 + Ausbau (2026-12-22)
+
+**Beobachtung:** `bench_poly_parallel.py`:
+`bus1_s32` sat/`verify_ok=True` in 3,672 s (47,67 MB);
+`bus1_s40` sat/`verify_ok=True` in 8,267 s (72,10 MB);
+`bus1_s48` und `bus1_s64` timeout 60 s (101,53/175,39 MB).
+Demo `demo_poly_instance.py --nets 1 --n-seg 40`: sat/`verify_ok=True`,
+Solve 8,107 s, `padcov=1.0`, `islands=0`; Dateien
+`results/poly_bus1_s40_demo_20261222.{svg,png,json}`.
+
+**Conclusion:** Segmentrekord auf 40 erhöht; Grenze zwischen 40 (sat) und
+48 (timeout 60 s).
+
+
+
 
 
 

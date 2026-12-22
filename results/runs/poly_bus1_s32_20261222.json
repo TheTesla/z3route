@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T14:08:17",
+  "workers": 1,
+  "timeout_s": 70.0,
+  "wall_s": 3.91,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus1_s32",
+      "nets": 1,
+      "n_seg": 32,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 0.218,
+      "t_solve_s": 3.672,
+      "size_mb": 47.67,
+      "smt2": "/tmp/poly_par_bus1_s32_ksxvhytj.smt2"
+    }
+  ]
+}

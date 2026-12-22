@@ -1,0 +1,20 @@
+{
+  "result": "sat",
+  "verify_ok": true,
+  "problems": [],
+  "nets": 1,
+  "n_seg": 40,
+  "t_build_s": 0.283,
+  "t_solve_s": 8.107,
+  "size_mb": 72.1,
+  "metrics": {
+    "net0_area": 400.0,
+    "net0_neck": 0.71,
+    "net0_padcov": 1.0,
+    "net0_width": 8.0,
+    "net0_islands": 0,
+    "nets": 1,
+    "layers": 1
+  },
+  "out": "results/poly_bus1_s40_demo_20261222"
+}

@@ -973,6 +973,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - `no_pinch` in Meta; Tests 8/8; shuffle3_big/shuffle4_45 no-pinch >65 s
   Timeout; Doku V139/O155.
 
+## 2026-12-22 — R-C bus1_s40
+
+- bus1_s40 sat 8,267 s/72 MB, Demo padcov=1/islands=0; bus1_s48/s64 timeout
+  60 s; V140/O156.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

@@ -14,7 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
+import opamp_board
 import polyroute as pr
+import run_arcs
 from run_custom_cnf import make_board
 
 RUNS = os.path.join(ROOT, "results", "runs")
@@ -31,10 +33,12 @@ TRACE = [
     ("stm3230_n8", "bisher > 300 s (ungelöst)", "V39/V43"),
     ("fanout6_n32", "STP-P 34,9 s", "V42"),
 ]
-POLY = [("bus5_s10", "STP 99,8 s", "V130"), ("bus8_s8", "STP 38,7 s", "V74"),
+POLY = [("bus2_s24", "STP 99,9 s", "V75"), ("bus16_s24", "nicht gemessen", ""),
+        ("bus5_s10", "STP 99,8 s", "V130"), ("bus8_s8", "STP 38,7 s", "V74"),
         ("bus12_s8", "STP 68,3 s", "V102-V106"), ("bus16_s8", "STP > 250 s (ungelöst)", "V102-V106")]
-ISO = [("shuffle3_big", "clearance", "z3 58,5 s", "V111"),
-       ("shuffle3_big", "no-pinch", "z3 > 65 s (ungelöst)", "V139")]
+ISO = [("shuffle3_big", "", "z3/Bitwuzla-Dreiecksmodell 7,75 s (mit no-pinch)", "V169"),
+       ("rev6", "", "neu", ""), ("wide3", "--clearance", "neu", "")]
+ARCS = ["crossing2", "shuffle3", "tangle4", "shuffle4", "shuffle5"]
 
 
 def color(i):
@@ -71,8 +75,8 @@ def pads(X, Y, s, items, r):
     return out
 
 
-def median_run(pattern):
-    runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(RUNS, pattern)))]
+def median_run(*patterns):
+    runs = [json.load(open(f)) for p in patterns for f in sorted(glob.glob(os.path.join(RUNS, p)))]
     good = sorted((r for r in runs if r["result"] == "sat" and r["verify_ok"]),
                   key=lambda r: r["t_total_s"])
     if not good:
@@ -86,7 +90,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     rows = {"trace": [], "poly": [], "iso": []}
     for board, before, src in TRACE:
-        d, cnt = median_run(f"netwise1_{board}_j1_s*_20261222.json")
+        d, cnt = median_run(f"netwise1_{board}_j1_s*_20261222.json",
+                            f"netcore_{board}_base_s*_20261222.json")
         if not d:
             print("no verified run:", board)
             continue
@@ -106,7 +111,7 @@ def main():
             b.xlim, b.ylim, body)
         rows["trace"].append((board, d["T"], de(d["t_total_s"]), cnt, before, src, fn))
     for board, before, src in POLY:
-        d, cnt = median_run(f"poly_netwise_{board}_box3_20261222.json")
+        d, cnt = median_run(f"poly_netwise_{board}_{'from8' if board.endswith('s24') else 'box3'}_20261222.json")
         if not d:
             print("no verified run:", board)
             continue
@@ -128,7 +133,7 @@ def main():
             lay.xlim, lay.ylim, body)
         rows["poly"].append((board, d["nets"], de(d["t_total_s"]), cnt, before, src, fn))
     for case, opt, before, src in ISO:
-        path = os.path.join(ROOT, "results", f"isolation45_{case}_bitwuzla_{opt}_20261222.json")
+        path = os.path.join(ROOT, "results", f"isopath_{case}{opt[1:]}_20261222.json")
         d = json.load(open(path))
         assert d["result"] == "sat" and d["verify_ok"]
 
@@ -138,19 +143,55 @@ def main():
                    for t, r in d["region_boundaries"].items()]
             it = [(int(t), f"Netz {t}", (x + 0.5, y + 0.5)) for t, ps in d["pads"].items() for x, y in ps]
             return out + pads(X, Y, s, it, 9)
-        fn = f"isolation_{case}_{opt}.svg"
-        svg(fn, f"Isolation {case} ({opt}): {de(d['wall_s'])} Lösezeit",
+        fn = f"isolation_{case}{opt[1:]}.svg"
+        svg(fn, f"Isolation {case} {'mit Abstand' if opt else 'ohne Lücken'}: {de(d['wall_s'])} Lösezeit",
             f"{d['T']} Netze, {d['n_faces']} Dreiecke, geprüft. Vorher: {before}",
             (0, d["W"]), (0, d["H"]), body)
-        rows["iso"].append((f"{case} --{opt}", d["T"], de(d["wall_s"]), f"1/1 | {de(d['wall_s'])}", before, src, fn))
+        rows["iso"].append((f"{case} {opt}".strip(), d["T"], de(d["wall_s"]), f"1/1 | {de(d['wall_s'])}", before, src, fn))
+    rows["arc"] = []
+    run_arcs.init_hulls()
+    for name in ARCS:
+        d, cnt = median_run(f"arcs_{name}_j4_s*_20261222.json")
+        b = make_board(d["family"], d["T"], 8)
+
+        def body(X, Y, s):
+            out = []
+            for i, path in enumerate(d["paths"]):
+                cmd = [f"M{X(b.starts[i][0])},{Y(b.starts[i][1])}"]
+                for e in path:
+                    if e[0] == "line":
+                        cmd.append(f"L{X(e[2][0])},{Y(e[2][1])}")
+                    else:               # exact SVG arc between the tangent points
+                        pts, R = run_arcs.arc(*e[1:])
+                        (ax, ay), (bx, by), end = pts[1], pts[-2], pts[-1]
+                        cmd.append(f"L{X(ax)},{Y(ay)} A{R * s:.2f} {R * s:.2f} 0 0 {int(e[3] > 0)} "
+                                   f"{X(bx)},{Y(by)} L{X(end[0])},{Y(end[1])}")
+                out.append(f'<path d="{" ".join(cmd)}" fill="none" stroke="{color(i)}" stroke-width="4" '
+                           f'stroke-linecap="round"/>')
+            it = [(i, b.names[i], p) for i in range(b.T) for p in (b.starts[i], b.ends[i])]
+            return out + pads(X, Y, s, it, 6)
+        fn = f"arcs_{name}.svg"
+        svg(fn, f"Bögen {name}: {de(d['t_total_s'])}",
+            f"{d['T']} Netze, {d['n_arcs']} Bögen, tangential, Abstand mind. {d['gap']} Raster, 4 Prozesse, geprüft",
+            b.xlim, b.ylim, body)
+        rows["arc"].append((name, d["T"], de(d["t_total_s"]), cnt, "neu", "", fn))
+    ops = sorted((json.load(open(f)) for f in glob.glob(os.path.join(ROOT, "results", "opamp_preamp_s*_20261222.json"))),
+                 key=lambda r: (not r["verify_ok"], r["t_total_s"]))
+    good = [r for r in ops if r["verify_ok"]]
+    pick = ops[len(ops) // 2]
+    opamp_board.render(pick, os.path.join(OUT, "opamp_preamp.svg"))
+    rows["op"] = [("Audio-Vorverstärker", len(opamp_board.NETS), de(pick["t_total_s"]),
+                   f"{len(good)}/{len(ops)} | {de(good[-1]['t_total_s'])}", "neu", "", "opamp_preamp.svg")]
     md = ["# Geroutete Beispiele", "",
           "Erzeugt mit `python experiments/make_examples.py` aus den Ergebnis-JSONs. Alle Lösungen",
           "haben den exakten Verifier bestanden. Bei mehreren Läufen ist der Medianlauf gezeigt.",
           "Vergleichszeiten sind Einzelläufe, teils unter Parallellast; Quelle siehe Tabelle.",
-          "Bei Isolation mit `--clearance` sind Punktkontakte zwischen Netzen noch möglich.", ""]
-    for key, head in (("trace", "Trace (netzweise SAT-Suche, 1 Prozess, Gesamtzeit)"),
+          "Trace-Läufe: 5 Seeds seriell, bei shuffle6-8 und crossing4 weitere 12 Seeds mit 5 parallelen Läufen.", ""]
+    for key, head in (("op", "Echte Schaltung: Doppel-OPV, 19 Bauteile (Platzierung und Routing, 4 Prozesse)"),
+                      ("arc", "Kreisbögen und Strecken (netzweise SAT-Suche, 4 Prozesse)"),
+                      ("trace", "Trace (netzweise SAT-Suche, 1 Prozess, Gesamtzeit)"),
                       ("poly", "Polygon (netzweise SAT-Suche, 1 Prozess, Gesamtzeit)"),
-                      ("iso", "Isolation (Bitwuzla, reine Lösezeit)")):
+                      ("iso", "Isolation (Wege-Reduktion, reine Lösezeit)")):
         md += [f"## {head}", "", "| Board | Netze | Zeit (Median) | gelöst/Läufe | längster gelöster Lauf | Vorher | Quelle vorher |", "|---|---:|---:|---:|---:|---|---|"]
         md += [f"| [{b}]({fn}) | {T} | **{t}** | {c} | {bef} | {src} |" for b, T, t, c, bef, src, fn in rows[key]]
         md += [""] + [f"### {r[0]}: {r[2]}\n\n![{r[0]}]({r[6]})\n" for r in rows[key]]

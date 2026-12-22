@@ -110,11 +110,84 @@ def search(layout, n_seg, box, call_timeout, seed, deadline, out):
                 todo += rip
 
 
+def refine(layout, n_from, n_to, sol):
+    """Raise the edge count from n_from to n_to without another SAT call.
+
+    An edge of direction d is replaced by five edges d, d+s, d, d-s, d (s=+-1):
+    a flat bump of one grid step.  Both end points and end directions stay, so
+    each bump adds exactly four edges to a legal 45-degree contour.  Every bump
+    is accepted only if the contour stays clear of all others and of itself.
+    Returns the new solution or None.
+    """
+    W = pr.Problem(layout, n_from).W
+    dirs = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
+    T = len(layout.nets)
+    # contour = [(x, y, dr, length, turn)] ; turn = +-1 at the end of the edge
+    conts = [[(pr.sgn8(sol[f"p{i}_{k}_x"], W), pr.sgn8(sol[f"p{i}_{k}_y"], W), sol[f"d{i}_{k}"] & 7,
+               abs(pr.sgn8(sol[f"l{i}_{k}"], W)), 1 if pr.sgn8(sol[f"l{i}_{k}"], W) > 0 else -1)
+              for k in range(n_from)] for i in range(T)]
+    ends = lambda e: ((e[0], e[1]), (e[0] + dirs[e[2]][0] * e[3], e[1] + dirs[e[2]][1] * e[3]))
+
+    def bump(i, k, a, s):
+        x, y, d, ln, turn = conts[i][k]
+        rest = ln - (2 if d % 2 == 0 else 1) - a      # advance of the two slopes
+        if rest < 2:
+            return None
+        out = []
+        for dr, l, t in ((d, a, s), ((d + s) & 7, 1, -s), (d, rest - 1, -s), ((d - s) & 7, 1, s), (d, 1, turn)):
+            out.append((x, y, dr, l, t))
+            x, y = x + dirs[dr][0] * l, y + dirs[dr][1] * l
+        new = conts[i][:k] + out + conts[i][k + 1:]
+        segs = [ends(e) for e in new]
+        n = len(new)
+        for m in range(k, k + 5):
+            for v in segs[m]:
+                if not (layout.xlim[0] <= v[0] <= layout.xlim[1] and layout.ylim[0] <= v[1] <= layout.ylim[1]):
+                    return None
+            for q in range(n):
+                if q not in (m, (m + 1) % n, (m - 1) % n) and pr.seg_touch(*segs[m], *segs[q]):
+                    return None
+            for j in range(T):
+                if j != i and any(pr.seg_touch(*segs[m], *ends(e)) for e in conts[j]):
+                    return None
+        # pads must stay on their side: inside their own, outside foreign contours
+        pts = [(e[0], e[1]) for e in new]
+        for j, net in enumerate(layout.nets):
+            for p in net.pads:
+                if any(pr.seg_touch((p.x, p.y), (p.x, p.y), *g) for g in segs) or \
+                        bool(pr.point_in_poly_f(p.x, p.y, pts)) != (i == j):
+                    return None
+        return new
+    if (n_to - n_from) % 4:
+        return None
+    for i in range(T):
+        while len(conts[i]) < n_to:
+            new = None
+            for k in sorted(range(len(conts[i])), key=lambda k: -conts[i][k][3]):
+                ln = conts[i][k][3]
+                for a, s in ((a, s) for a in (max(1, ln // 3), 1, 2) for s in (1, -1)):
+                    new = bump(i, k, a, s)
+                    if new:
+                        break
+                if new:
+                    break
+            if not new:
+                return None
+            conts[i] = new
+    m, out = (1 << W) - 1, {}
+    for i, c in enumerate(conts):
+        for k, (x, y, d, ln, t) in enumerate(c):
+            out.update({f"p{i}_{k}_x": x & m, f"p{i}_{k}_y": y & m, f"d{i}_{k}": d, f"l{i}_{k}": (ln * t) & m})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--layout", choices=["bus", "staggered"], default="bus")
     ap.add_argument("--nets", type=int, default=2)
     ap.add_argument("--n-seg", type=int, default=24)
+    ap.add_argument("--solve-seg", type=int, default=None,
+                    help="solve with fewer edges, then refine() to --n-seg")
     ap.add_argument("--box-first", type=int, default=None)
     ap.add_argument("--call-timeout", type=float, default=15.0)
     ap.add_argument("--jobs", type=int, default=1)
@@ -123,9 +196,10 @@ def main():
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     lay = (pr.bus_layout if args.layout == "bus" else pr.staggered_layout)(args.nets)
+    n_solve = args.solve_seg or args.n_seg
     t0 = time.perf_counter()
     q = mp.Queue()
-    ps = [mp.Process(target=search, args=(lay, args.n_seg, args.box_first, args.call_timeout,
+    ps = [mp.Process(target=search, args=(lay, n_solve, args.box_first, args.call_timeout,
                                           args.seed * 1000 + k, time.time() + args.timeout, q))
           for k in range(args.jobs)]
     for p in ps:
@@ -138,6 +212,9 @@ def main():
         except queue.Empty:
             if not alive:
                 break
+    if hit and n_solve != args.n_seg:
+        sol = refine(lay, n_solve, args.n_seg, hit.pop("sol"))
+        hit = {**hit, "sol": sol} if sol else None
     dt = time.perf_counter() - t0
     for p in ps:   # stop our own workers together with their STP child
         if p.is_alive():
@@ -148,7 +225,7 @@ def main():
         rep = pr.verify(lay, args.n_seg, hit["sol"], W=pr.Problem(lay, args.n_seg).W)
         ok, metrics, problems = rep.ok, rep.metrics, rep.problems[:5]
     res = {"board": f"{args.layout}{args.nets}_s{args.n_seg}", "mode": "poly_netwise",
-           "nets": args.nets, "n_seg": args.n_seg, "box_first": args.box_first,
+           "nets": args.nets, "n_seg": args.n_seg, "box_first": args.box_first, "solve_seg": n_solve,
            "jobs": args.jobs, "result": "sat" if ok else ("error" if hit else "unknown"),
            "verify_ok": ok, "problems": problems, "t_total_s": round(dt, 3),
            "metrics": metrics, **(hit or {"seed": args.seed})}

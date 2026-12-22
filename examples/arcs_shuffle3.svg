@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 721" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Bögen shuffle3: 0,87 s</text>
+<text x="20" y="52" font-size="15" fill="#444">3 Netze, 4 Bögen, tangential, Abstand mind. 2 Raster, 4 Prozesse, geprüft</text>
+<rect x="20" y="70" width="860.0" height="630.7" fill="#f6f8f6" stroke="#333"/>
+<path d="M106.0,557.3 L177.7,629.0 L177.7,629.0 A97.87 97.87 0 0 0 246.9,657.7 L249.3,657.7 L650.7,657.7 L650.7,657.7 A242.23 242.23 0 0 0 821.9,586.7 L822.7,586.0 L837.0,571.7 L837.0,571.7 A101.35 101.35 0 0 0 837.0,428.3 L837.0,428.3 L794.0,385.3" fill="none" stroke="#b62020" stroke-width="4" stroke-linecap="round"/>
+<path d="M106.0,385.3 L206.3,485.7 L207.1,486.4 A242.23 242.23 0 0 0 378.3,557.3 L378.3,557.3 L794.0,557.3" fill="none" stroke="#20b64c" stroke-width="4" stroke-linecap="round"/>
+<path d="M106.0,213.3 L794.0,213.3" fill="none" stroke="#7820b6" stroke-width="4" stroke-linecap="round"/>
+<circle cx="106.0" cy="557.3" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="794.0" cy="385.3" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="106.0" cy="385.3" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="794.0" cy="557.3" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="106.0" cy="213.3" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="794.0" cy="213.3" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+</svg>

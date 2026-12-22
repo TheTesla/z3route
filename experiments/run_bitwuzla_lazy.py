@@ -123,6 +123,26 @@ def grid_asserts(board, k):
     return out
 
 
+def pad_asserts(board):
+    """Keep every segment off the pads of all other nets (constant obstacles).
+
+    Implied by the full model: a pad is an end point of its own net's first or
+    last segment, so touching it is a cross-net collision.
+    """
+    bv = lambda v: f"(_ bv{v & 511} 9)"
+    out = []
+    for i in range(board.T):
+        for j in range(board.T):
+            if i == j:
+                continue
+            for x, y in (board.starts[j], board.ends[j]):
+                for s in range(board.n - 1):
+                    parts = [f"(bvslt s{i}_{s}_{k}hi {bv(v)}) (bvslt {bv(v)} s{i}_{s}_{k}lo)"
+                             for k, v in enumerate((x, y, x + y, x - y))]
+                    out.append(f"(assert (or {' '.join(parts)}))")
+    return out
+
+
 def decode_model(bw, decls, board):
     names = list(getattr(board, "names", NAMES[:board.T]))
     vals = {}
@@ -202,6 +222,8 @@ def main():
                     help="T<=5 netpair batching; T>=4 near-margin 1; T=6 cap 192; T>=7 cap 128; tangle order shuffle")
     ap.add_argument("--lazy-intervals", action="store_true",
                     help="assert SA9 interval definitions only when a segment is first used")
+    ap.add_argument("--pad-constraints", action="store_true",
+                    help="assert foreign pads as fixed obstacles up front (implied)")
     ap.add_argument("--canonical", action="store_true",
                     help="symmetry breaking for null segments (equisatisfiable)")
     ap.add_argument("--grid", type=int, default=1,
@@ -229,11 +251,14 @@ def main():
     smt2_path = os.path.join(args.smt2_dir, f"{board.name}_lazy_{os.getpid()}.smt2")
     t0 = time.perf_counter()
     interval_defs = make_base_smt2(board, smt2_path, lazy_intervals=args.lazy_intervals)
+    if args.pad_constraints and args.lazy_intervals:
+        raise SystemExit("--pad-constraints needs eager intervals")
     grid = args.grid or max_grid(board)
     if grid < 1 or grid & (grid - 1) or grid > max_grid(board):
         raise SystemExit(f"--grid {grid} invalid; coarsest pad grid is {max_grid(board)}")
     with open(smt2_path, "a") as f:
-        for ln in (canonical_asserts(board) if args.canonical else []) + grid_asserts(board, grid):
+        for ln in (canonical_asserts(board) if args.canonical else []) + grid_asserts(board, grid) + (
+                pad_asserts(board) if args.pad_constraints else []):
             f.write(ln + "\n")
     t_build = time.perf_counter() - t0
 
@@ -375,6 +400,7 @@ def main():
         "order_mode": args.order_mode,
         "max_new": args.max_new,
         "lazy_intervals": args.lazy_intervals,
+        "pad_constraints": args.pad_constraints,
         "canonical": args.canonical, "grid": grid,
         "options": applied_opts,
         "iterations": iters,

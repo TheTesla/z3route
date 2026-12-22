@@ -4555,9 +4555,13 @@ max nur 2,42 s: langsamer im Mittel, weniger Ausreißer.
 **Nebenbefund:** `bus` mit T=30 ist unlösbar: 6-mal teilen sich zwei Netze einen
 Pad (z. B. Netz 3/4 bei (126,18)). Fehler in `make_board`, nicht im Solver.
 
-**Conclusion:** Faktor 100 gegenüber dem Original auf shuffle3_n12, shuffle5,
-shuffle6 und shuffle7 (Untergrenze) im Median überschritten, nicht auf
-shuffle3_n8 (85×) und shuffle4_n8 (31×).
+**Korrektur (V172):** Fünf Seeds waren zu wenig. Mit 12 weiteren Seeds (5 Läufe
+parallel) liegt der Median für shuffle7 bei 5,3 s (15/17 gelöst) und für
+shuffle8 bei 18,2 s (10/17); shuffle6 bleibt bei 1,3 s (17/17).
+
+**Conclusion:** Faktor 100 gegenüber dem Original auf shuffle3_n12, shuffle5
+und shuffle6 im Median überschritten, nicht auf shuffle3_n8 (85×), shuffle4_n8
+(31×) und, nach der Korrektur, shuffle7 (mindestens 45×).
 
 
 ## V168 — Netzweise SAT-Suche, Polygon (R-C, 2026-12-22)
@@ -4586,3 +4590,104 @@ altes Modell). `shuffle4_45` mit und ohne no-pinch weiter `unknown` (45 s).
 berühren sich Netzpaare noch in 5/9/5 Punkten. Das ist keine echte Isolation.
 
 Bilder mit Zeiten zu V167–V169: `examples/README.md`.
+
+
+## V170 — Gesamtmodell: fremde Pads als feste Hindernisse (2026-12-22, negativ)
+
+**Annahme:** `--pad-constraints` in `run_bitwuzla_lazy.py` (implizierte
+Constraints gegen konstante Pads) vermeidet unsinnige erste Modelle.
+
+**Versuch:** n=8, adaptiv, `SEED` 1–5, 4 Läufe parallel, weitere Last; beide
+Varianten verschränkt gestartet. Lösungen erfüllen die Pad-Regeln
+(`test_netwise.py`).
+
+| Board | ohne: Median (max) | mit: Median (max) |
+|---|---:|---:|
+| shuffle4 | 12,9 s (24,8) | 11,5 s (21,0) |
+| tangle4 | 13,4 s (20,5) | 25,5 s (47,6) |
+| shuffle5 | 18,6 s (26,4) | 47,0 s (> 60, 2/5 ungelöst) |
+
+**Conclusion:** Kein Gewinn, auf zwei von drei Boards etwa 2× langsamer. Default
+bleibt aus. **Methodik:** Wiederholungen ohne Seed sind fast identisch (ein
+Suchpfad); Varianz nur über `--opt SEED=...` messbar. Die seedlosen Zeiten aus
+V165/V166 sind je ein Suchpfad.
+
+
+## V171 — Gesamtmodell: Startwerte für CaDiCaL (2026-12-22)
+
+**Versuch:** `run_phase_hints.py` + `phase_solve.cpp`: volle SA9-CNF von
+shuffle4_n8 (120.603 Variablen, 390.013 Klauseln), Phasen für alle Variablen;
+Seeds 1–3, Timeout 25 s, 5 parallel, reine Lösezeit.
+
+| Startwert | default | plain (ohne Vorverarbeitung) |
+|---|---:|---:|
+| keiner | 0/3 in 25 s | 0/3 in 25 s |
+| kürzeste Einzelwege, kreuzend | 1/3 (24,2 s) | 0/3 |
+| Lösung, ein Netz falsch | 5,2 / 9,7 / 18,0 s | 0,10 / 1,3 / 10,1 s |
+| fertige Lösung (Kontrolle) | 5,2–6,1 s | 0,08–0,15 s |
+
+**Conclusion:** Startwerte wirken nur nahe an einer Lösung und nur ohne
+Vorverarbeitung. „Ein Netz falsch“ stammt aus der netzweisen Suche und ist kein
+eigenständiger Speedup. Kreuzende Einzelwege helfen nicht. Möglicher Nutzen:
+Reparaturschritt oder Umplanung nach kleinen Änderungen. Nur ein Board gemessen.
+
+
+## V172 — Netzweise Trace-Suche: vier Varianten (2026-12-22)
+
+Seeds 11–22, n=8, 1 Prozess je Lauf, 5 Läufe parallel, Timeout 20 s.
+
+| Variante | shuffle6 | shuffle7 | shuffle8 |
+|---|---|---|---|
+| Basis | 1,4 s, 12/12 | 9,2 s, 10/12 | 6/12 |
+| `--core` (UNSAT-Core + Sammelanfrage) | 4,3 s, 11/12 | 5,0 s, 11/12 | 18,1 s, 7/12 |
+| `--tighten 3` (Wege verkürzen) | 2,5 s, 6/7 | 17,6 s, 4/6 | 2/5 |
+| beides | 3/6 | 21,9 s, 3/5 | 1/5 |
+
+8 Prozesse, seriell: shuffle7 Median 3,2 s (4/4), shuffle8 6,9 s (4/4); mit
+halb Core (`--mix`) 5,8 s und 7,5 s, also kein Gewinn.
+
+**Conclusion:** Kein klarer Sieger beim Core; Verkürzen schadet (Hypothese
+„Umwege sperren andere ein“ nicht bestätigt; `tighten`-Läufe durch Zeitlimit
+unvollständig). Empfehlung: `--jobs 8` gegen die Ausreißer.
+
+
+## V173 — Isolation als kreuzungsfreie Wege (R-G, 2026-12-22)
+
+`isolation_paths.py`: Vollständige Aufteilung existiert genau dann, wenn die
+Pad-Paare durch disjunkte Flächenwege verbunden werden können; der Rest wird
+aufgefüllt. Keine Labels und Distanzen mehr. Test: 60 Zufallsboards, gleiche
+SAT/UNSAT-Antwort wie das alte Modell. Nur Netze mit zwei Pads.
+
+Einzelläufe (Lösezeit): shuffle3_45 0,16 s, shuffle3_big 0,44 s, rev6 5,67 s,
+rev8 unknown (35 s). **shuffle4_45 ist UNSAT (5,0 s)**: der alte Timeout-Fall hat
+keine Lösung. `--clearance` verbietet nun auch Punktkontakte (O188): shuffle3_big
+UNSAT, wide3 1,33 s, wide4 4,63 s.
+
+
+## V174 — Polygon: Kanten ohne SAT verfeinern (R-C, 2026-12-22)
+
+`run_poly_netwise.py --solve-seg 8`: eine Kante wird durch eine flache Stufe
+ersetzt (+4 Kanten, gleiche Endpunkte und Richtungen), jeweils geprüft. Mit
+`--box-first 3`, Einzelläufe, `verify_ok=True`: bus2_s24 0,55 s (STP 99,9),
+bus4_s24 1,94 s, bus8_s24 7,19 s, bus16_s24 30,1 s. Grenze: Boards, die 24 Kanten
+wirklich brauchen, löst das nicht.
+
+
+## V175 — Echte Schaltung mit Doppel-OPV (2026-12-22)
+
+`opamp_board.py`: Vorverstärker (v = 11) + Sallen-Key-Tiefpass, 19 Bauteile, 12
+Netze, 30 × 25 mm, GND-Fläche unten mit Vias. Platzierung per Simulated Annealing
+(nicht SAT), Routing netzweise mit Mehrpin-Bäumen, Pad-Flächen, 0,25 mm
+Leiterbahn/Abstand, UNSAT-Core. 4 Prozesse, 45 s Limit: 21,0 s, 18,6 s, einmal
+ungelöst. `--single-layer` (GND oben) nach 57 s ungelöst (8 Prozesse, 1 Lauf).
+Schaltung nicht simuliert.
+
+
+## V176 — Kreisbögen und Strecken (2026-12-22)
+
+`run_arcs.py`: 8 Richtungen, tangentiale 45°/90°-Bögen in je 3 Größen,
+Endpunkte auf dem Raster, Kollision über SA9-Hüllen (für Bögen konservativ),
+Mindestabstand 2; Verifier misst fein abgetastete Bögen. 4 Prozesse, 3 Seeds,
+alle gelösten geprüft (Median): crossing2 0,67 s, shuffle3 0,87 s, shuffle4 4,35 s,
+tangle4 4,99 s (max 21,5), shuffle5 14,2 s; zeitweise parallel zu V175.
+crossing4 und shuffle6 nicht gemessen (Zeitbudget).

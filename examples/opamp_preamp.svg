@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 896" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="30" font-size="22" font-weight="bold">Audio-Vorverstärker mit Tiefpass: 21,0 s gesamt</text>
+<text x="20" y="56" font-size="15" fill="#444">19 Bauteile, 12 Netze, GND-Fläche unten, 30 x 25 mm. Letzter Versuch: Platzierung 4,4 s, Routing 16,4 s. Abstand mind. 0,28 mm, geprüft.</text>
+<rect x="20" y="76" width="960" height="800" fill="#f4f7f4" stroke="#333" stroke-width="2"/>
+<rect x="384" y="408" width="232" height="144" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="40" y="120" width="56" height="136" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="40" y="568" width="56" height="136" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="904" y="568" width="56" height="136" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="88" y="480" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="384" y="248" width="56" height="104" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="344" y="144" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="480" y="232" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="480" y="144" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="296" y="440" width="56" height="104" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="248" y="344" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="112" y="344" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="368" y="584" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="488" y="672" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="504" y="584" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="624" y="672" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="664" y="568" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="800" y="512" width="56" height="104" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<rect x="520" y="320" width="104" height="56" fill="#fff" stroke="#999" stroke-width="1.5" rx="3"/>
+<polyline points="412,540 468,540" fill="none" stroke="#c0392b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="564,260 612,212" fill="none" stroke="#c0392b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="564,172 612,124" fill="none" stroke="#c0392b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="132,372 84,420" fill="none" stroke="#c0392b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="708,700 756,652" fill="none" stroke="#c0392b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="828,532 828,484" fill="none" stroke="#c0392b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="604,348 652,300" fill="none" stroke="#c0392b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="108,508 108,556 68,596" fill="none" stroke="#2471a3" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="196,372 268,372" fill="none" stroke="#ca6f1e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="524,612 452,612" fill="none" stroke="#148f77" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="508,700 508,612" fill="none" stroke="#148f77" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="572,700 644,628 644,596 588,540" fill="none" stroke="#7d3c98" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="644,700 572,700" fill="none" stroke="#7d3c98" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="412,332 516,436 516,444 460,500 412,500" fill="none" stroke="#1e8449" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="172,508 188,492 468,492" fill="none" stroke="#1e8449" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="828,596 932,596" fill="none" stroke="#d4447c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="748,596 876,596" fill="none" stroke="#d4447c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="324,524 316,524 220,620 212,620 140,548 140,436 156,420 412,420" fill="none" stroke="#5d6d7e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="388,612 308,532" fill="none" stroke="#5d6d7e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="540,348 540,372 588,420" fill="none" stroke="#2e4bd8" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="364,172 364,284 380,300 468,300 540,372" fill="none" stroke="#2e4bd8" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="68,148 284,148 364,228" fill="none" stroke="#2e4bd8" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="500,260 492,268 412,268" fill="none" stroke="#7cb518" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="428,172 428,268" fill="none" stroke="#7cb518" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="500,172 500,260" fill="none" stroke="#7cb518" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="588,460 588,500" fill="none" stroke="#6e2c00" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="684,596 684,556 588,460" fill="none" stroke="#6e2c00" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="588,612 548,572 548,516 596,468" fill="none" stroke="#6e2c00" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="324,460 412,460" fill="none" stroke="#b7950b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="332,372 420,372 428,380 436,380 468,412 468,420 428,460 388,460" fill="none" stroke="#b7950b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="388" y="412" width="48" height="16" fill="#5d6d7e" stroke="#222" stroke-width="1"><title>U1.1 OUTA</title></rect>
+<text x="412" y="424" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="388" y="452" width="48" height="16" fill="#b7950b" stroke="#222" stroke-width="1"><title>U1.2 INA-</title></rect>
+<text x="412" y="464" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="388" y="492" width="48" height="16" fill="#1e8449" stroke="#222" stroke-width="1"><title>U1.3 INA+</title></rect>
+<text x="412" y="504" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<rect x="388" y="532" width="48" height="16" fill="#c0392b" stroke="#222" stroke-width="1"><title>U1.4 GND</title></rect>
+<text x="412" y="544" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<rect x="564" y="532" width="48" height="16" fill="#7d3c98" stroke="#222" stroke-width="1"><title>U1.5 INB+</title></rect>
+<text x="588" y="544" font-size="11" fill="#fff" text-anchor="middle">5</text>
+<rect x="564" y="492" width="48" height="16" fill="#6e2c00" stroke="#222" stroke-width="1"><title>U1.6 OUTB</title></rect>
+<text x="588" y="504" font-size="11" fill="#fff" text-anchor="middle">6</text>
+<rect x="564" y="452" width="48" height="16" fill="#6e2c00" stroke="#222" stroke-width="1"><title>U1.7 OUTB</title></rect>
+<text x="588" y="464" font-size="11" fill="#fff" text-anchor="middle">7</text>
+<rect x="564" y="412" width="48" height="16" fill="#2e4bd8" stroke="#222" stroke-width="1"><title>U1.8 VCC</title></rect>
+<text x="588" y="424" font-size="11" fill="#fff" text-anchor="middle">8</text>
+<rect x="44" y="124" width="48" height="48" fill="#2e4bd8" stroke="#222" stroke-width="1"><title>J1.1 VCC</title></rect>
+<text x="68" y="152" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="44" y="204" width="48" height="48" fill="#c0392b" stroke="#222" stroke-width="1"><title>J1.2 GND</title></rect>
+<text x="68" y="232" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="44" y="572" width="48" height="48" fill="#2471a3" stroke="#222" stroke-width="1"><title>J2.1 IN</title></rect>
+<text x="68" y="600" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="44" y="652" width="48" height="48" fill="#c0392b" stroke="#222" stroke-width="1"><title>J2.2 GND</title></rect>
+<text x="68" y="680" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="908" y="572" width="48" height="48" fill="#d4447c" stroke="#222" stroke-width="1"><title>J3.1 OUT</title></rect>
+<text x="932" y="600" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="908" y="652" width="48" height="48" fill="#c0392b" stroke="#222" stroke-width="1"><title>J3.2 GND</title></rect>
+<text x="932" y="680" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="92" y="484" width="32" height="48" fill="#2471a3" stroke="#222" stroke-width="1"><title>C1.1 IN</title></rect>
+<text x="108" y="512" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="156" y="484" width="32" height="48" fill="#1e8449" stroke="#222" stroke-width="1"><title>C1.2 INA+</title></rect>
+<text x="172" y="512" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="388" y="316" width="48" height="32" fill="#1e8449" stroke="#222" stroke-width="1"><title>R1.1 INA+</title></rect>
+<text x="412" y="336" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="388" y="252" width="48" height="32" fill="#7cb518" stroke="#222" stroke-width="1"><title>R1.2 VREF</title></rect>
+<text x="412" y="272" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="348" y="148" width="32" height="48" fill="#2e4bd8" stroke="#222" stroke-width="1"><title>R2.1 VCC</title></rect>
+<text x="364" y="176" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="412" y="148" width="32" height="48" fill="#7cb518" stroke="#222" stroke-width="1"><title>R2.2 VREF</title></rect>
+<text x="428" y="176" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="484" y="236" width="32" height="48" fill="#7cb518" stroke="#222" stroke-width="1"><title>R3.1 VREF</title></rect>
+<text x="500" y="264" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="548" y="236" width="32" height="48" fill="#c0392b" stroke="#222" stroke-width="1"><title>R3.2 GND</title></rect>
+<text x="564" y="264" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="484" y="148" width="32" height="48" fill="#7cb518" stroke="#222" stroke-width="1"><title>C2.1 VREF</title></rect>
+<text x="500" y="176" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="548" y="148" width="32" height="48" fill="#c0392b" stroke="#222" stroke-width="1"><title>C2.2 GND</title></rect>
+<text x="564" y="176" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="300" y="508" width="48" height="32" fill="#5d6d7e" stroke="#222" stroke-width="1"><title>R4.1 OUTA</title></rect>
+<text x="324" y="528" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="300" y="444" width="48" height="32" fill="#b7950b" stroke="#222" stroke-width="1"><title>R4.2 INA-</title></rect>
+<text x="324" y="464" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="316" y="348" width="32" height="48" fill="#b7950b" stroke="#222" stroke-width="1"><title>R5.1 INA-</title></rect>
+<text x="332" y="376" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="252" y="348" width="32" height="48" fill="#ca6f1e" stroke="#222" stroke-width="1"><title>R5.2 NG</title></rect>
+<text x="268" y="376" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="180" y="348" width="32" height="48" fill="#ca6f1e" stroke="#222" stroke-width="1"><title>C3.1 NG</title></rect>
+<text x="196" y="376" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="116" y="348" width="32" height="48" fill="#c0392b" stroke="#222" stroke-width="1"><title>C3.2 GND</title></rect>
+<text x="132" y="376" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="372" y="588" width="32" height="48" fill="#5d6d7e" stroke="#222" stroke-width="1"><title>R6.1 OUTA</title></rect>
+<text x="388" y="616" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="436" y="588" width="32" height="48" fill="#148f77" stroke="#222" stroke-width="1"><title>R6.2 NX</title></rect>
+<text x="452" y="616" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="492" y="676" width="32" height="48" fill="#148f77" stroke="#222" stroke-width="1"><title>R7.1 NX</title></rect>
+<text x="508" y="704" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="556" y="676" width="32" height="48" fill="#7d3c98" stroke="#222" stroke-width="1"><title>R7.2 INB+</title></rect>
+<text x="572" y="704" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="508" y="588" width="32" height="48" fill="#148f77" stroke="#222" stroke-width="1"><title>C4.1 NX</title></rect>
+<text x="524" y="616" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="572" y="588" width="32" height="48" fill="#6e2c00" stroke="#222" stroke-width="1"><title>C4.2 OUTB</title></rect>
+<text x="588" y="616" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="628" y="676" width="32" height="48" fill="#7d3c98" stroke="#222" stroke-width="1"><title>C5.1 INB+</title></rect>
+<text x="644" y="704" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="692" y="676" width="32" height="48" fill="#c0392b" stroke="#222" stroke-width="1"><title>C5.2 GND</title></rect>
+<text x="708" y="704" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="668" y="572" width="32" height="48" fill="#6e2c00" stroke="#222" stroke-width="1"><title>C6.1 OUTB</title></rect>
+<text x="684" y="600" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="732" y="572" width="32" height="48" fill="#d4447c" stroke="#222" stroke-width="1"><title>C6.2 OUT</title></rect>
+<text x="748" y="600" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="804" y="580" width="48" height="32" fill="#d4447c" stroke="#222" stroke-width="1"><title>R8.1 OUT</title></rect>
+<text x="828" y="600" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="804" y="516" width="48" height="32" fill="#c0392b" stroke="#222" stroke-width="1"><title>R8.2 GND</title></rect>
+<text x="828" y="536" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="524" y="324" width="32" height="48" fill="#2e4bd8" stroke="#222" stroke-width="1"><title>C7.1 VCC</title></rect>
+<text x="540" y="352" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="588" y="324" width="32" height="48" fill="#c0392b" stroke="#222" stroke-width="1"><title>C7.2 GND</title></rect>
+<text x="604" y="352" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="460" y="532" width="16" height="16" fill="#c0392b" stroke="#222" stroke-width="1"><title>V1.V GND</title></rect>
+<text x="468" y="544" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="604" y="204" width="16" height="16" fill="#c0392b" stroke="#222" stroke-width="1"><title>V2.V GND</title></rect>
+<text x="612" y="216" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="604" y="116" width="16" height="16" fill="#c0392b" stroke="#222" stroke-width="1"><title>V3.V GND</title></rect>
+<text x="612" y="128" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="76" y="412" width="16" height="16" fill="#c0392b" stroke="#222" stroke-width="1"><title>V4.V GND</title></rect>
+<text x="84" y="424" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="748" y="644" width="16" height="16" fill="#c0392b" stroke="#222" stroke-width="1"><title>V5.V GND</title></rect>
+<text x="756" y="656" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="820" y="476" width="16" height="16" fill="#c0392b" stroke="#222" stroke-width="1"><title>V6.V GND</title></rect>
+<text x="828" y="488" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="644" y="292" width="16" height="16" fill="#c0392b" stroke="#222" stroke-width="1"><title>V7.V GND</title></rect>
+<text x="652" y="304" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<text x="500.0" y="405" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">U1 Dual-OPV</text>
+<text x="68.0" y="117" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">J1 5 V</text>
+<text x="68.0" y="565" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">J2 IN</text>
+<text x="932.0" y="565" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">J3 OUT</text>
+<text x="140.0" y="477" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C1 1u</text>
+<text x="412.0" y="245" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R1 100k</text>
+<text x="396.0" y="141" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R2 10k</text>
+<text x="532.0" y="229" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R3 10k</text>
+<text x="532.0" y="141" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C2 10u</text>
+<text x="324.0" y="437" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R4 100k</text>
+<text x="300.0" y="341" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R5 10k</text>
+<text x="164.0" y="341" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C3 10u</text>
+<text x="420.0" y="581" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R6 10k</text>
+<text x="540.0" y="669" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R7 10k</text>
+<text x="556.0" y="581" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C4 2n2</text>
+<text x="676.0" y="669" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C5 1n</text>
+<text x="716.0" y="565" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C6 10u</text>
+<text x="828.0" y="509" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R8 100k</text>
+<text x="572.0" y="317" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C7 100n</text>
+<rect x="1000" y="90" width="18" height="14" fill="#c0392b"/><text x="1026" y="102" font-size="14">GND</text>
+<rect x="1000" y="116" width="18" height="14" fill="#2471a3"/><text x="1026" y="128" font-size="14">IN</text>
+<rect x="1000" y="142" width="18" height="14" fill="#1e8449"/><text x="1026" y="154" font-size="14">INA+</text>
+<rect x="1000" y="168" width="18" height="14" fill="#b7950b"/><text x="1026" y="180" font-size="14">INA-</text>
+<rect x="1000" y="194" width="18" height="14" fill="#7d3c98"/><text x="1026" y="206" font-size="14">INB+</text>
+<rect x="1000" y="220" width="18" height="14" fill="#ca6f1e"/><text x="1026" y="232" font-size="14">NG</text>
+<rect x="1000" y="246" width="18" height="14" fill="#148f77"/><text x="1026" y="258" font-size="14">NX</text>
+<rect x="1000" y="272" width="18" height="14" fill="#d4447c"/><text x="1026" y="284" font-size="14">OUT</text>
+<rect x="1000" y="298" width="18" height="14" fill="#5d6d7e"/><text x="1026" y="310" font-size="14">OUTA</text>
+<rect x="1000" y="324" width="18" height="14" fill="#6e2c00"/><text x="1026" y="336" font-size="14">OUTB</text>
+<rect x="1000" y="350" width="18" height="14" fill="#2e4bd8"/><text x="1026" y="362" font-size="14">VCC</text>
+<rect x="1000" y="376" width="18" height="14" fill="#7cb518"/><text x="1026" y="388" font-size="14">VREF</text>
+</svg>

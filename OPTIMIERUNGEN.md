@@ -983,10 +983,22 @@ gerade · `[ ]` offen
 - [x] **O184 — Netzweise SAT-Suche, Polygon.** Bis bus16_s8 (46,1 s); nur Busse
   gemessen (V168).
 - [x] **O185 — Isolation: Bitwuzla-Backend, no-pinch-Randfehler behoben** (V169).
-- [ ] **O186 — Ausreißer der netzweisen Suche:** gezielt blockierende Netze
-  entfernen statt zufälliger, Neustart nach Budget.
-- [ ] **O187 — Polygon mit 24 Kanten:** 8-Kanten-Lösung lokal verfeinern.
-- [ ] **O188 — Isolation: Punktkontakte bei `--clearance` verbieten.**
+- [x] **O186 — Ausreißer der netzweisen Suche:** UNSAT-Core gemischt, Verkürzen
+  negativ, 8 Prozesse helfen (V172).
+- [x] **O187 — Polygon mit 24 Kanten:** 8-Kanten-Lösung lokal verfeinert (V174).
+- [x] **O188 — Isolation: Punktkontakte bei `--clearance` verboten** (V173).
+
+- [~] **O189 — Gesamtmodell: fremde Pads vorab.** Kein Gewinn, shuffle5/tangle4
+  etwa 2× langsamer (V170).
+- [~] **O190 — Gesamtmodell: Startwerte.** Nur nahe an einer Lösung wirksam;
+  als Reparaturschritt interessant, nicht als Kaltstart (V171).
+- [ ] **O191 — Geometrie-Propagator im Solver** (CaDiCaL `ExternalPropagator`).
+
+- [x] **O192 — Isolation als disjunkte Wege** (V173).
+- [x] **O193 — Kreisbögen und Strecken, Prototyp** (V176).
+- [x] **O194 — OPV-Schaltung mit Mehrpin-Netzen und Abständen** (V175).
+- [ ] **O195 — Platzierung/Pintausch mit SAT statt Simulated Annealing.**
+- [ ] **O196 — Isolation: Netze mit mehr als zwei Pads, netzweise Suche.**
 
 ## Verworfen / aussichtslos (Kurzliste)
 

@@ -1,0 +1,17 @@
+{
+ "board": "shuffle4_n8",
+ "mode": "cnf_cadical_phase",
+ "hint": "relaxed",
+ "config": "default",
+ "seed": 3,
+ "hint_crossings": 5,
+ "hint_coverage": 1.0,
+ "result": "sat",
+ "verify_ok": true,
+ "t_solve_s": 24.162,
+ "t_encode_s": 1.263,
+ "t_hint_s": 1.222,
+ "timeout_s": 25.0,
+ "n_vars": 120603,
+ "n_clauses": 390013
+}

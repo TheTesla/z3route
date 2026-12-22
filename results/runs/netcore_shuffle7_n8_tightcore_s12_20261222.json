@@ -1,0 +1,14 @@
+{
+ "board": "shuffle7_n8",
+ "family": "shuffle",
+ "T": 7,
+ "n": 8,
+ "mode": "bitwuzla_sa9_netwise",
+ "jobs": 1,
+ "core": true,
+ "tighten": 3,
+ "seed": 12,
+ "result": "unknown",
+ "verify_ok": null,
+ "t_total_s": 20.48
+}

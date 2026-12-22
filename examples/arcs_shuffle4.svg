@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Bögen shuffle4: 4,35 s</text>
+<text x="20" y="52" font-size="15" fill="#444">4 Netze, 9 Bögen, tangential, Abstand mind. 2 Raster, 4 Prozesse, geprüft</text>
+<rect x="20" y="70" width="800.0" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<path d="M88.6,595.7 L442.9,241.4 L442.9,241.4 A161.62 161.62 0 0 1 671.4,241.4 L671.4,241.4 L751.4,321.4" fill="none" stroke="#b62020" stroke-width="4" stroke-linecap="round"/>
+<path d="M88.6,458.6 L77.1,458.6 L77.1,458.6 A22.86 22.86 0 0 0 54.3,481.4 L54.3,481.4 L54.3,652.9 L54.3,652.9 A22.86 22.86 0 0 0 77.1,675.7 L77.1,675.7 L591.4,675.7 L591.4,675.7 A193.14 193.14 0 0 0 728.0,619.1 L728.6,618.6 L751.4,595.7" fill="none" stroke="#20b64c" stroke-width="4" stroke-linecap="round"/>
+<path d="M88.6,321.4 L237.1,172.9 L237.1,172.9 A78.04 78.04 0 0 1 292.3,150.0 L294.3,150.0 L728.6,150.0 L728.6,150.0 A22.86 22.86 0 0 1 751.4,172.9 L751.4,172.9 L751.4,184.3" fill="none" stroke="#7820b6" stroke-width="4" stroke-linecap="round"/>
+<path d="M88.6,184.3 L88.6,184.3 A57.14 57.14 0 0 1 145.7,127.1 L145.7,127.1 L762.9,127.1 L762.9,127.1 A57.14 57.14 0 0 1 820.0,184.3 L820.0,184.3 L820.0,355.7 L820.0,357.7 A78.04 78.04 0 0 1 797.1,412.9 L797.1,412.9 L751.4,458.6" fill="none" stroke="#b6a320" stroke-width="4" stroke-linecap="round"/>
+<circle cx="88.6" cy="595.7" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="751.4" cy="321.4" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="88.6" cy="458.6" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="751.4" cy="595.7" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="88.6" cy="321.4" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="751.4" cy="184.3" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="88.6" cy="184.3" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+<circle cx="751.4" cy="458.6" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+</svg>

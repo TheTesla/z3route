@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 529" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Polygon bus2_s24: 0,55 s</text>
+<text x="20" y="52" font-size="15" fill="#444">2 Netze, 24 Kanten je Kontur, geprüft. Vorher: STP 99,9 s</text>
+<rect x="20" y="70" width="860.0" height="439.1" fill="#f6f8f6" stroke="#333"/>
+<polygon points="38.3,344.5 38.3,326.2 56.6,307.9 294.5,307.9 312.8,326.2 459.1,326.2 477.4,344.5 715.3,344.5 733.6,326.2 751.9,326.2 770.2,307.9 788.5,307.9 825.1,344.5 825.1,362.8 788.5,399.4 568.9,399.4 550.6,381.1 422.6,381.1 404.3,362.8 166.4,362.8 148.1,381.1 129.8,381.1 111.5,399.4 93.2,399.4" fill="#b62020" fill-opacity="0.35" stroke="#b62020" stroke-width="1.5"/>
+<polygon points="38.3,234.7 38.3,198.1 56.6,179.8 294.5,179.8 312.8,198.1 459.1,198.1 477.4,216.4 715.3,216.4 733.6,198.1 751.9,198.1 770.2,179.8 788.5,179.8 825.1,216.4 825.1,253.0 806.8,271.3 568.9,271.3 550.6,253.0 404.3,253.0 386.0,234.7 148.1,234.7 129.8,253.0 111.5,253.0 93.2,271.3 74.9,271.3" fill="#20b64c" fill-opacity="0.35" stroke="#20b64c" stroke-width="1.5"/>
+<circle cx="93.2" cy="362.8" r="3.5" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>B00</title></circle>
+<circle cx="806.8" cy="362.8" r="3.5" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>B00</title></circle>
+<circle cx="93.2" cy="216.4" r="3.5" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>B01</title></circle>
+<circle cx="806.8" cy="216.4" r="3.5" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>B01</title></circle>
+</svg>

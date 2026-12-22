@@ -1,0 +1,47 @@
+{
+  "board": "shuffle5_n8",
+  "family": "shuffle",
+  "T": 5,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.16,
+  "t_build_s": 0.007,
+  "t_parse_s": 0.006,
+  "t_solve_s": 23.458,
+  "t_total_s": 60.022,
+  "near_margin": 1,
+  "adaptive_batch": true,
+  "batch_mode": "netpair",
+  "order_mode": "sorted",
+  "max_new": 0,
+  "lazy_intervals": false,
+  "pad_constraints": true,
+  "canonical": false,
+  "grid": 1,
+  "options": {
+    "SEED": 3
+  },
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.274,
+      "decode_s": 0.006,
+      "violated": 7,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 23.184,
+      "decode_s": 0.011,
+      "violated": 0,
+      "added_total": 420
+    }
+  ],
+  "n_rounds": 2,
+  "n_added": 457,
+  "n_collision_pairs_total": 490,
+  "result": "unknown",
+  "verify_ok": null,
+  "verify_problems": [],
+  "polys": null
+}

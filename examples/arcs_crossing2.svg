@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Bögen crossing2: 0,67 s</text>
+<text x="20" y="52" font-size="15" fill="#444">2 Netze, 4 Bögen, tangential, Abstand mind. 2 Raster, 4 Prozesse, geprüft</text>
+<rect x="20" y="70" width="640.0" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<path d="M68.0,630.0 L68.0,230.0 L68.0,230.0 A80.00 80.00 0 0 1 148.0,150.0 L148.0,150.0 L612.0,150.0" fill="none" stroke="#b62020" stroke-width="4" stroke-linecap="round"/>
+<path d="M68.0,150.0 L52.0,150.0 L52.0,150.0 A16.00 16.00 0 0 0 36.0,166.0 L36.0,166.0 L36.0,670.0 L36.0,670.0 A40.00 40.00 0 0 0 76.0,710.0 L76.0,710.0 L532.0,710.0 L532.0,710.0 A80.00 80.00 0 0 0 612.0,630.0 L612.0,630.0" fill="none" stroke="#20b64c" stroke-width="4" stroke-linecap="round"/>
+<circle cx="68.0" cy="630.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="612.0" cy="150.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="68.0" cy="150.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="612.0" cy="630.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+</svg>

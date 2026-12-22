@@ -10,13 +10,13 @@ import bitwuzla
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run_custom_cnf import make_board, verify
-from run_bitwuzla_lazy import seg_intervals
+from run_bitwuzla_lazy import pad_asserts, seg_intervals
 from run_deepening import pad, recover_drl
 from run_netwise import route_one, search
 from smt2_writer import write_smt2
 
 
-def full_formula(board, polys):
+def full_formula(board, polys, extra=()):
     """Result of the full SA9 model with every variable fixed to `polys`."""
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "f.smt2")
@@ -27,6 +27,7 @@ def full_formula(board, polys):
                 for j, (x, y) in enumerate(pts):
                     for kind, v, w in (("x", x, 8), ("y", y, 8), ("dr", drs[j], 3), ("l", ls[j], 8)):
                         f.write(f"(assert (= {kind}_{nm}_{j:02d} (_ bv{v % (1 << w)} {w})))\n")
+            f.write("\n".join(extra) + "\n")
         p = bitwuzla.Parser(bitwuzla.TermManager(), bitwuzla.Options())
         p.parse(path, parse_only=True, parse_file=True)
         return p.bitwuzla().check_sat()
@@ -39,8 +40,10 @@ class NetwiseTest(unittest.TestCase):
                 q = mp.Queue()
                 search(family, T, n, 1, time.time() + 60, q)
                 polys = [[tuple(p) for p in t] for t in q.get(timeout=5)["polys"]]
-                self.assertEqual(full_formula(make_board(family, T, n), polys),
-                                 bitwuzla.Result.SAT)
+                b = make_board(family, T, n)
+                self.assertEqual(full_formula(b, polys), bitwuzla.Result.SAT)
+                # --pad-constraints must not exclude valid routings
+                self.assertEqual(full_formula(b, polys, pad_asserts(b)), bitwuzla.Result.SAT)
 
     def test_full_formula_rejects_collision(self):
         b = make_board("crossing", 2, 8)

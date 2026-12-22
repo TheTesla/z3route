@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Bögen tangle4: 4,99 s</text>
+<text x="20" y="52" font-size="15" fill="#444">4 Netze, 7 Bögen, tangential, Abstand mind. 2 Raster, 4 Prozesse, geprüft</text>
+<rect x="20" y="70" width="640.0" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<path d="M68.0,566.0 L548.0,566.0 L548.0,566.0 A80.00 80.00 0 0 0 628.0,486.0 L628.0,486.0 L628.0,262.0 L628.0,262.0 A16.00 16.00 0 0 0 612.0,246.0 L612.0,246.0" fill="none" stroke="#b62020" stroke-width="4" stroke-linecap="round"/>
+<path d="M68.0,246.0 L67.6,246.4 A135.20 135.20 0 0 0 28.0,342.0 L28.0,342.0 L28.0,550.0 L28.0,550.0 A80.00 80.00 0 0 0 108.0,630.0 L108.0,630.0 L524.0,630.0 L525.4,630.0 A54.63 54.63 0 0 0 564.0,614.0 L564.0,614.0 L612.0,566.0" fill="none" stroke="#20b64c" stroke-width="4" stroke-linecap="round"/>
+<path d="M340.0,662.0 L580.0,662.0 L580.0,662.0 A80.00 80.00 0 0 0 660.0,582.0 L660.0,582.0 L660.0,158.0 L660.0,158.0 A40.00 40.00 0 0 0 620.0,118.0 L620.0,118.0 L340.0,118.0" fill="none" stroke="#7820b6" stroke-width="4" stroke-linecap="round"/>
+<path d="M612.0,390.0 L68.0,390.0" fill="none" stroke="#b6a320" stroke-width="4" stroke-linecap="round"/>
+<circle cx="68.0" cy="566.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="612.0" cy="246.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="68.0" cy="246.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="612.0" cy="566.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="340.0" cy="662.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="340.0" cy="118.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="612.0" cy="390.0" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+<circle cx="68.0" cy="390.0" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+</svg>

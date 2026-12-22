@@ -1,7 +1,7 @@
 """Run the exact C++ solver (exact_route.cpp) on benchmark boards.
 
   python experiments/run_exact.py shuffle5_n8 rand6 tight0
-  python experiments/run_exact.py --compare results/runs/exact1000/original_serial.json --out ...
+  python experiments/run_exact.py --compare results/runs/exact1000_reference.json --out ...
 
 Solutions are padded to n points and pass the same verifier as all other
 centerline runs.  "unsat" is a proof for the full formula, not a timeout.

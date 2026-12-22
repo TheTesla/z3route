@@ -371,3 +371,5 @@ Paar-/Clearance-Constraints entfällt.
   Grid-Via-Kosten-Sweep 1/2 und 320×320 timeout.
 - V136/O152: `--no-pinch` in `isolation_45_proto.py`: two45 clearance sat
   0,33 s, einfache Schleifen, `unique_vertices=True`; Test 6/6.
+- V137/O153: no-pinch shuffle3_45 sat 1,966 s (flächenerhaltend 48,
+  unique True); clearance no-pinch unsat 0,009 s; Tests 8/8.

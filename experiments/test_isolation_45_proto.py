@@ -51,6 +51,22 @@ class TestIsolation45Proto(unittest.TestCase):
             self.assertGreater(bnd[t]["area"], 0)
         self.assertLess(sum(bnd[t]["area"] for t in range(T)), W * H)
 
+    def test_shuffle3_no_pinch_sat_and_simple_loops(self):
+        W, H, T, pads = iso.make_case("shuffle3_45")
+        meta, labels, edges, faces = iso.solve_case(W, H, T, pads, no_pinch=True)
+        self.assertEqual(meta["result"], "sat")
+        bnd = iso.extract_region_boundaries(faces, edges, labels, T)
+        for t in range(T):
+            self.assertTrue(bnd[t]["unique_vertices"], bnd[t])
+            self.assertEqual(bnd[t]["problems"], [])
+        self.assertAlmostEqual(sum(bnd[t]["area"] for t in range(T)), W * H, places=6)
+
+    def test_shuffle3_clearance_no_pinch_unsat(self):
+        W, H, T, pads = iso.make_case("shuffle3_45")
+        meta, labels, edges, faces = iso.solve_case(
+            W, H, T, pads, clearance=True, no_pinch=True)
+        self.assertEqual(meta["result"], "unsat")
+
     def test_verifier_detects_disconnected_region(self):
         W, H, T, pads = iso.make_case("two45")
         faces, fsq, _, edges, nbrs = iso.build_faces(W, H)

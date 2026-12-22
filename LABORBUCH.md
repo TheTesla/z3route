@@ -4114,6 +4114,22 @@ abgeschlossen).
 verifiziert; größere no-pinch-Fälle bleiben Skalierungsgrenze.
 
 
+## V137 — R-G2: no-pinch auf shuffle3_45 (2026-12-22)
+
+**Beobachtung:** `shuffle3_45 --no-pinch` (ohne Clearance): **sat** in
+1,966 s, 4884 Constraints, `verify_ok=True`, 38 Separatorkanten; Netze
+[15.75, 12.5, 19.75] Summe 48, alle `unique_vertices=True`, `problems=[]`.
+`shuffle3_45 --clearance --no-pinch`: **unsat** in 0,009 s (mit korrekter
+linearer Rand-Fan-Bedingung); `shuffle3_big --clearance --no-pinch`:
+timeout >70 s. Neue Tests `test_shuffle3_no_pinch_sat_and_simple_loops`,
+`test_shuffle3_clearance_no_pinch_unsat`; `test_isolation_45_proto`
+**8/8 OK** (8,611 s).
+
+**Conclusion:** no-pinch liefert einfache 45°-Polygone für 3 Netze ohne
+Clearance; mit Clearance wird das 8×6-Board mit 3 Netzen unsat.
+
+
+
 
 
 

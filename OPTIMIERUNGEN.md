@@ -832,6 +832,11 @@ gerade · `[ ]` offen
   unique_vertices True, problems []; Test 6/6 OK; shuffle3_45 >45 s Timeout
   (V136).
 
+- [x] **O153 — R-G2 no-pinch shuffle3_45 (R-G).**
+  `shuffle3_45 --no-pinch`: sat 1,966 s (4884 Constraints), Netze
+  15.75+12.5+19.75=48, unique True; clearance no-pinch unsat 0,009 s;
+  shuffle3_big clearance >70 s Timeout; Tests 6/6→8/8 (V137).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

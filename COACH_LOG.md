@@ -957,6 +957,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Netze 3.5+7.5, unique_vertices=True, problems=[]; Test 6/6;
   shuffle3_45 no-pinch >45 s Timeout; Doku V136/O152.
 
+## 2026-12-22 — R-G2 no-pinch shuffle3
+
+- shuffle3_45 --no-pinch sat 1,966 s, Netze 15.75/12.5/19.75, unique True;
+  clearance no-pinch unsat 0,009 s; shuffle3_big clearance >70 s Timeout;
+  Tests 8/8; Doku V137/O153.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

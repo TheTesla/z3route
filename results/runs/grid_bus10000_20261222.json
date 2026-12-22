@@ -1,0 +1,15 @@
+{
+ "mode": "bus",
+ "nets": 10000,
+ "routed": 10000,
+ "layers": 1,
+ "width": 80,
+ "height": 40004,
+ "wall_s": 2.808,
+ "ripup_passes": 0,
+ "failed": [],
+ "verify_ok": true,
+ "problems": [],
+ "total_length": 720000.0,
+ "vias": 0
+}

@@ -350,5 +350,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   (`grid_random500_l4_demo_20261222.png`) mit 500/500, 25,201 s, 5564 Vias.
   V99: Gesamt-Testsuite parallel: **47/47 Tests OK** (Wall 47,89 s),
   team_cnf_pp-Skripte 0/500 und 0/300 Mismatches.
+  V100: Bus **10000 Netze** / 1 Layer / 80×40004: 10000/10000 in **2,808 s**,
+  `verify_ok=True` (Flat-Array-A*).
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

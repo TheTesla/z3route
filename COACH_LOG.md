@@ -770,3 +770,9 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   grid_router 5, blinker 4, branch 8), Wall 47,89 s;
   team_cnf_pp-Skripte 0/500 und 0/300 Mismatches.
 - Verifikation: `results/runs/test_suite_20261222.json`; Doku V99.
+
+## 2026-12-22 — R-F 10.000-Netz-Bus
+
+- bus 10000 Netze / 1 Layer / 80×40004: 10000/10000 in 2,808 s,
+  `verify_ok=True`, Länge 720000, 0 Vias; Flat-Array-A*.
+- Verifikation: `results/runs/grid_bus10000_20261222.json`; Doku V100/O117.

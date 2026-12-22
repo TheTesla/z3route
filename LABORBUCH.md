@@ -3472,3 +3472,21 @@ Laufzeit unnötig, Parallelausführung ist reproduzierbar.
 **Conclusion:** 47/47 Tests grün; Team-CNF-PP-Skripte 0 Mismatches.
 
 
+## V100 — R-F: 10.000-Netz-Bus verifiziert in 2,8 s (2026-12-22)
+
+**Annahme:** Nach der Flat-Array-Umstellung skaliert ein großer Parallel-Bus
+fast linear und deutlich schneller als der alte 5000er-Lauf (54,5 s, vor der
+Flat-Array-Optimierung).
+
+**Beobachtung:** `grid_router.py --mode bus --nets 10000 --layers 1 --width
+80 --height 40004`: **10000/10000** geroutet, **verify_ok=True**, Wall
+**2,808 s**, 0 Rip-up-Runden, Länge 720000,0, 0 Vias. Grid 3,2 M Knoten,
+Arrays flach; JSON `results/runs/grid_bus10000_20261222.json`.
+
+**Auswertung:** Tausende bis zehntausend Netze sind auf einem großen Bus
+verifiziert in Sekunden routbar; der Engpass bleibt zufällige
+Multi-Layer-Verdrahtung (4 Layer/1000 Netze Timeout, 6 Layer/1000 109 s).
+
+**Conclusion:** 10k-Netz-Skalierungsbeleg erbracht.
+
+

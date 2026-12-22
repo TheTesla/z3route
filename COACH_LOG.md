@@ -795,3 +795,8 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 
 - bus12_s8: 68,287 s, SMT2 757,64 MB, sat/`verify_ok=True`.
 - Verifikation: `results/runs/poly_bus12_s8_20261222.json`; Doku V103/O120.
+
+## 2026-12-22 — R-C Polygon bus14_s8
+
+- bus14_s8: 105,195 s, SMT2 1036,88 MB, sat/`verify_ok=True`.
+- Verifikation: `results/runs/poly_bus14_s8_20261222.json`; Doku V104/O121.

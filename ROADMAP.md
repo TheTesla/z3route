@@ -357,5 +357,6 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   V102: Polygon bus9_s8 32,378 s, bus10_s8 37,763 s, beide sat/verifiziert;
   Demo `poly_bus10_s8_demo_20261222.svg` (padcov=1, islands=0).
   V103: Polygon bus12_s8 68,287 s (757,64 MB), sat/`verify_ok=True`.
+  V104: Polygon bus14_s8 105,195 s (1036,88 MB), sat/`verify_ok=True`.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

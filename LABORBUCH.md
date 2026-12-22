@@ -3548,3 +3548,17 @@ STP-P-Grenzen bleiben offen.
 **Conclusion:** bus12_s8 verifiziert gelöst.
 
 
+## V104 — R-C: Polygon bus14_s8 gelöst (2026-12-22)
+
+**Beobachtung (`bench_poly_parallel.py`, STP Default, 1 Worker):**
+`bus14_s8` (14 Netze × 8 Segmente, Pitch 8): **sat**,
+**`verify_ok=True`**, Solve **105,195 s**, Build 3,483 s, SMT2 **1036,88 MB**,
+Wall 108,81 s. JSON `results/runs/poly_bus14_s8_20261222.json`.
+
+**Auswertung:** R-C-Grenze auf 14 Netze × 8 Segmente ausgebaut (12 Netze
+68,3 s, 14 Netze 105,2 s, ~1,04 GB SMT2). Höhere Segmentzahlen bleiben
+teuer (bus2_s24 99,9 s); STP-P-Grenze bus3_s16 unverändert.
+
+**Conclusion:** bus14_s8 verifiziert gelöst.
+
+

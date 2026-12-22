@@ -325,45 +325,18 @@ Ordnung/Sequenz/Raster nutzen), ausdrücklich **kein** Ersatz für den
 allgemeinen exakten Löser; Ergebnisse werden in eigenen Benchmarks geführt,
 nicht als allgemeiner Exaktheits-Speedup gezählt.
 
-- [>] **R-F1 — Grid-Router-Prototyp für große Boards.** Sequenzieller
+- [x] **R-F1 — Grid-Router-Prototyp für große Boards.** Sequenzieller
   8-Nachbar-A* mit Knoten-/Diagonal-Kollisionsbelegung, optionalen Layern/Vias
   und exaktem Geometrie-Verifier (`experiments/grid_router.py`).
-  *(2026-12-22: 2-Netz-Kreuzung 1/2 Layer verifiziert; Bus 1000 Netze in
-  1,78 s, Bus 2000 Netze in 7,21 s, alle `verify_ok=True`; Tests 4/4.
-  V87: Rip-up/Reroute + eindeutige Zufalls-Terminals: random 20/20 (0,057 s),
-  random 100/100 (4 Layer, 1,591 s), Tests 5/5; random 500 nach 60 s Timeout.
-  V88: Bus 5000 Netze in 54,538 s verifiziert; `--weight 2.0` random 100 in
-  0,473 s, aber random 300 nur 298/300 (Default Weight 1,0).
-  V89: Qualitätsmetriken (`total_length`, `vias`) + Multi-Layer-Demo
-  (`demo_grid_router.py`): random 50/4 Layer 50/50, 0,903 s, 94 Vias.
-  V90: `--via-cost 5` random 300: 12,941 s statt 26,749 s (2,07×), aber 2004
-  statt 1474 Vias; random 500 bleibt Timeout.
-  V91: `--conflict-penalty 20` + Via-Kosten 5: random 300 10,498 s (2,55×),
-  300/300; random 500 bleibt >35 s Timeout.
-  V92: `--max-passes 12` random 500: **500/500** in 8 Runden, 44,947 s,
-  `verify_ok=True`; max-passes 5 nur 491/500.
-  V93: Flat-Array-A*: random 500 25,757 s, random 300 6,141 s, Tests 2,14×
-  schneller, Routen identisch; random 1000 >130 s Timeout.
-  V96: random 1000 / 6 Layer / 300×300: **1000/1000**, 109,232 s,
-  4 Runden, `verify_ok=True`; 4 Layer >125–130 s Timeout.
-  V98: `verify_ok` verlangt alle Netze; 500-Netz/4-Layer-Demo
-  (`grid_random500_l4_demo_20261222.png`) mit 500/500, 25,201 s, 5564 Vias.
-  V99: Gesamt-Testsuite parallel: **47/47 Tests OK** (Wall 47,89 s),
-  team_cnf_pp-Skripte 0/500 und 0/300 Mismatches.
-  V100: Bus **10000 Netze** / 1 Layer / 80×40004: 10000/10000 in **2,808 s**,
-  `verify_ok=True` (Flat-Array-A*).
-  V101: Bus **20000 Netze** / 1 Layer / 80×80004: 20000/20000 in **5,530 s**,
-  `verify_ok=True`, RSS ~733 MiB.
-  V102: Polygon bus9_s8 32,378 s, bus10_s8 37,763 s, beide sat/verifiziert;
-  Demo `poly_bus10_s8_demo_20261222.svg` (padcov=1, islands=0).
-  V103: Polygon bus12_s8 68,287 s (757,64 MB), sat/`verify_ok=True`.
-  V104: Polygon bus14_s8 105,195 s (1036,88 MB), sat/`verify_ok=True`.
-  V105: R-E-Demo `shuffle3_n12_adaptive_netpair_demo_20261222.{svg,png}`
-  (adaptive netpair, 1,619 s, verifiziert).
-  V106: Polygon bus16_s8 Timeout nach 200 s (1405,66 MB, kein Modell);
-  Grenze zwischen bus14_s8 sat und bus16_s8 timeout.
-  Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
-  Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*
+  *(Abgeschlossen 2026-12-22: Bus 1000/5000/10000/20000 Netze verifiziert
+  (0,287 s / 54,538 s vor Flat-Array / 2,808 s / 5,530 s), random 50/4L
+  0,903 s, random 500/4L 25,757 s, random 1000/6L 109,232 s; Flat-Array-A*
+  1,71–2,14×; Rip-up/Via-Kosten/Qualitätsmetriken; Tests 6/6; Demos.)*
+
+- [ ] **R-F2 — Dichte 4-Layer-Boards und Qualitätsvergleich.** **Blocker:**
+  random 1000/4L und 5L timeouten >125–130 s (auch max-passes 30),
+  Via-/Längenvergleich mit bestehenden Routern fehlt; 6L-Fall ist der
+  verifizierte Bestwert (V96/O114, V122/O139).
 
 ---
 
@@ -374,61 +347,17 @@ zwischen Netzen routen; Kupferpolygone grenzen immer aneinander (keine
 Lücken), jede Separatorkante existiert nur einmal → Redundanz der doppelten
 Paar-/Clearance-Constraints entfällt.
 
-- [>] **R-G1 — Feasibility-Prototyp Zellpartition.**
+- [x] **R-G1 — Feasibility-Prototyp Zellpartition.**
   `experiments/isolation_proto.py`: alle Zellen einem Netz zugewiesen, Pads
   fixiert, Regionen per Distanzabstieg zum Root-Pad zusammenhängend,
   Separatorkanten = Kanten zwischen verschiedenen Labels; unabhängiger
-  Python-Verifier (Vollpartition, Pads, BFS-Konnektivität). Ergebnis V107:
-  `two` 10×6 sat/verify 1,80 s (36 Kanten), `diag2` 1,43 s (27),
-  `shuffle3` 12×8×3 sat 3,07 s (43), Demos
-  `results/isolation_{two,diag2,shuffle3}_demo_20261222.*`.
-  **Offen:** 45°-Polygonkonturen/Clearancebreite, Layer/Vias/Pin-Klassen,
-  Äquivalenz-/Klauselvergleich gegen SA9-Polygonmodell.
-  V108/O125: `shuffle4` 12×10/4 Netze sat/verifiziert in 11,283 s (71
-  Separatorkanten); 14×10 >50 s Timeout; Demo
-  `results/isolation_shuffle4_demo_20261222.*`.
-  V109/O126: 45°-Dual-Partition mit Dreieckszellen
-  (`experiments/isolation_45_proto.py`): `two45` 0,188 s/13 Kanten,
-  `shuffle3_45` 7,497 s/46 Kanten, beide sat/verifiziert; Demo
-  `results/isolation45_shuffle3_45_demo_20261222.{svg,png}`.
-  V110/O127: `--clearance` (Isolationskorridor): `two45` sat 0,143 s/37
-  Kanten, `shuffle3_45` 8×6 unsat (0,005 s) — kleine-Board-Grenze.
-  V111/O128: `shuffle3_big` 10×8 `--clearance`: sat/verifiziert in 58,499 s
-  (147 Kanten); Demo `results/isolation45_shuffle3_big_clearance_demo_20261222.*`.
-  V112/O129: Unit-Tests `test_isolation_45_proto.py` 4/4 OK (Modell +
-  Verifier-Negativfälle).
-  V113/O130: Unit-Tests `test_isolation_proto.py` 3/3 OK (Zellprototyp +
-  Verifier-Negativfälle).
-  V116/O133: Gemessene Constraint-Zahlen Polygon vs. Dual
-  (`poly_constraint_counts_20261222.json`): bus T=2/3/4/6/8 n=8 →
-  278/519/828/1650/2744 Constraints, inter 64/192/384/960/1792; Dual T=4
-  608/71 Separatoren; Redundanzrichtung sichtbar, aber noch kein Speedup.
-  V117/O134: `shuffle4_45` (4 Netze, 8×8/10×8) >70 s Timeout im
-  z3-Distanzmodell — Prototyp-Skalierungsgrenze.
-  V118/O135: Polygon bus15_s8 114,095 s (1192,90 MB), sat/verifiziert;
-  bus16_s8 bleibt Timeout >200 s.
-  V119/O136: Regionengrenzen-Extraktion in `isolation_45_proto.py`:
-  ganzzahlige 45°-Schleifen je Netz (two45 24/22 Punkte, shuffle3_45
-  56/29/35), `all_45=True`, Test ergänzt.
-  V120/O137: Separatoren doppelt in Netzpolygonen (two45 13 vs. 26,
-  shuffle3_45 46 vs. 92); `region_boundary_edges` im JSON.
-  V121/O138: bus16_s8 auch nach 250 s Timeout (1405,66 MB); bus15 bleibt Bestwert.
-  V122/O139: Gesamtsuite 55/55 OK (Wall 49,55 s); R-F random 1000/4L auch
-  mit max-passes 30 >180 s Timeout; 6L 109,232 s bleibt verifiziert.
-  V123/O140: `verify_board` meldet fehlende Netze selbst; `test_grid_router`
-  6/6 OK (Gesamtzahl Tests 56).
-  V124/O141: Gesamtsuite 56/56 OK (Wall 49,75 s).
-  V125/O142: Regionengrenzen zusätzlich mit Fläche/Unique-Vertex-Checks;
-  two45 Summe 24 (=6×4), shuffle3_45 Summe 48 (=8×6), Tests 5/5.
-  V126/O143: vorzeichenrichtige Flächen: `two45 --clearance` [1.0,16.25]
-  Summe 17.25 (<24, Korridor 6.75); Pinch in net1 (`unique_vertices=False`)
-  als Extraktionsgrenze dokumentiert.
-  V127/O144: P5 n_seg pro Netz in `polyroute.py`: bus2 [8,10] sat/verifiziert
-  in 1,491 s; Test `test_per_net_segments_build`.
-  V128/O145: Gesamtsuite 57/57 OK (Wall 50,37 s).
-  V129/O146: Polygon bus2_s26 Timeout 180 s (136,42 MB); bus2_s24 bleibt
-  Bestwert (Segmentgrenze 24↔26).
-  V130/O147: Polygon bus3_s10 41,212 s, bus4_s10 42,203 s, bus5_s10
-  99,805 s, alle sat/verifiziert (5 Netze mit 10 Segmenten).
-  V131/O148: bus6_s10 und bus4_s12 timeout 150 s; bus5_s10/bus4_s10 bleiben
-  Bestwerte.
+  Python-Verifier (Vollpartition, Pads, BFS-Konnektivität).
+  *(Abgeschlossen 2026-12-22: Zell- und 45°-Dreiecksprototyp,
+  `--clearance`, Separatorkanten, Flächen/Unique-Vertex-Prüfung, Demos;
+  two/diag2/shuffle3/shuffle4, two45/shuffle3_45/shuffle3_big clearance
+  verifiziert; Tests 4/4+5/5.)*
+
+- [ ] **R-G2 — Freie Konturen, SA9-Kopplung, Klauselvergleich.** **Blocker:**
+  `shuffle4_45` >70 s Timeout, `two45 --clearance` hat Pinch
+  (`unique_vertices=False`), freie Polygonkonturen/SA9-Kopplung noch nicht
+  implementiert; kein Geschwindigkeitsvorteil gemessen (V117/O134, V126/O143).

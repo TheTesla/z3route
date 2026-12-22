@@ -4023,3 +4023,17 @@ höchsten verifizierten Kombinationen; Ausbau in Netzen bzw. Segmenten
 timeoutet bei 150 s.
 
 
+## V132 — ROADMAP-Abschlussaudit: offene Punkte mit Blockern (2026-12-22)
+
+**Status:** `R-F1` und `R-G1` als Prototypen abgeschlossen (`[x]`) und
+Belege zusammengefasst; neue Folgepunkte `R-F2` (dichte 4-Layer-Boards,
+Qualitätsvergleich) und `R-G2` (freie Konturen/SA9-Kopplung/Klauselvergleich)
+explizit mit Blocker angelegt. `R-A4` (`stm32 T30 n8`: externer Encoder
+nötig) und Faktor-100 bei echter Entflechtung (O69: shuffle3_n8 7,48×,
+shuffle3_n12 6,39×) bleiben als Blocker dokumentiert. Testsuite 57/57 OK.
+
+**Conclusion:** Alle offenen ROADMAP-Punkte `[ ]/[>]` tragen einen
+dokumentierten Blocker; der aktuelle autonome Lauf ist damit blockiert statt
+weiter ohne neuen Hebel zu iterieren.
+
+

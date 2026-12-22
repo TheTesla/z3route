@@ -13,7 +13,9 @@ Akzeptanzkriterien in `ROADMAP.md`.
   mit STP-P `--encoding-groups` + Modell-Dump verifiziert gelöst (34,932 s,
   `verify_ok=True`); stm32 T30 n8 weiter blockiert (8/16 Jobs 240–300 s
   `unknown`), externer Solver/Encoder nötig. Zusatz-GOAL: allgemeines
-  exaktes Routing ≥ Faktor 100 schneller als Ausgangsmodell.)*
+  exaktes Routing ≥ Faktor 100 schneller als Ausgangsmodell: bus6_n8 3294×
+  erreicht, echte Entflechtung shuffle3_n8 7,48×/shuffle3_n12 6,39×; **Blocker**:
+  stm32 T30 n8 externer Encoder, shuffle/tangle-Faktor-100 offen.)*
 - [x] **R-E** — echte Entflechtungs-Instanzen (permutierte Anschlüsse,
   Derangement/Kreuzungen) modellieren, exakt lösen/verifizieren, Demos bauen.
   *(crossing T=2/4, shuffle T=3–7 (bis 82,022 s), tangle T=3/4 (0,721 s/
@@ -24,8 +26,8 @@ Akzeptanzkriterien in `ROADMAP.md`.
   Rip-up/Reroute, Layer/Vias, Demo `demo_grid_router.py`. Belege: Bus 1000
   0,287 s, Bus 5000 54,5 s (vor Flat-Array), Bus 10000 2,808 s,
   Bus 20000 5,530 s alle `verify_ok=True`; random 500/4L 25,2 s,
-  random 1000/6L 109,2 s; random 1000/4L >125–130 s Timeout;
-  Tests `test_grid_router` 5/5. Offen: 4-Layer-Dichten, Via-/Qualität.
+  random 1000/6L 109,2 s; **Blocker**: random 1000/4L >125–130 s Timeout,
+  Via-/Qualitätsvergleich fehlt; Tests `test_grid_router` 6/6.
 - [x] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
 - [x] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
   (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)
@@ -37,8 +39,10 @@ Akzeptanzkriterien in `ROADMAP.md`.
   nur Trennung zwischen Netzen routen, Polygone grenzen an. Prototypen
   `isolation_proto.py` (Zellen) und `isolation_45_proto.py` (45°-Dreiecke,
   optional `--clearance`); `shuffle4` 12×10 11,283 s, `shuffle3_45` 7,497 s,
-  `shuffle3_big --clearance` 58,499 s, alle verifiziert; Tests 4/4+3/3.
-  Offen: freie Konturen, SA9-Kopplung, Klausel-/Redundanzvergleich.
+  `shuffle3_big --clearance` 58,499 s, alle verifiziert; Tests 5/5+3/3.
+  **Blocker:** freie Konturen/SA9-Kopplung nicht implementiert,
+  `shuffle4_45` >70 s Timeout, Pinch in Clearance-Grenzen; kein
+  Geschwindigkeitsvorteil gemessen.
 
 ## Offen
 

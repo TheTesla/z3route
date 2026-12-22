@@ -646,7 +646,7 @@ def main():
                 with open(src) as f, open(a.out + ".kicad_pro", "w") as g:
                     g.write(f.read())
             de = lambda v: f"{v:.1f}".replace(".", ",")
-            render(board, new, a.out + ".svg", f"{res['board']}: {de(dt)} s" + (f" (unvollständig, {len(open_nets)} Netze offen)" if partial else ""),
+            render(board, new, a.out + ".svg", f"{os.path.basename(a.out)}: {de(dt)} s" + (f" (unvollständig, {len(open_nets)} Netze offen)" if partial else ""),
                    f"{len({i.net for i in new})} Netze, {nv} Vias, {de(res['track_mm'])} mm Leiterbahn, Regeln aus KiCad, geprüft. "
                    "Rot = oben, blau = unten")
     with open(a.out + ".json", "w") as f:

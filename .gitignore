@@ -21,3 +21,4 @@ problem_model.smt2
 /experiments/team_backends/data_smoke/*.smt2
 /experiments/team_backends/results/*
 !/experiments/team_backends/results/*.json
+*.kicad_prl

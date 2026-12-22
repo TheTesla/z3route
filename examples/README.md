@@ -27,22 +27,26 @@ Gleiche Platzierung und gleiches SAT-Routing; die Varianten werden daraus ohne w
 ## KiCad-Boards mit Design-Rules und Vias
 
 `python experiments/kicad_route.py board.kicad_pcb --use-planes --out board_routed` liest Breite, Abstand und Via-Maße
-aus den Netzklassen der `.kicad_pro`. Geprüft mit eigenem Regel-Check, nicht mit KiCad (hier nicht installiert).
-Flächen nach dem Öffnen in KiCad mit `B` füllen und dort den DRC laufen lassen.
+aus den Netzklassen der `.kicad_pro`. Geprüft mit eigenem Regel-Check und mit dem DRC von KiCad 10.0.8 (`experiments/kicad_drc.py`).
+Beim OPV-Board die Flächen nach dem Öffnen in KiCad mit `B` füllen.
 
 | Board | Zeit | Ergebnis | Vias | Leiterbahn |
 |---|---:|---|---:|---:|
 | [OPV, GND-Fläche unten](kicad/opamp_routed.svg) | 1,73 s | vollständig | 13 | 110,30 mm |
 | [OPV ohne Fläche, 2 Lagen](kicad/opamp_noplane_routed.svg) | 7,60 s | vollständig | 14 | 184,30 mm |
-| [Airbag-Steuergerät, 4 Lagen](kicad/airbag_4lagen_routed.svg) | 75,01 s | **unvollständig**, offen: 9 Netze | 67 | 534,00 mm |
-| [Airbag-Steuergerät, 2 Lagen](kicad/airbag_2lagen_routed.svg) | 205,00 s | **unvollständig**, offen: 8 Netze | 60 | 648,60 mm |
+| [Airbag-Steuergerät, 4 Lagen](kicad/airbag/airbag.svg) | 14,08 s | vollständig | 71 | 712,10 mm |
+| [Airbag-Steuergerät, 2 Lagen](kicad/airbag/airbag_2lagen.svg) | 17,95 s | vollständig | 66 | 804,40 mm |
 
 Das Airbag-Board ist nur ein Routing-Beispiel mit erfundener Pinbelegung, kein Sicherheitsentwurf.
+Projekt: [`kicad/airbag/`](kicad/airbag/) mit [Schaltplan (PDF)](kicad/airbag/airbag_schaltplan.pdf), Symbol- und Footprint-Bibliothek.
+DRC, Schaltplan-Abgleich und ERC in KiCad: 0 Fehler.
+
+![Schaltplan](kicad/airbag/airbag_schaltplan.svg)
 
 ![OPV, GND-Fläche unten](kicad/opamp_routed.svg)
 ![OPV ohne Fläche, 2 Lagen](kicad/opamp_noplane_routed.svg)
-![Airbag-Steuergerät, 4 Lagen](kicad/airbag_4lagen_routed.svg)
-![Airbag-Steuergerät, 2 Lagen](kicad/airbag_2lagen_routed.svg)
+![Airbag-Steuergerät, 4 Lagen](kicad/airbag/airbag.svg)
+![Airbag-Steuergerät, 2 Lagen](kicad/airbag/airbag_2lagen.svg)
 
 ## Echte Schaltung: Doppel-OPV, 19 Bauteile (Platzierung und Routing, 4 Prozesse)
 

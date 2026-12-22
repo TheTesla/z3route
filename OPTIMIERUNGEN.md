@@ -1008,7 +1008,8 @@ gerade · `[ ]` offen
 - [x] **O200 — Hindernisse erst bei Verletzung in die Anfrage nehmen** (V179).
 - [x] **O201 — Feste Lagenmuster statt freier Lagenwahl je Segment** (V179).
 - [x] **O202 — Jeder Flächenanschluss als eigene Verbindung** (V179).
-- [ ] **O203 — KiCad: eigener DRC in KiCad, `.kicad_dru`, Sackloch-Vias.**
+- [x] **O203 — KiCad: DRC, ERC und Schaltplan-Abgleich automatisch** (V181).
+- [ ] **O204 — KiCad: `.kicad_dru`, Sackloch-Vias, mehr als zwei Signallagen.**
 
 ## Verworfen / aussichtslos (Kurzliste)
 

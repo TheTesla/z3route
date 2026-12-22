@@ -4750,8 +4750,7 @@ Ausgangsbelegung passt zu den festen Steckern.
 (Breite, Abstand, Via), Mindestwerte, gedrehte Pads, vorhandene Leiterbahnen,
 Sperrflächen, Umriss. `kicad_route.py` routet netzweise mit Durchkontaktierungen.
 Hindernisse werden nach außen gerundet, das Raster verletzt also keine Regel.
-Eigener Regel-Check mit shapely; **KiCad ist hier nicht installiert, ein echter
-DRC steht aus**. `.kicad_dru` wird nicht ausgewertet, Flächen füllt KiCad.
+Eigener Regel-Check mit shapely, dazu der echte KiCad-DRC (V181). `.kicad_dru` wird nicht ausgewertet, Flächen füllt KiCad.
 
 OPV-Board (VCC/GND 0,5 mm, Rest 0,25 mm), je 1 Lauf mit 5 Prozessen in der ersten
 Fassung, danach 3 Seeds mit 4 Prozessen (unter Last):
@@ -4773,3 +4772,24 @@ lückenlose Isolation, 45-Grad-Polygone, beides mit Bögen. Alle fünf geprüft;
 Abstand mindestens 0,25 mm. Beim Runden der Polygone darf höchstens 7 % der
 Fläche entfallen (ohne diese Regel schmolzen sie auf Leiterbahnbreite). Schräge
 Grenzen der Isolation sind noch treppenförmig.
+
+
+## V181 — Airbag-Board vollständig, KiCad-DRC, Schaltplan (2026-12-22)
+
+KiCad 10.0.8 (Flatpak) über `kicad_drc.py`, Flächen vor der Prüfung gefüllt.
+Alle 7 OPV-Boards aus V179/V180: 0 Fehler, 0 offene Verbindungen.
+
+`airbag_board.py` + `airbag_schematic.py` erzeugen Platine, Schaltplan und
+Bibliotheken aus einer Tabelle (32 Bauteile, 39 Netze, 70 x 50 mm).
+
+**Fehler gefunden:** Der LQFP-Footprint zählte die Pins reihum über die vier
+Seiten auf, die Netze waren nach Pinnummer sortiert. Der Controller hatte also
+eine verwürfelte Belegung. Alle früheren Airbag-Läufe (höchstens 32 von 39 Netzen
+in 200 s) betreffen dieses falsche Board und sagen nichts über den Router.
+Aufgefallen ist es erst durch den Abgleich mit dem Schaltplan; der eigene Check
+konnte es nicht sehen. Regressionstest: `test_airbag.py`.
+
+Richtiges Board, 6 Prozesse, Seeds 1-8, Rechner nebenher belastet:
+4 Lagen 9,3 bis 13,4 s (Median 9,9 s), alle vollständig, 0 Rip-ups. 2 Lagen (GND-Fläche unten, auch für
+Signale genutzt): 18,0 s, ein Lauf. KiCad: DRC 0 Fehler und 0 Warnungen, 0 offene
+Verbindungen; bei 4 Lagen auch 0 Abweichungen zum Schaltplan und 0 ERC-Verstöße.

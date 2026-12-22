@@ -323,5 +323,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   1,78 s, Bus 2000 Netze in 7,21 s, alle `verify_ok=True`; Tests 4/4.
   V87: Rip-up/Reroute + eindeutige Zufalls-Terminals: random 20/20 (0,057 s),
   random 100/100 (4 Layer, 1,591 s), Tests 5/5; random 500 nach 60 s Timeout.
+  V88: Bus 5000 Netze in 54,538 s verifiziert; `--weight 2.0` random 100 in
+  0,473 s, aber random 300 nur 298/300 (Default Weight 1,0).
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

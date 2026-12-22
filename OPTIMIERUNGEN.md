@@ -614,10 +614,16 @@ gerade · `[ ]` offen
   `experiments/grid_router.py` (heuristisch, A* 8-Nachbarn, Layer/Vias,
   Rip-up/Reroute, Verifier): crossing 1/2 Layer verifiziert; Bus 1000 Netze
   1,779 s, Bus 2000 Netze 7,214 s; random 20 Netze 20/20, random 100 Netze
-  100/100 (4 Layer, 1,591 s), alle `verify_ok=True`; Tests **5/5**.
-  Random 500 Netze (200×200×4) >60 s Timeout. Nächste Schritte:
+  100/100 (4 Layer, 1,591 s), alle `verify_ok=True`; Tests **5/5**;
+  Bus 5000 Netze 54,538 s verifiziert (V88).
+  Random 500 Netze (200×200×4) >40 s Timeout. Nächste Schritte:
   500-Netz-Performance, Via-/Layer-Qualität, Vergleich mit bestehenden
-  Lösungen (V86/V87).
+  Lösungen (V86–V88).
+
+- [>] **O106 — R-F gewichteter A* (`--weight`, R-F).**
+  Weight 2,0: random 100 Netze 0,473 s statt 1,591 s (3,4×), 100/100;
+  random 300: 11,458 s, aber 298/300 statt 300/300. Default bleibt 1,0;
+  optional nur für schnelle Vorab-Routen (V88).
 
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);

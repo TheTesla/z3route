@@ -39,11 +39,12 @@ def diag_key(layer, p, q):
 
 
 class Router:
-    def __init__(self, width, height, layers=1, via_cost=40):
+    def __init__(self, width, height, layers=1, via_cost=40, weight=1.0):
         self.width = width
         self.height = height
         self.layers = layers
         self.via_cost = via_cost
+        self.weight = weight
         self.node_occ = {}          # (layer,x,y) -> net id
         self.diag_occ = {}          # (layer,x0,y0) -> '/' or '\\'
         self.net_terms = {}         # (layer,x,y) -> net id (terminals only)
@@ -69,7 +70,8 @@ class Router:
 
         def h(node):
             l, x, y = node
-            return octile((x, y), (goal[1], goal[2])) + abs(l - goal[0]) * self.via_cost
+            return (octile((x, y), (goal[1], goal[2])) +
+                    abs(l - goal[0]) * self.via_cost) * self.weight
 
         frontier = [(h(start), 0.0, start)]
         gscore = {start: 0.0}
@@ -240,9 +242,9 @@ def make_instance(mode, n_nets, layers, width, height):
     return nets
 
 
-def run(mode, n_nets, layers, width, height, timeout=None):
+def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0):
     nets = make_instance(mode, n_nets, layers, width, height)
-    r = Router(width, height, layers)
+    r = Router(width, height, layers, weight=weight)
     t0 = time.perf_counter()
     # route shorter nets first; deterministic tie-break by id
     order = sorted(range(len(nets)),
@@ -307,9 +309,11 @@ def main():
     ap.add_argument("--layers", type=int, default=1)
     ap.add_argument("--width", type=int, default=80)
     ap.add_argument("--height", type=int, default=80)
+    ap.add_argument("--weight", type=float, default=1.0)
     ap.add_argument("--out", default="")
     args = ap.parse_args()
-    res = run(args.mode, args.nets, args.layers, args.width, args.height)
+    res = run(args.mode, args.nets, args.layers, args.width, args.height,
+              weight=args.weight)
     meta = {k: v for k, v in res.items() if k != "paths"}
     print(json.dumps(meta), flush=True)
     if args.out:

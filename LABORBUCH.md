@@ -3180,3 +3180,31 @@ schnell.
 500-Netz-Performance, Via-/Layer-Kosten, realistische Boards.
 
 
+## V88 — R-F: 5000-Netz-Bus + gewichteter A* (2026-12-22)
+
+**Annahme:** Ein großer Parallel-Bus mit 5000 Netzen lässt sich direkt
+verifizieren; gewichteter A* (`--weight > 1`) reduziert die Expansionen auf
+zufälligen Multi-Layer-Boards, kostet aber ggf. Vollständigkeit.
+
+**Beobachtung (alle `verify_ok=True`):**
+
+| Instanz | Layer | Grid | Netz | Weight | Wall | Runden | geroutet |
+|---|---:|---|---:|---:|---:|---:|---:|
+| bus | 1 | 80×20004 | **5000** | 1.0 | **54,538 s** | 0 | **5000/5000** |
+| random | 4 | 100×100 | 100 | 1.0 | 1,591 s | 2 | 100/100 |
+| random | 4 | 100×100 | 100 | 2.0 | **0,473 s** | 2 | 100/100 |
+| random | 4 | 200×200 | 300 | 1.0 | 26,384 s | 2 | 300/300 |
+| random | 4 | 200×200 | 300 | 2.0 | 11,458 s | 5 | 298/300 |
+| random | 4 | 200×200 | 500 | 1.0/2.0/2.5 | >40/30 s | — | offen |
+
+JSON: `results/runs/grid_bus5000_20261222.json`,
+`grid_random100_l4_w2_20261222.json`.
+
+**Auswertung:** 5000 Netze auf einem Bus sind verifiziert in 54,5 s routbar.
+Gewicht 2,0 ist auf 100 Netzen 3,4× schneller, verliert auf 300 Netzen aber
+2 Netze (Rip-up-Grenze); Default bleibt Weight 1,0. 500 Zufallsnetze auf
+200×200×4 bleiben der offene Performance-Punkt.
+
+**Conclusion:** R-F-Großbus demonstriert; Weight-Option dokumentiert.
+
+

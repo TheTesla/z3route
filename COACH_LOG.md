@@ -674,3 +674,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Tests 5/5.
 - Verifikation: `results/runs/grid_random{20_l2,100_l4}_20261222.json`.
 - Nächster Schritt: 500-Netz-Performance/Via-Kosten.
+
+## 2026-12-22 — R-F: 5000-Netz-Bus + gewichteter A*
+
+- Ergebnis: Bus 5000 Netze 54,538 s, 5000/5000 verifiziert;
+  `--weight 2.0` random 100 0,473 s (100/100), random 300 298/300;
+  random 500 weiter >30–40 s Timeout.
+- Verifikation: `results/runs/grid_bus5000_20261222.json`,
+  `grid_random100_l4_w2_20261222.json`.
+- Nächster Schritt: echte 500-Netz-Performance (Datenstrukturen/C++-Pfad?),
+  Via-/Layer-Qualität.

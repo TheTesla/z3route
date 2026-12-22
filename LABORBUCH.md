@@ -3627,3 +3627,20 @@ müssen als Nächstes vermessen werden.
 ist die Kopplung an die 45°-Polygonkonturen/Clearancebreite.
 
 
+## V108 — R-G: Isolationsprototyp shuffle4 (12×10, 4 Netze) (2026-12-22)
+
+**Beobachtung:** `isolation_proto.py --case shuffle4` (12×10, 4 Netze,
+Permutation der Zielreihenfolge): **sat**, `verify_ok=True`, Wall
+**11,283 s**, **71 Separatorkanten**, 608 Constraint-Zeilen. Variante
+14×10 blieb nach 50 s im Timeout. JSON/SVG/PNG:
+`results/isolation_shuffle4_demo_20261222.*`.
+
+**Vergleich (theoretisch):** Im SA9-Polygonmodell mit T=4 Netzen und n=8
+Kanten entstehen `C(4,2)·8² = 384` Zwischen-Netz-Kantenpaarprüfungen; im
+Dual-Modell existieren 71 Separatorkanten, jede nur einmal. (Kein direktes
+Klausel-Äquivalent, aber die Redundanzrichtung ist sichtbar.)
+
+**Conclusion:** Dual-Partition skaliert auf 4 Netze/12×10; 45°-Konturen und
+Clearance bleiben der nächste nötige Schritt.
+
+

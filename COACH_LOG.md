@@ -823,3 +823,9 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   mit `verify_ok=True` (1,43–3,07 s), Demos/JSON unter
   `results/isolation_*_demo_20261222.*`.
 - Verifikation: `experiments/isolation_proto.py`; Doku V107/O124.
+
+## 2026-12-22 — R-G Isolationsprototyp shuffle4
+
+- `shuffle4` 12×10/4 Netze: sat, `verify_ok=True`, 11,283 s, 71
+  Separatorkanten; 14×10 >50 s Timeout.
+- Verifikation: `results/isolation_shuffle4_demo_20261222.*`; Doku V108/O125.

@@ -709,6 +709,10 @@ gerade · `[ ]` offen
   `diag2` 1,43 s/27, `shuffle3` 3,07 s/43, alle sat+`verify_ok=True` (V107).
   Offen: 45°-Konturen, Clearance, Layer/Vias, Klauselvergleich.
 
+- [x] **O125 — R-G Isolationsprototyp shuffle4 (R-G).**
+  `shuffle4` 12×10, 4 Netze: sat, `verify_ok=True`, 11,283 s, 71
+  Separatorkanten; 14×10 >50 s Timeout (V108).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

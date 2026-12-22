@@ -38,6 +38,11 @@ def make_case(name):
         W, H, T = 12, 8, 3
         # left pads y=2,4,6; right goals permuted: 0->6, 1->2, 2->4
         pads = {0: [(1, 2), (10, 6)], 1: [(1, 4), (10, 2)], 2: [(1, 6), (10, 4)]}
+    elif name == "shuffle4":
+        W, H, T = 12, 10, 4
+        # four nets left->right, permutation (5,7,1,3)
+        pads = {0: [(1, 1), (10, 5)], 1: [(1, 3), (10, 7)],
+                2: [(1, 5), (10, 1)], 3: [(1, 7), (10, 3)]}
     else:
         raise ValueError(name)
     return W, H, T, pads
@@ -164,7 +169,7 @@ def render(W, H, T, pads, labels, out_prefix):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--case", default="shuffle3", choices=["two", "diag2", "shuffle3"])
+    ap.add_argument("--case", default="shuffle3", choices=["two", "diag2", "shuffle3", "shuffle4"])
     ap.add_argument("--out", default="results/isolation_shuffle3_demo_20261222")
     ap.add_argument("--timeout", type=float, default=30.0)
     args = ap.parse_args()

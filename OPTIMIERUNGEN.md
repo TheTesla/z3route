@@ -810,6 +810,10 @@ gerade · `[ ]` offen
   bus3_s10 41,212 s (63,17 MB), bus4_s10 42,203 s (113,79 MB), bus5_s10
   99,805 s (179,18 MB), alle sat/`verify_ok=True` (V130).
 
+- [~] **O148 — R-C Polygon bus6_s10 / bus4_s12 Timeout (R-C).**
+  Je timeout 150 s (259,36 MB bzw. 151,75 MB); bus5_s10/bus4_s10 bleiben
+  Bestwerte (V131).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

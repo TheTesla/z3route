@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T12:13:31",
+  "workers": 1,
+  "timeout_s": 150.0,
+  "wall_s": 151.38,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus4_s12",
+      "nets": 4,
+      "n_seg": 12,
+      "pitch": 8,
+      "result": "timeout",
+      "verify_ok": null,
+      "problems": [],
+      "t_build_s": 1.242,
+      "t_solve_s": 150.116,
+      "size_mb": 151.75,
+      "smt2": "/tmp/poly_par_bus4_s12_k_qruy81.smt2"
+    }
+  ]
+}

@@ -4010,3 +4010,16 @@ JSONs `results/runs/poly_bus{3,4,5}_s10_20261222.json`.
 **Conclusion:** Polygon-Spur schafft 5 Netze mit 10 Segmenten verifiziert.
 
 
+## V131 — R-C: Polygon bus6_s10 und bus4_s12 Timeout (2026-12-22)
+
+**Beobachtung:** parallel, Timeout 150 s:
+`bus6_s10`: timeout 150,109 s, SMT2 259,36 MB, `verify_ok=None`;
+`bus4_s12`: timeout 150,116 s, SMT2 151,75 MB, `verify_ok=None`.
+JSONs `results/runs/poly_bus6_s10_20261222.json`,
+`results/runs/poly_bus4_s12_20261222.json`.
+
+**Conclusion:** bus5_s10 (99,805 s) und bus4_s10 (42,203 s) bleiben die
+höchsten verifizierten Kombinationen; Ausbau in Netzen bzw. Segmenten
+timeoutet bei 150 s.
+
+

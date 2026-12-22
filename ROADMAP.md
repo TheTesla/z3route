@@ -430,3 +430,5 @@ Paar-/Clearance-Constraints entfällt.
   Bestwert (Segmentgrenze 24↔26).
   V130/O147: Polygon bus3_s10 41,212 s, bus4_s10 42,203 s, bus5_s10
   99,805 s, alle sat/verifiziert (5 Netze mit 10 Segmenten).
+  V131/O148: bus6_s10 und bus4_s12 timeout 150 s; bus5_s10/bus4_s10 bleiben
+  Bestwerte.

@@ -927,6 +927,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - bus3_s10 41,212 s, bus4_s10 42,203 s, bus5_s10 99,805 s,
   alle sat/verify_ok=True; JSONs; Doku V130/O147.
 
+## 2026-12-22 — R-C bus6_s10 / bus4_s12 Timeout
+
+- bus6_s10 timeout 150,109 s (259,36 MB), bus4_s12 timeout 150,116 s
+  (151,75 MB); Doku V131/O148.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

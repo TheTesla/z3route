@@ -1079,6 +1079,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - random949 949/949 mit vc4 in 174,373 s (23 Runden, 19770 Vias);
   Doku V161/O177.
 
+## 2026-12-22 — R-F 4L 950 bleibt 949/950
+
+- vc4 p40/p60: 949/950; Seeds 1/2 >190 s Timeout; Doku V162/O178.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

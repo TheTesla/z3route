@@ -4431,6 +4431,18 @@ JSON `results/runs/grid_random949_l4_vc4_cp20_p40_longfirst_20261222.json`.
 **Conclusion:** 4-Layer-Bestwert auf 949 Netze; 950 bleibt unvollständig.
 
 
+## V162 — R-F: 4-Layer 950 bleibt bei 949/950 (2026-12-22)
+
+**Beobachtung:** `random 950/4L`, vc4, cp20, `--long-first`, p60:
+949/950 nach 60 Runden, 156,95 s (nicht vollständig; p40 ebenfalls
+949/950, 195,95 s); Seeds 1/2 mit vc4/p40 timeout >190 s. 949/949
+(vc4, p40, 174,373 s) bleibt der höchste vollständige Wert.
+
+**Conclusion:** 950 ist mit den getesteten Parametern nicht vollständig
+zu routen; 949 bleibt Bestwert.
+
+
+
 
 
 

@@ -4278,6 +4278,19 @@ JSONs `results/runs/grid_random{795,800,810,820,840}_l4_vc3_cp20_p*_20261222.jso
 **Conclusion:** 4-Layer-Bestwert auf 840 Netze (105–128 s); 860 timeoutet.
 
 
+## V149 — R-F: 4-Layer random 850 verifiziert (2026-12-22)
+
+**Beobachtung:** `random 850/4L/300×300`, vc3, cp20, p20:
+**850/850, `verify_ok=True`**, 14 Runden, **108,76 s**, Länge 151780,08,
+18054 Vias. `860` mit p24: nur 857/860 nach 24 Runden, 135,83 s
+(nicht verifiziert).
+
+JSON `results/runs/grid_random850_l4_vc3_cp20_p20_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 850 Netze; 860 bleibt unvollständig.
+
+
+
 
 
 

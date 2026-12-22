@@ -1017,6 +1017,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - p20 vc3: 800 127,853 s, 810 106,268 s, 820 105,498 s, 840 125,117 s,
   alle 100 % verify; 860 >130 s; Doku V148/O164.
 
+## 2026-12-22 — R-F 4L 850
+
+- random850 850/850 in 108,76 s (14 Runden, 18054 Vias); 860 p24 857/860;
+  Doku V149/O165.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

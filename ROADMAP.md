@@ -391,3 +391,4 @@ Paar-/Clearance-Constraints entfällt.
   800 >115 s Timeout.
 - V148/O164: R-F random 800–840 auf 4L mit p20 verifiziert; Bestwert 840
   (125,117 s), 860 >130 s Timeout.
+- V149/O165: R-F random 850/4L verifiziert (108,76 s); 860 nur 857/860.

@@ -879,6 +879,9 @@ gerade · `[ ]` offen
   p20: 800 127,853 s, 810 106,268 s, 820 105,498 s, 840 125,117 s;
   alle 100 %, verify; 860 >130 s Timeout (V148).
 
+- [x] **O165 — R-F 4-Layer random 850 verifiziert (R-F).**
+  850/850, 108,76 s, 14 Runden, 18054 Vias; 860 p24 nur 857/860 (V149).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

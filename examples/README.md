@@ -43,6 +43,24 @@ DRC, Schaltplan-Abgleich und ERC in KiCad: 0 Fehler.
 
 ![Schaltplan](kicad/airbag/airbag_schaltplan.svg)
 
+### Airbag-Board (4 Lagen) in allen Varianten
+
+Aus dem fertigen Routing abgeleitet mit `experiments/kicad_variants.py`, ohne weitere SAT-Aufrufe. DRC in KiCad 10.0.8: 0 Fehler, 0 offene Verbindungen.
+
+| Variante | Ableitung | Flächen | Bögen | geprüft |
+|---|---:|---:|---:|---|
+| [Leiterbahnen mit Bögen](kicad/airbag/varianten/airbag_arc.svg) | 0,52 s |  | 45 | ja |
+| [Isolation](kicad/airbag/varianten/airbag_iso.svg) | 2,90 s | 137 |  | ja |
+| [Isolation mit Bögen](kicad/airbag/varianten/airbag_arc_iso.svg) | 3,41 s | 137 | 468 | ja |
+| [Kupferpolygone](kicad/airbag/varianten/airbag_poly.svg) | 3,17 s | 183 |  | ja |
+| [Kupferpolygone mit Bögen](kicad/airbag/varianten/airbag_arc_poly.svg) | 3,88 s | 183 |  | ja |
+
+![Leiterbahnen mit Bögen](kicad/airbag/varianten/airbag_arc.svg)
+![Isolation](kicad/airbag/varianten/airbag_iso.svg)
+![Isolation mit Bögen](kicad/airbag/varianten/airbag_arc_iso.svg)
+![Kupferpolygone](kicad/airbag/varianten/airbag_poly.svg)
+![Kupferpolygone mit Bögen](kicad/airbag/varianten/airbag_arc_poly.svg)
+
 ![OPV, GND-Fläche unten](kicad/opamp_routed.svg)
 ![OPV ohne Fläche, 2 Lagen](kicad/opamp_noplane_routed.svg)
 ![Airbag-Steuergerät, 4 Lagen](kicad/airbag/airbag.svg)

@@ -1,0 +1,75 @@
+# z3route als KiCad-Plugin
+
+Autorouter mit Netzgewichten und wählbarer Darstellung, direkt im Platineneditor.
+Getestet mit KiCad 10.0.8 (Flatpak, Linux). Windows und macOS sind nicht getestet.
+
+## Installieren
+
+```bash
+git clone <dieses Repository> && cd z3route      # falls noch nicht vorhanden
+python3 kicad_plugin/install.py
+```
+
+Das Skript findet KiCad (Flatpak oder Paket), kopiert das Plugin in den
+Plugin-Ordner und lädt die Rechenpakete `bitwuzla`, `shapely`, `scipy`, `numpy`
+(rund 220 MB) in einen eigenen Unterordner. Das Python deines Systems bleibt
+unverändert. Danach im Platineneditor:
+
+1. **Werkzeuge > Externe Plugins > Plugins aktualisieren** (oder KiCad neu starten)
+2. **Werkzeuge > Externe Plugins > z3route Autorouter** oder der Knopf in der Werkzeugleiste
+
+| | |
+|---|---|
+| Aktualisieren | `git pull`, dann `install.py` noch einmal |
+| Entfernen | `python3 kicad_plugin/install.py --remove` |
+| Anderer Ordner | `--target ORDNER --python PROGRAMM` (Python, das KiCad benutzt) |
+
+Flatpak-Ordner: `~/.var/app/org.kicad.KiCad/data/kicad/10.0/scripting/plugins/z3route`.
+Taucht das Plugin nicht auf, zeigt **Externe Plugins > Plugin-Ordner öffnen**, wo KiCad sucht.
+
+## Benutzen
+
+Board speichern, Plugin starten, **Start**. Das Board wird erst verändert, wenn ein
+Ergebnis da ist, und **Strg+Z** nimmt es zurück.
+
+**Verlegen**
+
+| Einstellung | Bedeutung |
+|---|---|
+| Aufgabe | offene Verbindungen, alles neu, nur die Netze der Auswahl neu, nur Darstellung ändern |
+| Darstellung | Leiterbahnen, Bögen, Isolation, Polygone, beides auch mit Bögen |
+| Signallagen | wo Leiterbahnen liegen dürfen; Flächenlagen sind anfangs aus |
+| Höchstens suchen | Zeit bis zur ersten vollständigen Lösung |
+| Danach Länge verkürzen | Zeit für die Optimierung; **Jetzt übernehmen** beendet sie früher |
+| Raster, Strafe je Via | Raster in mm; ein Via zählt wie so viele mm Leiterbahn |
+
+**Netzgewichte** (je Netzklasse oder Netz)
+
+Kleiner wird die Summe aus `Gewicht x (Länge + Strafe je Via)`. Ein Netz mit Gewicht
+10 darf also leichtere zu Umwegen zwingen. Die Höchstlänge ist ein Ziel mit hoher
+Strafe, keine Garantie. **Vorschlag** füllt die Tabelle:
+
+* **Strom:** Klassengewicht = Breite geteilt durch die kleinste Breite
+* **Frequenz:** Gewicht 5 für Netznamen wie `XTAL`, `OSC`, `CLK`, `SCK`, `SW1`, `USB`, `CANH`
+* **Schaltplan:** Bauteilfeld `Route_Gewicht` (z. B. `8`) gilt für alle Netze des Bauteils
+  außer Flächen; nach dem Eintragen die Platine aus dem Schaltplan aktualisieren
+
+Gespeichert wird in `<Projekt>.z3route.json` neben dem Projekt.
+
+## Regeln und Grenzen
+
+* Breite, Abstand und Via-Maße kommen aus den Netzklassen der **gespeicherten**
+  `.kicad_pro`. Eigene Regeln (`.kicad_dru`) werden nicht ausgewertet.
+* Differentielle Paare und Längenabgleich gibt es nicht.
+* Die Suche ist hier nicht vollständig: „offen" heißt nicht „unmöglich". Die
+  angezeigte untere Schranke ist grob; der Abstand dazu ist kein Beweis für Luft.
+* Nach jedem Lauf den DRC von KiCad starten.
+* Automatisches Platzieren und Pin-/Gattertausch fehlen noch.
+
+## Testen
+
+```bash
+flatpak run --command=python3 org.kicad.KiCad kicad_plugin/test_plugin.py PLUGIN_ORDNER ARBEITSORDNER
+```
+
+`PLUGIN_ORDNER` ist der Ordner, in dem `z3route/` liegt.

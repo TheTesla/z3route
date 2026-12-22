@@ -45,6 +45,10 @@ Highlights: `../HIGHLIGHTS.md`.
 * `cnf_prep.cpp`, `run_prep.py`, `bench_prep.py` — geometrischer CNF-Präprozessor
 * `exact_boards.py`, `bench_original.py` — Testboards und Referenzzeiten des Originals
 * `test_exact_route.py` — Tests, auch gegen z3
+* `kicad_variants.py` — Bögen, Isolation, Polygone aus einem gerouteten KiCad-Board
+* `kicad_route.py --optimize S --weights DATEI` — gewichtete Länge verkürzen; das
+  Plugin dazu liegt in [`../kicad_plugin/`](../kicad_plugin/README.md)
+* `kicad_project.py` — erzeugt Platine und Schaltplan aus einer Bauteiltabelle
 
 ## Board-Familien
 

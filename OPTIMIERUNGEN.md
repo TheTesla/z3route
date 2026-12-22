@@ -1015,10 +1015,12 @@ gerade · `[ ]` offen
   Mit rasterloser Vorstufe (V184) auch auf leichten; Grenzfall crossing2.
 - [x] **O206 — Geometrischer CNF-Präprozessor** (V183).
 - [ ] **O207 — Beweise für n >= 6 im eigenen Löser** (bisher über O206).
-- [ ] **O208 — Gewichtete Länge minimieren** (Gewicht je Netz für Strom/Frequenz,
+- [x] **O208 — Gewichtete Länge minimieren** (V186; Gewicht je Netz für Strom/Frequenz,
   Via-Strafe, Höchstlänge; erste Lösung, dann laufend besser, untere Schranke).
-- [ ] **O209 — KiCad-Plugin:** Bedienung in pcbnew, Rechenkern als statisches
-  Programm; Netzgewichte in einer Datei neben dem Projekt.
+- [x] **O209 — KiCad-Plugin:** Verlegen, Gewichte, Darstellungen (V187). Offen:
+  Platzieren, Pin-/Gattertausch, Rechenkern als statisches Programm.
+- [ ] **O210 — Wegsuche und Preisverhandlung des exakten Lösers (V182) für KiCad-
+  Boards** mit Lagen, Vias und Netzklassen: SRS-Board braucht 0,7 s je SAT-Aufruf.
 
 ## Verworfen / aussichtslos (Kurzliste)
 

@@ -1,0 +1,246 @@
+"""Settings and progress window."""
+import os
+import threading
+import traceback
+
+import wx
+import wx.grid
+
+from . import boardio as bio
+from .job import Job, installed
+
+STYLES = [("Leiterbahnen", None), ("Leiterbahnen mit Bögen", "arc"), ("Isolation (45°)", "iso"), ("Isolation mit Bögen", "arc-iso"),
+          ("Kupferpolygone (45°)", "poly"), ("Kupferpolygone mit Bögen", "arc-poly")]
+
+
+def number(text, default=None):
+    try:
+        return float(str(text).replace(",", "."))
+    except ValueError:
+        return default
+
+
+class Dialog(wx.Dialog):
+    def __init__(self, parent, board):
+        super().__init__(parent, title="z3route Autorouter", style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        self.board, self.job, self.stage = board, None, None
+        cfg = bio.load_settings(board) if board.GetFileName() else {}
+        opt = cfg.get("dialog", {})
+        planes, self.selected = bio.plane_nets(board), bio.selected_nets(board)
+        self.rows = bio.net_table(board)
+        top = wx.BoxSizer(wx.VERTICAL)
+        book = wx.Notebook(self)
+        # --- routing
+        p = wx.Panel(book)
+        g = wx.FlexGridSizer(cols=2, vgap=6, hgap=10)
+        g.AddGrowableCol(1)
+
+        def row(label, w, tip=""):
+            g.Add(wx.StaticText(p, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
+            g.Add(w, 1, wx.EXPAND)
+            w.SetToolTip(tip)
+            return w
+        self.what = row("Aufgabe", wx.Choice(p, choices=["Offene Verbindungen verlegen", "Alles neu verlegen", f"Nur Netze der Auswahl neu ({len(self.selected)})", "Nur Darstellung ändern"]))
+        self.what.SetSelection(2 if self.selected else 0)
+        self.style = row("Darstellung", wx.Choice(p, choices=[t for t, _ in STYLES]))
+        self.style.SetSelection(next((k for k, (_, s) in enumerate(STYLES) if s == opt.get("style")), 0))
+        self.names = bio.copper_layers(board)
+        self.layers = row("Signallagen", wx.CheckListBox(p, choices=[n + (f"  (Fläche {planes[n]})" if n in planes else "") for n in self.names]))
+        for k, n in enumerate(self.names):
+            self.layers.Check(k, n in opt["layers"] if "layers" in opt else n not in planes)
+        self.seconds = row("Höchstens suchen (s)", wx.SpinCtrl(p, min=5, max=3600, initial=int(opt.get("seconds", 60))))
+        self.optimize = row("Danach Länge verkürzen (s)", wx.SpinCtrl(p, min=0, max=3600, initial=int(opt.get("optimize", 30))), "0 = erste vollständige Lösung nehmen")
+        self.jobs = row("Prozesse", wx.SpinCtrl(p, min=1, max=64, initial=int(opt.get("jobs", max(1, (os.cpu_count() or 2) // 2)))))
+        self.grid = row("Raster (mm)", wx.TextCtrl(p, value=str(cfg.get("grid", 0.25))))
+        self.via = row("Strafe je Via (mm)", wx.TextCtrl(p, value=str(cfg.get("via_mm", 3))), "Ein Via zählt so viel wie diese Leiterbahnlänge")
+        box = wx.BoxSizer(wx.VERTICAL)
+        box.Add(g, 1, wx.EXPAND | wx.ALL, 10)
+        box.Add(wx.StaticText(p, label="Breiten, Abstände und Vias kommen aus den Netzklassen des gespeicherten Projekts."), 0, wx.ALL, 10)
+        p.SetSizer(box)
+        book.AddPage(p, "Verlegen")
+        # --- weights
+        p = wx.Panel(book)
+        box = wx.BoxSizer(wx.VERTICAL)
+        box.Add(wx.StaticText(p, label="Hohes Gewicht = kurzer Weg geht vor (Strom, Frequenz). Leer = Wert der Klasse, sonst 1."), 0, wx.ALL, 8)
+        self.classes = sorted({c for _, c, _, _ in self.rows})
+        self.cg = self.table(p, ["Netzklasse", "Gewicht"], [(c,) for c in self.classes])
+        self.ng = self.table(p, ["Netz", "Klasse", "Pads", "Gewicht", "Höchstlänge mm"], [(n, c, str(k)) for n, c, _, k in self.rows])
+        box.Add(self.cg, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+        box.Add(self.ng, 3, wx.EXPAND | wx.ALL, 8)
+        b = wx.Button(p, label="Vorschlag aus Breite, Netznamen und Bauteilfeld")
+        b.Bind(wx.EVT_BUTTON, lambda e: self.fill(bio.suggestion(self.board)))
+        box.Add(b, 0, wx.ALL, 8)
+        p.SetSizer(box)
+        book.AddPage(p, "Netzgewichte")
+        self.fill(cfg)
+        top.Add(book, 1, wx.EXPAND | wx.ALL, 8)
+        self.log = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY, size=(-1, 110))
+        top.Add(self.log, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+        line = wx.BoxSizer(wx.HORIZONTAL)
+        self.b_save, self.b_go, self.b_stop, self.b_close = (wx.Button(self, label=t) for t in ("Einstellungen speichern", "Start", "Jetzt übernehmen", "Schließen"))
+        for b, f in ((self.b_save, self.on_save), (self.b_go, self.on_start), (self.b_stop, self.on_stop), (self.b_close, self.on_close)):
+            b.Bind(wx.EVT_BUTTON, f)
+            line.Add(b, 0, wx.ALL, 5)
+        self.b_stop.Disable()
+        top.Add(line, 0, wx.ALIGN_RIGHT | wx.ALL, 3)
+        self.SetSizer(top)
+        self.SetSize((680, 760))
+        self.Bind(wx.EVT_CLOSE, self.on_close)
+        if not board.GetFileName():
+            self.say("Bitte das Board zuerst speichern.")
+            self.b_go.Disable()
+            self.b_save.Disable()
+        elif not installed():
+            self.say("Rechenkern fehlt. Bitte kicad_plugin/install.py ausführen.")
+            self.b_go.Disable()
+
+    def table(self, parent, head, rows):
+        t = wx.grid.Grid(parent)
+        t.CreateGrid(len(rows), len(head))
+        t.SetRowLabelSize(0)
+        for k, h in enumerate(head):
+            t.SetColLabelValue(k, h)
+        for i, r in enumerate(rows):
+            for k, v in enumerate(r):
+                t.SetCellValue(i, k, v)
+                t.SetReadOnly(i, k)
+        t.AutoSizeColumns()
+        t.SetColSize(0, max(170, t.GetColSize(0)))
+        return t
+
+    def fill(self, cfg):
+        s = lambda v: "" if v is None else f"{v:g}"
+        for i, c in enumerate(self.classes):
+            self.cg.SetCellValue(i, 1, s((cfg.get("classes") or {}).get(c)))
+        for i, r in enumerate(self.rows):
+            self.ng.SetCellValue(i, 3, s((cfg.get("nets") or {}).get(r[0])))
+            if "max_mm" in cfg:
+                self.ng.SetCellValue(i, 4, s(cfg["max_mm"].get(r[0])))
+
+    def settings(self):
+        self.cg.SaveEditControlValue()
+        self.ng.SaveEditControlValue()
+        col = lambda g, names, k: {n: v for i, n in enumerate(names) if (v := number(g.GetCellValue(i, k))) is not None and v > 0}
+        nets = [r[0] for r in self.rows]
+        return {"via_mm": max(0, number(self.via.GetValue(), 3)), "grid": number(self.grid.GetValue(), 0.25) or 0.25, "classes": col(self.cg, self.classes, 1),
+                "nets": col(self.ng, nets, 3), "max_mm": col(self.ng, nets, 4),
+                "dialog": {"style": STYLES[self.style.GetSelection()][1], "layers": self.checked(), "seconds": self.seconds.GetValue(),
+                           "optimize": self.optimize.GetValue(), "jobs": self.jobs.GetValue()}}
+
+    def checked(self):
+        return [n for k, n in enumerate(self.names) if self.layers.IsChecked(k)]
+
+    def say(self, text):
+        self.log.AppendText(text + "\n")
+
+    def on_save(self, _):
+        bio.save_settings(self.board, self.settings())
+        self.say("Gespeichert: " + os.path.basename(bio.settings_path(self.board)))
+
+    def busy(self, on):
+        self.b_go.Enable(not on)
+        self.b_save.Enable(not on)
+        self.b_stop.Enable(on and self.stage == "route")
+        self.b_close.SetLabel("Abbrechen" if on else "Schließen")
+
+    def on_start(self, _):
+        if not self.checked():
+            return self.say("Mindestens eine Signallage wählen.")
+        what = self.what.GetSelection()
+        if what == 2 and not self.selected:
+            return self.say("Es ist nichts ausgewählt.")
+        self.on_save(None)
+        self.cfg = self.settings()
+        # nets whose tracks are replaced: None = none, [] = all
+        self.redo = {0: None, 1: [], 2: self.selected, 3: None}[what]
+        try:
+            self.next_style() if what == 3 else self.start_route()
+        except Exception:
+            self.failed()
+
+    def start_route(self):
+        self.stage, self.job = "route", Job()
+        bio.write_copy(self.board, self.job.board, self.redo)
+        planes = bio.plane_nets(self.board)
+        d = self.cfg["dialog"]
+        self.listen(self.job.route(self.cfg, d["layers"], d["seconds"], d["optimize"], d["jobs"], any(l in planes for l in d["layers"]), self.redo))
+        self.say("Suche läuft …")
+
+    def next_style(self):
+        style = STYLES[self.style.GetSelection()][1]
+        if not style:
+            if self.what.GetSelection() == 3:
+                bio.delete_zones(self.board)
+                bio.finish(self.board)
+            return self.end("Fertig. Mit Strg+Z lässt sich alles zurücknehmen.")
+        self.stage, self.job = "style", Job()
+        bio.write_copy(self.board, self.job.board)
+        self.listen(self.job.style(style))
+        self.say("Darstellung wird abgeleitet …")
+
+    def listen(self, stream):
+        self.busy(True)
+        job = self.job
+
+        def read():
+            for text in stream:
+                wx.CallAfter(self.line, job, text.rstrip())
+            wx.CallAfter(self.done, job, job.p.wait())
+        threading.Thread(target=read, daemon=True).start()
+
+    def line(self, job, text):
+        if job is not self.job:
+            return
+        w = text.split()
+        if w[:1] == ["open"]:
+            self.say(f"{float(w[1]):.0f} s: noch {w[2]} Netze offen")
+        elif w[:1] == ["progress"]:
+            self.say(f"{float(w[1]):.0f} s: gewichtete Länge {float(w[2]):.0f} ({100 * (1 - float(w[2]) / max(float(w[3]), 1e-9)):.1f} % kürzer als die erste Lösung)")
+        elif text.startswith(("warning", "Traceback", "ValueError")) or "Error" in text:
+            self.say(text)
+
+    def done(self, job, code):
+        if job is not self.job:
+            return
+        try:
+            if self.stage == "route":
+                r = job.result(".json")
+                if "tracks" not in r or r["result"] == "error":
+                    return self.end("Keine Lösung gefunden: " + "; ".join(r.get("problems", [])[:3]))
+                bio.apply_route(self.board, r, self.redo)
+                self.say(f"{r['vias']} Vias, {r['track_mm']} mm. Gewichtete Länge {r['cost']}, untere Schranke {r['cost_bound']}.")
+                if r["result"] != "sat":
+                    return self.end("Unvollständig, offen: " + ", ".join(sorted({n.partition('|')[0] for n in r["missing"]})[:12]))
+                self.close_job()
+                self.next_style()
+            else:
+                if code or not os.path.exists(job.out + ".items.json"):
+                    return self.end("Darstellung nicht möglich, das Board bleibt bei Leiterbahnen.")
+                bio.apply_style(self.board, job.result(".items.json"), STYLES[self.style.GetSelection()][1])
+                self.end("Fertig. Mit Strg+Z lässt sich alles zurücknehmen.")
+        except Exception:
+            self.failed()
+
+    def failed(self):
+        self.end(traceback.format_exc())
+
+    def end(self, text):
+        self.close_job()
+        self.busy(False)
+        self.say(text)
+
+    def close_job(self):
+        if self.job:
+            job, self.job = self.job, None
+            job.close()
+
+    def on_stop(self, _):
+        if self.job:
+            self.job.finish_early()
+            self.b_stop.Disable()
+
+    def on_close(self, _):
+        if self.job:
+            self.end("Abgebrochen.")
+        else:
+            self.EndModal(wx.ID_CLOSE)

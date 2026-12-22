@@ -1,4 +1,4 @@
-"""Route a KiCad board with net-wise SAT: tracks on two layers, vias, KiCad rules.
+"""Route a KiCad board with net-wise SAT: tracks on several layers, vias, KiCad rules.
 
   python experiments/kicad_route.py board.kicad_pcb --out routed   (.kicad_pcb/.json/.svg)
 
@@ -12,8 +12,16 @@ plane: its pads get a via, and other nets use that layer only with --use-planes.
 check() repeats connectivity and clearances with shapely on true shapes.  It is
 not a replacement for KiCad's own DRC.  Zone fills are left to KiCad (key B).
 Incomplete search: "unknown" is not UNSAT.
+
+Weighted length (--optimize SECONDS, --weights FILE): once complete, nets are
+rerouted to lower  sum of weight * (track length + via_mm per via).  A net may
+push lighter ones aside if the sum still falls.  FILE (JSON): {"via_mm": 3,
+"classes": {"Power": 5}, "nets": {"XTAL*": 10}, "max_mm": {"XTAL1": 8}}; a net
+pattern beats its class, default 1; exceeding max_mm costs 100 per mm.  A
+heuristic: the printed lower bound shows how much could be left at most.
 """
 import argparse
+import fnmatch
 import json
 import math
 import multiprocessing as mp
@@ -26,6 +34,7 @@ from itertools import combinations
 
 import bitwuzla
 from bitwuzla import Kind
+from shapely import STRtree
 from shapely.geometry import LineString, MultiPoint, Point
 from shapely.ops import polygonize, unary_union
 
@@ -62,7 +71,7 @@ class Router:
         self.n = [math.ceil((self.box[k + 2] - self.o[k]) / grid) for k in (0, 1)]
         self.bits = max(9, (2 * sum(self.n)).bit_length() + 1)
         self.fixed = board.items
-        self.calls = 0
+        self.calls, self.deadline, self._iv = 0, math.inf, {}
 
     def mm(self, p):
         return self.o[0] + self.g * p[0], self.o[1] + self.g * p[1]
@@ -74,6 +83,15 @@ class Router:
             d = (r + need) * (R2 if k > 1 else 1)
             out.append((math.floor((lo - d - o[k]) / self.g + EPS), math.ceil((hi + d - o[k]) / self.g - EPS)))
         return out
+
+    def blocked_by(self, it, need, hole=False):
+        """blocked() of an item (or its drill hole), cached."""
+        key = id(it), need, hole
+        hit = self._iv.get(key)
+        if hit is None:
+            iv = self.blocked([it.centre], it.drill / 2, need) if hole else self.blocked(it.pts, it.r, need)
+            hit = self._iv[key] = iv, it
+        return hit[0]
 
     def access(self, it, w):
         """Grid box inside a pad (x0, x1, y0, y1) or None."""
@@ -116,10 +134,12 @@ class Router:
                         out.append((ls, iv_points(q)))
         return out
 
-    def connect(self, net, start, goal, others, m, max_len, vias, nulls, seed, pattern=None):
+    def connect(self, net, start, goal, others, m, max_len, vias, nulls, seed, pattern=None, pair=None):
         """start/goal: terminals; others: {owner: [Item]} (None = fixed).
         pattern: fixed layer index per segment (vias where it changes).
         Returns ((points, layers per segment, via flags), None) or (None, core)."""
+        # one query sees at most two signal layers: `pair` or the outer ones
+        L = list(pair) if pair else self.layers if len(self.layers) < 3 else [self.layers[0], self.layers[-1]]
         self.calls += 1
         self.proved = False
         rule, mins = self.b.rules.of(net), self.b.rules.minimum
@@ -139,7 +159,7 @@ class Router:
         OR = lambda xs: xs[0] if len(xs) == 1 else T(Kind.OR, xs) if xs else false
         NOT, eq = (lambda a: T(Kind.NOT, [a])), (lambda a, b: T(Kind.EQUAL, [a, b]))
         le, ge = (lambda a, v: T(Kind.BV_SLE, [a, c(v)])), (lambda a, v: T(Kind.BV_SGE, [a, c(v)]))
-        two = len(self.layers) == 2
+        two = len(L) == 2
         w2, e = rule["width"] / 2, mins["edge"]
         lo = [math.ceil((self.box[k] + w2 + e - self.o[k]) / self.g - EPS) for k in (0, 1)]
         hi = [math.floor((self.box[k + 2] - w2 - e - self.o[k]) / self.g + EPS) for k in (0, 1)]
@@ -173,10 +193,10 @@ class Router:
         def on(j, layer):
             """segment j runs on `layer`"""
             if not two:
-                return true if layer == self.layers[0] else false
+                return true if layer == L[0] else false
             if pattern:
-                return true if layer == self.layers[pattern[j]] else false
-            return lay[j] if layer == self.layers[1] else NOT(lay[j])
+                return true if layer == L[pattern[j]] else false
+            return lay[j] if layer == L[1] else NOT(lay[j])
         # via[j]: through via at point j; end vias connect to copper on the other layer
         via = [tm.mk_const(sb, f"v{j}") if vias else false for j in range(m)]
         if pattern:
@@ -229,27 +249,27 @@ class Router:
                     clr = 0
                 if it.kind == "edge":
                     clr = e
-                iv = None if same else self.blocked(it.pts, it.r, w2 + clr)
+                iv = None if same else self.blocked_by(it, w2 + clr)
                 if iv and not relevant(iv):
                     iv = None
                 vv = []
                 if vias:
                     if not same:
-                        vv.append(self.blocked(it.pts, it.r, rv + clr))
+                        vv.append(self.blocked_by(it, rv + clr))
                     elif it.kind == "pad" and it.smd:        # no via in pad
-                        vv.append(self.blocked(it.pts, it.r, rv))
+                        vv.append(self.blocked_by(it, rv))
                     if it.drill and it.centre:
-                        vv.append(self.blocked([it.centre], it.drill / 2, rh + mins["hole_hole"]))
+                        vv.append(self.blocked_by(it, rh + mins["hole_hole"], True))
                     vv = [v for v in vv if relevant(v)]
                 if iv or vv:
-                    obs.append((owner, [l for l in self.layers if l in it.layers], iv, vv, id(it)))
+                    obs.append((owner, [l for l in L if l in it.layers], iv, vv, id(it)))
 
         def add_obstacle(o):
             owner, ls, iv, vv, _ = o
             head = [] if owner is None else [NOT(sel[owner])]
             for l in ls if iv else ():
                 for j in range(m - 1):
-                    if pattern and self.layers[pattern[j]] != l:
+                    if pattern and L[pattern[j]] != l:
                         continue
                     add(OR(head + ([NOT(on(j, l))] if two and not pattern else []) + [t for k, (a, b) in enumerate(iv) for t in (
                         AND([le(proj[j][k], a), le(proj[j + 1][k], a)]), AND([ge(proj[j][k], b), ge(proj[j + 1][k], b)]))]))
@@ -298,7 +318,7 @@ class Router:
             if r != bitwuzla.Result.SAT:
                 break
             pts = [tuple(num(v) for v in p) for p in P]
-            ls = [self.layers[1] if two and yes(l) else self.layers[0] for l in lay]
+            ls = [L[1] if two and yes(l) else L[0] for l in lay]
             path = pts, ls, [bool(vias) and yes(v) for v in via]
             hits = [o for o in obs if violated(o, path)]
             if not hits:
@@ -323,11 +343,12 @@ class Router:
                                     centre=self.mm(p)))
         return out
 
-    def route_net(self, net, routed, rng, state=None):
+    def route_net(self, net, routed, rng, state=None, tight=False):
         """Connect all pieces of a net: (new items, None) or (None, core).
 
         state (dict) keeps finished connections and UNSAT cores between calls
         that differ only in removed nets, so nothing is solved twice.
+        tight: shorten every connection until the solver finds nothing shorter.
         """
         state = {} if state is None else state
         net, _, piece = net.partition(SEP)                   # "GND|U1.5": only this pad to the plane
@@ -341,7 +362,7 @@ class Router:
         for c in comps:
             if not self.terminals(c, w):
                 raise ValueError(f"{net}: {c[0].name} has no grid point inside; use a finer --grid")
-        two = len(self.layers) == 2
+        two = len(self.layers) >= 2
         while len(comps) > 1 or (planes and not any(on_plane(i, planes) for c in comps for i in c)):
             comps.sort(key=lambda c: min(i.name for i in c if i.kind == "pad"))
             terms = [self.terminals(c, w) for c in comps]
@@ -356,27 +377,30 @@ class Router:
                         a_, b_ = bx(a), bx(b)
                         best = min(best, max(0, a_[0] - b_[1], b_[0] - a_[1], a_[2] - b_[3], b_[2] - a_[3]))
                 return best
-            # stages: (points, length bound, vias, null segments, layer pattern)
+            # stages: (points, length bound, vias, null segments, layer pattern, layer pair)
             if planes:                                       # every piece goes to the plane
                 k = next(k for k in range(len(comps)) if k not in on)
                 goal = plane_goal + [t for i in on for t in terms[i]]
-                plan = [(2, 8, 1, False, None), (3, 16, 1, False, None), (4, 40, 1, False, None), (5, 120, 2, True, None)]
+                plan = [(2, 8, 1, False, None, None), (3, 16, 1, False, None, None), (4, 40, 1, False, None, None), (5, 120, 2, True, None, None)]
             else:
                 root = max(range(len(comps)), key=lambda i: len(comps[i]))
                 goal = terms[root]
                 k = min((i for i in range(len(comps)) if i != root), key=lambda i: dist(i, goal))
                 d = dist(k, goal)
                 near, far = d + 6 + d // 4, 2 * d + 40
-                plan = [(m, near, 0, False, None) for m in (2, 3, 4)]
+                plan = [(m, near, 0, False, None, None) for m in (2, 3, 4)]
                 if two:
-                    ls = [{self.layers.index(l) for q, _ in t for l in q if l in self.layers} for t in (terms[k], goal)]
                     pats = [(0, 1, 1, 0), (0, 1, 1, 1), (1, 1, 1, 0), (1, 0, 0, 1)]
                     if rng.random() < 0.3:                   # slow to refute; ripping up is often cheaper
                         pats += [(0, 0, 1, 1, 0, 0), (0, 1, 1, 1, 1, 0), (0, 0, 1, 1, 1), (1, 1, 1, 0, 0)]
-                    plan += [(len(q) + 1, near + 20, 2, True, q) for q in pats if q[0] in ls[0] and q[-1] in ls[1]]
-                plan += [(5, far, 0, True, None)]
+                    more = [(self.layers[0], x) for x in self.layers[1:]]
+                    rng.shuffle(more)
+                    has = [{l for q, _ in t for l in q} for t in (terms[k], goal)]
+                    plan += [(len(q) + 1, near + 20, 2, True, q, pr) for q in pats for pr in more
+                             if pr[q[0]] in has[0] and pr[q[-1]] in has[1]]
+                plan += [(5, far, 0, True, None, None)]
                 if not two or rng.random() < 0.15:
-                    plan += [(self.max_points, 3 * sum(self.n), 2 if two else 0, True, None)]
+                    plan += [(self.max_points, 3 * sum(self.n), 2 if two else 0, True, None, None)]
             path = None
             others = {**routed, None: self.fixed + new}
             self.hot = state.setdefault("hot", set())
@@ -387,8 +411,16 @@ class Router:
                 if old is not None and old <= set(routed):   # these nets still block this stage
                     found.append(old)
                     continue
-                m, bound, vias, nulls, pattern = stage
-                path, core = self.connect(net, terms[k], goal, others, m, bound, vias, nulls, rng.randrange(1 << 30), pattern)
+                if time.time() > self.deadline:
+                    return None, set()
+                m, bound, vias, nulls, pattern, pair = stage
+                path, core = self.connect(net, terms[k], goal, others, m, bound, vias, nulls, rng.randrange(1 << 30), pattern, pair)
+                while path and tight and time.time() < self.deadline:       # same shape of path, but shorter
+                    n = sum(max(abs(p[0] - q[0]), abs(p[1] - q[1])) for p, q in zip(path[0], path[0][1:]))
+                    less = n > 1 and self.connect(net, terms[k], goal, others, m, n - 1, vias, nulls, rng.randrange(1 << 30), pattern, pair)[0]
+                    if not less:
+                        break
+                    path = less
                 if path:
                     break
                 if self.proved:
@@ -428,8 +460,9 @@ def components(items, planes=()):
             if first is None:
                 first = i
             par[find(i)] = find(first)
-        for j in range(i):
-            if a.layers & items[j].layers and shp[i].intersects(shp[j]):
+    if items:
+        for i, j in STRtree(shp).query(shp, predicate="intersects").T.tolist():
+            if j < i and items[i].layers & items[j].layers:
                 par[find(i)] = find(j)
     out = {}
     for i, a in enumerate(items):
@@ -447,13 +480,18 @@ def check(board, new):
     if area is None:
         bad.append("board outline is not closed")
     cuts = unary_union([LineString(e) for e in board.edges])
+    reach = 1 + max([i.clr for i in items] + [board.rules.of(n)["clearance"] for n in {i.net for i in items}] + list(mins.values()))
+    near = [[] for _ in items]
+    for i, j in STRtree(shp).query(shp, predicate="dwithin", distance=reach).T.tolist():
+        if j < i:
+            near[i].append(j)
     for i in range(new_from, len(items)):
         a, ra = items[i], board.rules.of(items[i].net)
         if 2 * a.r < (ra["width"] if a.kind == "track" else ra["via"]) - EPS or (a.kind == "via" and a.drill < ra["drill"] - EPS):
             bad.append(f"{a.net}: {a.kind} too small")
         if (area is not None and not area.contains(shp[i])) or shp[i].distance(cuts) < mins["edge"] - 1e-4:
             bad.append(f"{a.net}: board edge")
-        for j in range(i):
+        for j in sorted(near[i]):
             b = items[j]
             if a.drill and b.drill and Point(a.centre).distance(Point(b.centre)) - (a.drill + b.drill) / 2 < mins["hole_hole"] - 1e-4:
                 bad.append(f"{a.net}/{b.net}: hole to hole")
@@ -480,12 +518,104 @@ def check(board, new):
     return bad, best
 
 
+class Cost:
+    """Weighted length in mm; see the module text for the file format."""
+
+    def __init__(self, board, cfg):
+        self.b, self.cfg, self.via = board, cfg, float(cfg.get("via_mm", 3))
+
+    def of(self, table, net, default):
+        t = self.cfg.get(table) or {}
+        return float(t[net] if net in t else next((v for k, v in t.items() if fnmatch.fnmatchcase(net, k)), default))
+
+    def weight(self, net):
+        net = net.partition(SEP)[0]
+        return self.of("nets", net, (self.cfg.get("classes") or {}).get(self.b.rules.of(net)["class"], 1))
+
+    def length(self, items):
+        return sum(math.dist(*i.pts) for i in items if i.kind == "track")
+
+    def net(self, net, items):
+        n = self.length(items)
+        limit = self.of("max_mm", net.partition(SEP)[0], math.inf)
+        return self.weight(net) * (n + self.via * sum(i.kind == "via" for i in items)) + 100 * max(0, n - limit)
+
+    def total(self, routed):
+        return sum(self.net(n, t) for n, t in routed.items())
+
+    def bound(self, nets):
+        """No routing can be cheaper: half of the tree over the octilinear pad
+        distances (a branching net is at least half as long as that tree)."""
+        out = 0
+        for n in nets:
+            if SEP in n:
+                continue
+            ps = [i for i in self.b.items if i.net == n and i.kind == "pad"]
+            pre = any(i.net == n and i.kind in ("track", "via") for i in self.b.items)
+            if pre or len(ps) < 2:
+                continue
+            sh, seen, left, tree = [shape(i) for i in ps], [0], set(range(1, len(ps))), 0
+            while left:
+                d, j = min((sh[i].distance(sh[j]), j) for i in seen for j in left)
+                tree, seen = tree + d, seen + [j]
+                left.remove(j)
+            out += self.weight(n) * tree / (1 if len(ps) == 2 else 2)
+        return out
+
+
+def conflict(board, a, b):
+    """Do the new items a and b of two nets violate a clearance?"""
+    sa, sb = [shape(i) for i in a], [shape(i) for i in b]
+    for i, x in zip(a, sa):
+        for j, y in zip(b, sb):
+            if i.layers & j.layers and x.distance(y) < max(board.rules.of(i.net)["clearance"], board.rules.of(j.net)["clearance"]) - 1e-4 and i.net != j.net:
+                return True
+            if i.drill and j.drill and math.dist(i.centre, j.centre) - (i.drill + j.drill) / 2 < board.rules.minimum["hole_hole"] - 1e-4:
+                return True
+    return False
+
+
+def improve(r, routed, cost, rng, send):
+    """Reroute single nets, pushing others aside, while the weighted sum falls."""
+    now, call = cost.total(routed), r.call_ms
+    r.call_ms = min(call, 1000)
+    score = {n: 1.0 for n in routed}                         # nets that just got better or had to move are tried again sooner
+    while time.time() < r.deadline:
+        net = rng.choices(list(routed), [score[n] * cost.net(n, routed[n]) + 1e-6 for n in routed])[0]
+        w, free = cost.weight(net), rng.random() < 0.6
+        keep = {o: t for o, t in routed.items() if o != net and (not free or cost.weight(o) > w or rng.random() < 0.5)}
+        got, _ = r.route_net(net, keep, rng, tight=True)
+        score[net] *= 0.6
+        if got is None or cost.net(net, got) >= cost.net(net, routed[net]) - 1e-6:
+            continue
+        new = {**keep, net: got}
+        moved = [o for o in routed if o not in new]
+        for o in list(moved):                                # most of the others can stay
+            if not any(conflict(r.b, routed[o], new[k]) for k in [net]):
+                new[o] = routed[o]
+                moved.remove(o)
+        limit = now - sum(cost.net(o, t) for o, t in new.items())
+        for o in sorted(moved, key=lambda o: -cost.weight(o)):
+            alt, _ = r.route_net(o, new, rng, tight=True)
+            limit -= cost.net(o, alt) if alt is not None else math.inf
+            if limit <= 1e-6:
+                break
+            new[o] = alt
+        if len(new) == len(routed) and cost.total(new) < now - 1e-6:
+            routed, now = new, cost.total(new)
+            for o in [net, *moved]:
+                score[o] = 1.0
+            send(routed)
+    r.call_ms = call
+
+
 def worker(path, a, seed, deadline, out):
     rng = random.Random(seed)
     board = kio.load(path)
     planes = {l for _, l in board.planes}
     layers = [l for l in a.layers.split(",") if l in board.copper and (a.use_planes or l not in planes)]
     r = Router(board, a.grid, layers, a.call_ms, a.max_points, a.eager)
+    r.deadline = deadline
     xs = (r.box[0], r.box[2])
     ys = (r.box[1], r.box[3])
     for p, q in board.edges:                                 # inner or slanted edges are obstacles
@@ -495,11 +625,14 @@ def worker(path, a, seed, deadline, out):
     for i in board.items:
         if i.kind == "pad" and i.net:
             count[i.net] = count.get(i.net, 0) + 1
-    nets = [n for n in count if count[n] > 1]
+    nets = [n for n in count if count[n] > 1 and (not a.nets or any(fnmatch.fnmatchcase(n, p) for p in a.nets.split(",")))]
+    cost = Cost(board, a.cfg)
     extent = {}
     for n in nets:
         b = iv_points([i.centre for i in board.items if i.kind == "pad" and i.net == n])
         extent[n] = sum(hi - lo for lo, hi in b[:2])
+    done = {n for n in nets if len(components([i for i in board.items if i.net == n and i.kind in ("pad", "track", "via")], [l for p, l in board.planes if p == n])) < 2}
+    nets = [n for n in nets if n not in done]
     for n in {p for p, _ in board.planes} & set(nets):       # one small job per pad of a plane net
         ls = [l for p, l in board.planes if p == n]
         nets.remove(n)
@@ -510,12 +643,12 @@ def worker(path, a, seed, deadline, out):
     best = {}
 
     def message(routed, n_rip):
-        return {"seed": seed, "ripups": n_rip, "sat_calls": r.calls, "missing": sorted(set(nets) - set(routed)),
+        return {"seed": seed, "ripups": n_rip, "sat_calls": r.calls, "cost": cost.total(routed), "missing": sorted(set(nets) - set(routed)),
                 "items": [i for t in routed.values() for i in t]}
     while time.time() < deadline:
         routed, rips, n_rip = {}, dict.fromkeys(nets, 0), 0
         # planes first, then short nets before long ones (with some noise)
-        todo = sorted(nets, key=lambda n: (SEP not in n, extent[n] * rng.uniform(0.7, 1.4)))
+        todo = sorted(nets, key=lambda n: (SEP not in n, extent[n] / cost.weight(n) * rng.uniform(0.7, 1.4)))
         fails = dict.fromkeys(nets, 0)
         while todo and time.time() < deadline and n_rip < 20 * len(nets):
             net, drop, state = todo.pop(0), set(), {}
@@ -541,6 +674,9 @@ def worker(path, a, seed, deadline, out):
                 best = message(routed, n_rip)
         if len(routed) == len(nets):
             out.put(message(routed, n_rip))
+            if a.optimize > 0:
+                r.deadline = min(time.time() + a.optimize, deadline + a.optimize)
+                improve(r, routed, cost, rng, lambda t: out.put(message(t, n_rip)))
             return
     if best:
         out.put(best)
@@ -552,18 +688,33 @@ def route(path, a):
           for k in range(a.jobs)]
     for p in ps:
         p.start()
-    hit = None                                               # first complete or best partial result
-    while hit is None or hit["missing"]:
+    hit, first, t_first, end = None, None, 0, math.inf       # best result; without --optimize the first complete one
+    rank = lambda h: (len(h["missing"]), h["cost"])
+    while hit is None or hit["missing"] or (a.optimize > 0 and time.perf_counter() < end):
         alive = any(p.is_alive() for p in ps)
+        if a.stop and os.path.exists(a.stop):
+            break
         try:
             new = q.get(timeout=0.05)
-            if hit is None or len(new["missing"]) < len(hit["missing"]):
+            if hit is None or rank(new) < rank(hit):
                 hit = new
+                if a.progress and hit["missing"]:
+                    print(f"open {time.perf_counter() - t0:.1f} {len(hit['missing'])}", flush=True)
+                if not hit["missing"]:
+                    if first is None:
+                        first, t_first = hit["cost"], time.perf_counter() - t0
+                        end = time.perf_counter() + a.optimize
+                        if a.progress:
+                            print(f"progress {t_first:.1f} {first:.2f} {first:.2f}", flush=True)
+                    elif a.progress:
+                        print(f"progress {time.perf_counter() - t0:.1f} {hit['cost']:.2f} {first:.2f}", flush=True)
         except queue.Empty:
-            if not alive or time.perf_counter() - t0 > a.timeout + a.call_ms / 1000 + 2:
+            if not alive or time.perf_counter() - t0 > a.timeout + a.optimize + a.call_ms / 1000 + 2:
                 break
     for p in ps:
         p.kill()
+    if first is not None and a.optimize > 0:
+        hit.update(cost_first=round(first, 2), t_first_s=round(t_first, 3))
     return hit, time.perf_counter() - t0
 
 
@@ -572,7 +723,7 @@ def merge(items):
     return sum(math.dist(*i.pts) for i in items if i.kind == "track")
 
 
-COL = {"F.Cu": "#c0392b", "B.Cu": "#2e6fb7"}
+COL = {"F.Cu": "#c0392b", "B.Cu": "#2e6fb7", "In2.Cu": "#2f9e44", "In3.Cu": "#d08700"}
 
 
 def render(board, new, path, title, sub):
@@ -611,17 +762,24 @@ def main():
     ap.add_argument("pcb")
     ap.add_argument("--out", required=True, help="path without extension")
     ap.add_argument("--grid", type=float, default=0.25, help="routing grid in mm")
-    ap.add_argument("--layers", default="F.Cu,B.Cu")
+    ap.add_argument("--layers", default="F.Cu,B.Cu", help="signal layers, component side first")
     ap.add_argument("--use-planes", action="store_true", help="allow tracks of other nets on plane layers")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=55)
+    ap.add_argument("--nets", help="only these nets (comma separated, wildcards allowed)")
+    ap.add_argument("--weights", help="JSON file, see above; default: <board>.z3route.json if present")
+    ap.add_argument("--optimize", type=float, default=0, help="seconds to shorten the weighted length after the first complete routing")
+    ap.add_argument("--stop", help="finish with the best result as soon as this file exists")
+    ap.add_argument("--progress", action="store_true", help="print every improvement")
     ap.add_argument("--eager", action="store_true", help="all obstacles in every query (slower, for comparison)")
     ap.add_argument("--call-ms", type=int, default=3000)
     ap.add_argument("--max-points", type=int, default=8)
     a = ap.parse_args()
     if os.path.abspath(a.out + ".kicad_pcb") == os.path.abspath(a.pcb):
         ap.error("--out would overwrite the input board")
+    src = a.weights or os.path.splitext(a.pcb)[0] + ".z3route.json"
+    a.cfg = json.load(open(src, encoding="utf-8")) if a.weights or os.path.exists(src) else {}
     board = kio.load(a.pcb)
     for w in sorted(set(board.warnings)):
         print("warning:", w, file=sys.stderr)
@@ -634,6 +792,10 @@ def main():
         nv = sum(i.kind == "via" for i in new)
         open_nets = [b for b in bad if b.endswith(" pieces")]
         partial = bool(hit["missing"]) and len(bad) == len(open_nets)
+        cost = Cost(board, a.cfg)
+        hit.update(cost=round(hit["cost"], 2), cost_bound=round(cost.bound({i.net for i in new}), 2))
+        per = {n: [i for i in new if i.net == n] for n in {i.net for i in new}}
+        res["net_mm"] = {n: round(cost.length(t), 2) for n, t in sorted(per.items())}
         res.update(hit, result="partial" if partial else "error" if bad else "sat", verify_ok=not bad, problems=bad[:8], vias=nv,
                    track_mm=round(merge(new), 1), min_distance_mm=round(best, 3),
                    tracks=[[i.net, next(iter(i.layers)), *i.pts, 2 * i.r] for i in new if i.kind == "track"],
@@ -648,10 +810,10 @@ def main():
             de = lambda v: f"{v:.1f}".replace(".", ",")
             render(board, new, a.out + ".svg", f"{os.path.basename(a.out)}: {de(dt)} s" + (f" (unvollständig, {len(open_nets)} Netze offen)" if partial else ""),
                    f"{len({i.net for i in new})} Netze, {nv} Vias, {de(res['track_mm'])} mm Leiterbahn, Regeln aus KiCad, geprüft. "
-                   "Rot = oben, blau = unten")
+                   "Rot = oben, blau = unten" + (", grün/gelb = innen" if any(l.startswith("In") for l in a.layers.split(",")) else ""))
     with open(a.out + ".json", "w") as f:
         json.dump(res, f, indent=1)
-    print(json.dumps({k: v for k, v in res.items() if k not in ("tracks", "via_list")}))
+    print(json.dumps({k: v for k, v in res.items() if k not in ("tracks", "via_list", "net_mm")}))
 
 
 if __name__ == "__main__":

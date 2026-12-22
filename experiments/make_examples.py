@@ -235,6 +235,15 @@ def main():
               "Projekt: [`kicad/airbag/`](kicad/airbag/) mit [Schaltplan (PDF)](kicad/airbag/airbag_schaltplan.pdf), Symbol- und Footprint-Bibliothek.",
               "DRC, Schaltplan-Abgleich und ERC in KiCad: 0 Fehler.", "",
               "![Schaltplan](kicad/airbag/airbag_schaltplan.svg)", ""]
+    names = {"arc": "Leiterbahnen mit Bögen", "iso": "Isolation", "arc-iso": "Isolation mit Bögen", "poly": "Kupferpolygone", "arc-poly": "Kupferpolygone mit Bögen"}
+    with open(os.path.join(OUT, "kicad", "airbag", "varianten", "airbag.json")) as f:
+        var = json.load(f)["variants"]
+    extra += ["### Airbag-Board (4 Lagen) in allen Varianten", "",
+              "Aus dem fertigen Routing abgeleitet mit `experiments/kicad_variants.py`, ohne weitere SAT-Aufrufe. DRC in KiCad 10.0.8: 0 Fehler, 0 offene Verbindungen.", "",
+              "| Variante | Ableitung | Flächen | Bögen | geprüft |", "|---|---:|---:|---:|---|"]
+    extra += [f"| [{t}](kicad/airbag/varianten/airbag_{k.replace('-', '_')}.svg) | {de(var[k]['t_s'])} | {var[k].get('areas', '')} | {var[k].get('arcs', '')} | {'ja' if var[k]['verify_ok'] else 'nein'} |"
+              for k, t in names.items()]
+    extra += [""] + [f"![{t}](kicad/airbag/varianten/airbag_{k.replace('-', '_')}.svg)" for k, t in names.items()] + [""]
     extra += [f"![{t}](kicad/{b}.svg)" for b, t in boards]
     md = ["# Geroutete Beispiele", "",
           "Erzeugt mit `python experiments/make_examples.py` aus den Ergebnis-JSONs. Alle vollständigen Lösungen",

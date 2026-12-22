@@ -4890,3 +4890,40 @@ Originals ungültig (V182), hier trotzdem mitgezählt.
 **Gegenprobe:** 9000 Boards mit n <= 5 gegen reduzierte CNF + CaDiCaL: 0 Widersprüche.
 
 **Negativ:** `mallopt` mit großem Heap (calloc löscht dann alles von Hand): 2x langsamer.
+
+
+## V185 — KiCad-Boards in allen Varianten (2026-12-22)
+
+`kicad_variants.py` leitet aus einem gerouteten Board je Signallage ab: Bögen,
+Isolation, Polygone, beides mit Bögen. Grenzen zunächst als Voronoi-Diagramm des
+Kupfers, dann auf 45 Grad begradigt; halber Klassenabstand bleibt auf beiden Seiten.
+Airbag, 4 Lagen: alle fünf in 6,2 s zusammen, eigener Prüfer und KiCad-DRC ohne
+Fehler, 0 offen. 5 kurze Grenzstücke ließen sich nicht auf 45 Grad bringen.
+
+**Fehler dabei:** Der Test „liegt Kupfer zwischen alter und neuer Linie?" ließ
+Dreiecke und sich kreuzende Linien aus; die Flächenprüfung hat es gemeldet.
+
+
+## V186 — Gewichtete Leitungslänge (2026-12-22)
+
+`kicad_route.py --optimize S`: kleiner wird Summe Gewicht x (Länge + Strafe je Via).
+Einzelne Netze werden neu verlegt und dürfen andere verdrängen, wenn die Summe sinkt.
+Heuristik. Airbag, 5 Prozesse, ein Lauf, Gewichte alle 1, neben dem SRS-Lauf:
+925,1 -> 845,4 in 30 s (-8,6 %), untere Schranke 448,8 (grob: halber Pad-Baum).
+
+
+## V187 — KiCad-Plugin (2026-12-22)
+
+`kicad_plugin/`: Dialog im Platineneditor (Aufgabe, Darstellung, Lagen, Zeiten,
+Gewichte je Klasse und Netz), `install.py`, Anleitung. Der Router läuft als eigener
+Prozess mit KiCads Python; das Flatpak darf keine Programme des Rechners starten.
+Getestet in KiCads Python ohne Fenster (`test_plugin.py`): alles neu, ein Netz neu, alle
+fünf Darstellungen; DRC der fünf Ergebnisse 0 Fehler, 0 offen. **Nicht getestet:**
+Bedienung im offenen Editor einschließlich Strg+Z, Windows, macOS.
+
+
+## V188 — SRS-Board (6 Lagen): unvollständig (2026-12-22)
+
+84 Bauteile aus KiCad-Bibliotheken, 93 Netze. 10 Prozesse, 400 s: 18 Netze offen,
+kein Regelverstoß. Nur 559 SAT-Aufrufe im besten Prozess (0,7 s je Aufruf), obwohl
+viel Platz frei ist: Es fehlt an Geschwindigkeit, nicht an Raum. Siehe O210.

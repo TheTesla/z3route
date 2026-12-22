@@ -1,0 +1,44 @@
+{
+ "source": "airbag.kicad_pcb",
+ "variants": {
+  "arc": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 0.52,
+   "arcs": 45,
+   "min_clearance_mm": 0.15
+  },
+  "iso": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 2.9,
+   "areas": 137,
+   "min_clearance_mm": 0.151,
+   "regions": 137,
+   "pieces_not_45": 5
+  },
+  "arc-iso": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 3.41,
+   "areas": 137,
+   "min_clearance_mm": 0.151,
+   "arcs": 468
+  },
+  "poly": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 3.17,
+   "areas": 183,
+   "min_clearance_mm": 0.151
+  },
+  "arc-poly": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 3.88,
+   "areas": 183,
+   "min_clearance_mm": 0.151,
+   "rounded_areas": 183
+  }
+ }
+}

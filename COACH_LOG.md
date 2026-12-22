@@ -740,3 +740,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `unknown`, bleibt Pair+Cap128.
 - Verifikation: `results/runs/shuffle6_n8_adaptive_netpair_20261222.json`,
   `factor100_status_20261222.json`.
+
+## 2026-12-22 — R-F random 1000 auf 6 Layern
+
+- random 1000 / 6 Layer / 300×300 / vc5 cp20 p12: **1000/1000** in 4 Runden,
+  109,232 s, `verify_ok=True`; 4 Layer (300/400) >125–130 s Timeout.
+- Verifikation:
+  `results/runs/grid_random1000_l6_vc5_cp20_p12_flat_20261222.json`.

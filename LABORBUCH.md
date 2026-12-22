@@ -3390,3 +3390,25 @@ Regel: T≤6 netpair, T=6 zusätzlich Cap192, T≥7 Pair+Cap128.
 **Conclusion:** T=6 auf netpair umgestellt; T=7-Blocker dokumentiert.
 
 
+## V96 — R-F: random 1000 Netze auf 6 Layern (2026-12-22)
+
+**Annahme:** 1000 zufällige Netze auf 4 Layern (300×300) blieben >130 s
+Timeout; mehr Layer senken die Rip-up-Konflikte stärker als der größere
+Suchraum kostet.
+
+**Beobachtung (random 1000 / 6 Layer / 300×300, Via-Kosten 5, Penalty 20,
+max-passes 12, Flat-Array-A*):**
+
+| Layer | Grid | Wall | Runden | geroutet | Länge | Vias | verify_ok |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 4 | 300×300 | >130 s Timeout | — | — | — | — | — |
+| 4 | 400×400 | >125 s Timeout | — | — | — | — | — |
+| **6** | **300×300** | **109,232 s** | **4** | **1000/1000** | 163313,57 | 12748 | **True** |
+
+**Auswertung:** random 1000 ist mit 6 Layern vollständig verifiziert routbar
+(109 s). 4 Layer bleiben bei 1000 Netzen der offene Performance-Punkt;
+Bus 5000 (1 Layer) bleibt der große Skalierungsbeleg.
+
+**Conclusion:** random-1000-Meilenstein auf 6 Layern erreicht.
+
+

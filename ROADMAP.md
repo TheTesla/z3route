@@ -343,5 +343,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   `verify_ok=True`; max-passes 5 nur 491/500.
   V93: Flat-Array-A*: random 500 25,757 s, random 300 6,141 s, Tests 2,14×
   schneller, Routen identisch; random 1000 >130 s Timeout.
+  V96: random 1000 / 6 Layer / 300×300: **1000/1000**, 109,232 s,
+  4 Runden, `verify_ok=True`; 4 Layer >125–130 s Timeout.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

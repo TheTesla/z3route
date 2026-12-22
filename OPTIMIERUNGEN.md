@@ -662,6 +662,11 @@ gerade · `[ ]` offen
   `verify_ok=True`) statt Pair+Cap192 35,463 s (1,42×); shuffle7 netpair+Cap128
   `unknown` (53 s), bleibt Pair+Cap128 82,022 s (V95).
 
+- [x] **O114 — R-F random 1000 Netze (R-F).**
+  random 1000 / 6 Layer / 300×300, vc5 cp20 max-passes 12: **1000/1000** in
+  4 Rip-up-Runden, **109,232 s**, Länge 163313,57, 12748 Vias,
+  `verify_ok=True`; 4 Layer (300/400) >125–130 s Timeout (V96).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

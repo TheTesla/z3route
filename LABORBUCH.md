@@ -4398,6 +4398,18 @@ JSON `results/runs/grid_random945_l4_vc3_cp20_p40_longfirst_20261222.json`.
 **Conclusion:** 4-Layer-Bestwert auf 945 Netze; 950 bleibt Timeout >230 s.
 
 
+## V159 — R-F: 4-Layer 950-Grenzbefund (2026-12-22)
+
+**Beobachtung:** vc3/p40 `--long-first`: 950 timeout >230 s; vc4: 949/950
+nach 40 Runden, 195,95 s (nicht vollständig); vc2: timeout >200 s.
+945/945 (vc3, p40, long-first, 133,59 s) bleibt der höchste vollständige
+4-Layer-Wert.
+
+**Conclusion:** Grenze zwischen 945 (sat) und 950 (1 fehlendes Netz bzw.
+Timeout).
+
+
+
 
 
 

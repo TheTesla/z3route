@@ -914,6 +914,10 @@ gerade · `[ ]` offen
 - [x] **O174 — R-F 4-Layer random 945 verifiziert (R-F).**
   945/945, 133,590 s, 10 Runden, 19708 Vias; 950 >230 s (V158).
 
+- [~] **O175 — R-F 4-Layer 950-Grenzbefund (R-F).**
+  vc3 >230 s Timeout; vc4 949/950 (195,95 s); vc2 >200 s Timeout;
+  945 bleibt Bestwert (V159).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

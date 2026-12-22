@@ -635,6 +635,11 @@ gerade · `[ ]` offen
   Länge 32402 vs. 33316, aber 2004 vs. 1474 Vias; Default bleibt 40 (V90).
   random 500 weiter >45 s Timeout.
 
+- [>] **O109 — R-F Conflict-Penalty (`--conflict-penalty`, R-F).**
+  Mit Via-Kosten 5: Penalty 20 → 10,498 s (300/300, 1950 Vias) vs. 12,941 s
+  (Penalty 200); Penalty 50 nur 299/300; Default bleibt 200 (V91).
+  random 500 >35 s Timeout.
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

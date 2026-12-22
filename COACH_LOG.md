@@ -699,3 +699,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Länge 32402 vs. 33316, Vias 2004 vs. 1474; Default bleibt 40.
 - Random 500 weiter >45 s Timeout.
 - Verifikation: `results/runs/grid_random300_l4_vc{40,5}_20261222.json`.
+
+## 2026-12-22 — R-F Conflict-Penalty-Sweep
+
+- `--conflict-penalty 20` mit Via-Kosten 5: random 300 10,498 s (300/300,
+  1950 Vias) vs. 12,941 s/2004 Vias; random 500 weiter >35 s Timeout.
+- Verifikation: `results/runs/grid_random300_l4_vc5_cp20_20261222.json`;
+  Tests 5/5.

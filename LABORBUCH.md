@@ -3254,3 +3254,31 @@ und Weight 2,0).
 verfügbar.
 
 
+## V91 — R-F Conflict-Penalty-Sweep (Rip-up) (2026-12-22)
+
+**Annahme:** Die hohe Rip-up-Strafe (`conflict_penalty=200`) macht
+Soft-Conflict-A*-Suchen teuer; eine niedrigere Strafe beschleunigt die
+Rip-up-Runden, kann aber Konvergenz kosten.
+
+**Beobachtung (random 300 / 4 Layer / 200×200, Via-Kosten 5):**
+
+| Penalty | Wall | Runden | geroutet | Länge | Vias |
+|---:|---:|---:|---:|---:|---:|
+| 200 | 12,941 s | 2 | 300/300 | 32402,55 | 2004 |
+| **20** | **10,498 s** | 2 | **300/300** | **32352,53** | **1950** |
+| 50 | 12,078 s | 5 | 299/300 | 32329,98 | 1976 |
+
+Weitere Penalty-20-Läufe mit Via-Kosten 5: random 100/100 (0,600 s, 1 Runde),
+random 200/200 (5,879 s, 2 Runden), random 20/20 (0,020 s), alle
+`verify_ok=True`. Mit Via-Kosten 40 lief random 300/Penalty 20 in 25 s
+Timeout; random 500 blieb mit Via-Kosten 5/Penalty 20 >35 s Timeout.
+
+**Auswertung:** Penalty 20 bringt mit Via-Kosten 5 weitere **1,23×** ( insgesamt
+**2,55×** gegenüber Default 40/200) und leicht bessere Länge/Vias; Penalty 50
+verliert ein Netz. Default bleibt 200/40 (konservativ); Option
+`--conflict-penalty` verfügbar.
+
+**Conclusion:** Conflict-Penalty-Trade-off gemessen und als Option abgesichert;
+Tests 5/5.
+
+

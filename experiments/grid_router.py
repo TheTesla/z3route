@@ -39,12 +39,14 @@ def diag_key(layer, p, q):
 
 
 class Router:
-    def __init__(self, width, height, layers=1, via_cost=40, weight=1.0):
+    def __init__(self, width, height, layers=1, via_cost=40, weight=1.0,
+                 conflict_penalty=200):
         self.width = width
         self.height = height
         self.layers = layers
         self.via_cost = via_cost
         self.weight = weight
+        self.conflict_penalty = conflict_penalty
         self.node_occ = {}          # (layer,x,y) -> net id
         self.diag_occ = {}          # (layer,x0,y0) -> '/' or '\\'
         self.net_terms = {}         # (layer,x,y) -> net id (terminals only)
@@ -53,13 +55,15 @@ class Router:
     def inside(self, x, y, layer):
         return 0 <= layer < self.layers and 0 <= x < self.width and 0 <= y < self.height
 
-    def route_net(self, nid, start, goal, soft=False, conflict_penalty=200):
+    def route_net(self, nid, start, goal, soft=False, conflict_penalty=None):
         """start/goal = (layer,x,y). Returns list of points or None.
 
         soft=True permits occupied nodes at a high penalty (rip-up search).
         """
         if start == goal:
             return [start]
+        if conflict_penalty is None:
+            conflict_penalty = self.conflict_penalty
         blocked = set(self.node_occ)
         # terminals of other nets are obstacles
         for term, owner in self.net_terms.items():
@@ -242,9 +246,10 @@ def make_instance(mode, n_nets, layers, width, height):
     return nets
 
 
-def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=40):
+def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=40, conflict_penalty=200):
     nets = make_instance(mode, n_nets, layers, width, height)
-    r = Router(width, height, layers, via_cost=via_cost, weight=weight)
+    r = Router(width, height, layers, via_cost=via_cost, weight=weight,
+               conflict_penalty=conflict_penalty)
     t0 = time.perf_counter()
     # route shorter nets first; deterministic tie-break by id
     order = sorted(range(len(nets)),
@@ -320,10 +325,12 @@ def main():
     ap.add_argument("--height", type=int, default=80)
     ap.add_argument("--weight", type=float, default=1.0)
     ap.add_argument("--via-cost", type=float, default=40)
+    ap.add_argument("--conflict-penalty", type=float, default=200)
     ap.add_argument("--out", default="")
     args = ap.parse_args()
     res = run(args.mode, args.nets, args.layers, args.width, args.height,
-              weight=args.weight, via_cost=args.via_cost)
+              weight=args.weight, via_cost=args.via_cost,
+              conflict_penalty=args.conflict_penalty)
     meta = {k: v for k, v in res.items() if k != "paths"}
     print(json.dumps(meta), flush=True)
     if args.out:

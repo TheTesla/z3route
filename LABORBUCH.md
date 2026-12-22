@@ -4172,6 +4172,28 @@ JSONs `results/runs/poly_bus1_s{42,44,46}_20261222.json`.
 **Conclusion:** Neuer Segmentrekord 42 (sat); ab 44 timeout bei 40 s.
 
 
+## V142 — R-G2: Tactic-Pipeline A/B auf no-pinch (2026-12-22)
+
+**Umsetzung:** `isolation_45_proto.py` neues optionales `--tactic`
+(`simplify → propagate-values → solve-eqs → bit-blast → aig → sat`).
+
+**Beobachtung:**
+
+| Fall | SolverFor(QF_BV) | Tactic |
+|---|---:|---:|
+| `two45 --clearance --no-pinch` | 0,356 s | **0,093 s** (3,8×) |
+| `shuffle3_45 --no-pinch` | **1,966 s** | 9,579 s (4,9× langsamer) |
+| `shuffle3_big --no-pinch` | >65 s | >55 s |
+
+Tactic vor allem bei kleinen Bool-lastigen Fällen (no-pinch) schneller,
+bei größeren langsamer. Test `test_two45_clearance_no_pinch_tactic` ergänzt;
+`test_isolation_45_proto` **9/9 OK** (8,794 s).
+
+**Conclusion:** Tactic-Wahl ist instanzabhängig; Option bleibt explizit
+(testen statt raten, AGENTS.md P7).
+
+
+
 
 
 

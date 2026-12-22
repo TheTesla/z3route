@@ -67,6 +67,16 @@ class TestIsolation45Proto(unittest.TestCase):
             W, H, T, pads, clearance=True, no_pinch=True)
         self.assertEqual(meta["result"], "unsat")
 
+    def test_two45_clearance_no_pinch_tactic(self):
+        W, H, T, pads = iso.make_case("two45")
+        meta, labels, edges, faces = iso.solve_case(
+            W, H, T, pads, clearance=True, no_pinch=True, tactic=True)
+        self.assertEqual(meta["result"], "sat")
+        bnd = iso.extract_region_boundaries(faces, edges, labels, T)
+        for t in range(T):
+            self.assertTrue(bnd[t]["unique_vertices"], bnd[t])
+            self.assertEqual(bnd[t]["problems"], [])
+
     def test_verifier_detects_disconnected_region(self):
         W, H, T, pads = iso.make_case("two45")
         faces, fsq, _, edges, nbrs = iso.build_faces(W, H)

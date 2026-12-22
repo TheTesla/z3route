@@ -983,6 +983,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - bus1_s42 sat 4,216 s; s44/s46 timeout 40 s; Segmentrekord 42;
   V141/O157.
 
+## 2026-12-22 — R-G2 Tactic-A/B
+
+- `--tactic`: two45 clearance 0,356→0,093 s, shuffle3 1,966→9,579 s;
+  Tests 9/9; Doku V142/O158.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

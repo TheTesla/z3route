@@ -852,6 +852,10 @@ gerade · `[ ]` offen
   bus1_s42 sat 4,216 s (78,99 MB); bus1_s44/s46 timeout 40 s; Segmentrekord
   42 (V141).
 
+- [x] **O158 — R-G2 Tactic-Pipeline-A/B (R-G).**
+  `--tactic`: two45 clearance no-pinch 0,356→0,093 s (3,8×), shuffle3_45
+  no-pinch 1,966→9,579 s (langsamer); Tests 9/9 OK (V142).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

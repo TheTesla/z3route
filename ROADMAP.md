@@ -379,3 +379,5 @@ Paar-/Clearance-Constraints entfällt.
 - V140/O156: Polygon bus1_s40 sat 8,267 s (Padcov 1, Islands 0); bus1_s48/s64
   timeout 60 s; Segmentrekord 40.
 - V141/O157: bus1_s42 sat 4,216 s; Segmentrekord 42; s44/s46 timeout 40 s.
+- V142/O158: `--tactic` in isolation_45: two45 0,093 s vs 0,356 s; shuffle3
+  langsamer; Tests 9/9.

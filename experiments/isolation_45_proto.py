@@ -70,7 +70,7 @@ def build_faces(W, H):
     return faces, face_square, face_side, edges, nbrs
 
 
-def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False):
+def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False, tactic=False):
     faces, fsq, fside, edges, nbrs = build_faces(W, H)
     N = len(faces)
     iso = T if clearance else None
@@ -79,7 +79,11 @@ def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False):
     dist_w = max(1, (N - 1).bit_length())
     lab = [z3.BitVec(f"lab_{i}", lab_w) for i in range(N)]
     dist = [z3.BitVec(f"dist_{i}", dist_w) for i in range(N)]
-    s = z3.SolverFor("QF_BV")
+    if tactic:
+        t = z3.Then("simplify", "propagate-values", "solve-eqs", "bit-blast", "aig", "sat")
+        s = t.solver()
+    else:
+        s = z3.SolverFor("QF_BV")
     for i in range(N):
         s.add(z3.ULE(lab[i], z3.BitVecVal(max_lab, lab_w)))
     if clearance:
@@ -330,10 +334,12 @@ def main():
     ap.add_argument("--out", default="results/isolation45_shuffle3_demo_20261222")
     ap.add_argument("--clearance", action="store_true")
     ap.add_argument("--no-pinch", action="store_true")
+    ap.add_argument("--tactic", action="store_true")
     args = ap.parse_args()
     W, H, T, pads = make_case(args.case)
     meta, labels, edges, faces = solve_case(W, H, T, pads, clearance=args.clearance,
-                                            no_pinch=args.no_pinch)
+                                            no_pinch=args.no_pinch,
+                                            tactic=args.tactic)
     if meta["result"] == "sat":
         _, fsq, _, _, nbrs = build_faces(W, H)
         probs = verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels,

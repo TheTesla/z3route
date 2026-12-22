@@ -638,7 +638,12 @@ gerade · `[ ]` offen
 - [>] **O109 — R-F Conflict-Penalty (`--conflict-penalty`, R-F).**
   Mit Via-Kosten 5: Penalty 20 → 10,498 s (300/300, 1950 Vias) vs. 12,941 s
   (Penalty 200); Penalty 50 nur 299/300; Default bleibt 200 (V91).
-  random 500 >35 s Timeout.
+  random 500 jetzt mit `--max-passes 12` vollständig 500/500 (V92).
+
+- [x] **O110 — R-F random 500 / Rip-up-Rundengrenze (`--max-passes`, R-F).**
+  random 500/4 Layer/200×200 mit Via-Kosten 5/Penalty 20: max-passes 5 →
+  491/500 (40,931 s); max-passes 12 → **500/500** in 8 Runden, **44,947 s**,
+  Länge 55617, 5564 Vias, `verify_ok=True` (V92).
 
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);

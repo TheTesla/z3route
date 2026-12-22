@@ -246,7 +246,7 @@ def make_instance(mode, n_nets, layers, width, height):
     return nets
 
 
-def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=40, conflict_penalty=200):
+def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=40, conflict_penalty=200, max_passes=5):
     nets = make_instance(mode, n_nets, layers, width, height)
     r = Router(width, height, layers, via_cost=via_cost, weight=weight,
                conflict_penalty=conflict_penalty)
@@ -263,7 +263,6 @@ def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=
         else:
             failed.append(nid)
     passes = 0
-    max_passes = 5
     while failed and passes < max_passes:
         passes += 1
         new_failed = []
@@ -326,11 +325,13 @@ def main():
     ap.add_argument("--weight", type=float, default=1.0)
     ap.add_argument("--via-cost", type=float, default=40)
     ap.add_argument("--conflict-penalty", type=float, default=200)
+    ap.add_argument("--max-passes", type=int, default=5)
     ap.add_argument("--out", default="")
     args = ap.parse_args()
     res = run(args.mode, args.nets, args.layers, args.width, args.height,
               weight=args.weight, via_cost=args.via_cost,
-              conflict_penalty=args.conflict_penalty)
+              conflict_penalty=args.conflict_penalty,
+              max_passes=args.max_passes)
     meta = {k: v for k, v in res.items() if k != "paths"}
     print(json.dumps(meta), flush=True)
     if args.out:

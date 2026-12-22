@@ -331,5 +331,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   statt 1474 Vias; random 500 bleibt Timeout.
   V91: `--conflict-penalty 20` + Via-Kosten 5: random 300 10,498 s (2,55×),
   300/300; random 500 bleibt >35 s Timeout.
+  V92: `--max-passes 12` random 500: **500/500** in 8 Runden, 44,947 s,
+  `verify_ok=True`; max-passes 5 nur 491/500.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

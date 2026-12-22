@@ -706,3 +706,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   1950 Vias) vs. 12,941 s/2004 Vias; random 500 weiter >35 s Timeout.
 - Verifikation: `results/runs/grid_random300_l4_vc5_cp20_20261222.json`;
   Tests 5/5.
+
+## 2026-12-22 — R-F random 500 vollständig
+
+- `--max-passes 12` mit Via-Kosten 5/Penalty 20: random 500/4 Layer/200×200
+  **500/500** in 8 Runden, 44,947 s, `verify_ok=True`; max-passes 5 nur
+  491/500.
+- Verifikation:
+  `results/runs/grid_random500_l4_vc5_cp20_p12_20261222.json`; Tests 5/5.

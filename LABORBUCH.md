@@ -3282,3 +3282,26 @@ verliert ein Netz. Default bleibt 200/40 (konservativ); Option
 Tests 5/5.
 
 
+## V92 — R-F random 500 vollständig via `--max-passes 12` (2026-12-22)
+
+**Annahme:** Der random-500-Timeout war kein Suchraumproblem, sondern die
+fest codierte Rip-up-Grenze von 5 Runden; mehr Runden sollten die letzten
+Netze konvergieren lassen.
+
+**Beobachtung (random 500 / 4 Layer / 200×200, Via-Kosten 5, Penalty 20):**
+
+| max-passes | Wall | tatsächliche Runden | geroutet | Länge | Vias | verify_ok |
+|---:|---:|---:|---:|---:|---:|---|
+| 5 | 40,931 s | 5 | 491/500 | 54240,76 | 5298 | True (nur geroutete) |
+| **12** | **44,947 s** | **8** | **500/500** | **55617,0** | **5564** | **True** |
+
+Tests 5/5 OK. Mit `max_passes=5` bleiben 9 Netze offen; mit 12 sind alle
+500 in 8 Runden geroutet.
+
+**Auswertung:** random 500 ist jetzt vollständig verifiziert; `--max-passes`
+ist als Option verfügbar (Default 5 bleibt für kleine Boards). Als Nächstes:
+1000+ Zufallsnetze und Führung der Rip-up-Zyklen (Abbruchkriterium).
+
+**Conclusion:** random-500-Blocker aufgelöst; 500/500 verifiziert.
+
+

@@ -1,53 +1,53 @@
 {
   "date": "2026-12-22",
-  "parallel_wall_s": 49.75,
+  "parallel_wall_s": 50.37,
   "modules": {
     "test_centerline": {
       "rc": 0,
       "ok": true,
       "tests": 3,
-      "time_s": 1.711
+      "time_s": 1.298
     },
     "test_polyroute": {
       "rc": 0,
       "ok": true,
-      "tests": 27,
-      "time_s": 49.561
+      "tests": 28,
+      "time_s": 50.114
     },
     "test_grid_router": {
       "rc": 0,
       "ok": true,
       "tests": 6,
-      "time_s": 2.243
+      "time_s": 2.343
     },
     "test_blinker_rotation": {
       "rc": 0,
       "ok": true,
       "tests": 4,
-      "time_s": 0.026
+      "time_s": 0.025
     },
     "test_branch_model": {
       "rc": 0,
       "ok": true,
       "tests": 8,
-      "time_s": 0.008
+      "time_s": 0.009
     },
     "test_isolation_proto": {
       "rc": 0,
       "ok": true,
       "tests": 3,
-      "time_s": 3.571
+      "time_s": 3.605
     },
     "test_isolation_45_proto": {
       "rc": 0,
       "ok": true,
       "tests": 5,
-      "time_s": 1.488
+      "time_s": 1.622
     }
   },
   "team_cnf_pp_scripts": {
     "test_elim_only.py": "elim-only mismatches: 0 /500",
     "test_p2_random.py": "mismatches: 0 /300"
   },
-  "note": "All 56 unittest tests including grid missing-net check and isolation prototypes passed in parallel."
+  "note": "All 57 unittest tests including per-net n_seg build test passed in parallel."
 }

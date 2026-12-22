@@ -799,6 +799,9 @@ gerade · `[ ]` offen
   sat/`verify_ok=True` in 1,491 s; `test_per_net_segments_build`; TestBuilders
   5/5 OK (V127).
 
+- [x] **O145 — Gesamtsuite 57/57 (Polygon).**
+  Alle 7 unittest-Module parallel: 57/57 OK, Wall 50,37 s (V128).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

@@ -3974,3 +3974,13 @@ SMT2 23,25 MB, STP **sat** in 1,491 s, `verify_ok=True`; Variablen
 Abzweig-10+ kombinieren.
 
 
+## V128 — Gesamtsuite 57/57 grün (2026-12-22)
+
+**Beobachtung:** 7 unittest-Module parallel: **57/57 OK**, Wall 50,37 s
+(centerline 3, polyroute 28, grid_router 6, blinker 4, branch 8,
+isolation_proto 3, isolation_45 5); JSON
+`results/runs/test_suite_20261222_extended.json`.
+
+**Conclusion:** Suite inklusive per-Netz-n_seg-Test 57/57 grün.
+
+

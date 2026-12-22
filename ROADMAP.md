@@ -425,3 +425,4 @@ Paar-/Clearance-Constraints entfällt.
   als Extraktionsgrenze dokumentiert.
   V127/O144: P5 n_seg pro Netz in `polyroute.py`: bus2 [8,10] sat/verifiziert
   in 1,491 s; Test `test_per_net_segments_build`.
+  V128/O145: Gesamtsuite 57/57 OK (Wall 50,37 s).

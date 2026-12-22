@@ -1,6 +1,6 @@
 {
   "result": "sat",
-  "wall_s": 0.221,
+  "wall_s": 0.236,
   "W": 6,
   "H": 4,
   "T": 2,
@@ -225,5 +225,6 @@
       "problems": [],
       "all_45": true
     }
-  }
+  },
+  "region_boundary_edges": 46
 }

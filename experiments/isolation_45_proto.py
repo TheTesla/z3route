@@ -266,7 +266,10 @@ def main():
         meta["problems"] = probs[:8]
         meta["separator_edges"] = render(W, H, T, faces, edges, labels, pads,
                                          args.out, clearance=args.clearance)
-        meta["region_boundaries"] = extract_region_boundaries(faces, edges, labels, T)
+        bnd = extract_region_boundaries(faces, edges, labels, T)
+        meta["region_boundaries"] = bnd
+        meta["region_boundary_edges"] = sum(
+            len(loop) for v in bnd.values() for loop in v["loops"])
         with open(args.out + ".json", "w") as f:
             json.dump(meta, f, indent=2)
     print(json.dumps(meta, indent=2), flush=True)

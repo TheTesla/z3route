@@ -410,3 +410,5 @@ Paar-/Clearance-Constraints entfällt.
   V119/O136: Regionengrenzen-Extraktion in `isolation_45_proto.py`:
   ganzzahlige 45°-Schleifen je Netz (two45 24/22 Punkte, shuffle3_45
   56/29/35), `all_45=True`, Test ergänzt.
+  V120/O137: Separatoren doppelt in Netzpolygonen (two45 13 vs. 26,
+  shuffle3_45 46 vs. 92); `region_boundary_edges` im JSON.

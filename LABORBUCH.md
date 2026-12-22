@@ -3836,6 +3836,24 @@ sichtbar; als Nächstes ist der echte Vergleich/Anschluss an SA9 zu messen.
 **Conclusion:** Regionengrenzen-Extraktion verifiziert.
 
 
+## V120 — R-G: Redundanz der Separatoren in Regionengrenzen gemessen (2026-12-22)
+
+**Beobachtung (aus `region_boundaries`):**
+
+| Fall | Separatorkanten (Dual, einmal) | Regionengrenzen-Kanten (alle Netze) | 2× Separatoren | äußere Randkanten |
+|---|---:|---:|---:|---:|
+| `two45` | 13 | 46 | 26 | 20 |
+| `shuffle3_45` | 46 | 120 | 92 | 28 |
+
+D. h. jede innere Trennlinie erscheint in den einzelnen Netzpolygonen
+doppelt (auf beiden Seiten), während das Dual-Modell sie nur einmal
+speichert: 26 vs. 13 bzw. 92 vs. 46 Kanten; der Rest ist äußerer Boardrand.
+`meta["region_boundary_edges"]` ergänzt; Tests 5/5 OK.
+
+**Conclusion:** Redundanz der Separatoren ist jetzt quantitativ sichtbar;
+weiterhin ist der Laufzeitvorteil gegen SA9 offen.
+
+
 ## V118 — R-C: Polygon bus15_s8 gelöst (2026-12-22)
 
 **Beobachtung (`bench_poly_parallel.py`, STP Default, 1 Worker):**

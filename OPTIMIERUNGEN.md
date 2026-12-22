@@ -760,6 +760,11 @@ gerade · `[ ]` offen
   `two45` 1 Schleife/Netz (24/22 Punkte), `shuffle3_45` 1 Schleife/Netz
   (56/29/35), alle `all_45=True`, keine Probleme; Test ergänzt (V119).
 
+- [x] **O137 — R-G Separator-Redundanz quantifiziert (R-G).**
+  `two45`: 13 Separatorkanten vs. 26 Kanten in den Netzpolygonen;
+  `shuffle3_45`: 46 vs. 92 (jeweils Rest äußerer Rand: 20/28);
+  `region_boundary_edges` im JSON (V120).
+
 - [x] **O135 — R-C Polygon bus15_s8 (R-C).**
   bus15_s8: 114,095 s, SMT2 1192,90 MB, sat + `verify_ok=True`; Grenze
   jetzt zwischen bus15 (sat) und bus16 (Timeout >200 s) (V118).

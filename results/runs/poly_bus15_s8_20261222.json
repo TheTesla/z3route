@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T11:45:25",
+  "workers": 1,
+  "timeout_s": 180.0,
+  "wall_s": 118.2,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus15_s8",
+      "nets": 15,
+      "n_seg": 8,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 3.933,
+      "t_solve_s": 114.095,
+      "size_mb": 1192.9,
+      "smt2": "/tmp/poly_par_bus15_s8_mnyx7tmg.smt2"
+    }
+  ]
+}

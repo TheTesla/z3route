@@ -405,3 +405,5 @@ Paar-/Clearance-Constraints entfällt.
   608/71 Separatoren; Redundanzrichtung sichtbar, aber noch kein Speedup.
   V117/O134: `shuffle4_45` (4 Netze, 8×8/10×8) >70 s Timeout im
   z3-Distanzmodell — Prototyp-Skalierungsgrenze.
+  V118/O135: Polygon bus15_s8 114,095 s (1192,90 MB), sat/verifiziert;
+  bus16_s8 bleibt Timeout >200 s.

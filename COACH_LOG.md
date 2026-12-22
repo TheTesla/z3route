@@ -855,6 +855,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - `shuffle4_45` 8×8 und 10×8: >70 s Timeout im z3-Distanzmodell;
   `results/isolation45_shuffle4_45_timeout_20261222.json`; Doku V117/O134.
 
+## 2026-12-22 — R-C Polygon bus15_s8
+
+- bus15_s8: 114,095 s, SMT2 1192,90 MB, sat/`verify_ok=True`; Grenze
+  bus15 sat / bus16 timeout.
+- Verifikation: `results/runs/poly_bus15_s8_20261222.json`; Doku V118/O135.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

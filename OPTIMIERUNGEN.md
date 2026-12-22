@@ -755,6 +755,10 @@ gerade · `[ ]` offen
   `shuffle4_45` 8×8/256 Dreiecke und 10×8/320 Dreiecke: >70 s Timeout im
   z3-Distanzmodell; Skalierungsgrenze des Prototyps (V117).
 
+- [x] **O135 — R-C Polygon bus15_s8 (R-C).**
+  bus15_s8: 114,095 s, SMT2 1192,90 MB, sat + `verify_ok=True`; Grenze
+  jetzt zwischen bus15 (sat) und bus16 (Timeout >200 s) (V118).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

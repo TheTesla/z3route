@@ -3817,3 +3817,19 @@ sind kompaktere Konnektivitätskodierung (Flow/Kanal/Dijkstra) und
 Free-Contour-Kopplung.
 
 
+## V118 — R-C: Polygon bus15_s8 gelöst (2026-12-22)
+
+**Beobachtung (`bench_poly_parallel.py`, STP Default, 1 Worker):**
+`bus15_s8` (15 Netze × 8 Segmente, Pitch 8): **sat**,
+**`verify_ok=True`**, Solve **114,095 s**, Build 3,933 s, SMT2
+**1192,90 MB**, Wall 118,2 s. JSON
+`results/runs/poly_bus15_s8_20261222.json`.
+
+**Auswertung:** Die Lücke zwischen bus14 (105,2 s) und bus16 (Timeout
+>200 s) ist gefüllt: bus15 ist verifiziert lösbar; die Grenze liegt jetzt
+zwischen 15 und 16 Netzen.
+
+**Conclusion:** bus15_s8 verifiziert; bus16_s8 bleibt die nächste
+Timeout-Grenze.
+
+

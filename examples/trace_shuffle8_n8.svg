@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 865 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">shuffle8_n8: 1,74 s</text>
+<text x="20" y="52" font-size="15" fill="#444">8 Netze, max. 7 Segmente (genutzt 5), 1 Prozess, geprüft. Vorher: Original nicht gemessen</text>
+<rect x="20" y="70" width="824.9" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="62.7,638.9 738.2,638.9 830.7,546.4 830.7,169.6 802.2,141.1 802.2,141.1 802.2,141.1 802.2,141.1" fill="none" stroke="#b62020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<polyline points="62.7,567.8 34.2,539.3 34.2,254.9 76.9,212.2 802.2,212.2 802.2,212.2 802.2,212.2 802.2,212.2" fill="none" stroke="#20b64c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<polyline points="62.7,496.7 126.7,560.7 759.6,560.7 816.4,503.8 816.4,297.6 802.2,283.3 802.2,283.3 802.2,283.3" fill="none" stroke="#7820b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<polyline points="62.7,425.6 731.1,425.6 802.2,354.4 802.2,354.4 802.2,354.4 802.2,354.4 802.2,354.4 802.2,354.4" fill="none" stroke="#b6a320" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<polyline points="62.7,354.4 119.6,297.6 802.2,297.6 809.3,304.7 809.3,418.4 802.2,425.6 802.2,425.6 802.2,425.6" fill="none" stroke="#209db6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>GND</title></polyline>
+<polyline points="62.7,283.3 41.3,304.7 41.3,432.7 105.3,496.7 802.2,496.7 802.2,496.7 802.2,496.7 802.2,496.7" fill="none" stroke="#b62071" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>RST</title></polyline>
+<polyline points="62.7,212.2 133.8,141.1 766.7,141.1 823.6,198.0 823.6,546.4 802.2,567.8 802.2,567.8 802.2,567.8" fill="none" stroke="#45b620" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>ENA</title></polyline>
+<polyline points="62.7,141.1 69.8,134.0 816.4,134.0 837.8,155.3 837.8,603.3 802.2,638.9 802.2,638.9 802.2,638.9" fill="none" stroke="#2720b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>ENB</title></polyline>
+<circle cx="62.7" cy="638.9" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="802.2" cy="141.1" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="62.7" cy="567.8" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="802.2" cy="212.2" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="62.7" cy="496.7" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="802.2" cy="283.3" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="62.7" cy="425.6" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+<circle cx="802.2" cy="354.4" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+<circle cx="62.7" cy="354.4" r="6" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>GND</title></circle>
+<circle cx="802.2" cy="425.6" r="6" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>GND</title></circle>
+<circle cx="62.7" cy="283.3" r="6" fill="#fff" stroke="#b62071" stroke-width="2.5"><title>RST</title></circle>
+<circle cx="802.2" cy="496.7" r="6" fill="#fff" stroke="#b62071" stroke-width="2.5"><title>RST</title></circle>
+<circle cx="62.7" cy="212.2" r="6" fill="#fff" stroke="#45b620" stroke-width="2.5"><title>ENA</title></circle>
+<circle cx="802.2" cy="567.8" r="6" fill="#fff" stroke="#45b620" stroke-width="2.5"><title>ENA</title></circle>
+<circle cx="62.7" cy="141.1" r="6" fill="#fff" stroke="#2720b6" stroke-width="2.5"><title>ENB</title></circle>
+<circle cx="802.2" cy="638.9" r="6" fill="#fff" stroke="#2720b6" stroke-width="2.5"><title>ENB</title></circle>
+</svg>

@@ -4494,3 +4494,95 @@ der höchste vollständige 4-Layer-Wert.
 
 
 
+
+
+## V165 — Nullsegment-Monotonie: Segmentzahl-Vertiefung (R-A4, 2026-12-22)
+
+**Annahme:** `l == 0` ist legal, also gilt SAT(m Punkte) ⇒ SAT(n ≥ m): Endpunkt
+wiederholen. Harte n sind dann über kleine m lösbar.
+
+**Versuch:** `experiments/run_deepening.py` (Ebenen 2..n, 7 parallel, erstes SAT
+wird aufgefüllt und auf dem n-Board geprüft); Vergleich mit direktem Lazy-Lauf,
+je 3 Läufe. Test: 10.000 Zufallspaare, aufgefüllt genau dann gültig wie vorher.
+
+**Beobachtung (s):** stm32 T30 n8 0,37–0,74 (vorher 300 s `unknown`);
+fanout6_n32 0,16–0,21 (vorher 34,9). Entflechtung direkt → Vertiefung (Median):
+shuffle3_n8 0,30 → 0,82; shuffle4 4,22 → 7,36; shuffle5 6,70 → 15,72;
+tangle4 4,79 → 6,99; shuffle6 20,7 → 22,1; shuffle7 50,2 → 41,2.
+
+**Conclusion:** Der Blocker stm32 T30 n8 war keine Solvergrenze: 2 Segmente
+genügen. Für Entflechtung (mindestens n=6) kein Gewinn; der UNSAT-Beweis für
+n=5 kostet einzeln bis 24 s.
+
+
+## V166 — Symmetriebruch und Pad-Grobraster (2026-12-22, negativ)
+
+`run_bitwuzla_lazy.py --canonical` (Nullsegmente nur am Ende, Vorzeichen des
+letzten Segments fix) und `--grid` (pad-konformes Teilraster, nur SAT-gültig).
+Einzelläufe n=8: kein durchgängiger Gewinn; shuffle5 6,7 → 23,4 / 11,1 s,
+shuffle6 20,7 → 20,0 / 21,9 s, shuffle7 > 60 s. Optionen bleiben, Default aus.
+
+
+## V167 — Netzweise SAT-Suche, Trace (2026-12-22)
+
+**Annahme:** Statt aller Netze gemeinsam löst SAT je ein Netz mit möglichst
+wenigen Segmenten gegen feste Netze und **alle fremden Pads**; bei Blockade
+werden zufällig gewählte Netze entfernt und neu eingereiht.
+
+**Abgrenzung:** Verallgemeinert den alten `seq`-Modus (ohne Envelope, ohne
+vorgegebene Reihenfolge). Jeder Treffer ist eine Lösung des allgemeinen Modells,
+die Suche ist aber **unvollständig**: kein Treffer = `unknown`, nie UNSAT.
+
+**Versuch:** `experiments/run_netwise.py`, 5 Seeds, 1 Prozess, seriell, Timeout
+15 s; Gegenprobe `test_netwise.py`: Lösung in die volle SMT2-Formel eingesetzt.
+
+| Board | Median | max | gelöst | Original (Einzellauf) |
+|---|---:|---:|---:|---:|
+| shuffle3_n8 | 0,074 s | 0,086 s | 5/5 | 6,26 s |
+| shuffle3_n12 | 0,075 s | 0,085 s | 5/5 | 36,14 s |
+| shuffle4_n8 | 0,245 s | 0,263 s | 5/5 | 7,64 s |
+| shuffle5_n8 | 0,612 s | 0,924 s | 5/5 | 195,0 s |
+| shuffle6_n8 | 1,222 s | 6,609 s | 5/5 | 190,8 s |
+| shuffle7_n8 | 0,814 s | 7,467 s | 5/5 | > 240 s `unknown` |
+| shuffle8_n8 | 1,741 s | Timeout | 4/5 | – |
+| tangle4_n8 | 0,390 s | 0,794 s | 5/5 | – |
+| crossing4_n8 | 0,564 s | 2,207 s | 5/5 | – |
+
+Original T=4–7: 4 Prozesse parallel, zeitweise weitere Last
+(`orig_shuffle*_par4_20261222.json`). 8 Prozesse: Median T=7 1,79 s, aber
+max nur 2,42 s: langsamer im Mittel, weniger Ausreißer.
+
+**Nebenbefund:** `bus` mit T=30 ist unlösbar: 6-mal teilen sich zwei Netze einen
+Pad (z. B. Netz 3/4 bei (126,18)). Fehler in `make_board`, nicht im Solver.
+
+**Conclusion:** Faktor 100 gegenüber dem Original auf shuffle3_n12, shuffle5,
+shuffle6 und shuffle7 (Untergrenze) im Median überschritten, nicht auf
+shuffle3_n8 (85×) und shuffle4_n8 (31×).
+
+
+## V168 — Netzweise SAT-Suche, Polygon (R-C, 2026-12-22)
+
+`experiments/run_poly_netwise.py`: eine Kontur je STP-Aufruf; `--box-first 3`
+sucht zuerst in Pad-Box + 3, danach auf dem ganzen Board. Einzelläufe, bus5–bus12
+unter Parallellast, alle `verify_ok=True`: bus5_s10 14,98 s (vorher 99,8),
+bus8_s8 17,53 s (38,7), bus12_s8 33,89 s (68,3), **bus16_s8 46,10 s** (> 250 s).
+Ohne `--box-first` kein Ergebnis in 45 s. bus2_s24 42,7 s unter Last, bus4_s24
+> 45 s: bei 24 Kanten ist schon die einzelne Kontur teuer. Bisher nur Busse
+gemessen; dort ist die Pad-Box fast ein Kanal.
+
+
+## V169 — Isolation: Bitwuzla-Backend und no-pinch-Fehler (R-G, 2026-12-22)
+
+**Fehler behoben:** `--no-pinch` sortierte Dreiecke am rechten Rand über den
+±180°-Sprung von `atan2` und prüfte falsche Tripel (Pinch bei (6,1) in `two45`
+möglich, zulässige Lösungen verboten). Neu `face_fan()` mit Test für alle Knoten.
+Frühere no-pinch-Messungen galten für das fehlerhafte Modell.
+
+**Backend:** `--backend bitwuzla` (z3 baut nur Terme). Einzelläufe:
+`shuffle3_big --clearance` 4,85 s (z3 58,5 s), `--no-pinch` 7,75 s (z3 > 65 s,
+altes Modell). `shuffle4_45` mit und ohne no-pinch weiter `unknown` (45 s).
+
+**Offen:** `--clearance` verbietet nur gemeinsame Kanten; in `shuffle3_big`
+berühren sich Netzpaare noch in 5/9/5 Punkten. Das ist keine echte Isolation.
+
+Bilder mit Zeiten zu V167–V169: `examples/README.md`.

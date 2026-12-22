@@ -412,3 +412,7 @@ Paar-/Clearance-Constraints entfällt.
 - V162/O178: random 950/4L vc4 p40/p60 bleibt 949/950; Seeds >190 s Timeout.
 - V163/O179: random 950/4L mit vc5 verifiziert in 182,899 s; 960 >230 s.
 - V164/O180: 952/955/4L vc5/p40 timeout >230 s; 950 bleibt Bestwert.
+- V165–V169/O181–O188: R-A4-Blocker stm32 T30 n8 gelöst (0,37–0,74 s);
+  netzweise SAT-Suche für Trace und Polygon; Isolation mit Bitwuzla.
+- **2026-12-22, Entscheidung Stefan: R-F (Grid-Router) ist uninteressant und wird
+  nicht weiterverfolgt.** Vorrang Trace, parallel Polygon und Isolation.

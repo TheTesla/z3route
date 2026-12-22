@@ -70,7 +70,62 @@ def build_faces(W, H):
     return faces, face_square, face_side, edges, nbrs
 
 
-def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False, tactic=False):
+class BitwuzlaSolver:
+    """Minimal z3.Solver look-alike: z3 only builds the terms, Bitwuzla solves."""
+
+    def __init__(self, timeout):
+        self.s, self.timeout = z3.Solver(), timeout
+
+    def add(self, *cons):
+        self.s.add(*cons)
+
+    def assertions(self):
+        return self.s.assertions()
+
+    def check(self):
+        import tempfile
+        import bitwuzla
+        opts = bitwuzla.Options()
+        opts.set(bitwuzla.Option.PRODUCE_MODELS, True)
+        parser = bitwuzla.Parser(bitwuzla.TermManager(), opts)
+        end = time.perf_counter() + self.timeout
+        parser.configure_terminator(lambda: time.perf_counter() > end)
+        with tempfile.NamedTemporaryFile("w", suffix=".smt2") as f:
+            f.write("(set-logic QF_BV)\n" + self.s.to_smt2().replace("(check-sat)", ""))
+            f.flush()
+            parser.parse(f.name, parse_only=True, parse_file=True)
+        self.bw = parser.bitwuzla()
+        self.decls = {str(d.symbol()): d for d in parser.get_declared_funs()}
+        return {bitwuzla.Result.SAT: z3.sat, bitwuzla.Result.UNSAT: z3.unsat}.get(
+            self.bw.check_sat(), z3.unknown)
+
+    def model(self):
+        return self
+
+    def eval(self, v):
+        val = int(str(self.bw.get_value(self.decls[str(v)]).value()), 2)
+        return z3.BitVecVal(val, v.size())
+
+
+def face_fan(v, fis, faces, W, H):
+    """Faces around vertex v in angular order.
+
+    Angles are taken relative to the board centre so that the +-180 degree
+    jump of atan2 falls outside the board for border vertices (it used to split
+    the fan at the right border and made --no-pinch check the wrong triples).
+    """
+    import math
+    base = math.atan2(H / 2 - v[1], W / 2 - v[0])
+
+    def ang(fi):
+        cx = sum(p[0] for p in faces[fi]) / 3.0 - v[0]
+        cy = sum(p[1] for p in faces[fi]) / 3.0 - v[1]
+        return (math.atan2(cy, cx) - base + math.pi) % (2 * math.pi)
+    return sorted(fis, key=ang)
+
+
+def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False, tactic=False,
+               backend="z3"):
     faces, fsq, fside, edges, nbrs = build_faces(W, H)
     N = len(faces)
     iso = T if clearance else None
@@ -79,7 +134,9 @@ def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False, tac
     dist_w = max(1, (N - 1).bit_length())
     lab = [z3.BitVec(f"lab_{i}", lab_w) for i in range(N)]
     dist = [z3.BitVec(f"dist_{i}", dist_w) for i in range(N)]
-    if tactic:
+    if backend == "bitwuzla":
+        s = BitwuzlaSolver(timeout)
+    elif tactic:
         t = z3.Then("simplify", "propagate-values", "solve-eqs", "bit-blast", "aig", "sat")
         s = t.solver()
     else:
@@ -111,7 +168,6 @@ def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False, tac
                             z3.ULT(dist[n], dist[i])) for n in nbrs[i]]
             s.add(z3.Implies(lab[i] == z3.BitVecVal(t, lab_w), z3.Or(conds)))
     if no_pinch:
-        import math
         from collections import defaultdict
         around = defaultdict(list)
         for fi, tri in enumerate(faces):
@@ -120,12 +176,7 @@ def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False, tac
         for v, fis in around.items():
             if len(fis) < 4:
                 continue
-            def ang(fi):
-                tri = faces[fi]
-                cx = sum(p[0] for p in tri) / 3.0 - v[0]
-                cy = sum(p[1] for p in tri) / 3.0 - v[1]
-                return math.atan2(cy, cx)
-            fis = sorted(fis, key=ang)
+            fis = face_fan(v, fis, faces, W, H)
             d = len(fis)
             border = (v[0] in (0, W) or v[1] in (0, H))
             for t in range(T):
@@ -151,6 +202,7 @@ def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False, tac
     r = s.check()
     wall = time.perf_counter() - t0
     meta = {"result": str(r), "wall_s": round(wall, 3), "W": W, "H": H, "T": T,
+            "backend": backend,
             "clearance": clearance, "no_pinch": no_pinch, "n_faces": N,
             "n_constraints": len(s.assertions()),
             "pads": {str(k): v for k, v in pads.items()}}
@@ -335,11 +387,14 @@ def main():
     ap.add_argument("--clearance", action="store_true")
     ap.add_argument("--no-pinch", action="store_true")
     ap.add_argument("--tactic", action="store_true")
+    ap.add_argument("--backend", choices=["z3", "bitwuzla"], default="z3")
+    ap.add_argument("--timeout", type=float, default=60.0, help="Bitwuzla solve limit")
     args = ap.parse_args()
     W, H, T, pads = make_case(args.case)
     meta, labels, edges, faces = solve_case(W, H, T, pads, clearance=args.clearance,
                                             no_pinch=args.no_pinch,
-                                            tactic=args.tactic)
+                                            tactic=args.tactic, backend=args.backend,
+                                            timeout=args.timeout)
     if meta["result"] == "sat":
         _, fsq, _, _, nbrs = build_faces(W, H)
         probs = verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels,

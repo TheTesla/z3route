@@ -1,0 +1,163 @@
+"""Render verified runs as SVG boards with their measured time.
+
+Reads result JSONs only (nothing is solved here) and writes
+examples/*.svg plus examples/README.md.  With several repetitions the run
+with the median time is shown.
+"""
+import colorsys
+import glob
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT)
+import polyroute as pr
+from run_custom_cnf import make_board
+
+RUNS = os.path.join(ROOT, "results", "runs")
+OUT = os.path.join(ROOT, "examples")
+# earlier times: (text, source)
+TRACE = [
+    ("shuffle3_n12", "Original 36,14 s", "V56"),
+    ("shuffle5_n8", "Original 195,0 s", "orig_shuffle5_n8_par4"),
+    ("shuffle6_n8", "Original 190,8 s", "orig_shuffle6_n8_par4"),
+    ("shuffle7_n8", "Original > 240 s (ungelöst)", "orig_shuffle7_n8_par4"),
+    ("shuffle8_n8", "Original nicht gemessen", ""),
+    ("tangle4_n8", "Lazy 4,8 s; Original nicht gemessen", "deepen_direct_tangle4_n8"),
+    ("crossing4_n8", "Lazy 7,0 s; Original nicht gemessen", "V94"),
+    ("stm3230_n8", "bisher > 300 s (ungelöst)", "V39/V43"),
+    ("fanout6_n32", "STP-P 34,9 s", "V42"),
+]
+POLY = [("bus5_s10", "STP 99,8 s", "V130"), ("bus8_s8", "STP 38,7 s", "V74"),
+        ("bus12_s8", "STP 68,3 s", "V102-V106"), ("bus16_s8", "STP > 250 s (ungelöst)", "V102-V106")]
+ISO = [("shuffle3_big", "clearance", "z3 58,5 s", "V111"),
+       ("shuffle3_big", "no-pinch", "z3 > 65 s (ungelöst)", "V139")]
+
+
+def color(i):
+    # hex, because several SVG viewers do not support the hsl() notation
+    rgb = colorsys.hls_to_rgb(i * 137.508 % 360 / 360, 0.42, 0.7)
+    return "#" + "".join(f"{round(255 * c):02x}" for c in rgb)
+
+
+def de(t):
+    return f"{t:.2f}".replace(".", ",") + " s"
+
+
+def svg(name, title, sub, xlim, ylim, body, flip=True):
+    s = min(860 / (xlim[1] - xlim[0]), 640 / (ylim[1] - ylim[0]))
+    w, h = s * (xlim[1] - xlim[0]), s * (ylim[1] - ylim[0])
+    X = lambda x: round(20 + s * (x - xlim[0]), 1)
+    Y = lambda y: round(70 + (s * (ylim[1] - y) if flip else s * (y - ylim[0])), 1)
+    W = max(w + 40, 11 * max(len(title), len(sub) * 0.75) + 40)
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {h + 90:.0f}" '
+             f'font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>',
+             f'<text x="20" y="28" font-size="20" font-weight="bold">{title}</text>',
+             f'<text x="20" y="52" font-size="15" fill="#444">{sub.replace(">", "&gt;")}</text>',
+             f'<rect x="20" y="70" width="{w:.1f}" height="{h:.1f}" fill="#f6f8f6" stroke="#333"/>']
+    parts += body(X, Y, s) + ["</svg>"]
+    with open(os.path.join(OUT, name), "w") as f:
+        f.write("\n".join(parts) + "\n")
+
+
+def pads(X, Y, s, items, r):
+    out = []
+    for i, label, (x, y) in items:
+        out.append(f'<circle cx="{X(x)}" cy="{Y(y)}" r="{r}" fill="#fff" stroke="{color(i)}" '
+                   f'stroke-width="2.5"><title>{label}</title></circle>')
+    return out
+
+
+def median_run(pattern):
+    runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(RUNS, pattern)))]
+    good = sorted((r for r in runs if r["result"] == "sat" and r["verify_ok"]),
+                  key=lambda r: r["t_total_s"])
+    if not good:
+        return None, ""
+    # median over ALL runs: unsolved ones count as slowest
+    pick = good[min(len(runs) // 2, len(good) - 1)]
+    return pick, f"{len(good)}/{len(runs)} | {de(good[-1]['t_total_s'])}"
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    rows = {"trace": [], "poly": [], "iso": []}
+    for board, before, src in TRACE:
+        d, cnt = median_run(f"netwise1_{board}_j1_s*_20261222.json")
+        if not d:
+            print("no verified run:", board)
+            continue
+        b = make_board(d["family"], d["T"], d["n"])
+        used = max(sum(p != q for p, q in zip(t, t[1:])) for t in d["polys"])
+
+        def body(X, Y, s):
+            out = [f'<polyline points="{" ".join(f"{X(x)},{Y(y)}" for x, y in t)}" fill="none" '
+                   f'stroke="{color(i)}" stroke-width="3" stroke-linejoin="round" '
+                   f'stroke-linecap="round"><title>{b.names[i]}</title></polyline>'
+                   for i, t in enumerate(d["polys"])]
+            it = [(i, b.names[i], p) for i in range(b.T) for p in (b.starts[i], b.ends[i])]
+            return out + pads(X, Y, s, it, 3.5 if b.T > 10 or board.startswith("fanout") else 6)
+        fn = f"trace_{board}.svg"
+        svg(fn, f"{board}: {de(d['t_total_s'])}",
+            f"{d['T']} Netze, max. {d['n'] - 1} Segmente (genutzt {used}), 1 Prozess, geprüft. Vorher: {before}",
+            b.xlim, b.ylim, body)
+        rows["trace"].append((board, d["T"], de(d["t_total_s"]), cnt, before, src, fn))
+    for board, before, src in POLY:
+        d, cnt = median_run(f"poly_netwise_{board}_box3_20261222.json")
+        if not d:
+            print("no verified run:", board)
+            continue
+        lay = pr.bus_layout(d["nets"])
+        W = pr.Problem(lay, d["n_seg"]).W
+
+        def body(X, Y, s):
+            out = []
+            for i in range(d["nets"]):
+                pts = [(pr.sgn8(d["sol"][f"p{i}_{k}_x"], W), pr.sgn8(d["sol"][f"p{i}_{k}_y"], W))
+                       for k in range(d["n_seg"])]
+                out.append(f'<polygon points="{" ".join(f"{X(x)},{Y(y)}" for x, y in pts)}" '
+                           f'fill="{color(i)}" fill-opacity="0.35" stroke="{color(i)}" stroke-width="1.5"/>')
+            it = [(i, n.name, (p.x, p.y)) for i, n in enumerate(lay.nets) for p in n.pads]
+            return out + pads(X, Y, s, it, 3.5)
+        fn = f"polygon_{board}.svg"
+        svg(fn, f"Polygon {board}: {de(d['t_total_s'])}",
+            f"{d['nets']} Netze, {d['n_seg']} Kanten je Kontur, geprüft. Vorher: {before}",
+            lay.xlim, lay.ylim, body)
+        rows["poly"].append((board, d["nets"], de(d["t_total_s"]), cnt, before, src, fn))
+    for case, opt, before, src in ISO:
+        path = os.path.join(ROOT, "results", f"isolation45_{case}_bitwuzla_{opt}_20261222.json")
+        d = json.load(open(path))
+        assert d["result"] == "sat" and d["verify_ok"]
+
+        def body(X, Y, s):
+            out = [f'<path d="{" ".join("M" + " L".join(f"{X(x / 2)},{Y(y / 2)}" for x, y in lp) + "Z" for lp in r["loops"])}" '
+                   f'fill="{color(int(t))}" fill-opacity="0.4" fill-rule="evenodd" stroke="#222" stroke-width="2"/>'
+                   for t, r in d["region_boundaries"].items()]
+            it = [(int(t), f"Netz {t}", (x + 0.5, y + 0.5)) for t, ps in d["pads"].items() for x, y in ps]
+            return out + pads(X, Y, s, it, 9)
+        fn = f"isolation_{case}_{opt}.svg"
+        svg(fn, f"Isolation {case} ({opt}): {de(d['wall_s'])} Lösezeit",
+            f"{d['T']} Netze, {d['n_faces']} Dreiecke, geprüft. Vorher: {before}",
+            (0, d["W"]), (0, d["H"]), body)
+        rows["iso"].append((f"{case} --{opt}", d["T"], de(d["wall_s"]), f"1/1 | {de(d['wall_s'])}", before, src, fn))
+    md = ["# Geroutete Beispiele", "",
+          "Erzeugt mit `python experiments/make_examples.py` aus den Ergebnis-JSONs. Alle Lösungen",
+          "haben den exakten Verifier bestanden. Bei mehreren Läufen ist der Medianlauf gezeigt.",
+          "Vergleichszeiten sind Einzelläufe, teils unter Parallellast; Quelle siehe Tabelle.",
+          "Bei Isolation mit `--clearance` sind Punktkontakte zwischen Netzen noch möglich.", ""]
+    for key, head in (("trace", "Trace (netzweise SAT-Suche, 1 Prozess, Gesamtzeit)"),
+                      ("poly", "Polygon (netzweise SAT-Suche, 1 Prozess, Gesamtzeit)"),
+                      ("iso", "Isolation (Bitwuzla, reine Lösezeit)")):
+        md += [f"## {head}", "", "| Board | Netze | Zeit (Median) | gelöst/Läufe | längster gelöster Lauf | Vorher | Quelle vorher |", "|---|---:|---:|---:|---:|---|---|"]
+        md += [f"| [{b}]({fn}) | {T} | **{t}** | {c} | {bef} | {src} |" for b, T, t, c, bef, src, fn in rows[key]]
+        md += [""] + [f"### {r[0]}: {r[2]}\n\n![{r[0]}]({r[6]})\n" for r in rows[key]]
+    with open(os.path.join(OUT, "README.md"), "w") as f:
+        f.write("\n".join(md))
+    print({k: len(v) for k, v in rows.items()})
+
+
+if __name__ == "__main__":
+    main()

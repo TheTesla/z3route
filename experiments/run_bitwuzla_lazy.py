@@ -77,6 +77,52 @@ def make_base_smt2(board, path, lazy_intervals=False):
     return interval_defs
 
 
+def canonical_asserts(board):
+    """Symmetry breaking; keeps at least one representative of every routing.
+
+    * Interior null segments can be moved to the end (dr is unchanged by
+      l == 0), so l_i == 0 implies l_{i+1} == 0.
+    * The turn sign of the last non-null segment is irrelevant: fix it >= 0.
+    * l of the final point belongs to no segment: fix it to 0.
+    """
+    zero = "(_ bv0 8)"
+    out = []
+    for nm in getattr(board, "names", NAMES[:board.T]):
+        l = [f"l_{nm}_{j:02d}" for j in range(board.n)]
+        out.append(f"(assert (= {l[-1]} {zero}))")
+        for i in range(board.n - 1):
+            out.append(f"(assert (=> (= {l[i + 1]} {zero}) (bvsge {l[i]} {zero})))")
+            if i < board.n - 2:
+                out.append(f"(assert (=> (= {l[i]} {zero}) (= {l[i + 1]} {zero})))")
+    return out
+
+
+def max_grid(board):
+    """Largest power of two k such that all pads agree modulo k (per axis)."""
+    k = 1
+    while k < 64 and all(len({p[a] % (2 * k) for p in board.starts + board.ends}) == 1
+                         for a in (0, 1)):
+        k *= 2
+    return k
+
+
+def grid_asserts(board, k):
+    """Restrict all points to the pad-aligned sub-grid of pitch k (power of 2).
+
+    SAT stays exact; UNSAT only refers to the sub-grid.
+    """
+    b = k.bit_length() - 1
+    if b == 0:
+        return []
+    out = []
+    for nm in getattr(board, "names", NAMES[:board.T]):
+        for j in range(board.n):
+            for kind, off in (("x", board.starts[0][0] % k),
+                              ("y", board.starts[0][1] % k), ("l", 0)):
+                out.append(f"(assert (= ((_ extract {b - 1} 0) {kind}_{nm}_{j:02d}) (_ bv{off} {b})))")
+    return out
+
+
 def decode_model(bw, decls, board):
     names = list(getattr(board, "names", NAMES[:board.T]))
     vals = {}
@@ -156,6 +202,11 @@ def main():
                     help="T<=5 netpair batching; T>=4 near-margin 1; T=6 cap 192; T>=7 cap 128; tangle order shuffle")
     ap.add_argument("--lazy-intervals", action="store_true",
                     help="assert SA9 interval definitions only when a segment is first used")
+    ap.add_argument("--canonical", action="store_true",
+                    help="symmetry breaking for null segments (equisatisfiable)")
+    ap.add_argument("--grid", type=int, default=1,
+                    help="restrict to pad-aligned sub-grid of pitch 2^k; 0 = coarsest; "
+                         "sound for SAT only, UNSAT is reported as grid_unsat")
     ap.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
                     help="Bitwuzla option override, repeatable")
     ap.add_argument("--smt2-dir", default="/home/stefan/.hermes/cache/scratch/bw_lazy")
@@ -178,6 +229,12 @@ def main():
     smt2_path = os.path.join(args.smt2_dir, f"{board.name}_lazy_{os.getpid()}.smt2")
     t0 = time.perf_counter()
     interval_defs = make_base_smt2(board, smt2_path, lazy_intervals=args.lazy_intervals)
+    grid = args.grid or max_grid(board)
+    if grid < 1 or grid & (grid - 1) or grid > max_grid(board):
+        raise SystemExit(f"--grid {grid} invalid; coarsest pad grid is {max_grid(board)}")
+    with open(smt2_path, "a") as f:
+        for ln in (canonical_asserts(board) if args.canonical else []) + grid_asserts(board, grid):
+            f.write(ln + "\n")
     t_build = time.perf_counter() - t0
 
     opts = bitwuzla.Options()
@@ -302,6 +359,8 @@ def main():
         status = {bitwuzla.Result.SAT: "sat", bitwuzla.Result.UNSAT: "unsat",
                   bitwuzla.Result.UNKNOWN: "unknown"}[r]
     timer.cancel()
+    if status == "unsat" and grid > 1:
+        status = "grid_unsat"   # says nothing about the full grid
     total_pairs = board.T * (board.T - 1) // 2 * (board.n - 1) ** 2
     res = {
         "board": board.name, "family": board.family, "T": board.T, "n": board.n,
@@ -316,6 +375,7 @@ def main():
         "order_mode": args.order_mode,
         "max_new": args.max_new,
         "lazy_intervals": args.lazy_intervals,
+        "canonical": args.canonical, "grid": grid,
         "options": applied_opts,
         "iterations": iters,
         "n_rounds": len(iters),

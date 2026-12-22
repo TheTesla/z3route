@@ -77,6 +77,28 @@ class TestIsolation45Proto(unittest.TestCase):
             self.assertTrue(bnd[t]["unique_vertices"], bnd[t])
             self.assertEqual(bnd[t]["problems"], [])
 
+    def test_face_fan_is_contiguous_at_every_vertex(self):
+        for W, H in ((6, 4), (3, 7)):
+            faces, _, _, _, nbrs = iso.build_faces(W, H)
+            for v in {p for tri in faces for p in tri}:
+                fis = [i for i, tri in enumerate(faces) if v in tri]
+                fan = iso.face_fan(v, fis, faces, W, H)
+                for a, b in zip(fan, fan[1:]):
+                    self.assertIn(b, nbrs[a], (v, fan))
+
+    def test_bitwuzla_backend_agrees_with_z3(self):
+        for case, clearance, expected in (("two45", False, "sat"), ("two45", True, "sat"),
+                                          ("shuffle3_45", True, "unsat")):
+            with self.subTest(case=case, clearance=clearance):
+                W, H, T, pads = iso.make_case(case)
+                meta, labels, _, faces = iso.solve_case(
+                    W, H, T, pads, clearance=clearance, backend="bitwuzla")
+                self.assertEqual(meta["result"], expected)
+                if labels:
+                    _, fsq, _, edges, nbrs = iso.build_faces(W, H)
+                    self.assertEqual(iso.verify_labels(W, H, T, pads, faces, fsq, edges,
+                                                       nbrs, labels, clearance), [])
+
     def test_verifier_detects_disconnected_region(self):
         W, H, T, pads = iso.make_case("two45")
         faces, fsq, _, edges, nbrs = iso.build_faces(W, H)

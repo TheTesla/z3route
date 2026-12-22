@@ -21,7 +21,7 @@ Akzeptanzkriterien in `ROADMAP.md`.
   *(crossing T=2/4, shuffle T=3–7 (bis 82,022 s), tangle T=3/4 (0,721 s/
   5,026 s) alle sat/`verify_ok=True` mit Demos; V44–V78. Faktor-100-Ziel
   separat in O69 offen.)*
-- [>] **R-F** — Skalierung auf tausende Netze (heuristische Grid-Router-Spur,
+- [~] **R-F** — *(2026-12-22 von Stefan gestoppt)* Skalierung auf tausende Netze (heuristische Grid-Router-Spur,
   kein exakter Ersatz): `experiments/grid_router.py`, Flat-Array-A*,
   Rip-up/Reroute, Layer/Vias, Demo `demo_grid_router.py`. Belege: Bus 1000
   0,287 s, Bus 5000 54,5 s (vor Flat-Array), Bus 10000 2,808 s,

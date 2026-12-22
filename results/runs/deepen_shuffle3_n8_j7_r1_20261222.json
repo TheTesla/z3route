@@ -1,0 +1,153 @@
+{
+ "board": "shuffle3_n8",
+ "family": "shuffle",
+ "T": 3,
+ "n": 8,
+ "mode": "bitwuzla_sa9_lazy_deepening",
+ "jobs": 7,
+ "start": 2,
+ "timeout_s": 200.0,
+ "result": "sat",
+ "verify_ok": true,
+ "verify_problems": [],
+ "n_solved": 8,
+ "t_total_s": 0.591,
+ "levels": [
+  {
+   "n": 2,
+   "result": "unsat",
+   "verify_ok": null,
+   "t_total_s": 0.006,
+   "n_rounds": 0,
+   "n_added": 0
+  },
+  {
+   "n": 3,
+   "result": "unsat",
+   "verify_ok": null,
+   "t_total_s": 0.03,
+   "n_rounds": 1,
+   "n_added": 4
+  },
+  {
+   "n": 4,
+   "result": "unsat",
+   "verify_ok": null,
+   "t_total_s": 0.377,
+   "n_rounds": 1,
+   "n_added": 9
+  },
+  {
+   "n": 8,
+   "result": "sat",
+   "verify_ok": true,
+   "t_total_s": 0.519,
+   "n_rounds": 2,
+   "n_added": 49
+  }
+ ],
+ "polys": [
+  [
+   [
+    6,
+    10
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    20,
+    8
+   ],
+   [
+    21,
+    9
+   ],
+   [
+    31,
+    9
+   ],
+   [
+    47,
+    25
+   ],
+   [
+    51,
+    25
+   ],
+   [
+    54,
+    22
+   ]
+  ],
+  [
+   [
+    6,
+    22
+   ],
+   [
+    3,
+    22
+   ],
+   [
+    1,
+    20
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    44,
+    0
+   ],
+   [
+    54,
+    10
+   ]
+  ],
+  [
+   [
+    6,
+    34
+   ],
+   [
+    6,
+    35
+   ],
+   [
+    11,
+    40
+   ],
+   [
+    11,
+    40
+   ],
+   [
+    11,
+    42
+   ],
+   [
+    12,
+    43
+   ],
+   [
+    45,
+    43
+   ],
+   [
+    54,
+    34
+   ]
+  ]
+ ]
+}

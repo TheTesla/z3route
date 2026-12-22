@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 667 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Polygon bus5_s10: 14,98 s</text>
+<text x="20" y="52" font-size="15" fill="#444">5 Netze, 10 Kanten je Kontur, geprüft. Vorher: STP 99,8 s</text>
+<rect x="20" y="70" width="626.7" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<polygon points="33.3,630.0 33.3,616.7 86.7,563.3 606.7,563.3 620.0,576.7 620.0,590.0 580.0,630.0 153.3,630.0 140.0,643.3 46.7,643.3" fill="#b62020" fill-opacity="0.35" stroke="#b62020" stroke-width="1.5"/>
+<polygon points="33.3,523.3 33.3,510.0 86.7,456.7 553.3,456.7 580.0,483.3 593.3,483.3 620.0,510.0 620.0,523.3 606.7,536.7 46.7,536.7" fill="#20b64c" fill-opacity="0.35" stroke="#20b64c" stroke-width="1.5"/>
+<polygon points="33.3,403.3 33.3,390.0 46.7,376.7 46.7,363.3 60.0,350.0 566.7,350.0 620.0,403.3 620.0,416.7 606.7,430.0 60.0,430.0" fill="#7820b6" fill-opacity="0.35" stroke="#7820b6" stroke-width="1.5"/>
+<polygon points="33.3,310.0 33.3,296.7 86.7,243.3 513.3,243.3 526.7,256.7 593.3,256.7 620.0,283.3 620.0,296.7 593.3,323.3 46.7,323.3" fill="#b6a320" fill-opacity="0.35" stroke="#b6a320" stroke-width="1.5"/>
+<polygon points="60.0,176.7 60.0,163.3 73.3,150.0 486.7,150.0 500.0,136.7 620.0,136.7 633.3,150.0 633.3,163.3 580.0,216.7 100.0,216.7" fill="#209db6" fill-opacity="0.35" stroke="#209db6" stroke-width="1.5"/>
+<circle cx="73.3" cy="603.3" r="3.5" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>B00</title></circle>
+<circle cx="593.3" cy="603.3" r="3.5" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>B00</title></circle>
+<circle cx="73.3" cy="496.7" r="3.5" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>B01</title></circle>
+<circle cx="593.3" cy="496.7" r="3.5" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>B01</title></circle>
+<circle cx="73.3" cy="390.0" r="3.5" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>B02</title></circle>
+<circle cx="593.3" cy="390.0" r="3.5" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>B02</title></circle>
+<circle cx="73.3" cy="283.3" r="3.5" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>B03</title></circle>
+<circle cx="593.3" cy="283.3" r="3.5" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>B03</title></circle>
+<circle cx="73.3" cy="176.7" r="3.5" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>B04</title></circle>
+<circle cx="593.3" cy="176.7" r="3.5" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>B04</title></circle>
+</svg>

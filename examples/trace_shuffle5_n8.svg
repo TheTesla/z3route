@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 714" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">shuffle5_n8: 0,61 s</text>
+<text x="20" y="52" font-size="15" fill="#444">5 Netze, max. 7 Segmente (genutzt 7), 1 Prozess, geprüft. Vorher: Original 195,0 s</text>
+<rect x="20" y="70" width="860.0" height="623.5" fill="#f6f8f6" stroke="#333"/>
+<polyline points="84.5,586.0 600.5,586.0 815.5,371.0 815.5,371.0 815.5,371.0 815.5,371.0 815.5,371.0 815.5,371.0" fill="none" stroke="#b62020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<polyline points="84.5,478.5 95.2,467.8 95.2,371.0 20.0,295.8 20.0,80.8 30.8,70.0 729.5,70.0 815.5,156.0" fill="none" stroke="#20b64c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<polyline points="84.5,371.0 73.8,381.8 73.8,586.0 159.8,672.0 729.5,672.0 815.5,586.0 815.5,586.0 815.5,586.0" fill="none" stroke="#7820b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<polyline points="84.5,263.5 815.5,263.5 815.5,263.5 815.5,263.5 815.5,263.5 815.5,263.5 815.5,263.5 815.5,263.5" fill="none" stroke="#b6a320" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<polyline points="84.5,156.0 794.0,156.0 880.0,242.0 880.0,414.0 815.5,478.5 815.5,478.5 815.5,478.5 815.5,478.5" fill="none" stroke="#209db6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>GND</title></polyline>
+<circle cx="84.5" cy="586.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="815.5" cy="371.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="84.5" cy="478.5" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="815.5" cy="156.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="84.5" cy="371.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="815.5" cy="586.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="84.5" cy="263.5" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+<circle cx="815.5" cy="263.5" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+<circle cx="84.5" cy="156.0" r="6" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>GND</title></circle>
+<circle cx="815.5" cy="478.5" r="6" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>GND</title></circle>
+</svg>

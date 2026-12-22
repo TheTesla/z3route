@@ -1,0 +1,16 @@
+{
+  "board": "shuffle7_n8",
+  "family": "shuffle",
+  "T": 7,
+  "n": 8,
+  "mode": "orig",
+  "solver": "z3",
+  "t_build_s": 1.856,
+  "t_add_s": 0.01,
+  "t_solve_s": 240.659,
+  "result": "unknown",
+  "channels": null,
+  "verify_ok": null,
+  "constraints": 1379,
+  "n_collision_pairs": 1029
+}

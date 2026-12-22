@@ -975,6 +975,19 @@ gerade · `[ ]` offen
   999/1029 Paare, letzter Stand 2 verletzte; mit Timeout 240 s gelöst:
   **sat + `verify_ok=True` in 143,122 s**/8 Runden, 1022/1029 Paare (V54/V55).
 
+- [x] **O181 — Nullsegment-Vertiefung (R-A4).** Löst stm32 T30 n8 (0,37–0,74 s)
+  und fanout6_n32 (~0,2 s); kein Gewinn bei Entflechtung (V165).
+- [~] **O182 — Symmetriebruch / Pad-Grobraster.** Kein durchgängiger Gewinn (V166).
+- [x] **O183 — Netzweise SAT-Suche, Trace.** shuffle5–7 im Median 0,6–1,2 s,
+  > 100× zum Original; unvollständig, mit Ausreißern (V167).
+- [x] **O184 — Netzweise SAT-Suche, Polygon.** Bis bus16_s8 (46,1 s); nur Busse
+  gemessen (V168).
+- [x] **O185 — Isolation: Bitwuzla-Backend, no-pinch-Randfehler behoben** (V169).
+- [ ] **O186 — Ausreißer der netzweisen Suche:** gezielt blockierende Netze
+  entfernen statt zufälliger, Neustart nach Budget.
+- [ ] **O187 — Polygon mit 24 Kanten:** 8-Kanten-Lösung lokal verfeinern.
+- [ ] **O188 — Isolation: Punktkontakte bei `--clearance` verbieten.**
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

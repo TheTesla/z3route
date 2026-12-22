@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 721" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">shuffle3_n12: 0,07 s</text>
+<text x="20" y="52" font-size="15" fill="#444">3 Netze, max. 11 Segmente (genutzt 5), 1 Prozess, geprüft. Vorher: Original 36,14 s</text>
+<rect x="20" y="70" width="860.0" height="630.7" fill="#f6f8f6" stroke="#333"/>
+<polyline points="106.0,557.3 622.0,557.3 794.0,385.3 794.0,385.3 794.0,385.3 794.0,385.3 794.0,385.3 794.0,385.3 794.0,385.3 794.0,385.3 794.0,385.3 794.0,385.3" fill="none" stroke="#b62020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<polyline points="106.0,385.3 91.7,399.7 91.7,629.0 163.3,700.7 650.7,700.7 794.0,557.3 794.0,557.3 794.0,557.3 794.0,557.3 794.0,557.3 794.0,557.3 794.0,557.3" fill="none" stroke="#20b64c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<polyline points="106.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3 794.0,213.3" fill="none" stroke="#7820b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<circle cx="106.0" cy="557.3" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="794.0" cy="385.3" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="106.0" cy="385.3" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="794.0" cy="557.3" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="106.0" cy="213.3" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="794.0" cy="213.3" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+</svg>

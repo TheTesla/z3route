@@ -1,0 +1,12 @@
+{
+ "board": "bus30_n8",
+ "family": "bus",
+ "T": 30,
+ "n": 8,
+ "mode": "bitwuzla_sa9_netwise",
+ "jobs": 4,
+ "seed": 1,
+ "result": "unknown",
+ "verify_ok": null,
+ "t_total_s": 15.304
+}

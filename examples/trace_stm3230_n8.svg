@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">stm3230_n8: 0,71 s</text>
+<text x="20" y="52" font-size="15" fill="#444">30 Netze, max. 7 Segmente (genutzt 2), 1 Prozess, geprüft. Vorher: bisher &gt; 300 s (ungelöst)</text>
+<rect x="20" y="70" width="768.0" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="352.8,646.0 109.6,646.0 96.8,633.2 96.8,633.2 96.8,633.2 96.8,633.2 96.8,633.2 96.8,633.2" fill="none" stroke="#b62020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>3V3</title></polyline>
+<polyline points="352.8,614.0 340.0,626.8 96.8,626.8 96.8,626.8 96.8,626.8 96.8,626.8 96.8,626.8 96.8,626.8" fill="none" stroke="#20b64c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>GND</title></polyline>
+<polyline points="352.8,582.0 96.8,582.0 96.8,582.0 96.8,582.0 96.8,582.0 96.8,582.0 96.8,582.0 96.8,582.0" fill="none" stroke="#7820b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>NRST</title></polyline>
+<polyline points="352.8,550.0 103.2,550.0 96.8,543.6 96.8,543.6 96.8,543.6 96.8,543.6 96.8,543.6 96.8,543.6" fill="none" stroke="#b6a320" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>VREF</title></polyline>
+<polyline points="352.8,518.0 103.2,518.0 96.8,524.4 96.8,524.4 96.8,524.4 96.8,524.4 96.8,524.4 96.8,524.4" fill="none" stroke="#209db6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>XTAL1</title></polyline>
+<polyline points="352.8,486.0 340.0,473.2 96.8,473.2 96.8,473.2 96.8,473.2 96.8,473.2 96.8,473.2 96.8,473.2" fill="none" stroke="#b62071" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>XTAL2</title></polyline>
+<polyline points="352.8,454.0 340.0,466.8 96.8,466.8 96.8,466.8 96.8,466.8 96.8,466.8 96.8,466.8 96.8,466.8" fill="none" stroke="#45b620" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>TXD</title></polyline>
+<polyline points="352.8,422.0 96.8,422.0 96.8,422.0 96.8,422.0 96.8,422.0 96.8,422.0 96.8,422.0 96.8,422.0" fill="none" stroke="#2720b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>RXD</title></polyline>
+<polyline points="352.8,390.0 346.4,383.6 96.8,383.6 96.8,383.6 96.8,383.6 96.8,383.6 96.8,383.6 96.8,383.6" fill="none" stroke="#b65220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<polyline points="352.8,358.0 103.2,358.0 96.8,364.4 96.8,364.4 96.8,364.4 96.8,364.4 96.8,364.4 96.8,364.4" fill="none" stroke="#20b67e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<polyline points="352.8,326.0 109.6,326.0 96.8,313.2 96.8,313.2 96.8,313.2 96.8,313.2 96.8,313.2 96.8,313.2" fill="none" stroke="#aa20b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>MOSI</title></polyline>
+<polyline points="352.8,294.0 340.0,306.8 96.8,306.8 96.8,306.8 96.8,306.8 96.8,306.8 96.8,306.8 96.8,306.8" fill="none" stroke="#97b620" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>MISO</title></polyline>
+<polyline points="352.8,262.0 96.8,262.0 96.8,262.0 96.8,262.0 96.8,262.0 96.8,262.0 96.8,262.0 96.8,262.0" fill="none" stroke="#206bb6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SCK</title></polyline>
+<polyline points="352.8,230.0 346.4,223.6 96.8,223.6 96.8,223.6 96.8,223.6 96.8,223.6 96.8,223.6 96.8,223.6" fill="none" stroke="#b6203f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>CS</title></polyline>
+<polyline points="352.8,198.0 103.2,198.0 96.8,204.4 96.8,204.4 96.8,204.4 96.8,204.4 96.8,204.4 96.8,204.4" fill="none" stroke="#20b62d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SWDIO</title></polyline>
+<polyline points="455.2,646.0 698.4,646.0 711.2,633.2 711.2,633.2 711.2,633.2 711.2,633.2 711.2,633.2 711.2,633.2" fill="none" stroke="#5920b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SWCLK</title></polyline>
+<polyline points="455.2,614.0 698.4,614.0 711.2,626.8 711.2,626.8 711.2,626.8 711.2,626.8 711.2,626.8 711.2,626.8" fill="none" stroke="#b68420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>LED1</title></polyline>
+<polyline points="455.2,582.0 711.2,582.0 711.2,582.0 711.2,582.0 711.2,582.0 711.2,582.0 711.2,582.0 711.2,582.0" fill="none" stroke="#20b6b0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>LED2</title></polyline>
+<polyline points="455.2,550.0 704.8,550.0 711.2,543.6 711.2,543.6 711.2,543.6 711.2,543.6 711.2,543.6 711.2,543.6" fill="none" stroke="#b62090" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>LED3</title></polyline>
+<polyline points="455.2,518.0 704.8,518.0 711.2,524.4 711.2,524.4 711.2,524.4 711.2,524.4 711.2,524.4 711.2,524.4" fill="none" stroke="#64b620" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>LED4</title></polyline>
+<polyline points="455.2,486.0 698.4,486.0 711.2,473.2 711.2,473.2 711.2,473.2 711.2,473.2 711.2,473.2 711.2,473.2" fill="none" stroke="#2039b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>BTN1</title></polyline>
+<polyline points="455.2,454.0 468.0,466.8 711.2,466.8 711.2,466.8 711.2,466.8 711.2,466.8 711.2,466.8 711.2,466.8" fill="none" stroke="#b63320" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>BTN2</title></polyline>
+<polyline points="455.2,422.0 711.2,422.0 711.2,422.0 711.2,422.0 711.2,422.0 711.2,422.0 711.2,422.0 711.2,422.0" fill="none" stroke="#20b65f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>BTN3</title></polyline>
+<polyline points="455.2,390.0 704.8,390.0 711.2,383.6 711.2,383.6 711.2,383.6 711.2,383.6 711.2,383.6 711.2,383.6" fill="none" stroke="#8b20b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>BTN4</title></polyline>
+<polyline points="455.2,358.0 704.8,358.0 711.2,364.4 711.2,364.4 711.2,364.4 711.2,364.4 711.2,364.4 711.2,364.4" fill="none" stroke="#b6b620" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>A0</title></polyline>
+<polyline points="455.2,326.0 698.4,326.0 711.2,313.2 711.2,313.2 711.2,313.2 711.2,313.2 711.2,313.2 711.2,313.2" fill="none" stroke="#208ab6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>A1</title></polyline>
+<polyline points="455.2,294.0 698.4,294.0 711.2,306.8 711.2,306.8 711.2,306.8 711.2,306.8 711.2,306.8 711.2,306.8" fill="none" stroke="#b6205e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>A2</title></polyline>
+<polyline points="455.2,262.0 711.2,262.0 711.2,262.0 711.2,262.0 711.2,262.0 711.2,262.0 711.2,262.0 711.2,262.0" fill="none" stroke="#32b620" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>A3</title></polyline>
+<polyline points="455.2,230.0 461.6,223.6 711.2,223.6 711.2,223.6 711.2,223.6 711.2,223.6 711.2,223.6 711.2,223.6" fill="none" stroke="#3a20b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>A4</title></polyline>
+<polyline points="455.2,198.0 704.8,198.0 711.2,204.4 711.2,204.4 711.2,204.4 711.2,204.4 711.2,204.4 711.2,204.4" fill="none" stroke="#b66520" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>A5</title></polyline>
+<circle cx="352.8" cy="646.0" r="3.5" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>3V3</title></circle>
+<circle cx="96.8" cy="633.2" r="3.5" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>3V3</title></circle>
+<circle cx="352.8" cy="614.0" r="3.5" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>GND</title></circle>
+<circle cx="96.8" cy="626.8" r="3.5" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>GND</title></circle>
+<circle cx="352.8" cy="582.0" r="3.5" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>NRST</title></circle>
+<circle cx="96.8" cy="582.0" r="3.5" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>NRST</title></circle>
+<circle cx="352.8" cy="550.0" r="3.5" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>VREF</title></circle>
+<circle cx="96.8" cy="543.6" r="3.5" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>VREF</title></circle>
+<circle cx="352.8" cy="518.0" r="3.5" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>XTAL1</title></circle>
+<circle cx="96.8" cy="524.4" r="3.5" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>XTAL1</title></circle>
+<circle cx="352.8" cy="486.0" r="3.5" fill="#fff" stroke="#b62071" stroke-width="2.5"><title>XTAL2</title></circle>
+<circle cx="96.8" cy="473.2" r="3.5" fill="#fff" stroke="#b62071" stroke-width="2.5"><title>XTAL2</title></circle>
+<circle cx="352.8" cy="454.0" r="3.5" fill="#fff" stroke="#45b620" stroke-width="2.5"><title>TXD</title></circle>
+<circle cx="96.8" cy="466.8" r="3.5" fill="#fff" stroke="#45b620" stroke-width="2.5"><title>TXD</title></circle>
+<circle cx="352.8" cy="422.0" r="3.5" fill="#fff" stroke="#2720b6" stroke-width="2.5"><title>RXD</title></circle>
+<circle cx="96.8" cy="422.0" r="3.5" fill="#fff" stroke="#2720b6" stroke-width="2.5"><title>RXD</title></circle>
+<circle cx="352.8" cy="390.0" r="3.5" fill="#fff" stroke="#b65220" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="96.8" cy="383.6" r="3.5" fill="#fff" stroke="#b65220" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="352.8" cy="358.0" r="3.5" fill="#fff" stroke="#20b67e" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="96.8" cy="364.4" r="3.5" fill="#fff" stroke="#20b67e" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="352.8" cy="326.0" r="3.5" fill="#fff" stroke="#aa20b6" stroke-width="2.5"><title>MOSI</title></circle>
+<circle cx="96.8" cy="313.2" r="3.5" fill="#fff" stroke="#aa20b6" stroke-width="2.5"><title>MOSI</title></circle>
+<circle cx="352.8" cy="294.0" r="3.5" fill="#fff" stroke="#97b620" stroke-width="2.5"><title>MISO</title></circle>
+<circle cx="96.8" cy="306.8" r="3.5" fill="#fff" stroke="#97b620" stroke-width="2.5"><title>MISO</title></circle>
+<circle cx="352.8" cy="262.0" r="3.5" fill="#fff" stroke="#206bb6" stroke-width="2.5"><title>SCK</title></circle>
+<circle cx="96.8" cy="262.0" r="3.5" fill="#fff" stroke="#206bb6" stroke-width="2.5"><title>SCK</title></circle>
+<circle cx="352.8" cy="230.0" r="3.5" fill="#fff" stroke="#b6203f" stroke-width="2.5"><title>CS</title></circle>
+<circle cx="96.8" cy="223.6" r="3.5" fill="#fff" stroke="#b6203f" stroke-width="2.5"><title>CS</title></circle>
+<circle cx="352.8" cy="198.0" r="3.5" fill="#fff" stroke="#20b62d" stroke-width="2.5"><title>SWDIO</title></circle>
+<circle cx="96.8" cy="204.4" r="3.5" fill="#fff" stroke="#20b62d" stroke-width="2.5"><title>SWDIO</title></circle>
+<circle cx="455.2" cy="646.0" r="3.5" fill="#fff" stroke="#5920b6" stroke-width="2.5"><title>SWCLK</title></circle>
+<circle cx="711.2" cy="633.2" r="3.5" fill="#fff" stroke="#5920b6" stroke-width="2.5"><title>SWCLK</title></circle>
+<circle cx="455.2" cy="614.0" r="3.5" fill="#fff" stroke="#b68420" stroke-width="2.5"><title>LED1</title></circle>
+<circle cx="711.2" cy="626.8" r="3.5" fill="#fff" stroke="#b68420" stroke-width="2.5"><title>LED1</title></circle>
+<circle cx="455.2" cy="582.0" r="3.5" fill="#fff" stroke="#20b6b0" stroke-width="2.5"><title>LED2</title></circle>
+<circle cx="711.2" cy="582.0" r="3.5" fill="#fff" stroke="#20b6b0" stroke-width="2.5"><title>LED2</title></circle>
+<circle cx="455.2" cy="550.0" r="3.5" fill="#fff" stroke="#b62090" stroke-width="2.5"><title>LED3</title></circle>
+<circle cx="711.2" cy="543.6" r="3.5" fill="#fff" stroke="#b62090" stroke-width="2.5"><title>LED3</title></circle>
+<circle cx="455.2" cy="518.0" r="3.5" fill="#fff" stroke="#64b620" stroke-width="2.5"><title>LED4</title></circle>
+<circle cx="711.2" cy="524.4" r="3.5" fill="#fff" stroke="#64b620" stroke-width="2.5"><title>LED4</title></circle>
+<circle cx="455.2" cy="486.0" r="3.5" fill="#fff" stroke="#2039b6" stroke-width="2.5"><title>BTN1</title></circle>
+<circle cx="711.2" cy="473.2" r="3.5" fill="#fff" stroke="#2039b6" stroke-width="2.5"><title>BTN1</title></circle>
+<circle cx="455.2" cy="454.0" r="3.5" fill="#fff" stroke="#b63320" stroke-width="2.5"><title>BTN2</title></circle>
+<circle cx="711.2" cy="466.8" r="3.5" fill="#fff" stroke="#b63320" stroke-width="2.5"><title>BTN2</title></circle>
+<circle cx="455.2" cy="422.0" r="3.5" fill="#fff" stroke="#20b65f" stroke-width="2.5"><title>BTN3</title></circle>
+<circle cx="711.2" cy="422.0" r="3.5" fill="#fff" stroke="#20b65f" stroke-width="2.5"><title>BTN3</title></circle>
+<circle cx="455.2" cy="390.0" r="3.5" fill="#fff" stroke="#8b20b6" stroke-width="2.5"><title>BTN4</title></circle>
+<circle cx="711.2" cy="383.6" r="3.5" fill="#fff" stroke="#8b20b6" stroke-width="2.5"><title>BTN4</title></circle>
+<circle cx="455.2" cy="358.0" r="3.5" fill="#fff" stroke="#b6b620" stroke-width="2.5"><title>A0</title></circle>
+<circle cx="711.2" cy="364.4" r="3.5" fill="#fff" stroke="#b6b620" stroke-width="2.5"><title>A0</title></circle>
+<circle cx="455.2" cy="326.0" r="3.5" fill="#fff" stroke="#208ab6" stroke-width="2.5"><title>A1</title></circle>
+<circle cx="711.2" cy="313.2" r="3.5" fill="#fff" stroke="#208ab6" stroke-width="2.5"><title>A1</title></circle>
+<circle cx="455.2" cy="294.0" r="3.5" fill="#fff" stroke="#b6205e" stroke-width="2.5"><title>A2</title></circle>
+<circle cx="711.2" cy="306.8" r="3.5" fill="#fff" stroke="#b6205e" stroke-width="2.5"><title>A2</title></circle>
+<circle cx="455.2" cy="262.0" r="3.5" fill="#fff" stroke="#32b620" stroke-width="2.5"><title>A3</title></circle>
+<circle cx="711.2" cy="262.0" r="3.5" fill="#fff" stroke="#32b620" stroke-width="2.5"><title>A3</title></circle>
+<circle cx="455.2" cy="230.0" r="3.5" fill="#fff" stroke="#3a20b6" stroke-width="2.5"><title>A4</title></circle>
+<circle cx="711.2" cy="223.6" r="3.5" fill="#fff" stroke="#3a20b6" stroke-width="2.5"><title>A4</title></circle>
+<circle cx="455.2" cy="198.0" r="3.5" fill="#fff" stroke="#b66520" stroke-width="2.5"><title>A5</title></circle>
+<circle cx="711.2" cy="204.4" r="3.5" fill="#fff" stroke="#b66520" stroke-width="2.5"><title>A5</title></circle>
+</svg>

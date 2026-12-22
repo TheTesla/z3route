@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 609 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Polygon bus16_s8: 46,10 s</text>
+<text x="20" y="52" font-size="15" fill="#444">16 Netze, 8 Kanten je Kontur, geprüft. Vorher: STP &gt; 250 s (ungelöst)</text>
+<rect x="20" y="70" width="221.2" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<polygon points="34.1,672.4 34.1,667.6 43.5,658.2 217.6,658.2 227.1,667.6 227.1,677.1 217.6,686.5 48.2,686.5" fill="#b62020" fill-opacity="0.35" stroke="#b62020" stroke-width="1.5"/>
+<polygon points="24.7,644.1 24.7,639.4 34.1,630.0 231.8,630.0 236.5,634.7 236.5,644.1 231.8,648.8 29.4,648.8" fill="#20b64c" fill-opacity="0.35" stroke="#20b64c" stroke-width="1.5"/>
+<polygon points="24.7,606.5 24.7,601.8 43.5,582.9 212.9,582.9 231.8,601.8 231.8,606.5 227.1,611.2 29.4,611.2" fill="#7820b6" fill-opacity="0.35" stroke="#7820b6" stroke-width="1.5"/>
+<polygon points="34.1,559.4 34.1,554.7 38.8,550.0 222.4,550.0 231.8,559.4 231.8,564.1 227.1,568.8 43.5,568.8" fill="#b6a320" fill-opacity="0.35" stroke="#b6a320" stroke-width="1.5"/>
+<polygon points="29.4,526.5 29.4,512.4 34.1,507.6 227.1,507.6 231.8,512.4 231.8,521.8 222.4,531.2 34.1,531.2" fill="#209db6" fill-opacity="0.35" stroke="#209db6" stroke-width="1.5"/>
+<polygon points="29.4,493.5 29.4,488.8 38.8,479.4 227.1,479.4 231.8,484.1 231.8,488.8 222.4,498.2 34.1,498.2" fill="#b62071" fill-opacity="0.35" stroke="#b62071" stroke-width="1.5"/>
+<polygon points="24.7,451.2 24.7,446.5 34.1,437.1 222.4,437.1 227.1,441.8 227.1,446.5 212.9,460.6 34.1,460.6" fill="#45b620" fill-opacity="0.35" stroke="#45b620" stroke-width="1.5"/>
+<polygon points="29.4,413.5 29.4,399.4 34.1,394.7 222.4,394.7 231.8,404.1 231.8,413.5 222.4,422.9 38.8,422.9" fill="#2720b6" fill-opacity="0.35" stroke="#2720b6" stroke-width="1.5"/>
+<polygon points="29.4,380.6 29.4,375.9 48.2,357.1 222.4,357.1 227.1,361.8 227.1,380.6 222.4,385.3 34.1,385.3" fill="#b65220" fill-opacity="0.35" stroke="#b65220" stroke-width="1.5"/>
+<polygon points="24.7,338.2 24.7,328.8 34.1,319.4 222.4,319.4 227.1,324.1 227.1,333.5 217.6,342.9 29.4,342.9" fill="#20b67e" fill-opacity="0.35" stroke="#20b67e" stroke-width="1.5"/>
+<polygon points="29.4,305.3 29.4,300.6 48.2,281.8 231.8,281.8 236.5,286.5 236.5,291.2 217.6,310.0 34.1,310.0" fill="#aa20b6" fill-opacity="0.35" stroke="#aa20b6" stroke-width="1.5"/>
+<polygon points="29.4,267.6 29.4,262.9 48.2,244.1 212.9,244.1 227.1,258.2 227.1,262.9 217.6,272.4 34.1,272.4" fill="#97b620" fill-opacity="0.35" stroke="#97b620" stroke-width="1.5"/>
+<polygon points="29.4,230.0 29.4,220.6 38.8,211.2 217.6,211.2 227.1,220.6 227.1,230.0 222.4,234.7 34.1,234.7" fill="#206bb6" fill-opacity="0.35" stroke="#206bb6" stroke-width="1.5"/>
+<polygon points="29.4,187.6 29.4,178.2 34.1,173.5 222.4,173.5 236.5,187.6 236.5,192.4 231.8,197.1 38.8,197.1" fill="#b6203f" fill-opacity="0.35" stroke="#b6203f" stroke-width="1.5"/>
+<polygon points="29.4,150.0 29.4,145.3 43.5,131.2 222.4,131.2 231.8,140.6 231.8,145.3 222.4,154.7 34.1,154.7" fill="#20b62d" fill-opacity="0.35" stroke="#20b62d" stroke-width="1.5"/>
+<polygon points="24.7,117.1 24.7,112.4 34.1,102.9 222.4,102.9 231.8,112.4 231.8,117.1 227.1,121.8 29.4,121.8" fill="#5920b6" fill-opacity="0.35" stroke="#5920b6" stroke-width="1.5"/>
+<circle cx="38.8" cy="672.4" r="3.5" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>B00</title></circle>
+<circle cx="222.4" cy="672.4" r="3.5" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>B00</title></circle>
+<circle cx="38.8" cy="634.7" r="3.5" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>B01</title></circle>
+<circle cx="222.4" cy="634.7" r="3.5" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>B01</title></circle>
+<circle cx="38.8" cy="597.1" r="3.5" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>B02</title></circle>
+<circle cx="222.4" cy="597.1" r="3.5" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>B02</title></circle>
+<circle cx="38.8" cy="559.4" r="3.5" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>B03</title></circle>
+<circle cx="222.4" cy="559.4" r="3.5" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>B03</title></circle>
+<circle cx="38.8" cy="521.8" r="3.5" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>B04</title></circle>
+<circle cx="222.4" cy="521.8" r="3.5" fill="#fff" stroke="#209db6" stroke-width="2.5"><title>B04</title></circle>
+<circle cx="38.8" cy="484.1" r="3.5" fill="#fff" stroke="#b62071" stroke-width="2.5"><title>B05</title></circle>
+<circle cx="222.4" cy="484.1" r="3.5" fill="#fff" stroke="#b62071" stroke-width="2.5"><title>B05</title></circle>
+<circle cx="38.8" cy="446.5" r="3.5" fill="#fff" stroke="#45b620" stroke-width="2.5"><title>B06</title></circle>
+<circle cx="222.4" cy="446.5" r="3.5" fill="#fff" stroke="#45b620" stroke-width="2.5"><title>B06</title></circle>
+<circle cx="38.8" cy="408.8" r="3.5" fill="#fff" stroke="#2720b6" stroke-width="2.5"><title>B07</title></circle>
+<circle cx="222.4" cy="408.8" r="3.5" fill="#fff" stroke="#2720b6" stroke-width="2.5"><title>B07</title></circle>
+<circle cx="38.8" cy="371.2" r="3.5" fill="#fff" stroke="#b65220" stroke-width="2.5"><title>B08</title></circle>
+<circle cx="222.4" cy="371.2" r="3.5" fill="#fff" stroke="#b65220" stroke-width="2.5"><title>B08</title></circle>
+<circle cx="38.8" cy="333.5" r="3.5" fill="#fff" stroke="#20b67e" stroke-width="2.5"><title>B09</title></circle>
+<circle cx="222.4" cy="333.5" r="3.5" fill="#fff" stroke="#20b67e" stroke-width="2.5"><title>B09</title></circle>
+<circle cx="38.8" cy="295.9" r="3.5" fill="#fff" stroke="#aa20b6" stroke-width="2.5"><title>B10</title></circle>
+<circle cx="222.4" cy="295.9" r="3.5" fill="#fff" stroke="#aa20b6" stroke-width="2.5"><title>B10</title></circle>
+<circle cx="38.8" cy="258.2" r="3.5" fill="#fff" stroke="#97b620" stroke-width="2.5"><title>B11</title></circle>
+<circle cx="222.4" cy="258.2" r="3.5" fill="#fff" stroke="#97b620" stroke-width="2.5"><title>B11</title></circle>
+<circle cx="38.8" cy="220.6" r="3.5" fill="#fff" stroke="#206bb6" stroke-width="2.5"><title>B12</title></circle>
+<circle cx="222.4" cy="220.6" r="3.5" fill="#fff" stroke="#206bb6" stroke-width="2.5"><title>B12</title></circle>
+<circle cx="38.8" cy="182.9" r="3.5" fill="#fff" stroke="#b6203f" stroke-width="2.5"><title>B13</title></circle>
+<circle cx="222.4" cy="182.9" r="3.5" fill="#fff" stroke="#b6203f" stroke-width="2.5"><title>B13</title></circle>
+<circle cx="38.8" cy="145.3" r="3.5" fill="#fff" stroke="#20b62d" stroke-width="2.5"><title>B14</title></circle>
+<circle cx="222.4" cy="145.3" r="3.5" fill="#fff" stroke="#20b62d" stroke-width="2.5"><title>B14</title></circle>
+<circle cx="38.8" cy="107.6" r="3.5" fill="#fff" stroke="#5920b6" stroke-width="2.5"><title>B15</title></circle>
+<circle cx="222.4" cy="107.6" r="3.5" fill="#fff" stroke="#5920b6" stroke-width="2.5"><title>B15</title></circle>
+</svg>

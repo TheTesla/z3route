@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 873 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">crossing4_n8: 0,56 s</text>
+<text x="20" y="52" font-size="15" fill="#444">4 Netze, max. 7 Segmente (genutzt 6), 1 Prozess, geprüft. Vorher: Lazy 7,0 s; Original nicht gemessen</text>
+<rect x="20" y="70" width="640.0" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="68.0,630.0 548.0,150.0 612.0,150.0 612.0,150.0 612.0,150.0 612.0,150.0 612.0,150.0 612.0,150.0" fill="none" stroke="#b62020" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<polyline points="68.0,150.0 20.0,198.0 20.0,678.0 44.0,702.0 604.0,702.0 612.0,694.0 612.0,630.0 612.0,630.0" fill="none" stroke="#20b64c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<polyline points="100.0,662.0 532.0,662.0 660.0,534.0 660.0,190.0 588.0,118.0 580.0,118.0 580.0,118.0 580.0,118.0" fill="none" stroke="#7820b6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<polyline points="580.0,662.0 556.0,686.0 76.0,686.0 60.0,670.0 60.0,630.0 100.0,590.0 100.0,118.0 100.0,118.0" fill="none" stroke="#b6a320" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<circle cx="68.0" cy="630.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="612.0" cy="150.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>VCC</title></circle>
+<circle cx="68.0" cy="150.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="612.0" cy="630.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>SCL</title></circle>
+<circle cx="100.0" cy="662.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="580.0" cy="118.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>SDA</title></circle>
+<circle cx="580.0" cy="662.0" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+<circle cx="100.0" cy="118.0" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>MFP</title></circle>
+</svg>

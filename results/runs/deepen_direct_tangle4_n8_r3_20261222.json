@@ -1,0 +1,179 @@
+{
+  "board": "tangle4_n8",
+  "family": "tangle",
+  "T": 4,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.07,
+  "t_build_s": 0.002,
+  "t_parse_s": 0.002,
+  "t_solve_s": 4.668,
+  "t_total_s": 4.683,
+  "near_margin": 1,
+  "adaptive_batch": true,
+  "batch_mode": "netpair",
+  "order_mode": "shuffle",
+  "max_new": 0,
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.043,
+      "decode_s": 0.001,
+      "violated": 8,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 4.625,
+      "decode_s": 0.003,
+      "violated": 0,
+      "added_total": 294
+    }
+  ],
+  "n_rounds": 2,
+  "n_added": 294,
+  "n_collision_pairs_total": 294,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "polys": [
+    [
+      [
+        6,
+        18
+      ],
+      [
+        0,
+        24
+      ],
+      [
+        0,
+        57
+      ],
+      [
+        23,
+        80
+      ],
+      [
+        33,
+        80
+      ],
+      [
+        46,
+        67
+      ],
+      [
+        65,
+        67
+      ],
+      [
+        74,
+        58
+      ]
+    ],
+    [
+      [
+        6,
+        58
+      ],
+      [
+        6,
+        61
+      ],
+      [
+        10,
+        65
+      ],
+      [
+        32,
+        65
+      ],
+      [
+        49,
+        48
+      ],
+      [
+        49,
+        48
+      ],
+      [
+        49,
+        43
+      ],
+      [
+        74,
+        18
+      ]
+    ],
+    [
+      [
+        40,
+        6
+      ],
+      [
+        63,
+        6
+      ],
+      [
+        80,
+        23
+      ],
+      [
+        80,
+        67
+      ],
+      [
+        79,
+        68
+      ],
+      [
+        62,
+        68
+      ],
+      [
+        56,
+        74
+      ],
+      [
+        40,
+        74
+      ]
+    ],
+    [
+      [
+        74,
+        40
+      ],
+      [
+        48,
+        66
+      ],
+      [
+        15,
+        66
+      ],
+      [
+        14,
+        67
+      ],
+      [
+        11,
+        67
+      ],
+      [
+        5,
+        61
+      ],
+      [
+        5,
+        41
+      ],
+      [
+        6,
+        40
+      ]
+    ]
+  ]
+}

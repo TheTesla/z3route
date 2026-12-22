@@ -871,6 +871,10 @@ gerade · `[ ]` offen
 - [x] **O162 — Gesamtsuite 62/62 (alle Module).**
   7 Module parallel: 62/62 OK, Wall 44,47 s (V146).
 
+- [x] **O163 — R-F 4-Layer random 785/790 verifiziert (R-F).**
+  785: 103,002 s/7 Runden/15820 Vias; 790: 114,841 s/9 Runden/16170 Vias;
+  beide 100 %, verify; 800 >115 s (V147).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

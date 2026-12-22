@@ -4249,6 +4249,21 @@ isolation_proto 3, isolation_45 9); JSON
 62/62 grün.
 
 
+## V147 — R-F: 4-Layer random 785/790 verifiziert (2026-12-22)
+
+**Beobachtung:** `random 785/790/4L/300×300`, vc3, cp20, p12:
+- 785: **785/785, `verify_ok=True`**, 7 Runden, 103,002 s, Länge
+  141056,53, 15820 Vias;
+- 790: **790/790, `verify_ok=True`**, 9 Runden, 114,841 s, Länge
+  142960,92, 16170 Vias;
+- 800 timeout >115 s.
+
+JSONs `results/runs/grid_random{785,790}_l4_vc3_cp20_p12_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 790 Netze; 800 bleibt Timeout.
+
+
+
 
 
 

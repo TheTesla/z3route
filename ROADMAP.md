@@ -374,3 +374,5 @@ Paar-/Clearance-Constraints entfällt.
 - V137/O153: no-pinch shuffle3_45 sat 1,966 s (flächenerhaltend 48,
   unique True); clearance no-pinch unsat 0,009 s; Tests 8/8.
 - V138/O154: Gesamtsuite 61/61 OK (Wall 41,80 s).
+- V139/O155: `no_pinch` in JSON-Metadaten; Tests 8/8; shuffle3_big/shuffle4_45
+  no-pinch timeout >65 s.

@@ -4139,6 +4139,17 @@ isolation_proto 3, isolation_45 8); JSON
 **Conclusion:** Suite inklusive Seed- und no-pinch-Tests 61/61 grün.
 
 
+## V139 — R-G2: no_pinch in Metadaten (2026-12-22)
+
+**Umsetzung:** `solve_case` schreibt `no_pinch` in die JSON-Metadaten;
+`test_isolation_45_proto` 8/8 OK (8,382 s). Zusätzlich `shuffle3_big --no-pinch`
+und `shuffle4_45 --no-pinch` timeout >65 s.
+
+**Conclusion:** Reproduzierbarkeit der no-pinch-Läufe besser; größere Fälle
+bleiben Skalierungsgrenze.
+
+
+
 
 
 

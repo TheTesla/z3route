@@ -968,6 +968,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - 7 Module parallel: 61/61 OK, Wall 41,80 s; JSON
   `test_suite_20261222_extended.json`; Doku V138/O154.
 
+## 2026-12-22 — R-G2 no_pinch-Metadaten
+
+- `no_pinch` in Meta; Tests 8/8; shuffle3_big/shuffle4_45 no-pinch >65 s
+  Timeout; Doku V139/O155.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

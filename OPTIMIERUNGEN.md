@@ -840,6 +840,10 @@ gerade · `[ ]` offen
 - [x] **O154 — Gesamtsuite 61/61 (alle Module).**
   7 Module parallel: 61/61 OK, Wall 41,80 s (V138).
 
+- [x] **O155 — R-G2 Metadaten no_pinch (R-G).**
+  JSON-Metadaten enthalten `no_pinch`; Tests 8/8 OK; shuffle3_big/shuffle4_45
+  no-pinch timeout >65 s (V139).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

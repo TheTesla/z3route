@@ -147,7 +147,7 @@ def solve_case(W, H, T, pads, timeout=40.0, clearance=False, no_pinch=False):
     r = s.check()
     wall = time.perf_counter() - t0
     meta = {"result": str(r), "wall_s": round(wall, 3), "W": W, "H": H, "T": T,
-            "clearance": clearance, "n_faces": N,
+            "clearance": clearance, "no_pinch": no_pinch, "n_faces": N,
             "n_constraints": len(s.assertions()),
             "pads": {str(k): v for k, v in pads.items()}}
     if r != z3.sat:

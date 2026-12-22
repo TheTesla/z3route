@@ -348,5 +348,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   4 Runden, `verify_ok=True`; 4 Layer >125–130 s Timeout.
   V98: `verify_ok` verlangt alle Netze; 500-Netz/4-Layer-Demo
   (`grid_random500_l4_demo_20261222.png`) mit 500/500, 25,201 s, 5564 Vias.
+  V99: Gesamt-Testsuite parallel: **47/47 Tests OK** (Wall 47,89 s),
+  team_cnf_pp-Skripte 0/500 und 0/300 Mismatches.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

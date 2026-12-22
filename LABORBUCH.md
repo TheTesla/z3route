@@ -3456,3 +3456,19 @@ sind ohne Einzelplot-Overhead renderbar.
 **Conclusion:** Verifikationssemantik geschärft und 500-Netz-Demo gebaut.
 
 
+## V99 — Gesamt-Testsuite parallel grün (2026-12-22)
+
+**Durchführung:** Alle `unittest`-Module parallel gestartet (5 Prozesse,
+16 Threads verfügbar): `test_centerline` 3 Tests, `test_polyroute` 27,
+`test_grid_router` 5, `test_blinker_rotation` 4, `test_branch_model` 8 =
+**47 Tests, alle OK**, Wall **47,89 s** (langsamstes Modul `test_polyroute`
+47,76 s). Zusätzlich Standalone-Skripte `experiments/team_cnf_pp/`:
+`test_elim_only.py` 0/500 Mismatches, `test_p2_random.py` 0/300 Mismatches.
+
+**Auswertung:** Vollständige Testabdeckung bestätigt nach den Änderungen an
+SA9/Adaptive-Batch/Grid-Router; kombinierter Einzelprozess-Lauf bleibt wegen
+Laufzeit unnötig, Parallelausführung ist reproduzierbar.
+
+**Conclusion:** 47/47 Tests grün; Team-CNF-PP-Skripte 0 Mismatches.
+
+

@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-22",
+  "parallel_wall_s": 47.89,
+  "modules": {
+    "test_centerline": {
+      "rc": 0,
+      "tests": 3,
+      "time_s": 0.735,
+      "ok": true
+    },
+    "test_polyroute": {
+      "rc": 0,
+      "tests": 27,
+      "time_s": 47.763,
+      "ok": true
+    },
+    "test_grid_router": {
+      "rc": 0,
+      "tests": 5,
+      "time_s": 1.596,
+      "ok": true
+    },
+    "test_blinker_rotation": {
+      "rc": 0,
+      "tests": 4,
+      "time_s": 0.013,
+      "ok": true
+    },
+    "test_branch_model": {
+      "rc": 0,
+      "tests": 8,
+      "time_s": 0.005,
+      "ok": true
+    }
+  },
+  "team_cnf_pp_scripts": {
+    "test_elim_only.py": "elim-only mismatches: 0 /500",
+    "test_p2_random.py": "mismatches: 0 /300"
+  },
+  "note": "All 47 unittest tests passed in parallel (wall 47.89 s); team_cnf_pp are standalone scripts, both 0 mismatches."
+}

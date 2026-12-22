@@ -3736,3 +3736,15 @@ in 0,481 s.
 **Conclusion:** R-G-Prototyp hat Regressionstests für Modell und Verifier.
 
 
+## V113 — R-G: Unit-Tests für Zellpartition-Prototyp (2026-12-22)
+
+**Umsetzung:** `experiments/test_isolation_proto.py` (3 Tests): `two` SAT +
+verifiziert, Verifier erkennt getrennte Region, Verifier erkennt falsches
+Pad-Label.
+
+**Beobachtung:** `python -m unittest test_isolation_proto -v`: **3/3 OK** in
+2,039 s.
+
+**Conclusion:** Auch der erste R-G-Zellprototyp ist regressionstestgesichert.
+
+

@@ -397,3 +397,5 @@ Paar-/Clearance-Constraints entfällt.
   (147 Kanten); Demo `results/isolation45_shuffle3_big_clearance_demo_20261222.*`.
   V112/O129: Unit-Tests `test_isolation_45_proto.py` 4/4 OK (Modell +
   Verifier-Negativfälle).
+  V113/O130: Unit-Tests `test_isolation_proto.py` 3/3 OK (Zellprototyp +
+  Verifier-Negativfälle).

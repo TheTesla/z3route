@@ -858,3 +858,9 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - `experiments/test_isolation_45_proto.py`: 4/4 OK in 0,481 s (two45,
   two45-clearance, Verifier disconnected/net-net contact).
 - Verifikation: unittest-Lauf; Doku V112/O129.
+
+## 2026-12-22 — R-G Unit-Tests Zellprototyp
+
+- `experiments/test_isolation_proto.py`: 3/3 OK in 2,039 s (two SAT, Verifier
+  disconnected/falsches Pad-Label).
+- Verifikation: unittest-Lauf; Doku V113/O130.

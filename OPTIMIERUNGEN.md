@@ -736,6 +736,10 @@ gerade · `[ ]` offen
   `test_isolation_proto.py`: 3/3 OK (two SAT/verifiziert, Verifier
   disconnected/falsches Pad-Label) in 2,039 s (V113).
 
+- [x] **O131 — R-F 1000-Netz-Bus-Demo (R-F).**
+  `demo_grid_router.py --mode bus --nets 1000`: 1000/1000, 0,287 s,
+  `verify_ok=True`; PNG/JSON `results/grid_bus1000_demo_20261222.*` (V114).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

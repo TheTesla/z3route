@@ -864,3 +864,9 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - `experiments/test_isolation_proto.py`: 3/3 OK in 2,039 s (two SAT, Verifier
   disconnected/falsches Pad-Label).
 - Verifikation: unittest-Lauf; Doku V113/O130.
+
+## 2026-12-22 — R-F 1000-Netz-Bus-Demo + TASKS-Sync
+
+- `demo_grid_router.py --mode bus --nets 1000`: 1000/1000, 0,287 s,
+  `verify_ok=True`; PNG/JSON `results/grid_bus1000_demo_20261222.*`.
+- `TASKS.md` R-F/R-C/R-G/P3 auf aktuellen Stand gebracht; Doku V114/O131.

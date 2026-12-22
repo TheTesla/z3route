@@ -20,13 +20,25 @@ Akzeptanzkriterien in `ROADMAP.md`.
   5,026 s) alle sat/`verify_ok=True` mit Demos; V44–V78. Faktor-100-Ziel
   separat in O69 offen.)*
 - [>] **R-F** — Skalierung auf tausende Netze (heuristische Grid-Router-Spur,
-  kein exakter Ersatz): Prototyp `experiments/grid_router.py`, Bus 2000 Netze
-  7,21 s `verify_ok=True`; Rip-up/Reroute und Multi-Layer-Qualität offen.
+  kein exakter Ersatz): `experiments/grid_router.py`, Flat-Array-A*,
+  Rip-up/Reroute, Layer/Vias, Demo `demo_grid_router.py`. Belege: Bus 1000
+  0,287 s, Bus 5000 54,5 s (vor Flat-Array), Bus 10000 2,808 s,
+  Bus 20000 5,530 s alle `verify_ok=True`; random 500/4L 25,2 s,
+  random 1000/6L 109,2 s; random 1000/4L >125–130 s Timeout;
+  Tests `test_grid_router` 5/5. Offen: 4-Layer-Dichten, Via-/Qualität.
 - [x] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
 - [x] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
   (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)
+  *(bus10_s8 37,763 s, bus12_s8 68,287 s, bus14_s8 105,195 s verifiziert;
+  bus16_s8 >200 s Timeout; bus2_s24 99,868 s; V102–V106.)*
 - [x] **R-D** — Verzweigungen im Trace-Ansatz (Junction/Zweige,
   Cross-Netz-Kollisionen über alle Zweigsegmente)
+- [>] **R-G** — Isolationsrouting als Dual-Partition (Stefan-Idee):
+  nur Trennung zwischen Netzen routen, Polygone grenzen an. Prototypen
+  `isolation_proto.py` (Zellen) und `isolation_45_proto.py` (45°-Dreiecke,
+  optional `--clearance`); `shuffle4` 12×10 11,283 s, `shuffle3_45` 7,497 s,
+  `shuffle3_big --clearance` 58,499 s, alle verifiziert; Tests 4/4+3/3.
+  Offen: freie Konturen, SA9-Kopplung, Klausel-/Redundanzvergleich.
 
 ## Offen
 
@@ -43,11 +55,8 @@ Kanäle als *Verfeinerung* nach einer freien Route, nicht als Vorgabe:
 Nicht: Kanäle von Anfang an vorgeben (Formfreiheit weg — Stefan-Korrektur).
 
 ### P3 — Suite-Grün als Abschluss
-`python -m unittest test_polyroute.py` komplett durchlaufen lassen (zuletzt
-Prädikate/Builder/Verifier grün, Modell-Tests unter Last in Timeouts gelaufen).
-Danach Commit der offenen Änderungen (polyroute.py, test_polyroute.py,
-check_bus1.py, probe_speed.py, make_gallery.py, run_features_par.py,
-solve_one.py, plot_bench.py, Doku).
+*(2026-12-22 erledigt: 47/47 unittest-Tests parallel grün, V99/O116;
+team_cnf_pp-Skripte 0/500 und 0/300 Mismatches.)*
 
 ### P4 — pour_island lösen
 Signal in der Insel der Massefläche: >1200 s Timeout. Härtester Fall, weil zwei

@@ -3748,3 +3748,14 @@ Pad-Label.
 **Conclusion:** Auch der erste R-G-Zellprototyp ist regressionstestgesichert.
 
 
+## V114 — R-F: 1000-Netz-Bus-Demo (2026-12-22)
+
+**Beobachtung:** `demo_grid_router.py --mode bus --nets 1000 --layers 1
+--width 80 --height 4004 --via-cost 5 --conflict-penalty 20 --max-passes 12`:
+**1000/1000**, `verify_ok=True`, Wall **0,287 s**, Länge 72000, 0 Vias;
+PNG `results/grid_bus1000_demo_20261222.png` (36 KB); SVG 5,5 MB (ignoriert);
+JSON `results/grid_bus1000_demo_20261222.json`.
+
+**Conclusion:** Visueller 1000-Netz-Bus-Demo vorhanden.
+
+

@@ -655,7 +655,12 @@ gerade · `[ ]` offen
   vs. Orig), shuffle3_n12 1,619 s (22,32×), shuffle3_n16 2,882 s,
   shuffle4 4,961 s, shuffle5 7,440 s, tangle3 2,260 s, tangle4 5,725 s,
   crossing2 0,280 s, crossing4 6,998 s; alle `verify_ok=True` (V94).
-  T=6/7 netpair `unknown`, Pair+Cap bleibt.
+  T=6/7 netpair ohne Cap `unknown`, Pair+Cap bleibt.
+
+- [x] **O113 — R-E adaptive netpair T=6 mit Cap192 (R-E).**
+  shuffle6_n8: netpair + Near1 + Cap192 **25,000 s** (6 Runden, 733/735,
+  `verify_ok=True`) statt Pair+Cap192 35,463 s (1,42×); shuffle7 netpair+Cap128
+  `unknown` (53 s), bleibt Pair+Cap128 82,022 s (V95).
 
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);

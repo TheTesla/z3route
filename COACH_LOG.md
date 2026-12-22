@@ -732,3 +732,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   alle sat/`verify_ok=True`.
 - Verifikation: `results/runs/*_adaptive_netpair_20261222.json`,
   `factor100_status_20261222.json`; T=6/7 netpair `unknown`.
+
+## 2026-12-22 — R-E adaptive netpair für T=6
+
+- `--adaptive-batch` T=6: netpair + Near1 + Cap192 → shuffle6_n8 25,000 s
+  (6 Runden, 733/735) vs. 35,463 s, `verify_ok=True`; T=7 netpair+Cap128
+  `unknown`, bleibt Pair+Cap128.
+- Verifikation: `results/runs/shuffle6_n8_adaptive_netpair_20261222.json`,
+  `factor100_status_20261222.json`.

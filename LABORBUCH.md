@@ -3369,3 +3369,24 @@ Drop-in-Upgrade für `--adaptive-batch`.
 **Conclusion:** Adaptive-Regel verbessert; alle Läufe verifiziert.
 
 
+## V95 — R-E: Adaptive netpair-Batching für T=6 (2026-12-22)
+
+**Annahme:** `netpair` ohne Cap war auf T=6 `unknown`; mit Near1 + Cap192
+sollte die Batch-Semantik auch dort schneller sein als Pair+Cap192.
+
+**Beobachtung (shuffle6_n8, T=6, `--adaptive-batch`):**
+
+| Variante | Wall | Runden | hinzugefügt | `verify_ok` |
+|---|---:|---:|---:|---|
+| Pair + Near1 + Cap192 (alt) | 35,463 s | 7 | 720/735 | True |
+| **netpair + Near1 + Cap192** | **25,000 s** (solve 24,933) | 6 | 733 | **True** |
+| netpair ohne Cap | unknown | 1 | 735 | None |
+| shuffle7 netpair + Near1 + Cap128 | unknown | 8 (53 s) | 1014 | None |
+
+**Auswertung:** T=6 profitiert von netpair+Cap192 (**1,42×**); T=7 bleibt
+bei Pair+Cap128 (82,022 s), weil netpair+Cap128 `unknown` liefert. Adaptive
+Regel: T≤6 netpair, T=6 zusätzlich Cap192, T≥7 Pair+Cap128.
+
+**Conclusion:** T=6 auf netpair umgestellt; T=7-Blocker dokumentiert.
+
+

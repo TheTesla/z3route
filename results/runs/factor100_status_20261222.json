@@ -49,16 +49,16 @@
       "rounds": 3
     },
     "shuffle6_n8": {
-      "lazy_s": 35.463,
+      "adaptive_netpair_s": 24.933,
       "verify_ok": true,
-      "rounds": 7,
-      "note": "netpair unknown; adaptive pair+cap192 retained"
+      "rounds": 6,
+      "previous_lazy_s": 35.463
     },
     "shuffle7_n8": {
       "lazy_s": 82.022,
       "verify_ok": true,
       "rounds": 10,
-      "note": "netpair unknown; adaptive pair+cap128 retained"
+      "note": "netpair near1 cap128 unknown (53 s, 8 rounds, 1014 added); pair+cap128 retained (82.022 s)"
     },
     "tangle3_n8": {
       "adaptive_netpair_s": 2.26,
@@ -81,5 +81,5 @@
       "rounds": 2
     }
   },
-  "note": "Faktor 100 ist auf bus6_n8 allgemein-exakt belegt (3294x vs historischem Original). Auf echter Entflechtung verbessert adaptive netpair-Batching shuffle3_n8 auf 14.66x, shuffle3_n12 auf 22.32x; 100x bleibt offen. T=6/7 nutzen weiter pair+cap (netpair unknown)."
+  "note": "Faktor 100 auf bus6_n8 allgemein-exakt belegt (3294x). Entflechtung: shuffle3_n8 14.66x, shuffle3_n12 22.32x; T6 adaptive netpair 24.933 s (6 rounds); T7 pair+cap128 82.022 s (netpair cap128 unknown)."
 }

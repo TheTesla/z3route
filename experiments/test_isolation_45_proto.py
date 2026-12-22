@@ -1,0 +1,70 @@
+import unittest
+import isolation_45_proto as iso
+
+
+class TestIsolation45Proto(unittest.TestCase):
+    def test_two45_sat_and_verified(self):
+        W, H, T, pads = iso.make_case("two45")
+        meta, labels, edges, faces = iso.solve_case(W, H, T, pads)
+        self.assertEqual(meta["result"], "sat")
+        _, fsq, _, _, nbrs = iso.build_faces(W, H)
+        probs = iso.verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels)
+        self.assertEqual(probs, [])
+        self.assertGreater(meta["n_constraints"], 0)
+
+    def test_two45_clearance_sat_and_verified(self):
+        W, H, T, pads = iso.make_case("two45")
+        meta, labels, edges, faces = iso.solve_case(W, H, T, pads, clearance=True)
+        self.assertEqual(meta["result"], "sat")
+        _, fsq, _, _, nbrs = iso.build_faces(W, H)
+        probs = iso.verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels,
+                                  clearance=True)
+        self.assertEqual(probs, [])
+
+    def test_verifier_detects_disconnected_region(self):
+        W, H, T, pads = iso.make_case("two45")
+        faces, fsq, _, edges, nbrs = iso.build_faces(W, H)
+        labels = [0] * len(faces)
+        # fix net 1 pad square only; all other faces net 0 -> connected
+        pad_faces = [i for i, q in enumerate(fsq) if q == pads[1][0]]
+        for i in pad_faces:
+            labels[i] = 1
+        probs = iso.verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels)
+        self.assertEqual(probs, [])
+        # add an isolated net-1 face far from its pad -> disconnected
+        far = next(i for i, q in enumerate(fsq) if q == (0, 0))
+        labels[far] = 1
+        probs = iso.verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels)
+        self.assertTrue(any("disconnected" in p for p in probs), probs)
+
+    def test_verifier_detects_direct_net_contact_with_clearance(self):
+        W, H, T, pads = iso.make_case("two45")
+        faces, fsq, _, edges, nbrs = iso.build_faces(W, H)
+        labels = [0] * len(faces)
+        # net 1 pad square label 1, adjacent square label 2 isolation? create
+        # direct contact: make an adjacent net-0 face into net 1 directly.
+        pad_faces = set(i for i, q in enumerate(fsq) if q == pads[1][0])
+        lab1 = [0] * len(faces)
+        for i in pad_faces:
+            lab1[i] = 1
+        # find a neighbour face of the net-1 pad square that is net 0 and give it net 1
+        adj = next(nbrs[i] for i in pad_faces if nbrs[i])
+        # use clearance=False pad T? For clearance, labels 0/1 are nets and T=2 isolation
+        # make one face of another square net 2? Instead test rule directly:
+        # label two adjacent faces with different nets 0 and 1 without isolation.
+        # The verifier only flags non-isolation different labels:
+        # build a board where face of pad0 square is 0 and adjacent face is 1.
+        pq = pads[0][0]
+        pf = [i for i, q in enumerate(fsq) if q == pq]
+        other = next(n for n in nbrs[pf[0]] if n not in pf)
+        lab2 = [0] * len(faces)
+        for i in pf:
+            lab2[i] = 0
+        lab2[other] = 1
+        probs = iso.verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, lab2,
+                                  clearance=True)
+        self.assertTrue(any("net-net contact" in p for p in probs), probs)
+
+
+if __name__ == "__main__":
+    unittest.main()

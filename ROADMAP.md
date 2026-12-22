@@ -395,3 +395,5 @@ Paar-/Clearance-Constraints entfällt.
   Kanten, `shuffle3_45` 8×6 unsat (0,005 s) — kleine-Board-Grenze.
   V111/O128: `shuffle3_big` 10×8 `--clearance`: sat/verifiziert in 58,499 s
   (147 Kanten); Demo `results/isolation45_shuffle3_big_clearance_demo_20261222.*`.
+  V112/O129: Unit-Tests `test_isolation_45_proto.py` 4/4 OK (Modell +
+  Verifier-Negativfälle).

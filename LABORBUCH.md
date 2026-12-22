@@ -3723,3 +3723,16 @@ braucht.
 **Conclusion:** Korridor-Variante skaliert auf 10×8/3 Netze verifiziert.
 
 
+## V112 — R-G: Unit-Tests für 45°-Isolationsprototyp (2026-12-22)
+
+**Umsetzung:** `experiments/test_isolation_45_proto.py` (4 Tests):
+`two45` SAT+verifiziert, `two45 --clearance` SAT+verifiziert, Verifier
+erkennt getrennte Region (`disconnected`), Verifier erkennt direkten
+Netz-Netz-Kontakt unter Clearance (`net-net contact`).
+
+**Beobachtung:** `python -m unittest test_isolation_45_proto -v`: **4/4 OK**
+in 0,481 s.
+
+**Conclusion:** R-G-Prototyp hat Regressionstests für Modell und Verifier.
+
+

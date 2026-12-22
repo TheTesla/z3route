@@ -852,3 +852,9 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation:
   `results/isolation45_shuffle3_big_clearance_demo_20261222.*`; Doku
   V111/O128.
+
+## 2026-12-22 — R-G Unit-Tests 45°-Prototyp
+
+- `experiments/test_isolation_45_proto.py`: 4/4 OK in 0,481 s (two45,
+  two45-clearance, Verifier disconnected/net-net contact).
+- Verifikation: unittest-Lauf; Doku V112/O129.

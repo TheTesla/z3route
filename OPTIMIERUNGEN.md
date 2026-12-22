@@ -728,6 +728,10 @@ gerade · `[ ]` offen
   `shuffle3_big` 10×8: sat, `verify_ok=True`, 58,499 s, 147
   Separatorkanten, 320 Dreiecke (V111).
 
+- [x] **O129 — R-G Unit-Tests für 45°-Prototyp (R-G).**
+  `test_isolation_45_proto.py`: 4/4 OK (two45, two45-clearance, Verifier
+  disconnected/net-net contact) in 0,481 s (V112).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

@@ -395,3 +395,5 @@ Paar-/Clearance-Constraints entfällt.
 - V150/O166: 855 854/855, 860 p30 857/860; 850 bleibt vollständiger Bestwert.
 - V151/O167: Grid `--long-first`: 855/850 bestätigt, 855/855 in 106,01 s
   verifiziert; Tests 8/8.
+- V152/O168: long-first p30: 860 113,127 s, 870 118,264 s, 880 124,040 s
+  verifiziert; 900/920 >135 s Timeout.

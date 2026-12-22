@@ -4318,6 +4318,20 @@ JSON `results/runs/grid_random855_l4_vc3_cp20_p20_longfirst_20261222.json`.
 4-Layer-Bestwert); 860 bleibt außerhalb.
 
 
+## V152 — R-F: 4-Layer random 860–880 verifiziert (long-first p30) (2026-12-22)
+
+**Beobachtung:** `random .../4L/300×300`, vc3, cp20, p30, `--long-first`:
+- 860: **860/860, `verify_ok=True`**, 11 Runden, 113,127 s, 18866 Vias;
+- 870: **870/870, `verify_ok=True`**, 7 Runden, 118,264 s, 16792 Vias;
+- 880: **880/880, `verify_ok=True`**, 10 Runden, 124,040 s, 16560 Vias;
+- 900/920: timeout >135 s.
+
+JSONs `results/runs/grid_random{860,870,880}_l4_vc3_cp20_p30_longfirst_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 880 Netze; 900 timeoutet >135 s.
+
+
+
 
 
 

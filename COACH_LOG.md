@@ -1031,6 +1031,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - `--long-first`: 855/855 in 106,01 s (9 Runden, 15640 Vias); 860 >125 s;
   Tests 8/8; Doku V151/O167.
 
+## 2026-12-22 — R-F 4L 860–880
+
+- long-first p30: 860 113,127 s, 870 118,264 s, 880 124,040 s, alle
+  100 % verify; 900/920 >135 s; Doku V152/O168.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

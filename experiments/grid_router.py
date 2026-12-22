@@ -242,9 +242,9 @@ def make_instance(mode, n_nets, layers, width, height):
     return nets
 
 
-def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0):
+def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=40):
     nets = make_instance(mode, n_nets, layers, width, height)
-    r = Router(width, height, layers, weight=weight)
+    r = Router(width, height, layers, via_cost=via_cost, weight=weight)
     t0 = time.perf_counter()
     # route shorter nets first; deterministic tie-break by id
     order = sorted(range(len(nets)),
@@ -319,10 +319,11 @@ def main():
     ap.add_argument("--width", type=int, default=80)
     ap.add_argument("--height", type=int, default=80)
     ap.add_argument("--weight", type=float, default=1.0)
+    ap.add_argument("--via-cost", type=float, default=40)
     ap.add_argument("--out", default="")
     args = ap.parse_args()
     res = run(args.mode, args.nets, args.layers, args.width, args.height,
-              weight=args.weight)
+              weight=args.weight, via_cost=args.via_cost)
     meta = {k: v for k, v in res.items() if k != "paths"}
     print(json.dumps(meta), flush=True)
     if args.out:

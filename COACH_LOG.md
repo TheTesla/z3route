@@ -692,3 +692,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   0,903 s, Länge 3394,92, 94 Vias, visuell geprüft; Tests 5/5.
 - Verifikation: `results/grid_random50_l4_demo_20261222.{svg,png,json}`.
 - Nächster Schritt: random-500-Performance.
+
+## 2026-12-22 — R-F Via-Kosten-Sweep random 300
+
+- `--via-cost 5` vs. 40: 12,941 s vs. 26,749 s (2,07×), 300/300 verifiziert,
+  Länge 32402 vs. 33316, Vias 2004 vs. 1474; Default bleibt 40.
+- Random 500 weiter >45 s Timeout.
+- Verifikation: `results/runs/grid_random300_l4_vc{40,5}_20261222.json`.

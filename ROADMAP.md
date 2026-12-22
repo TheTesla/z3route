@@ -327,5 +327,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   0,473 s, aber random 300 nur 298/300 (Default Weight 1,0).
   V89: Qualitätsmetriken (`total_length`, `vias`) + Multi-Layer-Demo
   (`demo_grid_router.py`): random 50/4 Layer 50/50, 0,903 s, 94 Vias.
+  V90: `--via-cost 5` random 300: 12,941 s statt 26,749 s (2,07×), aber 2004
+  statt 1474 Vias; random 500 bleibt Timeout.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

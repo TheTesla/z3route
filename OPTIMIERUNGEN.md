@@ -630,6 +630,11 @@ gerade · `[ ]` offen
   zeichnet Layer farbig, Vias und Pads. random 50/4 Layer/120×120: 50/50
   verifiziert, 0,903 s, Länge 3394,92, 94 Vias (V89); Tests 5/5.
 
+- [>] **O108 — R-F Via-Kosten (`--via-cost`, R-F).**
+  random 300/4 Layer/200×200: Via-Kosten 5 → 12,941 s vs. 26,749 s (2,07×),
+  Länge 32402 vs. 33316, aber 2004 vs. 1474 Vias; Default bleibt 40 (V90).
+  random 500 weiter >45 s Timeout.
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

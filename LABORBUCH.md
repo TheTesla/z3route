@@ -3227,3 +3227,30 @@ den späteren Benchmark-Vergleich dokumentierbar.
 random 500 bleibt.
 
 
+## V90 — R-F Via-Kosten-Sweep auf random 300 (2026-12-22)
+
+**Annahme:** Hohe Via-Kosten (`via_cost=40`) halten Routen künstlich auf
+Layer 0 und erhöhen die Rip-up-Last; niedrigere Via-Kosten verteilen die
+Spuren auf 4 Layer.
+
+**Beobachtung (random 300 / 4 Layer / 200×200, Weight 1,0, alle
+`verify_ok=True`, 300/300):**
+
+| Via-Kosten | Wall | Rip-up-Runden | Länge | Vias |
+|---:|---:|---:|---:|---:|
+| 40 | 26,749 s | 2 | 33315,57 | 1474 |
+| 5 | **12,941 s** | 2 | **32402,55** | 2004 |
+
+JSON: `results/runs/grid_random300_l4_vc{40,5}_20261222.json`;
+Tests 5/5 OK.
+
+**Auswertung:** Via-Kosten 5 sind **2,07× schneller** und sogar etwas kürzer,
+kosten aber **+36 % Vias** (2004 statt 1474). Default bleibt 40 für
+Via-Qualität; niedrige Via-Kosten sind eine Option für schnelle
+Multi-Layer-Vorrouten. random 500 bleibt >45 s Timeout (auch mit Via-Kosten 5
+und Weight 2,0).
+
+**Conclusion:** Via-Kosten-Trade-off gemessen; als Option `--via-cost`
+verfügbar.
+
+

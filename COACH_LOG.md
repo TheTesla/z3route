@@ -790,3 +790,8 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Demo bus10_s8 SVG (padcov=1, islands=0).
 - Verifikation: `results/runs/poly_bus{9,10}_s8_20261222.json`,
   `results/poly_bus10_s8_demo_20261222.svg`; Doku V102/O119.
+
+## 2026-12-22 — R-C Polygon bus12_s8
+
+- bus12_s8: 68,287 s, SMT2 757,64 MB, sat/`verify_ok=True`.
+- Verifikation: `results/runs/poly_bus12_s8_20261222.json`; Doku V103/O120.

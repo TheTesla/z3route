@@ -3534,3 +3534,17 @@ Ergebnisse verifiziert. Nächste Herausforderung bleibt höhere Segmentzahl
 **Conclusion:** Polygon-Spur auf bus10_s8 verifiziert erweitert.
 
 
+## V103 — R-C: Polygon bus12_s8 gelöst (2026-12-22)
+
+**Beobachtung (`bench_poly_parallel.py`, STP Default, 1 Worker):**
+`bus12_s8` (12 Netze × 8 Segmente, Pitch 8): **sat**,
+**`verify_ok=True`**, Solve **68,287 s**, Build 3,076 s, SMT2 **757,64 MB**,
+Wall 71,47 s. JSON `results/runs/poly_bus12_s8_20261222.json`.
+
+**Auswertung:** R-C skaliert weiter auf 12 Netze × 8 Segmente (9 Netze 32,4 s,
+10 Netze 37,8 s, 12 Netze 68,3 s). Höhere Segmentzahlen (bus2_s24 99,9 s) und
+STP-P-Grenzen bleiben offen.
+
+**Conclusion:** bus12_s8 verifiziert gelöst.
+
+

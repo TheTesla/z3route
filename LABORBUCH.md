@@ -3870,3 +3870,15 @@ zwischen 15 und 16 Netzen.
 Timeout-Grenze.
 
 
+## V121 — R-C: bus16_s8 auch nach 250 s Timeout (2026-12-22)
+
+**Beobachtung:** `bench_poly_parallel.py --workers 1 --timeout 250
+--cases bus16_s8:16:8`: timeout bei 250,19 s Solve, Build 6,101 s,
+SMT2 1405,66 MB, `verify_ok=None`; JSON
+`results/runs/poly_bus16_s8_t250_20261222.json`. Früherer 200-s-Lauf
+(V106) bestätigt; bus15 bleibt verifiziert (114,1 s).
+
+**Conclusion:** bus16_s8-Grenze bei 250 s bestätigt; nicht durch
+Timeout-Verlängerung gelöst.
+
+

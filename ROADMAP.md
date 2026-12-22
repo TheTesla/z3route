@@ -412,3 +412,4 @@ Paar-/Clearance-Constraints entfällt.
   56/29/35), `all_45=True`, Test ergänzt.
   V120/O137: Separatoren doppelt in Netzpolygonen (two45 13 vs. 26,
   shuffle3_45 46 vs. 92); `region_boundary_edges` im JSON.
+  V121/O138: bus16_s8 auch nach 250 s Timeout (1405,66 MB); bus15 bleibt Bestwert.

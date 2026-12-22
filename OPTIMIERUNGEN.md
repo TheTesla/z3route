@@ -769,6 +769,10 @@ gerade · `[ ]` offen
   bus15_s8: 114,095 s, SMT2 1192,90 MB, sat + `verify_ok=True`; Grenze
   jetzt zwischen bus15 (sat) und bus16 (Timeout >200 s) (V118).
 
+- [~] **O138 — R-C Polygon bus16_s8 Timeout 250 s (R-C).**
+  bus16_s8: timeout 250,19 s (SMT2 1405,66 MB), bestätigt 200-s-Grenze;
+  bus15_s8 bleibt verifizierter Bestwert (V121).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

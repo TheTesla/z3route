@@ -873,6 +873,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - `region_boundary_edges`: two45 46 (2×13 Separatoren + 20 Rand),
   shuffle3_45 120 (2×46 + 28); Tests 5/5 OK; Doku V120/O137.
 
+## 2026-12-22 — R-C bus16_s8 Timeout 250 s bestätigt
+
+- bus16_s8: timeout 250,19 s, SMT2 1405,66 MB, verify_ok=None;
+  `results/runs/poly_bus16_s8_t250_20261222.json`; Doku V121/O138.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

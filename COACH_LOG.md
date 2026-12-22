@@ -1069,6 +1069,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - vc2 >200 s, vc3 >230 s, vc4 949/950 (195,95 s); 945 bleibt Bestwert;
   Doku V159/O175.
 
+## 2026-12-22 — R-F 4L 948
+
+- random948 948/948 in 134,939 s (12 Runden, 21008 Vias); 949 >200 s;
+  Doku V160/O176.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

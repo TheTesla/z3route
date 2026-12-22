@@ -918,6 +918,9 @@ gerade · `[ ]` offen
   vc3 >230 s Timeout; vc4 949/950 (195,95 s); vc2 >200 s Timeout;
   945 bleibt Bestwert (V159).
 
+- [x] **O176 — R-F 4-Layer random 948 verifiziert (R-F).**
+  948/948, 134,939 s, 12 Runden, 21008 Vias; 949 >200 s Timeout (V160).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

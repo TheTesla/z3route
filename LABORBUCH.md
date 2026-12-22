@@ -4409,6 +4409,18 @@ nach 40 Runden, 195,95 s (nicht vollständig); vc2: timeout >200 s.
 Timeout).
 
 
+## V160 — R-F: 4-Layer random 948 verifiziert (2026-12-22)
+
+**Beobachtung:** `random 948/4L/300×300`, vc3, cp20, p40, `--long-first`:
+**948/948, `verify_ok=True`**, 12 Runden, **134,939 s**, Länge 174871,31,
+21008 Vias. `random 949/4L` mit vc3/p40: timeout >200 s.
+
+JSON `results/runs/grid_random948_l4_vc3_cp20_p40_longfirst_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 948 Netze; 949/950 bleiben außerhalb.
+
+
+
 
 
 

@@ -680,6 +680,10 @@ gerade · `[ ]` offen
   bus 10000 Netze / 1 Layer / 80×40004: 10000/10000, **2,808 s**, 0 Runden,
   Länge 720000, `verify_ok=True` (Flat-Array-A*, V100).
 
+- [x] **O118 — R-F 20.000-Netz-Bus (R-F).**
+  bus 20000 Netze / 1 Layer / 80×80004: 20000/20000, **5,530 s**, 0 Runden,
+  Länge 1440000, `verify_ok=True`, RSS ~733 MiB (V101).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

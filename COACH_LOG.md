@@ -776,3 +776,9 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - bus 10000 Netze / 1 Layer / 80×40004: 10000/10000 in 2,808 s,
   `verify_ok=True`, Länge 720000, 0 Vias; Flat-Array-A*.
 - Verifikation: `results/runs/grid_bus10000_20261222.json`; Doku V100/O117.
+
+## 2026-12-22 — R-F 20.000-Netz-Bus
+
+- bus 20000 Netze / 1 Layer / 80×80004: 20000/20000 in 5,530 s,
+  `verify_ok=True`, Länge 1440000, RSS ~733 MiB; ~1,97× der 10k-Wall.
+- Verifikation: `results/runs/grid_bus20000_20261222.json`; Doku V101/O118.

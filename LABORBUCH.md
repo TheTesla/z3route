@@ -3490,3 +3490,21 @@ Multi-Layer-Verdrahtung (4 Layer/1000 Netze Timeout, 6 Layer/1000 109 s).
 **Conclusion:** 10k-Netz-Skalierungsbeleg erbracht.
 
 
+## V101 — R-F: 20.000-Netz-Bus verifiziert in 5,5 s (2026-12-22)
+
+**Annahme:** Flat-Array-A* skaliert auf dem Parallel-Bus nahezu linear; bei
+doppelter Netzzahl sollte Wall ~2× und RAM moderat wachsen.
+
+**Beobachtung:** `bus --nets 20000 --layers 1 --width 80 --height 80004`:
+**20000/20000** geroutet, Wall **5,530 s**, 0 Runden, Länge 1440000,0,
+0 Vias, `verify_ok=True`; `/usr/bin/time` RSS **750.760 KB** (~733 MiB),
+Gesamt elapsed 8,30 s. Gegenüber 10.000 Netzen (2,808 s) ~1,97× Wall;
+JSON `results/runs/grid_bus20000_20261222.json`.
+
+**Auswertung:** 20.000 Netze auf einem großen Parallel-Bus sind in 5,5 s
+verifiziert routbar (RAM <1 GB). Zufällige Multi-Layer-Boards bleiben der
+eigentliche Härtefall (4 Layer/1000 Timeout, 6 Layer/1000 109 s).
+
+**Conclusion:** 20k-Netz-Bus-Skalierung belegt.
+
+

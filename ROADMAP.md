@@ -352,5 +352,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   team_cnf_pp-Skripte 0/500 und 0/300 Mismatches.
   V100: Bus **10000 Netze** / 1 Layer / 80×40004: 10000/10000 in **2,808 s**,
   `verify_ok=True` (Flat-Array-A*).
+  V101: Bus **20000 Netze** / 1 Layer / 80×80004: 20000/20000 in **5,530 s**,
+  `verify_ok=True`, RSS ~733 MiB.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

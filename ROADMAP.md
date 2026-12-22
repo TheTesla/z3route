@@ -378,3 +378,4 @@ Paar-/Clearance-Constraints entfällt.
   no-pinch timeout >65 s.
 - V140/O156: Polygon bus1_s40 sat 8,267 s (Padcov 1, Islands 0); bus1_s48/s64
   timeout 60 s; Segmentrekord 40.
+- V141/O157: bus1_s42 sat 4,216 s; Segmentrekord 42; s44/s46 timeout 40 s.

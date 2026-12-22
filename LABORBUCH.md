@@ -4163,6 +4163,16 @@ Solve 8,107 s, `padcov=1.0`, `islands=0`; Dateien
 48 (timeout 60 s).
 
 
+## V141 — R-C: bus1_s42 sat, bus1_s44/s46 Timeout (2026-12-22)
+
+**Beobachtung:** `bus1_s42`: sat/`verify_ok=True` in 4,216 s (78,99 MB);
+`bus1_s44` timeout 40 s (86,19 MB); `bus1_s46` timeout 40 s (93,70 MB).
+JSONs `results/runs/poly_bus1_s{42,44,46}_20261222.json`.
+
+**Conclusion:** Neuer Segmentrekord 42 (sat); ab 44 timeout bei 40 s.
+
+
+
 
 
 

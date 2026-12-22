@@ -399,3 +399,5 @@ Paar-/Clearance-Constraints entfällt.
   verifiziert; 900/920 >135 s Timeout.
 - V153/O169: long-first p30: 890/895/900 verifiziert (128,186/131,668/
   147,263 s); 900-Meilenstein.
+- V154/O170: long-first p40: 920/4L verifiziert in 154,509 s; 950 >185 s
+  Timeout.

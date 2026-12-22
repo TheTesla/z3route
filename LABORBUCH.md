@@ -4343,6 +4343,18 @@ JSONs `results/runs/grid_random{890,895,900}_l4_vc3_cp20_p30_longfirst_20261222.
 **Conclusion:** 4-Layer-Meilenstein 900 Netze vollständig verifiziert.
 
 
+## V154 — R-F: 4-Layer random 920 verifiziert (2026-12-22)
+
+**Beobachtung:** `random 920/4L/300×300`, vc3, cp20, p40, `--long-first`:
+**920/920, `verify_ok=True`**, 16 Runden, **154,509 s**, Länge 170746,58,
+19800 Vias; `random 950/4L` long-first p40 timeout >185 s.
+
+JSON `results/runs/grid_random920_l4_vc3_cp20_p40_longfirst_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 920 Netze; 950 timeoutet >185 s.
+
+
+
 
 
 

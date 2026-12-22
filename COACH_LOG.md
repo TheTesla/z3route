@@ -1041,6 +1041,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - 890 128,186 s, 895 131,668 s, 900 147,263 s, alle 100 % verify;
   900-Meilenstein; Doku V153/O169.
 
+## 2026-12-22 — R-F 4L 920
+
+- random920 920/920 in 154,509 s (16 Runden, 19800 Vias); 950 >185 s;
+  Doku V154/O170.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

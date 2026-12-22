@@ -384,3 +384,5 @@ Paar-/Clearance-Constraints entfällt.
 - V143/O159: R-F random 600/700 auf 4L verifiziert (41,853/58,297 s);
   800/900 >100 s Timeout.
 - V144/O160: R-F random 750/4L mit vc3 67,048 s verifiziert (750/750).
+- V145/O161: R-F random 780/4L vc3 88,451 s verifiziert (780/780);
+  800 >115 s Timeout.

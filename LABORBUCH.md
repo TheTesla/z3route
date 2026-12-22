@@ -4227,6 +4227,18 @@ JSON `results/runs/grid_random750_l4_vc3_cp20_p12_20261222.json`.
 (vc3); 1000/4L bleibt außerhalb.
 
 
+## V145 — R-F: 4-Layer random 780 verifiziert (2026-12-22)
+
+**Beobachtung:** `random 780/4L/300×300`, vc3, cp20, p12:
+**780/780, `verify_ok=True`**, 6 Runden, **88,451 s**, Länge 136018,01,
+14434 Vias; `random 800/4L` mit vc3 timeout >115 s.
+
+JSON `results/runs/grid_random780_l4_vc3_cp20_p12_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 780 Netze; 800 timeoutet >115 s.
+
+
+
 
 
 

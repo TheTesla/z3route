@@ -864,6 +864,10 @@ gerade · `[ ]` offen
   vc3: 750/750, 67,048 s, 5 Runden, Länge 125498,54, 12582 Vias;
   vc5: 749/750 (p12/p24); vc10 timeout >85 s (V144).
 
+- [x] **O161 — R-F 4-Layer random 780 verifiziert (R-F).**
+  780/780, 88,451 s, 6 Runden, Länge 136018,01, 14434 Vias; 800 timeout
+  >115 s (V145).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

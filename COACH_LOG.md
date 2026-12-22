@@ -998,6 +998,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - random750/4L vc3 750/750 in 67,048 s (5 Runden, 12582 Vias);
   vc5 749/750; Doku V144/O160.
 
+## 2026-12-22 — R-F 4L 780
+
+- random780/4L vc3 780/780 in 88,451 s (6 Runden, 14434 Vias);
+  800 >115 s; Doku V145/O161.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

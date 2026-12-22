@@ -17,8 +17,13 @@
 // net are listed.  a(i,c) then means "net i runs through c", so cells common to
 // all remaining paths are implied, which makes proofs of UNSAT short.
 //
+// Stage 0, before all this: list the paths with at most 3 segments by solving
+// for the segment lengths, no grid needed.  Complete (also for UNSAT) if n <= 4,
+// otherwise only a quick attempt at a solution.
+//
 // stdin: T n xmax ymax, then T lines "sx sy ex ey".  stdout: one JSON line.
 #include <immintrin.h>
+#include <sys/mman.h>
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
@@ -40,19 +45,32 @@ struct Grid {
     int x(int p) const { return p % S - 8; }
     int y(int p) const { return p / S - 1; }
 };
+// Zeroed memory without system calls; pages never written cost nothing.  Given
+// out once and not reused (one Solver per process), calloc if it runs out.
+alignas(4096) static char arena[size_t(1) << 28]; static size_t arena_used = 0;
+static void* zeroed(size_t bytes) {
+    bytes = (bytes + 63) / 64 * 64;
+    if (bytes > sizeof arena - arena_used) return calloc(1, bytes);
+    void* p = arena + arena_used; arena_used += bytes; return p;
+}
+// Many small page faults cost more than the search on easy boards: map a range
+// that will be written completely in one go (only a hint, may fail).
+static void populate(void* p, size_t bytes) {
+#ifdef MADV_POPULATE_WRITE
+    const uintptr_t a = uintptr_t(p) & ~uintptr_t(4095); madvise((void*)a, uintptr_t(p) + bytes - a, MADV_POPULATE_WRITE);
+#endif
+}
 struct Arr {                                         // aligned u16 array
     u16* p; int n;
-    Arr(int m, u16 v) : p((u16*)aligned_alloc(64, (size_t(m) * 2 + 63) / 64 * 64)), n(m) { std::fill(p, p + n, v); }
+    Arr(int m, u16 v) : p((u16*)zeroed(size_t(m) * 2)), n(m) { if (v) std::fill(p, p + n, v); }
     Arr(const Arr&) = delete;
-    Arr(Arr&& o) : p(o.p), n(o.n) { o.p = nullptr; }
-    ~Arr() { free(p); }
+    Arr(Arr&& o) = default;
     u16& operator[](int i) { return p[i]; }
 };
-template <class X> struct Lazy {                     // zeroed memory; untouched pages cost nothing
+template <class X> struct Lazy {                     // zeroed array
     X* p; size_t n;
-    Lazy(size_t n) : p((X*)calloc(n, sizeof(X))), n(n) {}
+    Lazy(size_t n) : p((X*)zeroed(n * sizeof(X))), n(n) {}
     Lazy(const Lazy&) = delete;
-    ~Lazy() { free(p); }
     X& operator[](size_t i) { return p[i]; }
     const X& operator[](size_t i) const { return p[i]; }
     X* begin() { return p; }
@@ -128,7 +146,7 @@ struct Dp {
             for (int q = s + off[d]; (v = sat(v, step(q, d))) < best; q += off[d]) if (q == t) { best = v; bk = 1; bd = d; bq = s; break; }
         }
         for (int k = 1; k < K && best >= good; k++) {
-            while ((int)f.size() < 8 * k) f.emplace_back(g.N, INF);
+            if ((int)f.size() < 8 * k) { populate(arena + arena_used, std::min(sizeof arena - arena_used, size_t(8) * 2 * g.N)); while ((int)f.size() < 8 * k) f.emplace_back(g.N, INF); }
             if (k == 1) for (int d = 0; d < 8; d++) {
                 u16* F = f[d].p; std::fill(F, F + g.N, INF);
                 unsigned v = 0;
@@ -163,6 +181,109 @@ struct Dp {
         std::reverse(pts.begin(), pts.end());
         std::sort(cells.begin(), cells.end()); cells.erase(std::unique(cells.begin(), cells.end()), cells.end());
         return true;
+    }
+};
+
+// Stage 0.  Two convex sets with edges in the 8 directions are disjoint iff
+// their projections on one of x, y, x+y, x-y are disjoint (separating axes).
+struct Direct {
+    struct Box { __m128i a, b; };                            // a = (min, -max), b = (max, -min) of the 4 projections
+    struct Path { Box hull, seg[3]; int n; int16_t x[4], y[4]; };
+    const Problem& P; const int K; long tests = 0, budget;
+    vector<vector<Path>> all;
+    Direct(const Problem& P, long budget) : P(P), K(std::min(P.n - 1, 3)), budget(budget), all(P.T) {}
+    static Box box(int x0, int y0, int x1, int y1) {
+        const __m128i p = _mm_setr_epi16(x0, y0, x0 + y0, x0 - y0, -x0, -y0, -x0 - y0, y0 - x0), q = _mm_setr_epi16(x1, y1, x1 + y1, x1 - y1, -x1, -y1, -x1 - y1, y1 - x1);
+        const __m128i a = _mm_min_epi16(p, q), m = _mm_max_epi16(p, q);
+        return {a, m};
+    }
+    static bool apart(const Box& p, const Box& q) {          // min p > max q or -max p > -min q on some axis
+        return _mm_movemask_epi8(_mm_cmpgt_epi16(p.a, q.b));
+    }
+    bool disjoint(const Path& p, const Path& q) {
+        tests++;
+        if (apart(p.hull, q.hull)) return true;
+        for (int i = 0; i < p.n; i++) for (int j = 0; j < q.n; j++) if (!apart(p.seg[i], q.seg[j])) return false;
+        return true;
+    }
+    void list(int i, const vector<Box>& pads) {
+        const int W = P.W, H = P.H, sx = P.sx[i], sy = P.sy[i], tx = P.ex[i], ty = P.ey[i];
+        auto inside = [&](int x, int y) { return x >= 0 && y >= 0 && x < W && y < H; };
+        auto clear = [&](const Box& b) { for (int j = 0; j < 2 * P.T; j++) if (j / 2 != i && !apart(b, pads[j])) return false; return true; };
+        Path p;
+        auto start = [&] { p.n = 0; p.x[0] = sx; p.y[0] = sy; };
+        auto to = [&](int x, int y) { const Box b = box(p.x[p.n], p.y[p.n], x, y); if (!clear(b)) return false; p.seg[p.n++] = b; p.x[p.n] = x; p.y[p.n] = y; return true; };
+        auto done = [&] {
+            p.hull = p.seg[0]; for (int k = 1; k < p.n; k++) p.hull = {_mm_min_epi16(p.hull.a, p.seg[k].a), _mm_max_epi16(p.hull.b, p.seg[k].b)};
+            all[i].push_back(p);
+        };
+        // b * dir d + c * dir e = (x, y) with b, c >= 1; the determinant is +-1
+        auto two = [&](int x, int y, int d, int e, int& b, int& c) { const int D = DX[d] * DY[e] - DY[d] * DX[e]; b = (x * DY[e] - y * DX[e]) * D; c = (DX[d] * y - DY[d] * x) * D; return b > 0 && c > 0; };
+        start();
+        if (sx == tx && sy == ty) { if (to(tx, ty)) done(); return; }
+        const int rx = tx - sx, ry = ty - sy; int b, c;
+        if (!rx || !ry || std::abs(rx) == std::abs(ry)) if (to(tx, ty)) done();
+        for (int d = 0; d < 8 && K > 1; d++) for (int e : {(d + 1) & 7, (d + 7) & 7}) {
+            if (!two(rx, ry, d, e, b, c)) continue;
+            const int x = sx + b * DX[d], y = sy + b * DY[d];
+            start(); if (inside(x, y) && to(x, y) && to(tx, ty)) done();
+        }
+        for (int d = 0; d < 8 && K > 2; d++) for (int a = 1, x = sx + DX[d], y = sy + DY[d]; inside(x, y); a++, x += DX[d], y += DY[d]) {
+            start(); if (!to(x, y)) break;                   // a longer first segment meets the same pad
+            for (int e : {(d + 1) & 7, (d + 7) & 7}) for (int f : {(e + 1) & 7, (e + 7) & 7}) {
+                if (!two(tx - x, ty - y, e, f, b, c)) continue;
+                const int u = x + b * DX[e], v = y + b * DY[e];
+                p.n = 1; if (inside(u, v) && to(u, v) && to(tx, ty)) done();
+            }
+        }
+    }
+    void shortest_first(int i, vector<int>& l) const {       // stable, 1 and 2 segments come first anyway
+        vector<int> len; for (const Path& p : all[i]) { int n = 0; for (int k = 0; k < p.n; k++) n += std::max(std::abs(p.x[k + 1] - p.x[k]), std::abs(p.y[k + 1] - p.y[k])); len.push_back(n); }
+        std::stable_sort(l.begin(), l.end(), [&](int a, int b) { return len[a] < len[b]; });
+    }
+    vector<int> pick;
+    int search(vector<vector<int>>& dom, unsigned open) {    // smallest domain first, forward checking
+        if (!open) return 1;
+        int i = -1; for (int j = 0; j < P.T; j++) if (open >> j & 1 && (i < 0 || dom[j].size() < dom[i].size())) i = j;
+        for (int a : dom[i]) {
+            auto d = dom; bool ok = true;
+            for (int j = 0; j < P.T && ok; j++) if (j != i && open >> j & 1) {
+                auto& l = d[j]; size_t n = 0; for (int q : l) if (disjoint(all[i][a], all[j][q])) l[n++] = q;
+                l.resize(n); ok = n;
+            }
+            if (tests > budget) return 0;
+            pick[i] = a;
+            if (ok) if (int r = search(d, open & ~(1u << i))) return r;
+            if (tests > budget) return 0;
+        }
+        return -1;
+    }
+    int run() {                                              // 1 sat, -1 no solution with these paths, 0 gave up
+        const int T = P.T; if (T > 32) return 0;
+        vector<Box> pads; for (int i = 0; i < T; i++) { pads.push_back(box(P.sx[i], P.sy[i], P.sx[i], P.sy[i])); pads.push_back(box(P.ex[i], P.ey[i], P.ex[i], P.ey[i])); }
+        vector<vector<int>> dom(T);
+        for (int i = 0; i < T; i++) { list(i, pads); if (all[i].empty()) return -1; for (size_t k = 0; k < all[i].size(); k++) dom[i].push_back(k); if (P.n > 4) shortest_first(i, dom[i]); }
+        vector<size_t> hint(T * T);
+        for (bool change = P.n <= 4; change;) {              // a path must leave every other net a path
+            change = false;
+            for (int i = 0; i < T; i++) {
+                auto& l = dom[i]; size_t n = 0;
+                for (int a : l) {
+                    bool ok = true;
+                    for (int j = 0; j < T && ok; j++) if (j != i) {
+                        size_t& h = hint[i * T + j]; if (h >= dom[j].size()) h = 0;
+                        if (disjoint(all[i][a], all[j][dom[j][h]])) continue;
+                        ok = false; for (size_t k = 0; k < dom[j].size() && !ok; k++) if (disjoint(all[i][a], all[j][dom[j][k]])) { ok = true; h = k; }
+                    }
+                    if (ok) l[n++] = a;
+                }
+                if (n < l.size()) { l.resize(n); change = true; }
+                if (!n) return -1;
+                if (tests > budget) return 0;
+            }
+        }
+        pick.assign(T, 0);
+        return search(dom, T == 32 ? ~0u : (1u << T) - 1);
     }
 };
 
@@ -233,7 +354,7 @@ struct Solver {
     vector<Clause> cls; vector<int> freed; Lazy<WList> watch; Lazy<float> act; float inc = 1;
     vector<vector<int>> wit, pts; Lazy<char> in; vector<char> dirty; Lazy<char> seen; vector<int> s, t;
     // prices for shared cells (first, factor per round, history), rounds, attempts; tuned on shuffle/tangle/rand boards
-    static constexpr int PRICE = 16, HISTORY = 16, ROUNDS = 20, ROUNDS_DEEP = 3, START = 60, TRIES = 6, NOISE = 8, TRIES_4SEG = 10; static constexpr float GROW = 1.6;
+    static constexpr int PRICE = 16, HISTORY = 16, ROUNDS = 20, ROUNDS_DEEP = 3, START = 60, STRICT = 2000, TRIES = 6, NOISE = 8, TRIES_4SEG = 10; static constexpr float GROW = 1.6;
     Lazy<u16> forb, use, hist; Arr off;                      // forb: INF where forbidden, per net; use: witnesses per cell; off: INF outside the board
     vector<vector<B128>> okP, okC, rootP, rootC;             // allowed cells per net: now / before any decision
     // second stage: explicit paths
@@ -243,6 +364,8 @@ struct Solver {
     long conflicts = 0, cuts = 0, checks = 0, decisions = 0, paths = 0, restarts = 0; bool dead = false;
     Solver(const Problem& P, unsigned seed) : P(P), g(P.W, P.H), dp(g, P.n - 1), bits(P.W, P.H, P.n - 1), pt(g.N, INF), ct(g.N, INF), NC(2 * g.N), T(P.T), rng(seed),
         val(T * NC), lev(T * NC), why(T * NC), watch(2 * T * NC), act(T * NC), wit(T), pts(T), in(size_t(T) * NC), dirty(T, 1), seen(T * NC), forb(size_t(T) * NC), use(NC), hist(NC), off(NC, INF), row(T * NC), tpos(T * NC) {
+        if (T <= 8) populate(forb.p, size_t(T) * NC * 2);    // read as a whole for every path
+        populate(use.p, NC * 2); populate(hist.p, NC * 2);
         const B128 all = bits.full;
         for (int y = 0; y < g.H; y++) { u16* o = off.p + g.id(0, y); std::fill(o, o + g.W, 0); if (y + 1 < g.H) std::fill(o + g.N, o + g.N + g.W - 1, 0); }
         for (int i = 0; i < T; i++) {
@@ -369,7 +492,7 @@ struct Solver {
                     _mm256_storeu_si256((V*)(o + q), _mm256_or_si256(_mm256_or_si256(ld(b + q), ld(m + q)), v));
                 }
             }
-            if (dp.run(s[i], t[i], pt.p, ct.p, quick ? 5 * far + press : 0)) break;
+            if (dp.run(s[i], t[i], pt.p, ct.p, quick ? (press == STRICT ? STRICT : 5 * far + press) : 0)) break;
             if (plain) return false;
             bits.P = okP[i]; bits.C = okC[i]; checks++;
             if (!bits.run<false>(P.sx[i], P.sy[i], P.ex[i], P.ey[i])) return false;
@@ -661,6 +784,11 @@ struct Solver {
                     bool shared = false; for (int i = 0; i < T; i++) for (int c : wit[i]) shared |= use[c] > 1;
                     if (!shared) return 1;
                     tried = true;
+                    if (most) {                              // let each net in turn avoid all others strictly
+                        for (int i = 0; i < T; i++) { bool bad = false; for (int c : wit[i]) bad |= use[c] > 1; if (bad) witness(i, STRICT, true); }
+                        shared = false; for (int i = 0; i < T; i++) for (int c : wit[i]) shared |= use[c] > 1;
+                        if (!shared) return 1;
+                    }
                     for (int i = 0; i < T; i++) witness(i, START);
                 }
                 const bool root = lim.empty();
@@ -694,6 +822,22 @@ int main(int argc, char** argv) {
         if (turn) { std::swap(a, b); std::swap(c, d); }
         if (std::min({a, b, c, d}) < 0 || std::max(a, c) > xm || std::max(b, d) > ym) return 2;
         P.sx.push_back(a); P.sy.push_back(b); P.ex.push_back(c); P.ey.push_back(d);
+    }
+    Direct D(P, P.n <= 4 ? 5000000 : 3000 * P.T);
+    if (const int r = P.n > 4 && P.T < 3 ? 0 : D.run(); r > 0 || (r < 0 && P.n <= 4)) {
+        printf("{\"result\": \"%s\", \"t_s\": %.6f, \"stage\": 0, \"tests\": %ld", r > 0 ? "sat" : "unsat", now() - t0, D.tests);
+        if (r > 0) {
+            printf(", \"paths\": [");
+            for (int i = 0; i < P.T; i++) {
+                const auto& p = D.all[i][D.pick[i]]; printf("%s[", i ? ", " : "");
+                const int m = P.sx[i] == P.ex[i] && P.sy[i] == P.ey[i] ? 0 : p.n;
+                for (int k = 0; k <= m; k++) printf("%s[%d, %d]", k ? ", " : "", turn ? p.y[k] : p.x[k], turn ? p.x[k] : p.y[k]);
+                printf("]");
+            }
+            printf("]");
+        }
+        printf("}\n");
+        return 0;
     }
     Solver S(P, seed);
     const bool small = P.n <= 5; int stage = 1;

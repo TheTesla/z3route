@@ -277,7 +277,6 @@ Rohdaten `results/runs/bitwuzla_lazy_*.json`; Protokoll `LABORBUCH.md` V18.
 ## H10 — Eigener exakter Löser und geometrischer Präprozessor
 
 Statt Koordinatenbits sind „Zelle gehört Netz i" die SAT-Variablen, und ob ein Netz
-noch einen Weg hat, wird direkt ausgerechnet. 90 Boards: Median Faktor 3383
-gegenüber dem Original, mindestens 1082 auf allen 44 Boards, für die es 3 s oder
-länger braucht (V182). Für enge, unlösbare Boards reduziert `cnf_prep.cpp` die CNF
+noch einen Weg hat, wird direkt ausgerechnet. 91 Boards: Median Faktor 13353
+gegenüber dem Original, 90 davon über 1000 (V184). Für enge, unlösbare Boards reduziert `cnf_prep.cpp` die CNF
 vorab; dense48 mit CaDiCaL 14,6 s -> 0,03 s (V183).

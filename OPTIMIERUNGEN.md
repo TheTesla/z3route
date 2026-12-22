@@ -1012,8 +1012,13 @@ gerade · `[ ]` offen
 - [ ] **O204 — KiCad: `.kicad_dru`, Sackloch-Vias, mehr als zwei Signallagen.**
 - [x] **O205 — Eigener exakter Löser mit Klausellernen über Zellen** (V182).
   Faktor >= 1000 auf allen Boards mit Originalzeit ab 3 s.
+  Mit rasterloser Vorstufe (V184) auch auf leichten; Grenzfall crossing2.
 - [x] **O206 — Geometrischer CNF-Präprozessor** (V183).
 - [ ] **O207 — Beweise für n >= 6 im eigenen Löser** (bisher über O206).
+- [ ] **O208 — Gewichtete Länge minimieren** (Gewicht je Netz für Strom/Frequenz,
+  Via-Strafe, Höchstlänge; erste Lösung, dann laufend besser, untere Schranke).
+- [ ] **O209 — KiCad-Plugin:** Bedienung in pcbnew, Rechenkern als statisches
+  Programm; Netzgewichte in einer Datei neben dem Projekt.
 
 ## Verworfen / aussichtslos (Kurzliste)
 

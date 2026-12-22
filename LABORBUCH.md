@@ -4857,3 +4857,36 @@ nur diese in die CNF. CaDiCaL, 20 s Limit, gleiche Maschine (`exact1000_prep.jso
 beide offen sind 2. shuffle3 zeigt, dass nicht nur die Größe zählt: die Kodierung
 über Wege ist auch mit mehr Klauseln leichter. Auf leichten Boards ist der eigene
 Löser schneller; `run_exact.py --hybrid` nutzt beide.
+
+
+## V184 — Exakter Löser: Faktor 1000 auch auf leichten Boards (2026-12-22)
+
+Die 25 Boards unter Faktor 1000 (V182) bestanden fast nur aus Grundaufwand.
+Neu in `exact_route.cpp`:
+
+* **Vorstufe ohne Raster:** alle Wege mit höchstens 3 Segmenten direkt ausrechnen
+  (Determinante zweier Nachbarrichtungen ist +-1). Zwei Segmente sind getrennt,
+  wenn ihre Projektionen auf x, y, x+y oder x-y getrennt sind: ein SSE-Vergleich.
+  Für n <= 4 vollständig, `unsat` ist dort ein Beweis; sonst nur kurzer Versuch.
+* **Strenger Durchgang:** vor dem Verhandeln weicht jedes Netz einmal allen aus.
+* Speicher am Stück, Seiten der Wegtabellen gebündelt angefordert.
+
+Messung wie V182 (`exact1000_exact.json`), Rechner nicht ganz ruhig:
+
+| Originalzeit | Boards | Median Faktor | kleinster | >= 1000 |
+|---|---:|---:|---:|---:|
+| < 1 s | 33 | 8678 | 935 | 32 |
+| 1-3 s | 14 | 10416 | 3031 | 14 |
+| 3-10 s | 25 | 20979 | 3141 | 25 |
+| > 10 s | 19 | 77969 | 2602 | 19 |
+
+Der eine Rest ist crossing2 (935 bis 1117 je nach Lauf); dort ist die Lösung des
+Originals ungültig (V182), hier trotzdem mitgezählt.
+
+**Frische Boards** (`tight1000-1029`, `rand1000-1009`, beim Einstellen nie benutzt,
+`exact1000_fresh*.json`): alle 37 mit Originalantwort über 1000, kleinster Faktor
+2391, Median 13682. Drei löste das Original in 60 s nicht.
+
+**Gegenprobe:** 9000 Boards mit n <= 5 gegen reduzierte CNF + CaDiCaL: 0 Widersprüche.
+
+**Negativ:** `mallopt` mit großem Heap (calloc löscht dann alles von Hand): 2x langsamer.

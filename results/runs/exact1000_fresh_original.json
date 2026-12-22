@@ -1,0 +1,267 @@
+{
+ "jobs": 1,
+ "cpus": 16,
+ "timeout_s": 60,
+ "runs": [
+  {
+   "board": "tight1000",
+   "result": "unsat",
+   "t_s": 2.472,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1001",
+   "result": "unsat",
+   "t_s": 2.172,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1002",
+   "result": "sat",
+   "t_s": 1.203,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1003",
+   "result": "sat",
+   "t_s": 1.385,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1004",
+   "result": "sat",
+   "t_s": 10.254,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1005",
+   "result": "unsat",
+   "t_s": 0.177,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1006",
+   "result": "sat",
+   "t_s": 0.208,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1007",
+   "result": "unsat",
+   "t_s": 0.632,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1008",
+   "result": "sat",
+   "t_s": 0.504,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1009",
+   "result": "unsat",
+   "t_s": 0.61,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1010",
+   "result": "sat",
+   "t_s": 1.393,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1011",
+   "result": "unsat",
+   "t_s": 3.273,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1012",
+   "result": "unsat",
+   "t_s": 0.446,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1013",
+   "result": "sat",
+   "t_s": 0.183,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1014",
+   "result": "unsat",
+   "t_s": 2.065,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1015",
+   "result": "sat",
+   "t_s": 14.609,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1016",
+   "result": "unsat",
+   "t_s": 3.27,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1017",
+   "result": "sat",
+   "t_s": 0.448,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1018",
+   "result": "sat",
+   "t_s": 2.323,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1019",
+   "result": "unsat",
+   "t_s": 2.774,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1020",
+   "result": "unsat",
+   "t_s": 0.659,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1021",
+   "result": "unsat",
+   "t_s": 0.704,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1022",
+   "result": "unsat",
+   "t_s": 1.819,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1023",
+   "result": "sat",
+   "t_s": 16.92,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1024",
+   "result": "unsat",
+   "t_s": 0.303,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1025",
+   "result": "unsat",
+   "t_s": 1.558,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1026",
+   "result": "unsat",
+   "t_s": 3.176,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1027",
+   "result": "unsat",
+   "t_s": 3.146,
+   "verify_ok": null
+  },
+  {
+   "board": "tight1028",
+   "result": "sat",
+   "t_s": 3.646,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tight1029",
+   "result": "sat",
+   "t_s": 1.161,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand1000",
+   "result": "sat",
+   "t_s": 6.639,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand1001",
+   "result": "sat",
+   "t_s": 1.2,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand1002",
+   "result": "unknown",
+   "t_s": 62.541,
+   "verify_ok": null
+  },
+  {
+   "board": "rand1003",
+   "result": "sat",
+   "t_s": 19.858,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand1004",
+   "result": "unknown",
+   "t_s": 60.573,
+   "verify_ok": null
+  },
+  {
+   "board": "rand1005",
+   "result": "sat",
+   "t_s": 36.747,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand1006",
+   "result": "sat",
+   "t_s": 2.641,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand1007",
+   "result": "sat",
+   "t_s": 58.511,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand1008",
+   "result": "unknown",
+   "t_s": 62.586,
+   "verify_ok": null
+  },
+  {
+   "board": "rand1009",
+   "result": "sat",
+   "t_s": 1.333,
+   "verify_ok": true,
+   "problems": []
+  }
+ ]
+}

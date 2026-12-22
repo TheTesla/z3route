@@ -81,10 +81,11 @@ gerade · `[ ]` offen
   unter Last 229,08 s. Werte in `LABORBUCH.md` V8 dokumentiert.
   → Entscheidung: SA9 einbauen (O13).
 
-- [ ] **O13 — SA9 in `routehvd.ipynb` einbauen.** `create_all_collision_constraints`
-  auf Intervall-Constraints umstellen, `check_collision_core` als Legacy für
-  Zelle 4/Tests behalten, danach Modell verifizieren + Notebook-Lauf messen.
-  Voraussetzung: O12 bestätigt Vorteil.
+- [x] **O13 — SA9 in `routehvd.ipynb` einbauen.** `create_all_collision_constraints`
+  nutzt jetzt SA9-Intervalle in Zelle 0 (`_sa9_mm`/`_sa9_trace_intervals`),
+  `check_collision` bleibt für die Testzelle; headless fanout6_n8 sat in
+  36,28 s (2. Lauf 41,03 s) vs. alter Output 162,02 s, `verify_points` 0
+  Probleme (V85).
 
 - [~] **O14 — SA9 + externer SAT-Solver (STP / Bitwuzla / Kissat).**
   Frühere Messungen auf alter Formel (18×5): z3-Pipeline 328 s, STP 143–147 s,

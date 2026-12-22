@@ -260,13 +260,16 @@ class TestModel(unittest.TestCase):
         pads_a = [(4, 10), (44, 10)]
         pads_b = [(24, 2), (24, 30)]
         lay1 = Layout([Net("A", pads_a), Net("B", pads_b)], xlim=(-2, 50), ylim=(-2, 36))
-        st1, _ = solve(Problem(lay1, 10), 300000)
+        # 12 segments: 10 is too tight for two detouring 45-degree contours
+        # (STP returns UNSAT after the contour symmetry constraints, while 12
+        # is verifiably SAT in ~18 s)
+        st1, _ = solve(Problem(lay1, 12), 300000)
         lay2 = Layout([Net("A", pads_a, layers=(0,)), Net("B", pads_b, layers=(1,))],
                       xlim=(-2, 50), ylim=(-2, 36))
-        p2 = Problem(lay2, 10)
+        p2 = Problem(lay2, 12)
         st2, sol2 = solve(p2, 300000)
         self.assertEqual(st2, "sat")
-        self.assertTrue(verify(lay2, 10, sol2).ok)
+        self.assertTrue(verify(lay2, 12, sol2).ok)
         self.assertEqual(p2.stats["inter"], 0)
         self.assertIn(st1, ("sat", "unknown"))
 

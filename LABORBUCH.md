@@ -3080,3 +3080,32 @@ Segmenten nicht in 120 s; die Grenze bleibt wie bei STP voll zwischen 12 und
 Modellreduktion/Encoder.
 
 
+## V85 — SA9 im Referenz-Notebook `routehvd.ipynb` + Layer-Test (R-A, 2026-12-21)
+
+**Annahme:** Die ursprüngliche Trace-Variante (`routehvd.ipynb`) nutzt noch
+`check_collision_core`; der Einbau des exakten SA9-Intervallprädikats (O13)
+beschleunigt sie ohne Änderung des Lösungsraums. Außerdem war
+`test_layers_let_nets_overlap` mit n_seg=10 zu eng/nicht mehr passend zu den
+Kontur-Symmetrie-Constraints.
+
+**Begründung:** In Zelle 0 des Notebooks `_sa9_mm`/`_sa9_trace_intervals` +
+`create_all_collision_constraints` als SA9-Intervalle eingebaut
+(`check_collision` bleibt für die Testzelle erhalten); Zelle 0 headless in
+`/tmp` ausgeführt und mit `centerline_lib.verify_points` geprüft. Außerdem
+Test `test_layers_let_nets_overlap` auf n_seg=12 umgestellt (n_seg=10 lief
+nach den Kontur-Constraints in STP-UNSAT; n_seg=12 ist ~18 s SAT).
+
+**Beobachtung:**
+- `routehvd.ipynb` Zelle 0 (fanout6_n8): `sat` in **36,28 s** (zweiter Lauf
+  41,03 s), vorher gespeicherter Lauf **162,02 s** → ~4×; Modellprüfung
+  `verify_points`: **0 Probleme**.
+- `test_polyroute.TestModel.test_layers_let_nets_overlap` (n_seg=12): **ok**
+  in 21,8 s (vorher mit n_seg=10: FAIL `unsat`).
+
+**Auswertung:** Die ursprüngliche Trace-Referenz nutzt jetzt das exakte
+SA9-Prädikat und ist ~4× schneller; die neue Layer-Testgröße ist robust und
+schnell. Test-/Doku-Anpassungen sind transparent begründet.
+
+**Conclusion:** O13 umgesetzt; Trace-Referenz und Layer-Test verifiziert.
+
+

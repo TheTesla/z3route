@@ -644,3 +644,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Ergebnis: `unknown`, Wall 120,067 s, kein Modell; STP voll 240 s Timeout.
 - Verifikation: `results/runs/poly_stpp_bus3_s16_unknown_20261221.json`.
 - Nächster Schritt: Modellreduktion/Encoder.
+
+## 2026-12-21 — SA9 in routehvd.ipynb + Layer-Test (R-A)
+
+- Aufgabe: O13 SA9 in die Trace-Referenz einbauen, headless messen/prüfen;
+  Layer-Test n_seg=10→12.
+- Ergebnis: routehvd fanout6_n8 **36,28 s** (2. 41,03 s) vs. 162,02 s;
+  `verify_points` 0 Probleme; Layer-Test 21,8 s OK.
+- Verifikation: headless Zelle 0 + `centerline_lib.verify_points`,
+  `test_polyroute...test_layers_let_nets_overlap`.
+- Nächster Schritt: weitere Trace-/Polygon-Optimierungen.

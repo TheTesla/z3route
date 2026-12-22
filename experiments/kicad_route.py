@@ -713,7 +713,7 @@ def route(path, a):
                 break
     for p in ps:
         p.kill()
-    if first is not None and a.optimize > 0:
+    if first is not None and a.optimize > 0:                  # t_first_s: first complete routing
         hit.update(cost_first=round(first, 2), t_first_s=round(t_first, 3))
     return hit, time.perf_counter() - t0
 
@@ -757,7 +757,7 @@ def render(board, new, path, title, sub):
         f.write("\n".join(o + ["</svg>"]) + "\n")
 
 
-def main():
+def main(engine="sat"):
     ap = argparse.ArgumentParser()
     ap.add_argument("pcb")
     ap.add_argument("--out", required=True, help="path without extension")
@@ -770,6 +770,8 @@ def main():
     ap.add_argument("--nets", help="only these nets (comma separated, wildcards allowed)")
     ap.add_argument("--weights", help="JSON file, see above; default: <board>.z3route.json if present")
     ap.add_argument("--optimize", type=float, default=0, help="seconds to shorten the weighted length after the first complete routing")
+    ap.add_argument("--engine", choices=["sat", "negotiate"], default=engine, help="negotiate: board_route.cpp, much faster, no proofs")
+    ap.add_argument("--verbose", action="store_true", help="messages of the negotiating engine")
     ap.add_argument("--stop", help="finish with the best result as soon as this file exists")
     ap.add_argument("--progress", action="store_true", help="print every improvement")
     ap.add_argument("--eager", action="store_true", help="all obstacles in every query (slower, for comparison)")
@@ -783,8 +785,12 @@ def main():
     board = kio.load(a.pcb)
     for w in sorted(set(board.warnings)):
         print("warning:", w, file=sys.stderr)
-    hit, dt = route(a.pcb, a)
-    res = {"board": os.path.basename(a.pcb), "mode": "kicad_route", "jobs": a.jobs, "seed_arg": a.seed, "grid_mm": a.grid,
+    if a.engine == "negotiate":
+        import board_engine
+        hit, dt = board_engine.route(a.pcb, a)
+    else:
+        hit, dt = route(a.pcb, a)
+    res = {"board": os.path.basename(a.pcb), "mode": "kicad_route", "engine": a.engine, "jobs": a.jobs, "seed_arg": a.seed, "grid_mm": a.grid,
            "result": "unknown", "verify_ok": None, "t_total_s": round(dt, 3), "warnings": sorted(set(board.warnings))}
     if hit:
         new = hit.pop("items")

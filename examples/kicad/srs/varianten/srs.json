@@ -1,0 +1,44 @@
+{
+ "source": "srs.kicad_pcb",
+ "variants": {
+  "arc": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 19.81,
+   "arcs": 500,
+   "min_clearance_mm": 0.15
+  },
+  "iso": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 48.62,
+   "areas": 843,
+   "min_clearance_mm": 0.15,
+   "regions": 835,
+   "pieces_not_45": 116
+  },
+  "arc-iso": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 63.82,
+   "areas": 842,
+   "min_clearance_mm": 0.15,
+   "arcs": 3132
+  },
+  "poly": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 55.73,
+   "areas": 1107,
+   "min_clearance_mm": 0.15
+  },
+  "arc-poly": {
+   "verify_ok": true,
+   "problems": [],
+   "t_s": 70.26,
+   "areas": 1107,
+   "min_clearance_mm": 0.15,
+   "rounded_areas": 1107
+  }
+ }
+}

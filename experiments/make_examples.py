@@ -213,37 +213,22 @@ def main():
              "(`experiments/opamp_variants.py`). Zeit = Platzierung + Routing + Ableitung.", "", "| Variante | Zeit | geprüft |", "|---|---:|---|"]
     with open(os.path.join(OUT, "opamp_varianten.json")) as f:
         var = json.load(f)["variants"]
-    names = {"arc": "Leiterbahnen mit Bögen", "iso": "Isolation", "arc-iso": "Isolation mit Bögen", "poly": "Kupferpolygone",
-             "arc-poly": "Kupferpolygone mit Bögen"}
-    for k, v in var.items():
-        extra.append(f"| [{names[k]}](opamp_{k.replace('-', '_')}.svg) | {de(v['t_total_s'])} | {'ja' if v['verify_ok'] else 'NEIN'} |")
-    extra += [""] + [f"![{names[k]}](opamp_{k.replace('-', '_')}.svg)" for k in var]
-    extra += ["", "## KiCad-Boards mit Design-Rules und Vias", "",
-              "`python experiments/kicad_route.py board.kicad_pcb --use-planes --out board_routed` liest Breite, Abstand und Via-Maße",
-              "aus den Netzklassen der `.kicad_pro`. Geprüft mit eigenem Regel-Check und mit dem DRC von KiCad 10.0.8 (`experiments/kicad_drc.py`).",
-              "Beim OPV-Board die Flächen nach dem Öffnen in KiCad mit `B` füllen.", "",
-              "| Board | Zeit | Ergebnis | Vias | Leiterbahn |", "|---|---:|---|---:|---:|"]
-    boards = [("opamp", "OPV, GND-Fläche unten"), ("opamp_noplane", "OPV ohne Fläche, 2 Lagen"),
-              ("airbag/airbag", "Airbag-Steuergerät, 4 Lagen"), ("airbag/airbag_2lagen", "Airbag-Steuergerät, 2 Lagen")]
-    boards = [(b if "/" in b else b + "_routed", t) for b, t in boards]
-    for b, title in boards:
-        with open(os.path.join(OUT, "kicad", b + ".json")) as f:
-            d = json.load(f)
-        state = "vollständig" if d["verify_ok"] else f"**unvollständig**, offen: {len({m.split('|')[0] for m in d['missing']})} Netze"
-        extra.append(f"| [{title}](kicad/{b}.svg) | {de(d['t_total_s'])} | {state} | {d['vias']} | {de(d['track_mm'])[:-2]} mm |")
-    extra += ["", "Das Airbag-Board ist nur ein Routing-Beispiel mit erfundener Pinbelegung, kein Sicherheitsentwurf.",
-              "Projekt: [`kicad/airbag/`](kicad/airbag/) mit [Schaltplan (PDF)](kicad/airbag/airbag_schaltplan.pdf), Symbol- und Footprint-Bibliothek.",
-              "DRC, Schaltplan-Abgleich und ERC in KiCad: 0 Fehler.", "",
-              "![Schaltplan](kicad/airbag/airbag_schaltplan.svg)", ""]
     names = {"arc": "Leiterbahnen mit Bögen", "iso": "Isolation", "arc-iso": "Isolation mit Bögen", "poly": "Kupferpolygone", "arc-poly": "Kupferpolygone mit Bögen"}
-    with open(os.path.join(OUT, "kicad", "airbag", "varianten", "airbag.json")) as f:
-        var = json.load(f)["variants"]
-    extra += ["### Airbag-Board (4 Lagen) in allen Varianten", "",
-              "Aus dem fertigen Routing abgeleitet mit `experiments/kicad_variants.py`, ohne weitere SAT-Aufrufe. DRC in KiCad 10.0.8: 0 Fehler, 0 offene Verbindungen.", "",
-              "| Variante | Ableitung | Flächen | Bögen | geprüft |", "|---|---:|---:|---:|---|"]
-    extra += [f"| [{t}](kicad/airbag/varianten/airbag_{k.replace('-', '_')}.svg) | {de(var[k]['t_s'])} | {var[k].get('areas', '')} | {var[k].get('arcs', '')} | {'ja' if var[k]['verify_ok'] else 'nein'} |"
-              for k, t in names.items()]
-    extra += [""] + [f"![{t}](kicad/airbag/varianten/airbag_{k.replace('-', '_')}.svg)" for k, t in names.items()] + [""]
+    with open(os.path.join(OUT, "kicad", "srs", "srs.json")) as f:
+        d = json.load(f)
+    extra += ["## SRS-Steuergerät, 6 Lagen", "",
+              f"84 Bauteile aus den KiCad-Bibliotheken, 93 Netze: erste vollständige Lösung nach {de(d['t_first_s'])}, danach Leitungslänge verkürzt; {d['vias']} Vias, {de(d['track_mm'])[:-2]} mm.",
+              "**Generisches Routing-Beispiel, mit keinem Fahrzeug kompatibel, nicht simuliert, kein Sicherheitsentwurf, nicht für den Einbau.**",
+              "Projekt: [`kicad/srs/`](kicad/srs/). KiCad: DRC 0 Fehler, 0 offen, 0 Abweichungen zum Schaltplan, 1 ERC-Hinweis (SDX der IMU liegt laut Datenblatt auf GND).", "",
+              "![SRS, 6 Lagen](kicad/srs/srs.svg)", ""]
+    for head, folder, name in (("Airbag-Board (4 Lagen)", "airbag", "airbag"), ("SRS-Board (6 Lagen)", "srs", "srs")):
+        with open(os.path.join(OUT, "kicad", folder, "varianten", name + ".json")) as f:
+            var = json.load(f)["variants"]
+        link = lambda k: f"kicad/{folder}/varianten/{name}_{k.replace('-', '_')}.svg"
+        extra += [f"### {head} in allen Varianten", "", "Aus dem fertigen Routing abgeleitet mit `experiments/kicad_variants.py`. DRC in KiCad 10.0.8: 0 Fehler, 0 offene Verbindungen.", "",
+                  "| Variante | Ableitung | Flächen | Bögen | geprüft |", "|---|---:|---:|---:|---|"]
+        extra += [f"| [{t}]({link(k)}) | {de(var[k]['t_s'])} | {var[k].get('areas', '')} | {var[k].get('arcs', '')} | {'ja' if var[k]['verify_ok'] else 'nein'} |" for k, t in names.items()]
+        extra += [""] + [f"![{t}]({link(k)})" for k, t in names.items()] + [""]
     extra += [f"![{t}](kicad/{b}.svg)" for b, t in boards]
     md = ["# Geroutete Beispiele", "",
           "Erzeugt mit `python experiments/make_examples.py` aus den Ergebnis-JSONs. Alle vollständigen Lösungen",

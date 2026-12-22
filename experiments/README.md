@@ -48,6 +48,8 @@ Highlights: `../HIGHLIGHTS.md`.
 * `kicad_variants.py` — Bögen, Isolation, Polygone aus einem gerouteten KiCad-Board
 * `kicad_route.py --optimize S --weights DATEI` — gewichtete Länge verkürzen; das
   Plugin dazu liegt in [`../kicad_plugin/`](../kicad_plugin/README.md)
+* `board_engine.py`, `board_route.cpp` — schneller Router für KiCad-Boards ohne SAT
+* `srs_board.py`, `kicad_lib_project.py` — SRS-Demo aus KiCad-Bibliotheksteilen
 * `kicad_project.py` — erzeugt Platine und Schaltplan aus einer Bauteiltabelle
 
 ## Board-Familien

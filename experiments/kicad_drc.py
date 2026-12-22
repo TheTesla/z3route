@@ -40,7 +40,7 @@ def drc(pcb, save=False):
             elif f.endswith(".pretty"):
                 shutil.copytree(os.path.join(folder, f), os.path.join(d, f))
         r = subprocess.run(command(d) + ["pcb", "drc", "--refill-zones", "--severity-all", "--format", "json", *(["--schematic-parity"] if sch else []),
-                                         *(["--save-board"] if save else []), "-o", d + "/r.json", f"{d}/{name}.kicad_pcb"], capture_output=True, text=True, timeout=120)
+                                         *(["--save-board"] if save else []), "-o", d + "/r.json", f"{d}/{name}.kicad_pcb"], capture_output=True, text=True, timeout=900)
         if not os.path.exists(d + "/r.json"):
             raise RuntimeError(r.stdout + r.stderr)
         with open(d + "/r.json") as f:
@@ -48,7 +48,7 @@ def drc(pcb, save=False):
         erc = None
         if sch:
             subprocess.run(command(d) + ["sch", "erc", "--severity-all", "--format", "json", "-o", d + "/e.json",
-                                         f"{d}/{name}.kicad_sch"], capture_output=True, timeout=120)
+                                         f"{d}/{name}.kicad_sch"], capture_output=True, timeout=900)
             with open(d + "/e.json") as f:
                 erc = sum(len(s["violations"]) for s in json.load(f)["sheets"])
         if save:

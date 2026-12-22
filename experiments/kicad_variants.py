@@ -114,13 +114,15 @@ class Layer:
             else:
                 half = [pts]
             out = []
-            for part in half:
+            for h, part in enumerate(half):
                 i, new = 0, [part[0]]
                 while i < len(part) - 1:
                     j, best, step = i, None, len(part) - 1 - i
                     while step >= 1:                         # farthest reachable vertex, roughly
                         if j + step < len(part):
-                            c = self.knee(part, i, j + step, k, lines, others)
+                            # neither the finished nor the remaining part of this border may be crossed
+                            own = [LineString(q) for q in (new, out, part[j + step:], half[1] if len(half) > 1 and not h else []) if len(q) > 1]
+                            c = self.knee(part, i, j + step, k, own + [lines[o] for o in others])
                             if c:
                                 j, best = j + step, c
                                 continue
@@ -141,7 +143,7 @@ class Layer:
     def ok(self, line, k):
         return all(g.distance(line) >= d - 1e-6 for g, d in self.limit[k]) and self.area.covers(line)
 
-    def knee(self, part, i, j, k, lines, others):
+    def knee(self, part, i, j, k, others):
         """At most two 45-degree segments from vertex i to j on the same side of everything."""
         p, q = part[i], part[j]
         dx, dy = q[0] - p[0], q[1] - p[1]
@@ -159,7 +161,7 @@ class Layer:
             line = LineString(c)
             if not self.ok(line, k):
                 continue
-            if any(crossing(line, lines[o]) for o in others):
+            if any(crossing(line, o) for o in others):
                 continue
             ring = old + c[-2:0:-1]
             # nothing may lie between the old and the new line (they may cross each other)
@@ -182,13 +184,21 @@ class Layer:
     def regions(self, chains):
         """[(net, polygon)] of the partition, or a problem text."""
         cut = unary_union([LineString(c) for c, _ in chains] + [self.area.exterior])
-        out, used = [], set()
+        out, used, slivers = [], set(), []
         for f in polygonize(cut):
             nets = {self.isl[j][0] for j in self.tree.query(f) if self.isl[j][1].intersection(f).area > 1e-6}
+            if not nets and f.area < 1e-3:                   # two borders leaving a corner almost in parallel
+                slivers.append(f)
+                continue
             if len(nets) != 1:
                 return f"region with nets {sorted(nets)[:4]} near {f.representative_point().wkt}"
             used.add(next(iter(nets)))
             out.append((next(iter(nets)), f))
+        for f in slivers:                                    # belongs to the neighbour with the longest common border
+            k = max(range(len(out)), key=lambda k: out[k][1].boundary.intersection(f.boundary).length if out[k][1].distance(f) < 1e-9 else -1)
+            g = polygons(unary_union([out[k][1], f]))
+            if len(g) == 1:
+                out[k] = (out[k][0], g[0])
         if used != {n for n, _ in self.isl}:
             return "net without region"
         if abs(sum(f.area for _, f in out) - self.area.area) > 1e-3:

@@ -13,7 +13,9 @@ python3 kicad_plugin/install.py
 Das Skript findet KiCad (Flatpak oder Paket), kopiert das Plugin in den
 Plugin-Ordner und lädt die Rechenpakete `bitwuzla`, `shapely`, `scipy`, `numpy`
 (rund 220 MB) in einen eigenen Unterordner. Das Python deines Systems bleibt
-unverändert. Danach im Platineneditor:
+unverändert. Den schnellen Rechenkern übersetzt es mit `g++`
+(`sudo apt install g++`); ohne `g++` arbeitet das Plugin mit dem langsameren
+SAT-Router. Danach im Platineneditor:
 
 1. **Werkzeuge > Externe Plugins > Plugins aktualisieren** (oder KiCad neu starten)
 2. **Werkzeuge > Externe Plugins > z3route Autorouter** oder der Knopf in der Werkzeugleiste

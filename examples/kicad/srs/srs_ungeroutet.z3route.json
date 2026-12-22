@@ -1,0 +1,1 @@
+{"via_mm": 3, "classes": {"Power": 4, "Zuendung": 3, "V5": 2}, "nets": {"OSC*": 10, "SW*": 10, "CB*": 5, "SPI*_SCK": 3, "ACC_SCK": 3, "CAN*H": 3, "CAN*L": 3}}

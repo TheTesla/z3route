@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ENGINE = ["kicad_route.py", "kicad_io.py", "kicad_variants.py", "run_custom_cnf.py", "cnf_encoder.py"]
+ENGINE = ["kicad_route.py", "board_engine.py", "kicad_io.py", "kicad_variants.py", "run_custom_cnf.py", "cnf_encoder.py"]
 PACKAGES = ["bitwuzla", "shapely", "scipy", "numpy"]
 APP = "org.kicad.KiCad"
 
@@ -61,6 +61,10 @@ def main():
         os.makedirs(dst + "/engine")
         for f in ENGINE:
             shutil.copy(os.path.join(HERE, "..", "experiments", f), dst + "/engine")
+        fast = shutil.which("g++") and subprocess.run(["g++", "-O3", "-march=native", "-std=c++20", "-static", "-w", os.path.join(HERE, "..", "experiments", "board_route.cpp"),
+                                                       "-o", dst + "/engine/board_route"]).returncode == 0
+        if not fast:
+            print("Hinweis: g++ fehlt, es bleibt beim langsameren SAT-Router.")
         print(f"{name}: {dst}\nLade {', '.join(PACKAGES)} …", flush=True)
         r = subprocess.run([*py, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--target", dst + "/lib", *PACKAGES])
         if r.returncode:

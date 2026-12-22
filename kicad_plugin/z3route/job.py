@@ -37,7 +37,8 @@ class Job:
     def route(self, cfg, layers, seconds, optimize, jobs, use_planes, nets):
         with open(os.path.join(self.dir, "weights.json"), "w", encoding="utf-8") as f:
             json.dump(cfg, f)
-        args = ["--layers", ",".join(layers), "--timeout", str(seconds), "--optimize", str(optimize), "--jobs", str(jobs), "--grid", str(cfg.get("grid", 0.25)),
+        fast = os.path.exists(os.path.join(HERE, "engine", "board_route"))
+        args = ["--engine", "negotiate" if fast else "sat", "--layers", ",".join(layers), "--timeout", str(seconds), "--optimize", str(optimize), "--jobs", str(jobs), "--grid", str(cfg.get("grid", 0.25)),
                 "--weights", os.path.join(self.dir, "weights.json"), "--progress", "--stop", self.stop_file]
         return self.start("kicad_route.py", args + (["--use-planes"] if use_planes else []) + (["--nets", ",".join(nets)] if nets else []))
 

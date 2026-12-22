@@ -4927,3 +4927,31 @@ Bedienung im offenen Editor einschließlich Strg+Z, Windows, macOS.
 84 Bauteile aus KiCad-Bibliotheken, 93 Netze. 10 Prozesse, 400 s: 18 Netze offen,
 kein Regelverstoß. Nur 559 SAT-Aufrufe im besten Prozess (0,7 s je Aufruf), obwohl
 viel Platz frei ist: Es fehlt an Geschwindigkeit, nicht an Raum. Siehe O210.
+
+
+## V189 — Wegsuche mit Preisverhandlung für KiCad-Boards; SRS vollständig (2026-12-22)
+
+`board_route.cpp` + `board_engine.py`: das Verfahren aus V182 (Wege direkt berechnen,
+geteilte Stellen werden jede Runde teurer) mit Lagen, Vias, Netzklassen, Gewichten.
+Abstände exakt je Rasterkante und Klasse. Kein SAT, keine Beweise. Geprüft wie bisher
+mit `kicad_route.check()` und KiCads DRC.
+
+| Board | SAT-Router | neu |
+|---|---:|---:|
+| OPV ohne Fläche, 2 Lagen | 7,6 s | 0,25-0,30 s |
+| Airbag, 4 Lagen | 9,3-13,4 s (V181) | 0,80-0,89 s |
+| Airbag, 2 Lagen | 18,0 s | 1,3 s |
+| SRS, 6 Lagen | 400 s: 18 Netze offen | 19,3 s bis vollständig |
+
+Neu: 4 Prozesse, OPV/Airbag 5 Seeds, sonst ein Lauf; SAT: 6 bzw. 10 Prozesse. Zeiten
+nur grob vergleichbar: Rechner belastet und zeitweise auf Akku mit 400 MHz (derselbe
+SRS-Lauf dauerte einzeln einmal 7,7 s und einmal 41 s). Ein Zustand je Punkt statt je
+Richtung: 2,4-mal schneller, gleichzeitig nebeneinander gemessen.
+
+SRS-Endstand: 232 Vias, 2544 mm, DRC 0 Fehler, 0 offen, 0 Abweichungen zum Schaltplan,
+1 ERC-Hinweis (Pin-Typ von SDX an GND). Alle fünf Varianten für Airbag und SRS:
+DRC 0 Fehler, 0 offen. SRS-Isolation: 116 kurze Grenzstücke nicht auf 45 Grad.
+
+**Fehler dabei:** Begradigte Grenzen konnten sich selbst kreuzen (leere Schleife).
+Splitter unter 0,001 mm² gehen an die Nachbarfläche. Das Plugin nutzt den neuen Kern,
+wenn beim Installieren `g++` vorhanden ist.

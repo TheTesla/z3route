@@ -1019,8 +1019,10 @@ gerade · `[ ]` offen
   Via-Strafe, Höchstlänge; erste Lösung, dann laufend besser, untere Schranke).
 - [x] **O209 — KiCad-Plugin:** Verlegen, Gewichte, Darstellungen (V187). Offen:
   Platzieren, Pin-/Gattertausch, Rechenkern als statisches Programm.
-- [ ] **O210 — Wegsuche und Preisverhandlung des exakten Lösers (V182) für KiCad-
-  Boards** mit Lagen, Vias und Netzklassen: SRS-Board braucht 0,7 s je SAT-Aufruf.
+- [x] **O210 — Wegsuche und Preisverhandlung des exakten Lösers (V182) für KiCad-
+  Boards** mit Lagen, Vias und Netzklassen (V189): SRS-Board vollständig.
+- [ ] **O211 — Exakter Löser noch einmal Faktor 100:** auf leichten Boards begrenzt durch
+  Einlesen und Speicher; Spielraum bei Beweisen für n >= 6 (`dense`-Serie).
 
 ## Verworfen / aussichtslos (Kurzliste)
 

@@ -3591,3 +3591,39 @@ volle Pitch-8-Höhe (y bis 124) und die steigende SMT2-Größe begründet.
 verifizierter Bestwert.
 
 
+## V107 — R-G: Isolationsrouting-Prototyp (Dual-Partition) (2026-12-22)
+
+**Idee (Stefan):** Erweiterung des Polygon-Routings als **Isolationsrouting**:
+nicht jedes Kupferpolygon einzeln routen, sondern die **Trennung** zwischen
+Netzen; die Polygone grenzen überall aneinander (keine leeren Lücken), jede
+Trennlinie existiert nur einmal zwischen zwei Regionen → keine redundanten
+Paar-/Clearance-Constraints für beide Polygonseiten.
+
+**Versuch:** `experiments/isolation_proto.py` (Feasibility-Prototyp):
+Board-Zellen werden vollständig einem Netz zugewiesen (Labels, BitVec),
+Pads fixiert, jede Netzregion per abstiegsfähigem Distanzfeld zu ihrem
+Root-Pad verbunden; Trennlinien = Kanten zwischen verschiedenen Labels
+(jede Kante genau einmal). Unabhängiger Python-Verifier prüft Vollpartition,
+Pad-Labels und BFS-Konnektivität jeder Region; SVG/PNG zeichnet Regionen und
+schwarze Separatoren.
+
+**Beobachtung (z3 QF_BV, alle `sat`, `verify_ok=True`):**
+
+| Fall | Grid | Netze | Wall | Separatorkanten |
+|---|---:|---:|---:|---:|
+| `two` | 10×6 | 2 | 1,800 s | 36 |
+| `diag2` | 10×6 | 2 | 1,434 s | 27 |
+| `shuffle3` | 12×8 | 3 | 3,070 s | 43 |
+
+Demos: `results/isolation_{two,diag2,shuffle3}_demo_20261222.{svg,png,json}`;
+visuell geprüft (drei zusammenhängende Regionen, Pads, 43 Separatorkanten).
+
+**Grenzen:** Prototyp ist ein 4-Nachbar-Zellgitter, noch keine 45°-Polygon-
+kanten; Clearance-/Mindestbreite, Layer/Vias und Pin-Klassen fehlen; die
+formale Äquivalenz zum SA9-Polygonmodell und die Redundanz-/Klauselersparnis
+müssen als Nächstes vermessen werden.
+
+**Conclusion:** Isolationsidee als Dual-Partition machbar; nächster Schritt
+ist die Kopplung an die 45°-Polygonkonturen/Clearancebreite.
+
+

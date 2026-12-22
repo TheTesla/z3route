@@ -702,6 +702,13 @@ gerade · `[ ]` offen
   Timeout nach 200,19 s, SMT2 1405,66 MB, kein Modell (`verify_ok=None`);
   Grenze zwischen bus14_s8 (105,2 s sat) und bus16_s8 (V106).
 
+- [>] **O124 — R-G Isolationsrouting Dual-Partition (neu).**
+  Stefan-Idee: nur Trennung zwischen Netzen routen, Polygone grenzen an,
+  Separatorkanten nur einmal. Feasibility-Prototyp `experiments/isolation_proto.py`
+  (Zellgitter, BitVec-Distanzabstieg, BFS-Verifier): `two` 1,80 s/36 Kanten,
+  `diag2` 1,43 s/27, `shuffle3` 3,07 s/43, alle sat+`verify_ok=True` (V107).
+  Offen: 45°-Konturen, Clearance, Layer/Vias, Klauselvergleich.
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

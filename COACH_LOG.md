@@ -815,3 +815,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - bus16_s8: timeout nach 200,19 s, SMT2 1405,66 MB, verify_ok=None;
   Grenze zwischen bus14_s8 (105,2 s sat) und bus16_s8.
 - Verifikation: `results/runs/poly_bus16_s8_20261222.json`; Doku V106/O123.
+
+## 2026-12-22 — R-G Isolationsrouting-Prototyp
+
+- Stefan-Idee als Dual-Partition geprüft: alle Zellen einem Netz zugewiesen,
+  Separatorkanten nur einmal, BFS-Verifier; `two`/`diag2`/`shuffle3` alle sat
+  mit `verify_ok=True` (1,43–3,07 s), Demos/JSON unter
+  `results/isolation_*_demo_20261222.*`.
+- Verifikation: `experiments/isolation_proto.py`; Doku V107/O124.

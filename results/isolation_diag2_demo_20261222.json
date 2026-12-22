@@ -1,0 +1,25 @@
+{
+  "result": "sat",
+  "wall_s": 1.434,
+  "W": 10,
+  "H": 6,
+  "T": 2,
+  "n_constraints": 182,
+  "pads": {
+    "0": [
+      [
+        1,
+        1
+      ]
+    ],
+    "1": [
+      [
+        8,
+        4
+      ]
+    ]
+  },
+  "verify_ok": true,
+  "problems": [],
+  "separator_edges": 27
+}

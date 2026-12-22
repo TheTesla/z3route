@@ -364,3 +364,23 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   Grenze zwischen bus14_s8 sat und bus16_s8 timeout.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*
+
+---
+
+## R-G — Isolationsrouting als Dual-Partition (Idee, 2026-12-22)
+
+**Idee (Stefan):** Erweiterung des Polygon-Routings: nur die **Trennung**
+zwischen Netzen routen; Kupferpolygone grenzen immer aneinander (keine
+Lücken), jede Separatorkante existiert nur einmal → Redundanz der doppelten
+Paar-/Clearance-Constraints entfällt.
+
+- [>] **R-G1 — Feasibility-Prototyp Zellpartition.**
+  `experiments/isolation_proto.py`: alle Zellen einem Netz zugewiesen, Pads
+  fixiert, Regionen per Distanzabstieg zum Root-Pad zusammenhängend,
+  Separatorkanten = Kanten zwischen verschiedenen Labels; unabhängiger
+  Python-Verifier (Vollpartition, Pads, BFS-Konnektivität). Ergebnis V107:
+  `two` 10×6 sat/verify 1,80 s (36 Kanten), `diag2` 1,43 s (27),
+  `shuffle3` 12×8×3 sat 3,07 s (43), Demos
+  `results/isolation_{two,diag2,shuffle3}_demo_20261222.*`.
+  **Offen:** 45°-Polygonkonturen/Clearancebreite, Layer/Vias/Pin-Klassen,
+  Äquivalenz-/Klauselvergleich gegen SA9-Polygonmodell.

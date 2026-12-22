@@ -59,6 +59,17 @@ PARTS = {
 NETS = sorted({n for p in PARTS.values() for n in p[2].values()})
 
 
+# The two amplifiers of the package are interchangeable (OUT, IN-, IN+).
+# place["U1"] stores r + 4 for the exchanged assignment; r + 4 is the same
+# rotation, so only the pin -> net map changes.
+UNIT_SWAP = {"1": "7", "2": "6", "3": "5", "7": "1", "6": "2", "5": "3"}
+
+
+def nets_of(ref, r):
+    nets = PARTS[ref][2]
+    return {p: nets[UNIT_SWAP.get(p, p)] for p in nets} if ref == "U1" and r >= 4 else nets
+
+
 def rot(x, y, r):
     for _ in range(r):
         x, y = -y, x
@@ -68,8 +79,9 @@ def rot(x, y, r):
 def pads_of(place):
     """[(net, x, y, half_w, half_h, 'ref.pin')]"""
     out = []
-    for ref, (fp, _, nets, _) in PARTS.items():
+    for ref, (fp, *_) in PARTS.items():
         cx, cy, r = place[ref]
+        nets = nets_of(ref, r)
         for pin, (dx, dy, hw, hh) in fp.items():
             x, y = rot(dx, dy, r)
             out.append((nets[pin], cx + x, cy + y, *((hh, hw) if r % 2 else (hw, hh)), f"{ref}.{pin}"))
@@ -87,8 +99,11 @@ def bbox(ref, pos):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def anneal(rng, gap=5, steps=25000):
-    """Placement with short nets, courtyard gap and all parts on the board."""
+def anneal(rng, gap=5, steps=25000, gnd=0.4, swap=False):
+    """Placement with short nets, courtyard gap and all parts on the board.
+
+    gnd: weight of the GND net; swap: may exchange the two amplifiers.
+    """
     W, H = BOARD
     free = [r for r, p in PARTS.items() if p[3] is None]
     place = {r: (*p[3], 0) for r, p in PARTS.items() if p[3]}
@@ -111,7 +126,7 @@ def anneal(rng, gap=5, steps=25000):
         at = {p[5]: p[1:3] for p in pads_of(pl) if p[5] in ("U1.8", "C7.1")}
         c += 4 * max(abs(at["U1.8"][k] - at["C7.1"][k]) for k in (0, 1))
         for net, ps in pts.items():
-            c += (0.4 if net == "GND" else 1) * (max(p[0] for p in ps) - min(p[0] for p in ps)
+            c += (gnd if net == "GND" else 1) * (max(p[0] for p in ps) - min(p[0] for p in ps)
                                                  + max(p[1] for p in ps) - min(p[1] for p in ps))
         bb = [bbox(r, pl[r]) for r in pl]
         for i, a in enumerate(bb):
@@ -126,9 +141,9 @@ def anneal(rng, gap=5, steps=25000):
     cur = cost(place)
     for k in range(steps):
         t = 1 - k / steps
-        r = rng.choice(free)
+        r = "U1" if swap and rng.random() < 0.02 else rng.choice(free)
         old = place[r]
-        place[r] = rnd(old, t)
+        place[r] = (*old[:2], old[2] ^ 4) if r == "U1" else rnd(old, t)
         new = cost(place)
         if new <= cur or rng.random() < math.exp((cur - new) / (25 * t * t + 0.05)):
             cur = new
@@ -356,7 +371,11 @@ def worker(seed, args, deadline, out):
     while time.time() < deadline:
         tries += 1
         t0 = time.time()
-        place = anneal(rng)
+        if args.place == "sat":
+            import opamp_place
+            place = opamp_place.place_sat(rng, args.place_s, not args.no_swap)
+        else:
+            place = anneal(rng) if args.place == "anneal" else anneal(rng, gnd=0, swap=not args.no_swap)
         t_place = time.time() - t0
         if place is None:
             continue
@@ -448,6 +467,10 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=55)
+    ap.add_argument("--place", choices=["anneal", "anneal0", "sat"], default="anneal",
+                    help="anneal0: same objective as sat (no GND length, amplifier swap)")
+    ap.add_argument("--place-s", type=float, default=4, help="time budget of one SAT placement")
+    ap.add_argument("--no-swap", action="store_true", help="keep the amplifier assignment (anneal0, sat)")
     ap.add_argument("--single-layer", action="store_true")
     ap.add_argument("--max-points", type=int, default=8)
     ap.add_argument("--max-rips", type=int, default=40)
@@ -470,7 +493,7 @@ def main():
     dt = time.perf_counter() - t0
     for p in ps:
         p.kill()
-    res = {"board": "opamp_preamp", "single_layer": a.single_layer, "jobs": a.jobs, "seed_arg": a.seed, "result": "unknown", "verify_ok": None,
+    res = {"board": "opamp_preamp", "single_layer": a.single_layer, "place_mode": a.place, "swap_allowed": a.place != "anneal" and not a.no_swap, "jobs": a.jobs, "seed_arg": a.seed, "result": "unknown", "verify_ok": None,
            "t_total_s": round(dt, 3)}
     if hit:
         bad, clr = verify(hit["place"], hit["routes"], hit["vias"])

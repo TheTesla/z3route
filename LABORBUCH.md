@@ -4721,3 +4721,55 @@ Polygon: 9 Läufe gleichzeitig; Isolation: Einzelläufe, 4 gleichzeitig. Alle
 im SAT-Teil. Fehler unterwegs: Rundungsrauschen (2e-17), wo zwei Bögen sich in
 der Kantenmitte treffen, meldete zwei gültige Konturen als selbstschneidend;
 Abtastpunkte werden jetzt auf 1e-9 gerundet (Regressionstest vorhanden).
+
+
+## V178 — Platzierung per SAT mit OPV-Tausch: bisher negativ (2026-12-22)
+
+`opamp_place.py`: erste legale Platzierung aus SAT, danach exakte Verbesserung
+kleiner Gruppen (4 Bauteile frei, Rest fest, Kosten < aktuell). Tausch der
+beiden Verstärker als eine Boolesche Variable. Simulated Annealing (SA) mit
+derselben Zielfunktion und demselben Tausch als Vergleich. 5 Seeds, 10 Prozesse
+parallel, Median der Kosten (kleiner = besser):
+
+| Verfahren | 4 s Budget | 12 s Budget |
+|---|---:|---:|
+| SAT mit Tausch | 669 | 922 |
+| SAT ohne Tausch | 724 | 1048 |
+| SA mit Tausch | 444 (bis 8,9 s) | 419 (bis 22,9 s) |
+| SA ohne Tausch | 419 (bis 9,6 s) | 413 (bis 21,7 s) |
+
+**Conclusion:** SAT ist hier klar schlechter. Dass 12 s schlechter ausfallen als
+4 s, kann nur an der Last liegen (gleiche Seeds, Budget in Echtzeit); die
+SAT-Zahlen sind daher nur grob. Kein Lauf hat die Verstärker getauscht: Die
+Ausgangsbelegung passt zu den festen Steckern.
+
+
+## V179 — KiCad: Design-Rules, zwei Signallagen, Vias (2026-12-22)
+
+`kicad_io.py` liest/schreibt `.kicad_pcb`/`.kicad_pro` ohne KiCad: Netzklassen
+(Breite, Abstand, Via), Mindestwerte, gedrehte Pads, vorhandene Leiterbahnen,
+Sperrflächen, Umriss. `kicad_route.py` routet netzweise mit Durchkontaktierungen.
+Hindernisse werden nach außen gerundet, das Raster verletzt also keine Regel.
+Eigener Regel-Check mit shapely; **KiCad ist hier nicht installiert, ein echter
+DRC steht aus**. `.kicad_dru` wird nicht ausgewertet, Flächen füllt KiCad.
+
+OPV-Board (VCC/GND 0,5 mm, Rest 0,25 mm), je 1 Lauf mit 5 Prozessen in der ersten
+Fassung, danach 3 Seeds mit 4 Prozessen (unter Last):
+
+| Board | erste Fassung | jetzt | Vias |
+|---|---:|---:|---|
+| GND-Fläche unten | 15,9 s (nur oben) | 1,64 / 1,67 / 2,14 s (beide Lagen) | 6 -> 15 |
+| ohne Fläche | 12,8 s | 6,4 / 6,7 / 7,4 s | 4 -> 14-16 |
+
+Wirksam waren: Hindernisse erst bei Verletzung hinzufügen, feste Lagenmuster,
+Entfernen nach kleinem UNSAT-Core, Beweise wiederverwenden. Der Vergleich in der
+ersten Zeile ist nicht rein algorithmisch, weil die Rückseite dazukam.
+
+
+## V180 — OPV-Board in allen Varianten (2026-12-22)
+
+`opamp_variants.py` leitet aus der SAT-Verlegung ohne weiteres SAT ab: Bögen,
+lückenlose Isolation, 45-Grad-Polygone, beides mit Bögen. Alle fünf geprüft;
+Abstand mindestens 0,25 mm. Beim Runden der Polygone darf höchstens 7 % der
+Fläche entfallen (ohne diese Regel schmolzen sie auf Leiterbahnbreite). Schräge
+Grenzen der Isolation sind noch treppenförmig.

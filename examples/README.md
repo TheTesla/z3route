@@ -1,9 +1,48 @@
 # Geroutete Beispiele
 
-Erzeugt mit `python experiments/make_examples.py` aus den Ergebnis-JSONs. Alle Lösungen
+Erzeugt mit `python experiments/make_examples.py` aus den Ergebnis-JSONs. Alle vollständigen Lösungen
 haben den exakten Verifier bestanden. Bei mehreren Läufen ist der Medianlauf gezeigt.
 Vergleichszeiten sind Einzelläufe, teils unter Parallellast; Quelle siehe Tabelle.
 Trace-Läufe: 5 Seeds seriell, bei shuffle6-8 und crossing4 weitere 12 Seeds mit 5 parallelen Läufen.
+
+## OPV-Board in allen Varianten
+
+Gleiche Platzierung und gleiches SAT-Routing; die Varianten werden daraus ohne weitere SAT-Aufrufe abgeleitet
+(`experiments/opamp_variants.py`). Zeit = Platzierung + Routing + Ableitung.
+
+| Variante | Zeit | geprüft |
+|---|---:|---|
+| [Leiterbahnen mit Bögen](opamp_arc.svg) | 21,10 s | ja |
+| [Isolation](opamp_iso.svg) | 32,93 s | ja |
+| [Isolation mit Bögen](opamp_arc_iso.svg) | 44,02 s | ja |
+| [Kupferpolygone](opamp_poly.svg) | 33,48 s | ja |
+| [Kupferpolygone mit Bögen](opamp_arc_poly.svg) | 35,77 s | ja |
+
+![Leiterbahnen mit Bögen](opamp_arc.svg)
+![Isolation](opamp_iso.svg)
+![Isolation mit Bögen](opamp_arc_iso.svg)
+![Kupferpolygone](opamp_poly.svg)
+![Kupferpolygone mit Bögen](opamp_arc_poly.svg)
+
+## KiCad-Boards mit Design-Rules und Vias
+
+`python experiments/kicad_route.py board.kicad_pcb --use-planes --out board_routed` liest Breite, Abstand und Via-Maße
+aus den Netzklassen der `.kicad_pro`. Geprüft mit eigenem Regel-Check, nicht mit KiCad (hier nicht installiert).
+Flächen nach dem Öffnen in KiCad mit `B` füllen und dort den DRC laufen lassen.
+
+| Board | Zeit | Ergebnis | Vias | Leiterbahn |
+|---|---:|---|---:|---:|
+| [OPV, GND-Fläche unten](kicad/opamp_routed.svg) | 1,73 s | vollständig | 13 | 110,30 mm |
+| [OPV ohne Fläche, 2 Lagen](kicad/opamp_noplane_routed.svg) | 7,60 s | vollständig | 14 | 184,30 mm |
+| [Airbag-Steuergerät, 4 Lagen](kicad/airbag_4lagen_routed.svg) | 75,01 s | **unvollständig**, offen: 9 Netze | 67 | 534,00 mm |
+| [Airbag-Steuergerät, 2 Lagen](kicad/airbag_2lagen_routed.svg) | 205,00 s | **unvollständig**, offen: 8 Netze | 60 | 648,60 mm |
+
+Das Airbag-Board ist nur ein Routing-Beispiel mit erfundener Pinbelegung, kein Sicherheitsentwurf.
+
+![OPV, GND-Fläche unten](kicad/opamp_routed.svg)
+![OPV ohne Fläche, 2 Lagen](kicad/opamp_noplane_routed.svg)
+![Airbag-Steuergerät, 4 Lagen](kicad/airbag_4lagen_routed.svg)
+![Airbag-Steuergerät, 2 Lagen](kicad/airbag_2lagen_routed.svg)
 
 ## Echte Schaltung: Doppel-OPV, 19 Bauteile (Platzierung und Routing, 4 Prozesse)
 

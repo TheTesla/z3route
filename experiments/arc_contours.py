@@ -201,7 +201,7 @@ def run_poly(a):
 
 
 # -- isolation --------------------------------------------------------------
-def smooth(W, H, T, pads, labels, seed=0, sweeps=12):
+def smooth(W, H, T, pads, labels, seed=0, sweeps=12, fixed_faces=()):
     """Shorten the boundaries by relabelling single faces; keeps connectivity."""
     faces, fsq, _, edges, nbrs = iso.build_faces(W, H)
     fixed = {tuple(q) for ps in pads.values() for q in ps}
@@ -210,7 +210,8 @@ def smooth(W, H, T, pads, labels, seed=0, sweeps=12):
     for (p, q), fs in edges.items():
         if len(fs) == 2:
             length[fs[0], fs[1]] = length[fs[1], fs[0]] = math.dist(p, q)
-    free = [f for f in range(len(faces)) if fsq[f] not in fixed]
+    fixed_faces = set(fixed_faces)
+    free = [f for f in range(len(faces)) if fsq[f] not in fixed and f not in fixed_faces]
 
     def still_connected(f):
         """same-net neighbours of f stay connected without f"""
@@ -268,7 +269,8 @@ def verify_iso(W, H, pads, loops, tan, margin):
     return bad, err
 
 
-def round_iso(W, H, pads, loops, labels, margin):
+def round_iso(W, H, pads, loops, labels, margin, keep=None):
+    """keep: geometry (copper) that no arc may touch."""
     faces, _, _, edges, _ = iso.build_faces(W, H)
     deg = {}
     for (p, q), fs in edges.items():
@@ -300,6 +302,8 @@ def round_iso(W, H, pads, loops, labels, margin):
         j = lp.index(v)
         p, q, _, _ = pieces(lp, tan)[j]
         tri = Polygon([p, v, q]).buffer(-1e-6)
+        if keep is not None and keep.intersects(tri):
+            return False
         return not any(tri.intersects(cur.get(i) or lines(tan, i)) for i in range(len(all_loops)) if i not in of[v])
     for i in range(len(all_loops)):
         cur[i] = lines({}, i)

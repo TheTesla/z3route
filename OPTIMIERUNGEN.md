@@ -997,11 +997,18 @@ gerade · `[ ]` offen
 - [x] **O192 — Isolation als disjunkte Wege** (V173).
 - [x] **O193 — Kreisbögen und Strecken, Prototyp** (V176).
 - [x] **O194 — OPV-Schaltung mit Mehrpin-Netzen und Abständen** (V175).
-- [ ] **O195 — Platzierung/Pintausch mit SAT statt Simulated Annealing.**
+- [~] **O195 — Platzierung/Pintausch mit SAT:** bisher schlechter als Simulated
+  Annealing bei gleicher Zielfunktion (V178).
 - [ ] **O196 — Isolation: Netze mit mehr als zwei Pads, netzweise Suche.**
 
 - [x] **O197 — Polygon und Isolation mit Kreisbögen** (V177, Radien nach SAT).
 - [ ] **O198 — Bogenradien im SAT-Modell wählen** (Mindestradius als Bedingung).
+
+- [x] **O199 — KiCad-Import/-Export mit Netzklassen, zwei Signallagen, Vias** (V179).
+- [x] **O200 — Hindernisse erst bei Verletzung in die Anfrage nehmen** (V179).
+- [x] **O201 — Feste Lagenmuster statt freier Lagenwahl je Segment** (V179).
+- [x] **O202 — Jeder Flächenanschluss als eigene Verbindung** (V179).
+- [ ] **O203 — KiCad: eigener DRC in KiCad, `.kicad_dru`, Sackloch-Vias.**
 
 ## Verworfen / aussichtslos (Kurzliste)
 

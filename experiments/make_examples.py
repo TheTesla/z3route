@@ -208,11 +208,36 @@ def main():
     opamp_board.render(pick, os.path.join(OUT, "opamp_preamp.svg"))
     rows["op"] = [("Audio-Vorverstärker", len(opamp_board.NETS), de(pick["t_total_s"]),
                    f"{len(good)}/{len(ops)} | {de(good[-1]['t_total_s'])}", "neu", "", "opamp_preamp.svg")]
+    extra = ["## OPV-Board in allen Varianten", "",
+             "Gleiche Platzierung und gleiches SAT-Routing; die Varianten werden daraus ohne weitere SAT-Aufrufe abgeleitet",
+             "(`experiments/opamp_variants.py`). Zeit = Platzierung + Routing + Ableitung.", "", "| Variante | Zeit | geprüft |", "|---|---:|---|"]
+    with open(os.path.join(OUT, "opamp_varianten.json")) as f:
+        var = json.load(f)["variants"]
+    names = {"arc": "Leiterbahnen mit Bögen", "iso": "Isolation", "arc-iso": "Isolation mit Bögen", "poly": "Kupferpolygone",
+             "arc-poly": "Kupferpolygone mit Bögen"}
+    for k, v in var.items():
+        extra.append(f"| [{names[k]}](opamp_{k.replace('-', '_')}.svg) | {de(v['t_total_s'])} | {'ja' if v['verify_ok'] else 'NEIN'} |")
+    extra += [""] + [f"![{names[k]}](opamp_{k.replace('-', '_')}.svg)" for k in var]
+    extra += ["", "## KiCad-Boards mit Design-Rules und Vias", "",
+              "`python experiments/kicad_route.py board.kicad_pcb --use-planes --out board_routed` liest Breite, Abstand und Via-Maße",
+              "aus den Netzklassen der `.kicad_pro`. Geprüft mit eigenem Regel-Check, nicht mit KiCad (hier nicht installiert).",
+              "Flächen nach dem Öffnen in KiCad mit `B` füllen und dort den DRC laufen lassen.", "",
+              "| Board | Zeit | Ergebnis | Vias | Leiterbahn |", "|---|---:|---|---:|---:|"]
+    boards = [("opamp", "OPV, GND-Fläche unten"), ("opamp_noplane", "OPV ohne Fläche, 2 Lagen"),
+              ("airbag_4lagen", "Airbag-Steuergerät, 4 Lagen"), ("airbag_2lagen", "Airbag-Steuergerät, 2 Lagen")]
+    for b, title in boards:
+        with open(os.path.join(OUT, "kicad", b + "_routed.json")) as f:
+            d = json.load(f)
+        state = "vollständig" if d["verify_ok"] else f"**unvollständig**, offen: {len({m.split('|')[0] for m in d['missing']})} Netze"
+        extra.append(f"| [{title}](kicad/{b}_routed.svg) | {de(d['t_total_s'])} | {state} | {d['vias']} | {de(d['track_mm'])[:-2]} mm |")
+    extra += ["", "Das Airbag-Board ist nur ein Routing-Beispiel mit erfundener Pinbelegung, kein Sicherheitsentwurf.", ""]
+    extra += [f"![{t}](kicad/{b}_routed.svg)" for b, t in boards]
     md = ["# Geroutete Beispiele", "",
-          "Erzeugt mit `python experiments/make_examples.py` aus den Ergebnis-JSONs. Alle Lösungen",
+          "Erzeugt mit `python experiments/make_examples.py` aus den Ergebnis-JSONs. Alle vollständigen Lösungen",
           "haben den exakten Verifier bestanden. Bei mehreren Läufen ist der Medianlauf gezeigt.",
           "Vergleichszeiten sind Einzelläufe, teils unter Parallellast; Quelle siehe Tabelle.",
           "Trace-Läufe: 5 Seeds seriell, bei shuffle6-8 und crossing4 weitere 12 Seeds mit 5 parallelen Läufen.", ""]
+    md += extra + [""]
     for key, head in (("op", "Echte Schaltung: Doppel-OPV, 19 Bauteile (Platzierung und Routing, 4 Prozesse)"),
                       ("arc", "Kreisbögen und Strecken (netzweise SAT-Suche, 4 Prozesse)"),
                       ("arcpoly", "Polygone mit Kreisbögen (1 Prozess, 9 Läufe gleichzeitig)"),

@@ -1,0 +1,362 @@
+[
+ {
+  "mode": "sat",
+  "seed": 0,
+  "budget_s": 4,
+  "t_s": 4.01,
+  "cost": 599,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 0,
+  "budget_s": 4,
+  "t_s": 4.01,
+  "cost": 620,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 0,
+  "budget_s": 4,
+  "t_s": 6.81,
+  "cost": 448,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 0,
+  "budget_s": 4,
+  "t_s": 6.79,
+  "cost": 415,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 1,
+  "budget_s": 4,
+  "t_s": 4.0,
+  "cost": 621,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 1,
+  "budget_s": 4,
+  "t_s": 4.0,
+  "cost": 637,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 1,
+  "budget_s": 4,
+  "t_s": 6.81,
+  "cost": 428,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 1,
+  "budget_s": 4,
+  "t_s": 6.49,
+  "cost": 419,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 2,
+  "budget_s": 4,
+  "t_s": 4.01,
+  "cost": 699,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 2,
+  "budget_s": 4,
+  "t_s": 4.0,
+  "cost": 791,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 2,
+  "budget_s": 4,
+  "t_s": 4.8,
+  "cost": 451,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 2,
+  "budget_s": 4,
+  "t_s": 4.68,
+  "cost": 442,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 3,
+  "budget_s": 4,
+  "t_s": 4.0,
+  "cost": 669,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 3,
+  "budget_s": 4,
+  "t_s": 4.03,
+  "cost": 757,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 3,
+  "budget_s": 4,
+  "t_s": 6.39,
+  "cost": 395,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 3,
+  "budget_s": 4,
+  "t_s": 4.68,
+  "cost": 483,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 4,
+  "budget_s": 4,
+  "t_s": 4.03,
+  "cost": 726,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 4,
+  "budget_s": 4,
+  "t_s": 4.01,
+  "cost": 724,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 4,
+  "budget_s": 4,
+  "t_s": 8.94,
+  "cost": 444,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 4,
+  "budget_s": 4,
+  "t_s": 9.62,
+  "cost": 415,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 0,
+  "budget_s": 12,
+  "t_s": 12.05,
+  "cost": 664,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 0,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 914,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 0,
+  "budget_s": 12,
+  "t_s": 17.47,
+  "cost": 419,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 0,
+  "budget_s": 12,
+  "t_s": 16.21,
+  "cost": 388,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 1,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 792,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 1,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 1088,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 1,
+  "budget_s": 12,
+  "t_s": 22.92,
+  "cost": 428,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 1,
+  "budget_s": 12,
+  "t_s": 19.72,
+  "cost": 419,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 2,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 922,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 2,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 1054,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 2,
+  "budget_s": 12,
+  "t_s": 21.1,
+  "cost": 376,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 2,
+  "budget_s": 12,
+  "t_s": 21.71,
+  "cost": 413,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 3,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 1017,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 3,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 1048,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 3,
+  "budget_s": 12,
+  "t_s": 16.61,
+  "cost": 395,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 3,
+  "budget_s": 12,
+  "t_s": 17.5,
+  "cost": 413,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat",
+  "seed": 4,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 1017,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "sat-noswap",
+  "seed": 4,
+  "budget_s": 12,
+  "t_s": 12.01,
+  "cost": 943,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal",
+  "seed": 4,
+  "budget_s": 12,
+  "t_s": 14.74,
+  "cost": 444,
+  "legal": true,
+  "exchanged": false
+ },
+ {
+  "mode": "anneal-noswap",
+  "seed": 4,
+  "budget_s": 12,
+  "t_s": 13.57,
+  "cost": 415,
+  "legal": true,
+  "exchanged": false
+ }
+]

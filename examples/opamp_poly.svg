@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 896" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="30" font-size="22" font-weight="bold">Audio-Vorverstärker, Kupferpolygone: 33,5 s</text>
+<text x="20" y="56" font-size="15" fill="#444">45-Grad-Konturen. Davon 12,5 s für diese Variante, der Rest ist Platzierung und SAT-Routing. Geprüft. GND-Fläche unten.</text>
+<rect x="20" y="76" width="960" height="800" fill="#f4f7f4" stroke="#333" stroke-width="2"/>
+<path d="M82.06,724.00 L53.94,724.00 L34.06,724.00 L28.47,718.41 L28.00,717.94 L28.00,640.00 L113.94,640.00 L116.00,642.06 L116.00,661.94 L116.00,690.06 L116.00,709.94 L101.94,724.00 Z" fill="#c0392b" fill-opacity="0.6" fill-rule="evenodd" stroke="#c0392b" stroke-width="1.5"/>
+<path d="M488.00,512.00 L489.94,512.00 L500.00,522.06 L500.00,538.06 L500.00,541.94 L500.00,557.94 L497.94,560.00 L488.00,560.00 L488.00,568.00 L461.66,568.00 L453.66,560.00 L434.34,560.00 L426.34,568.00 L389.66,568.00 L381.66,560.00 L376.00,560.00 L376.00,552.00 L368.00,552.00 L368.00,533.66 L377.66,524.00 L373.66,520.00 L488.00,520.00 Z" fill="#c0392b" fill-opacity="0.6" fill-rule="evenodd" stroke="#c0392b" stroke-width="1.5"/>
+<path d="M66.06,452.00 L52.00,437.94 L52.00,421.94 L52.00,418.06 L52.00,402.06 L66.06,388.00 L76.40,388.00 L92.00,372.40 L92.00,357.94 L92.00,338.06 L106.06,324.00 L125.94,324.00 L138.06,324.00 L157.94,324.00 L160.00,326.06 L160.00,394.34 L154.34,400.00 L146.34,400.00 L138.34,408.00 L130.34,408.00 L122.34,416.00 L112.00,416.00 L112.00,434.34 L104.00,442.34 L104.00,448.00 L88.00,448.00 L88.00,452.00 L85.94,452.00 L82.06,452.00 Z M53.94,276.00 L34.06,276.00 L28.00,269.94 L28.00,192.00 L113.94,192.00 L116.00,194.06 L116.00,213.94 L116.00,242.06 L116.00,261.94 L101.94,276.00 L82.06,276.00 Z" fill="#c0392b" fill-opacity="0.6" fill-rule="evenodd" stroke="#c0392b" stroke-width="1.5"/>
+<path d="M780.00,506.06 L794.06,492.00 L796.00,492.00 L796.00,485.94 L796.00,482.06 L796.00,466.06 L810.06,452.00 L826.06,452.00 L829.94,452.00 L845.94,452.00 L860.00,466.06 L860.00,482.06 L860.00,485.94 L860.00,492.00 L861.94,492.00 L876.00,506.06 L876.00,525.94 L876.00,538.06 L876.00,557.94 L873.94,560.00 L789.66,560.00 L784.00,554.34 L784.00,546.34 L780.00,542.34 L780.00,538.06 L780.00,525.94 Z M572.40,124.00 L580.00,116.40 L580.00,106.06 L594.06,92.00 L610.06,92.00 L613.94,92.00 L629.94,92.00 L644.00,106.06 L644.00,122.06 L644.00,125.94 L644.00,141.94 L629.94,156.00 L619.60,156.00 L604.00,171.60 L604.00,180.00 L610.06,180.00 L613.94,180.00 L629.94,180.00 L644.00,194.06 L644.00,210.06 L644.00,213.94 L644.00,229.94 L629.94,244.00 L619.60,244.00 L604.00,259.60 L604.00,274.06 L604.00,293.94 L597.94,300.00 L610.06,300.00 L612.40,300.00 L620.00,292.40 L620.00,282.06 L634.06,268.00 L650.06,268.00 L653.94,268.00 L669.94,268.00 L684.00,282.06 L684.00,298.06 L684.00,301.94 L684.00,317.94 L669.94,332.00 L659.60,332.00 L644.00,347.60 L644.00,362.06 L644.00,381.94 L633.94,392.00 L597.66,392.00 L589.66,384.00 L584.00,384.00 L584.00,376.00 L576.00,376.00 L576.00,304.00 L552.00,304.00 L552.00,296.00 L536.00,296.00 L536.00,126.06 L538.06,124.00 L557.94,124.00 L570.06,124.00 Z" fill="#c0392b" fill-opacity="0.6" fill-rule="evenodd" stroke="#c0392b" stroke-width="1.5"/>
+<path d="M697.66,652.00 L701.94,652.00 L714.06,652.00 L716.40,652.00 L720.40,648.00 L725.66,648.00 L733.66,640.00 L741.66,640.00 L749.66,632.00 L778.34,632.00 L788.00,641.66 L788.00,650.06 L788.00,653.94 L788.00,669.94 L773.94,684.00 L763.60,684.00 L748.00,699.60 L748.00,714.06 L748.00,733.94 L733.94,748.00 L714.06,748.00 L701.94,748.00 L682.06,748.00 L680.00,745.94 L680.00,656.00 L693.66,656.00 Z M965.94,724.00 L946.06,724.00 L917.94,724.00 L898.06,724.00 L884.00,709.94 L884.00,690.06 L884.00,661.94 L884.00,642.06 L886.06,640.00 L972.00,640.00 L972.00,717.94 Z" fill="#c0392b" fill-opacity="0.6" fill-rule="evenodd" stroke="#c0392b" stroke-width="1.5"/>
+<path d="M68.00,493.94 L68.00,474.06 L78.06,464.00 L96.00,464.00 L96.00,460.00 L101.94,460.00 L104.00,460.00 L104.00,464.00 L112.00,464.00 L112.00,472.00 L120.00,472.00 L120.00,477.66 L128.00,485.66 L128.00,536.00 L120.00,536.00 L120.00,573.66 L124.97,578.63 L116.00,587.60 L116.00,610.06 L116.00,629.94 L113.94,632.00 L28.00,632.00 L28.00,554.06 L28.47,553.59 L34.06,548.00 L53.94,548.00 L74.06,548.00 L74.06,548.00 L68.00,541.94 L68.00,522.06 Z" fill="#2471a3" fill-opacity="0.6" fill-rule="evenodd" stroke="#2471a3" stroke-width="1.5"/>
+<path d="M197.94,460.00 L201.94,464.00 L264.00,464.00 L272.00,464.00 L272.00,472.00 L280.00,472.00 L280.00,480.00 L290.34,480.00 L292.00,481.66 L292.00,484.00 L294.34,484.00 L298.34,488.00 L360.00,488.00 L360.00,480.00 L456.00,480.00 L456.00,472.00 L464.00,472.00 L464.00,464.00 L472.00,464.00 L472.00,456.00 L480.00,456.00 L480.00,448.00 L488.00,448.00 L488.00,418.34 L480.00,410.34 L480.00,405.66 L474.34,400.00 L472.97,400.00 L472.00,399.03 L472.00,397.66 L466.34,392.00 L464.97,392.00 L464.00,391.03 L464.00,389.66 L458.34,384.00 L456.97,384.00 L456.00,383.03 L456.00,381.66 L450.34,376.00 L448.97,376.00 L448.00,375.03 L448.00,373.66 L442.34,368.00 L437.66,368.00 L421.66,352.00 L381.66,352.00 L373.66,344.00 L368.00,344.00 L368.00,325.66 L373.66,320.00 L384.00,320.00 L384.00,312.00 L434.34,312.00 L442.34,320.00 L448.00,320.00 L448.00,328.00 L456.00,328.00 L456.00,344.00 L463.60,344.00 L464.00,344.40 L464.00,352.00 L471.60,352.00 L472.00,352.40 L472.00,360.00 L479.60,360.00 L480.00,360.40 L480.00,368.00 L487.60,368.00 L488.00,368.40 L488.00,373.66 L522.34,408.00 L527.60,408.00 L528.00,408.40 L528.00,413.66 L536.00,421.66 L536.00,437.66 L536.00,437.66 L538.34,440.00 L536.00,442.34 L536.00,442.34 L536.00,463.60 L535.60,464.00 L528.00,464.00 L528.00,471.60 L495.60,504.00 L480.00,504.00 L480.00,512.00 L370.34,512.00 L368.00,512.00 L368.00,504.00 L360.00,504.00 L360.00,496.00 L288.00,496.00 L288.00,504.00 L280.00,504.00 L280.00,512.00 L272.00,512.00 L272.00,520.00 L256.00,520.00 L212.00,520.00 L212.00,522.06 L212.00,541.94 L199.80,554.14 L197.66,552.00 L181.66,552.00 L173.66,544.00 L165.66,544.00 L152.00,530.34 L152.00,485.66 L160.00,477.66 L160.00,472.00 L168.00,472.00 L168.00,464.00 L176.00,464.00 L176.00,460.00 L178.06,460.00 Z" fill="#1e8449" fill-opacity="0.6" fill-rule="evenodd" stroke="#1e8449" stroke-width="1.5"/>
+<path d="M338.06,324.00 L350.34,324.00 L354.34,328.00 L360.00,328.00 L360.00,352.00 L370.34,352.00 L378.34,360.00 L418.34,360.00 L434.34,376.00 L436.00,376.00 L439.03,376.00 L440.00,376.97 L440.00,378.34 L445.66,384.00 L447.03,384.00 L448.00,384.97 L448.00,386.34 L453.66,392.00 L455.03,392.00 L456.00,392.97 L456.00,394.34 L461.66,400.00 L463.03,400.00 L464.00,400.97 L464.00,402.34 L469.66,408.00 L471.03,408.00 L472.00,408.97 L472.00,412.00 L472.00,413.66 L480.00,421.66 L480.00,440.00 L472.00,440.00 L472.00,448.00 L464.00,448.00 L464.00,456.00 L456.00,456.00 L456.00,464.00 L448.00,464.00 L448.00,472.00 L352.00,472.00 L352.00,480.00 L301.66,480.00 L293.66,472.00 L288.00,472.00 L288.00,464.00 L280.00,464.00 L280.00,456.00 L280.00,448.00 L288.00,448.00 L288.00,440.00 L360.00,440.00 L360.00,448.00 L373.66,448.00 L381.66,440.00 L386.34,440.00 L394.34,448.00 L421.66,448.00 L429.66,440.00 L437.66,440.00 L441.66,436.00 L444.00,436.00 L444.00,433.66 L448.00,429.66 L448.00,400.00 L437.66,400.00 L429.66,392.00 L362.34,392.00 L354.34,400.00 L309.66,400.00 L304.00,394.34 L304.00,326.06 L306.06,324.00 L325.94,324.00 Z" fill="#b7950b" fill-opacity="0.6" fill-rule="evenodd" stroke="#b7950b" stroke-width="1.5"/>
+<path d="M549.66,656.00 L597.66,656.00 L605.66,648.00 L616.00,648.00 L616.00,637.66 L624.00,629.66 L624.00,594.34 L616.00,586.34 L616.00,576.00 L605.66,576.00 L597.66,568.00 L581.66,568.00 L573.66,560.00 L568.00,560.00 L568.00,554.34 L560.00,546.34 L560.00,533.66 L573.66,520.00 L610.34,520.00 L618.34,528.00 L624.00,528.00 L624.00,533.66 L632.00,541.66 L632.00,549.66 L640.00,557.66 L640.00,568.00 L648.00,568.00 L648.00,581.66 L656.00,589.66 L656.00,637.66 L664.00,645.66 L664.00,647.60 L659.60,652.00 L664.00,652.00 L664.00,656.00 L672.00,656.00 L672.00,745.94 L669.94,748.00 L650.06,748.00 L637.94,748.00 L618.06,748.00 L608.00,737.94 L597.94,748.00 L578.06,748.00 L565.94,748.00 L546.06,748.00 L544.00,745.94 L544.00,661.66 Z" fill="#7d3c98" fill-opacity="0.6" fill-rule="evenodd" stroke="#7d3c98" stroke-width="1.5"/>
+<path d="M168.00,326.06 L170.06,324.00 L189.94,324.00 L202.06,324.00 L221.94,324.00 L232.00,334.06 L242.06,324.00 L261.94,324.00 L274.06,324.00 L293.94,324.00 L296.00,326.06 L296.00,397.66 L296.00,400.00 L245.66,400.00 L237.66,392.00 L224.00,392.00 L224.00,400.00 L168.00,400.00 L168.00,397.66 Z" fill="#ca6f1e" fill-opacity="0.6" fill-rule="evenodd" stroke="#ca6f1e" stroke-width="1.5"/>
+<path d="M429.66,576.00 L437.66,568.00 L450.34,568.00 L458.34,576.00 L496.00,576.00 L496.00,568.00 L501.66,568.00 L505.66,564.00 L512.00,564.00 L512.00,568.00 L520.00,568.00 L520.00,576.00 L530.34,576.00 L544.00,589.66 L544.00,597.66 L552.00,605.66 L552.00,648.00 L546.34,648.00 L536.00,658.34 L536.00,658.34 L536.00,745.94 L533.94,748.00 L514.06,748.00 L501.94,748.00 L482.06,748.00 L468.00,733.94 L468.00,714.06 L468.00,685.94 L468.00,666.06 L474.06,660.00 L458.06,660.00 L445.94,660.00 L426.06,660.00 L424.00,657.94 L424.00,576.00 Z" fill="#148f77" fill-opacity="0.6" fill-rule="evenodd" stroke="#148f77" stroke-width="1.5"/>
+<path d="M722.06,548.00 L741.94,548.00 L754.06,548.00 L773.94,548.00 L776.00,550.06 L776.00,557.66 L786.34,568.00 L873.94,568.00 L877.66,568.00 L884.00,568.00 L884.00,562.06 L898.06,548.00 L917.94,548.00 L946.06,548.00 L965.94,548.00 L972.00,554.06 L972.00,632.00 L886.06,632.00 L884.00,629.94 L884.00,624.00 L873.94,624.00 L861.94,636.00 L842.06,636.00 L813.94,636.00 L794.06,636.00 L788.00,629.94 L788.00,629.94 L788.00,629.94 L787.80,630.14 L781.66,624.00 L746.34,624.00 L738.34,632.00 L730.34,632.00 L722.34,640.00 L720.00,640.00 L720.00,550.06 Z" fill="#d4447c" fill-opacity="0.6" fill-rule="evenodd" stroke="#d4447c" stroke-width="1.5"/>
+<path d="M120.00,424.00 L125.66,424.00 L133.66,416.00 L141.66,416.00 L149.66,408.00 L157.66,408.00 L160.00,405.66 L162.34,408.00 L232.00,408.00 L232.00,400.00 L234.34,400.00 L242.34,408.00 L301.66,408.00 L304.00,405.66 L306.34,408.00 L357.66,408.00 L365.66,400.00 L426.34,400.00 L434.34,408.00 L440.00,408.00 L440.00,426.34 L434.34,432.00 L426.34,432.00 L418.34,440.00 L397.66,440.00 L389.66,432.00 L378.34,432.00 L370.34,440.00 L368.00,440.00 L368.00,432.00 L280.00,432.00 L280.00,440.00 L272.00,440.00 L272.00,448.00 L168.00,448.00 L168.00,456.00 L160.00,456.00 L160.00,464.00 L152.00,464.00 L152.00,474.34 L150.34,476.00 L148.00,476.00 L148.00,478.34 L144.00,482.34 L144.00,533.66 L148.00,537.66 L148.00,540.00 L150.34,540.00 L162.34,552.00 L170.34,552.00 L178.34,560.00 L191.60,560.00 L216.00,584.40 L272.40,528.00 L280.00,528.00 L280.00,520.00 L288.00,520.00 L288.00,512.00 L296.00,512.00 L296.00,504.00 L352.00,504.00 L352.00,512.00 L360.00,512.00 L360.00,517.66 L366.34,524.00 L360.00,530.34 L360.00,560.00 L368.00,560.00 L368.00,568.00 L378.34,568.00 L386.34,576.00 L416.00,576.00 L416.00,657.94 L413.94,660.00 L394.06,660.00 L381.94,660.00 L362.06,660.00 L348.00,645.94 L348.00,626.06 L348.00,611.60 L308.00,571.60 L232.77,646.83 L232.48,647.09 L232.16,647.33 L231.83,647.53 L231.47,647.70 L231.10,647.83 L230.72,647.92 L230.33,647.98 L229.94,648.00 L221.94,648.00 L210.06,648.00 L202.06,648.00 L201.67,647.98 L201.28,647.92 L200.90,647.83 L200.53,647.70 L200.17,647.53 L199.84,647.33 L199.52,647.09 L199.23,646.83 L136.00,583.60 L136.00,578.34 L128.00,570.34 L128.00,544.00 L136.00,544.00 L136.00,482.34 L132.00,478.34 L132.00,476.00 L129.66,476.00 L128.00,474.34 L128.00,464.00 L120.00,464.00 L120.00,456.00 L112.00,456.00 L112.00,445.94 L112.00,445.66 L120.00,437.66 Z" fill="#5d6d7e" fill-opacity="0.6" fill-rule="evenodd" stroke="#5d6d7e" stroke-width="1.5"/>
+<path d="M570.34,568.00 L578.34,576.00 L594.34,576.00 L602.34,584.00 L608.00,584.00 L608.00,589.66 L616.00,597.66 L616.00,626.34 L608.00,634.34 L608.00,640.00 L602.34,640.00 L594.34,648.00 L560.00,648.00 L560.00,602.34 L552.00,594.34 L552.00,586.34 L548.00,582.34 L548.00,580.00 L545.66,580.00 L533.66,568.00 L528.00,568.00 L528.00,560.00 L520.00,560.00 L520.00,554.34 L520.00,525.94 L520.00,506.06 L520.01,505.94 L520.02,505.67 L520.02,505.67 L520.04,505.54 L520.08,505.28 L520.12,505.11 L520.17,504.90 L520.27,504.63 L520.30,504.53 L520.30,504.53 L520.40,504.32 L520.47,504.17 L520.55,504.04 L520.67,503.84 L520.84,503.61 L520.91,503.52 L521.17,503.23 L535.23,489.17 L540.00,484.40 L540.00,482.06 L542.06,480.00 L540.00,477.94 L540.00,472.00 L544.00,472.00 L544.00,445.66 L549.66,440.00 L633.94,440.00 L636.00,442.06 L636.00,458.06 L636.00,461.94 L636.00,468.40 L696.77,529.17 L710.83,543.23 L711.03,543.45 L711.09,543.52 L711.20,543.67 L711.33,543.84 L711.42,544.00 L711.53,544.17 L711.58,544.28 L711.70,544.53 L711.77,544.73 L711.83,544.90 L711.86,545.02 L711.92,545.28 L711.95,545.48 L711.98,545.67 L711.98,545.74 L712.00,546.06 L712.00,550.06 L712.00,640.00 L698.34,640.00 L694.34,644.00 L690.06,644.00 L677.94,644.00 L673.66,644.00 L664.00,634.34 L664.00,586.34 L656.00,578.34 L656.00,560.00 L648.00,560.00 L648.00,554.34 L640.00,546.34 L640.00,538.34 L632.00,530.34 L632.00,520.00 L621.66,520.00 L613.66,512.00 L570.34,512.00 L558.34,524.00 L556.00,524.00 L556.00,526.34 L552.00,530.34 L552.00,549.66 L556.00,553.66 L556.00,556.00 L558.34,556.00 L560.00,557.66 L560.00,568.00 Z" fill="#6e2c00" fill-opacity="0.6" fill-rule="evenodd" stroke="#6e2c00" stroke-width="1.5"/>
+<path d="M28.00,106.06 L34.06,100.00 L53.94,100.00 L82.06,100.00 L101.94,100.00 L116.00,114.06 L116.00,120.00 L274.06,120.00 L293.94,120.00 L294.26,120.02 L294.33,120.02 L294.52,120.05 L294.72,120.08 L294.98,120.14 L295.10,120.17 L295.27,120.23 L295.47,120.30 L295.72,120.42 L295.83,120.47 L296.00,120.58 L296.16,120.67 L296.33,120.80 L296.48,120.91 L296.55,120.97 L296.77,121.17 L310.83,135.23 L324.00,148.40 L324.00,138.06 L338.06,124.00 L357.94,124.00 L370.06,124.00 L389.94,124.00 L392.00,126.06 L392.00,217.94 L392.00,218.06 L392.00,224.00 L384.00,224.00 L384.00,234.34 L376.00,242.34 L376.00,285.66 L380.00,289.66 L380.00,292.00 L382.34,292.00 L386.34,296.00 L437.66,296.00 L441.66,292.00 L444.00,292.00 L444.00,289.66 L445.66,288.00 L472.00,288.00 L472.00,296.00 L482.34,296.00 L490.34,304.00 L498.34,304.00 L506.34,312.00 L517.66,312.00 L525.66,304.00 L544.00,304.00 L544.00,312.00 L568.00,312.00 L568.00,384.00 L576.00,384.00 L576.00,392.00 L586.34,392.00 L594.34,400.00 L633.94,400.00 L636.00,402.06 L636.00,418.06 L636.00,421.94 L636.00,432.00 L546.34,432.00 L544.00,432.00 L544.00,418.34 L540.00,414.34 L540.00,411.60 L536.00,407.60 L536.00,400.00 L528.40,400.00 L524.40,396.00 L521.66,396.00 L500.00,374.34 L500.00,371.60 L496.00,367.60 L496.00,360.00 L488.40,360.00 L488.00,359.60 L488.00,352.00 L480.40,352.00 L480.00,351.60 L480.00,344.00 L472.40,344.00 L472.00,343.60 L472.00,336.00 L464.40,336.00 L464.00,335.60 L464.00,320.00 L456.00,320.00 L456.00,312.00 L445.66,312.00 L444.00,310.34 L444.00,308.00 L441.66,308.00 L437.66,304.00 L380.00,304.00 L376.00,304.00 L376.00,312.00 L370.34,312.00 L362.34,320.00 L360.40,320.00 L353.17,312.77 L337.17,296.77 L337.03,296.62 L336.91,296.48 L336.78,296.31 L336.67,296.16 L336.67,296.16 L336.60,296.04 L336.47,295.83 L336.40,295.68 L336.30,295.47 L336.27,295.38 L336.17,295.10 L336.12,294.89 L336.08,294.72 L336.04,294.44 L336.02,294.33 L336.02,294.33 L336.01,294.13 L336.00,293.94 L336.00,274.06 L336.00,239.60 L272.40,176.00 L116.00,176.00 L116.00,181.94 L113.94,184.00 L28.00,184.00 Z" fill="#2e4bd8" fill-opacity="0.6" fill-rule="evenodd" stroke="#2e4bd8" stroke-width="1.5"/>
+<path d="M434.06,124.00 L453.94,124.00 L464.00,134.06 L474.06,124.00 L493.94,124.00 L506.06,124.00 L525.94,124.00 L528.00,126.06 L528.00,296.00 L522.34,296.00 L514.34,304.00 L509.66,304.00 L501.66,296.00 L493.66,296.00 L485.66,288.00 L480.00,288.00 L480.00,280.00 L442.34,280.00 L434.34,288.00 L389.66,288.00 L384.00,282.34 L384.00,245.66 L392.00,237.66 L392.00,232.00 L400.00,232.00 L400.00,228.00 L400.00,217.94 L400.00,126.06 L402.06,124.00 L421.94,124.00 Z M464.00,209.94 L456.00,217.94 L456.00,217.94 L456.00,238.06 L457.94,240.00 L460.00,240.00 L460.00,226.06 L470.06,216.00 Z" fill="#7cb518" fill-opacity="0.6" fill-rule="evenodd" stroke="#7cb518" stroke-width="1.5"/>
+<rect x="388.00" y="412.00" width="48" height="16" fill="#5d6d7e" stroke="#222"><title>U1.1 OUTA</title></rect>
+<text x="412.00" y="424.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="388.00" y="452.00" width="48" height="16" fill="#b7950b" stroke="#222"><title>U1.2 INA-</title></rect>
+<text x="412.00" y="464.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="388.00" y="492.00" width="48" height="16" fill="#1e8449" stroke="#222"><title>U1.3 INA+</title></rect>
+<text x="412.00" y="504.0" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<rect x="388.00" y="532.00" width="48" height="16" fill="#c0392b" stroke="#222"><title>U1.4 GND</title></rect>
+<text x="412.00" y="544.0" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<rect x="564.00" y="532.00" width="48" height="16" fill="#7d3c98" stroke="#222"><title>U1.5 INB+</title></rect>
+<text x="588.00" y="544.0" font-size="11" fill="#fff" text-anchor="middle">5</text>
+<rect x="564.00" y="492.00" width="48" height="16" fill="#6e2c00" stroke="#222"><title>U1.6 OUTB</title></rect>
+<text x="588.00" y="504.0" font-size="11" fill="#fff" text-anchor="middle">6</text>
+<rect x="564.00" y="452.00" width="48" height="16" fill="#6e2c00" stroke="#222"><title>U1.7 OUTB</title></rect>
+<text x="588.00" y="464.0" font-size="11" fill="#fff" text-anchor="middle">7</text>
+<rect x="564.00" y="412.00" width="48" height="16" fill="#2e4bd8" stroke="#222"><title>U1.8 VCC</title></rect>
+<text x="588.00" y="424.0" font-size="11" fill="#fff" text-anchor="middle">8</text>
+<rect x="44.00" y="124.00" width="48" height="48" fill="#2e4bd8" stroke="#222"><title>J1.1 VCC</title></rect>
+<text x="68.00" y="152.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="44.00" y="204.00" width="48" height="48" fill="#c0392b" stroke="#222"><title>J1.2 GND</title></rect>
+<text x="68.00" y="232.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="44.00" y="572.00" width="48" height="48" fill="#2471a3" stroke="#222"><title>J2.1 IN</title></rect>
+<text x="68.00" y="600.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="44.00" y="652.00" width="48" height="48" fill="#c0392b" stroke="#222"><title>J2.2 GND</title></rect>
+<text x="68.00" y="680.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="908.00" y="572.00" width="48" height="48" fill="#d4447c" stroke="#222"><title>J3.1 OUT</title></rect>
+<text x="932.00" y="600.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="908.00" y="652.00" width="48" height="48" fill="#c0392b" stroke="#222"><title>J3.2 GND</title></rect>
+<text x="932.00" y="680.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="92.00" y="484.00" width="32" height="48" fill="#2471a3" stroke="#222"><title>C1.1 IN</title></rect>
+<text x="108.00" y="512.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="156.00" y="484.00" width="32" height="48" fill="#1e8449" stroke="#222"><title>C1.2 INA+</title></rect>
+<text x="172.00" y="512.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="388.00" y="316.00" width="48" height="32" fill="#1e8449" stroke="#222"><title>R1.1 INA+</title></rect>
+<text x="412.00" y="336.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="388.00" y="252.00" width="48" height="32" fill="#7cb518" stroke="#222"><title>R1.2 VREF</title></rect>
+<text x="412.00" y="272.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="348.00" y="148.00" width="32" height="48" fill="#2e4bd8" stroke="#222"><title>R2.1 VCC</title></rect>
+<text x="364.00" y="176.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="412.00" y="148.00" width="32" height="48" fill="#7cb518" stroke="#222"><title>R2.2 VREF</title></rect>
+<text x="428.00" y="176.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="484.00" y="236.00" width="32" height="48" fill="#7cb518" stroke="#222"><title>R3.1 VREF</title></rect>
+<text x="500.00" y="264.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="548.00" y="236.00" width="32" height="48" fill="#c0392b" stroke="#222"><title>R3.2 GND</title></rect>
+<text x="564.00" y="264.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="484.00" y="148.00" width="32" height="48" fill="#7cb518" stroke="#222"><title>C2.1 VREF</title></rect>
+<text x="500.00" y="176.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="548.00" y="148.00" width="32" height="48" fill="#c0392b" stroke="#222"><title>C2.2 GND</title></rect>
+<text x="564.00" y="176.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="300.00" y="508.00" width="48" height="32" fill="#5d6d7e" stroke="#222"><title>R4.1 OUTA</title></rect>
+<text x="324.00" y="528.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="300.00" y="444.00" width="48" height="32" fill="#b7950b" stroke="#222"><title>R4.2 INA-</title></rect>
+<text x="324.00" y="464.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="316.00" y="348.00" width="32" height="48" fill="#b7950b" stroke="#222"><title>R5.1 INA-</title></rect>
+<text x="332.00" y="376.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="252.00" y="348.00" width="32" height="48" fill="#ca6f1e" stroke="#222"><title>R5.2 NG</title></rect>
+<text x="268.00" y="376.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="180.00" y="348.00" width="32" height="48" fill="#ca6f1e" stroke="#222"><title>C3.1 NG</title></rect>
+<text x="196.00" y="376.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="116.00" y="348.00" width="32" height="48" fill="#c0392b" stroke="#222"><title>C3.2 GND</title></rect>
+<text x="132.00" y="376.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="372.00" y="588.00" width="32" height="48" fill="#5d6d7e" stroke="#222"><title>R6.1 OUTA</title></rect>
+<text x="388.00" y="616.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="436.00" y="588.00" width="32" height="48" fill="#148f77" stroke="#222"><title>R6.2 NX</title></rect>
+<text x="452.00" y="616.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="492.00" y="676.00" width="32" height="48" fill="#148f77" stroke="#222"><title>R7.1 NX</title></rect>
+<text x="508.00" y="704.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="556.00" y="676.00" width="32" height="48" fill="#7d3c98" stroke="#222"><title>R7.2 INB+</title></rect>
+<text x="572.00" y="704.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="508.00" y="588.00" width="32" height="48" fill="#148f77" stroke="#222"><title>C4.1 NX</title></rect>
+<text x="524.00" y="616.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="572.00" y="588.00" width="32" height="48" fill="#6e2c00" stroke="#222"><title>C4.2 OUTB</title></rect>
+<text x="588.00" y="616.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="628.00" y="676.00" width="32" height="48" fill="#7d3c98" stroke="#222"><title>C5.1 INB+</title></rect>
+<text x="644.00" y="704.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="692.00" y="676.00" width="32" height="48" fill="#c0392b" stroke="#222"><title>C5.2 GND</title></rect>
+<text x="708.00" y="704.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="668.00" y="572.00" width="32" height="48" fill="#6e2c00" stroke="#222"><title>C6.1 OUTB</title></rect>
+<text x="684.00" y="600.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="732.00" y="572.00" width="32" height="48" fill="#d4447c" stroke="#222"><title>C6.2 OUT</title></rect>
+<text x="748.00" y="600.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="804.00" y="580.00" width="48" height="32" fill="#d4447c" stroke="#222"><title>R8.1 OUT</title></rect>
+<text x="828.00" y="600.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="804.00" y="516.00" width="48" height="32" fill="#c0392b" stroke="#222"><title>R8.2 GND</title></rect>
+<text x="828.00" y="536.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="524.00" y="324.00" width="32" height="48" fill="#2e4bd8" stroke="#222"><title>C7.1 VCC</title></rect>
+<text x="540.00" y="352.0" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="588.00" y="324.00" width="32" height="48" fill="#c0392b" stroke="#222"><title>C7.2 GND</title></rect>
+<text x="604.00" y="352.0" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="460.00" y="532.00" width="16" height="16" fill="#c0392b" stroke="#222"><title>V1.V GND</title></rect>
+<text x="468.00" y="544.0" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="604.00" y="204.00" width="16" height="16" fill="#c0392b" stroke="#222"><title>V2.V GND</title></rect>
+<text x="612.00" y="216.0" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="604.00" y="116.00" width="16" height="16" fill="#c0392b" stroke="#222"><title>V3.V GND</title></rect>
+<text x="612.00" y="128.0" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="76.00" y="412.00" width="16" height="16" fill="#c0392b" stroke="#222"><title>V4.V GND</title></rect>
+<text x="84.00" y="424.0" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="748.00" y="644.00" width="16" height="16" fill="#c0392b" stroke="#222"><title>V5.V GND</title></rect>
+<text x="756.00" y="656.0" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="820.00" y="476.00" width="16" height="16" fill="#c0392b" stroke="#222"><title>V6.V GND</title></rect>
+<text x="828.00" y="488.0" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<rect x="644.00" y="292.00" width="16" height="16" fill="#c0392b" stroke="#222"><title>V7.V GND</title></rect>
+<text x="652.00" y="304.0" font-size="11" fill="#fff" text-anchor="middle">V</text>
+<text x="500.00" y="408.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">U1 Dual-OPV</text>
+<text x="68.00" y="120.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">J1 5 V</text>
+<text x="68.00" y="568.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">J2 IN</text>
+<text x="932.00" y="568.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">J3 OUT</text>
+<text x="140.00" y="480.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C1 1u</text>
+<text x="412.00" y="248.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R1 100k</text>
+<text x="396.00" y="144.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R2 10k</text>
+<text x="532.00" y="232.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R3 10k</text>
+<text x="532.00" y="144.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C2 10u</text>
+<text x="324.00" y="440.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R4 100k</text>
+<text x="300.00" y="344.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R5 10k</text>
+<text x="164.00" y="344.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C3 10u</text>
+<text x="420.00" y="584.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R6 10k</text>
+<text x="540.00" y="672.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R7 10k</text>
+<text x="556.00" y="584.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C4 2n2</text>
+<text x="676.00" y="672.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C5 1n</text>
+<text x="716.00" y="568.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C6 10u</text>
+<text x="828.00" y="512.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">R8 100k</text>
+<text x="572.00" y="320.0" font-size="13" font-weight="bold" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke">C7 100n</text>
+<rect x="1000" y="90" width="18" height="14" fill="#c0392b"/><text x="1026" y="102" font-size="14">GND</text>
+<rect x="1000" y="116" width="18" height="14" fill="#2471a3"/><text x="1026" y="128" font-size="14">IN</text>
+<rect x="1000" y="142" width="18" height="14" fill="#1e8449"/><text x="1026" y="154" font-size="14">INA+</text>
+<rect x="1000" y="168" width="18" height="14" fill="#b7950b"/><text x="1026" y="180" font-size="14">INA-</text>
+<rect x="1000" y="194" width="18" height="14" fill="#7d3c98"/><text x="1026" y="206" font-size="14">INB+</text>
+<rect x="1000" y="220" width="18" height="14" fill="#ca6f1e"/><text x="1026" y="232" font-size="14">NG</text>
+<rect x="1000" y="246" width="18" height="14" fill="#148f77"/><text x="1026" y="258" font-size="14">NX</text>
+<rect x="1000" y="272" width="18" height="14" fill="#d4447c"/><text x="1026" y="284" font-size="14">OUT</text>
+<rect x="1000" y="298" width="18" height="14" fill="#5d6d7e"/><text x="1026" y="310" font-size="14">OUTA</text>
+<rect x="1000" y="324" width="18" height="14" fill="#6e2c00"/><text x="1026" y="336" font-size="14">OUTB</text>
+<rect x="1000" y="350" width="18" height="14" fill="#2e4bd8"/><text x="1026" y="362" font-size="14">VCC</text>
+<rect x="1000" y="376" width="18" height="14" fill="#7cb518"/><text x="1026" y="388" font-size="14">VREF</text>
+</svg>

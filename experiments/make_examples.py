@@ -213,6 +213,28 @@ def main():
              "(`experiments/opamp_variants.py`). Zeit = Platzierung + Routing + Ableitung.", "", "| Variante | Zeit | geprüft |", "|---|---:|---|"]
     with open(os.path.join(OUT, "opamp_varianten.json")) as f:
         var = json.load(f)["variants"]
+    names = {"arc": "Leiterbahnen mit Bögen", "iso": "Isolation", "arc-iso": "Isolation mit Bögen", "poly": "Kupferpolygone",
+             "arc-poly": "Kupferpolygone mit Bögen"}
+    for k, v in var.items():
+        extra.append(f"| [{names[k]}](opamp_{k.replace('-', '_')}.svg) | {de(v['t_total_s'])} | {'ja' if v['verify_ok'] else 'NEIN'} |")
+    extra += [""] + [f"![{names[k]}](opamp_{k.replace('-', '_')}.svg)" for k in var]
+    extra += ["", "## KiCad-Boards mit Design-Rules und Vias", "",
+              "`python experiments/kicad_route.py board.kicad_pcb --use-planes --out board_routed` liest Breite, Abstand und Via-Maße",
+              "aus den Netzklassen der `.kicad_pro`. Geprüft mit eigenem Regel-Check und mit dem DRC von KiCad 10.0.8 (`experiments/kicad_drc.py`).",
+              "Beim OPV-Board die Flächen nach dem Öffnen in KiCad mit `B` füllen.", "",
+              "| Board | Zeit | Ergebnis | Vias | Leiterbahn |", "|---|---:|---|---:|---:|"]
+    boards = [("opamp", "OPV, GND-Fläche unten"), ("opamp_noplane", "OPV ohne Fläche, 2 Lagen"),
+              ("airbag/airbag", "Airbag-Steuergerät, 4 Lagen"), ("airbag/airbag_2lagen", "Airbag-Steuergerät, 2 Lagen")]
+    boards = [(b if "/" in b else b + "_routed", t) for b, t in boards]
+    for b, title in boards:
+        with open(os.path.join(OUT, "kicad", b + ".json")) as f:
+            d = json.load(f)
+        state = "vollständig" if d["verify_ok"] else f"**unvollständig**, offen: {len({m.split('|')[0] for m in d['missing']})} Netze"
+        extra.append(f"| [{title}](kicad/{b}.svg) | {de(d['t_total_s'])} | {state} | {d['vias']} | {de(d['track_mm'])[:-2]} mm |")
+    extra += ["", "Das Airbag-Board ist nur ein Routing-Beispiel mit erfundener Pinbelegung, kein Sicherheitsentwurf.",
+              "Projekt: [`kicad/airbag/`](kicad/airbag/) mit [Schaltplan (PDF)](kicad/airbag/airbag_schaltplan.pdf), Symbol- und Footprint-Bibliothek.",
+              "DRC, Schaltplan-Abgleich und ERC in KiCad: 0 Fehler.", "",
+              "![Schaltplan](kicad/airbag/airbag_schaltplan.svg)", ""]
     names = {"arc": "Leiterbahnen mit Bögen", "iso": "Isolation", "arc-iso": "Isolation mit Bögen", "poly": "Kupferpolygone", "arc-poly": "Kupferpolygone mit Bögen"}
     with open(os.path.join(OUT, "kicad", "srs", "srs.json")) as f:
         d = json.load(f)

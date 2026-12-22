@@ -43,23 +43,49 @@ DRC, Schaltplan-Abgleich und ERC in KiCad: 0 Fehler.
 
 ![Schaltplan](kicad/airbag/airbag_schaltplan.svg)
 
+## SRS-Steuergerät, 6 Lagen
+
+84 Bauteile aus den KiCad-Bibliotheken, 93 Netze: erste vollständige Lösung nach 19,25 s, danach Leitungslänge verkürzt; 232 Vias, 2544,10 mm.
+**Generisches Routing-Beispiel, mit keinem Fahrzeug kompatibel, nicht simuliert, kein Sicherheitsentwurf, nicht für den Einbau.**
+Projekt: [`kicad/srs/`](kicad/srs/). KiCad: DRC 0 Fehler, 0 offen, 0 Abweichungen zum Schaltplan, 1 ERC-Hinweis (SDX der IMU liegt laut Datenblatt auf GND).
+
+![SRS, 6 Lagen](kicad/srs/srs.svg)
+
 ### Airbag-Board (4 Lagen) in allen Varianten
 
-Aus dem fertigen Routing abgeleitet mit `experiments/kicad_variants.py`, ohne weitere SAT-Aufrufe. DRC in KiCad 10.0.8: 0 Fehler, 0 offene Verbindungen.
+Aus dem fertigen Routing abgeleitet mit `experiments/kicad_variants.py`. DRC in KiCad 10.0.8: 0 Fehler, 0 offene Verbindungen.
 
 | Variante | Ableitung | Flächen | Bögen | geprüft |
 |---|---:|---:|---:|---|
-| [Leiterbahnen mit Bögen](kicad/airbag/varianten/airbag_arc.svg) | 0,52 s |  | 45 | ja |
-| [Isolation](kicad/airbag/varianten/airbag_iso.svg) | 2,90 s | 137 |  | ja |
-| [Isolation mit Bögen](kicad/airbag/varianten/airbag_arc_iso.svg) | 3,41 s | 137 | 468 | ja |
-| [Kupferpolygone](kicad/airbag/varianten/airbag_poly.svg) | 3,17 s | 183 |  | ja |
-| [Kupferpolygone mit Bögen](kicad/airbag/varianten/airbag_arc_poly.svg) | 3,88 s | 183 |  | ja |
+| [Leiterbahnen mit Bögen](kicad/airbag/varianten/airbag_arc.svg) | 1,19 s |  | 45 | ja |
+| [Isolation](kicad/airbag/varianten/airbag_iso.svg) | 7,35 s | 137 |  | ja |
+| [Isolation mit Bögen](kicad/airbag/varianten/airbag_arc_iso.svg) | 8,61 s | 137 | 468 | ja |
+| [Kupferpolygone](kicad/airbag/varianten/airbag_poly.svg) | 8,01 s | 183 |  | ja |
+| [Kupferpolygone mit Bögen](kicad/airbag/varianten/airbag_arc_poly.svg) | 9,75 s | 183 |  | ja |
 
 ![Leiterbahnen mit Bögen](kicad/airbag/varianten/airbag_arc.svg)
 ![Isolation](kicad/airbag/varianten/airbag_iso.svg)
 ![Isolation mit Bögen](kicad/airbag/varianten/airbag_arc_iso.svg)
 ![Kupferpolygone](kicad/airbag/varianten/airbag_poly.svg)
 ![Kupferpolygone mit Bögen](kicad/airbag/varianten/airbag_arc_poly.svg)
+
+### SRS-Board (6 Lagen) in allen Varianten
+
+Aus dem fertigen Routing abgeleitet mit `experiments/kicad_variants.py`. DRC in KiCad 10.0.8: 0 Fehler, 0 offene Verbindungen.
+
+| Variante | Ableitung | Flächen | Bögen | geprüft |
+|---|---:|---:|---:|---|
+| [Leiterbahnen mit Bögen](kicad/srs/varianten/srs_arc.svg) | 19,81 s |  | 500 | ja |
+| [Isolation](kicad/srs/varianten/srs_iso.svg) | 48,62 s | 843 |  | ja |
+| [Isolation mit Bögen](kicad/srs/varianten/srs_arc_iso.svg) | 63,82 s | 842 | 3132 | ja |
+| [Kupferpolygone](kicad/srs/varianten/srs_poly.svg) | 55,73 s | 1107 |  | ja |
+| [Kupferpolygone mit Bögen](kicad/srs/varianten/srs_arc_poly.svg) | 70,26 s | 1107 |  | ja |
+
+![Leiterbahnen mit Bögen](kicad/srs/varianten/srs_arc.svg)
+![Isolation](kicad/srs/varianten/srs_iso.svg)
+![Isolation mit Bögen](kicad/srs/varianten/srs_arc_iso.svg)
+![Kupferpolygone](kicad/srs/varianten/srs_poly.svg)
+![Kupferpolygone mit Bögen](kicad/srs/varianten/srs_arc_poly.svg)
 
 ![OPV, GND-Fläche unten](kicad/opamp_routed.svg)
 ![OPV ohne Fläche, 2 Lagen](kicad/opamp_noplane_routed.svg)

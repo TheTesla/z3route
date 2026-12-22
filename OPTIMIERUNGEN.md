@@ -781,6 +781,9 @@ gerade · `[ ]` offen
   `verify_board` meldet fehlende Netze selbst; Test
   `test_verify_board_reports_missing_net`; `test_grid_router` 6/6 OK (V123).
 
+- [x] **O141 — Gesamtsuite 56/56 (R-F).**
+  Alle 7 unittest-Module parallel: 56/56 OK, Wall 49,75 s (V124).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

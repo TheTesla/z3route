@@ -417,3 +417,4 @@ Paar-/Clearance-Constraints entfällt.
   mit max-passes 30 >180 s Timeout; 6L 109,232 s bleibt verifiziert.
   V123/O140: `verify_board` meldet fehlende Netze selbst; `test_grid_router`
   6/6 OK (Gesamtzahl Tests 56).
+  V124/O141: Gesamtsuite 56/56 OK (Wall 49,75 s).

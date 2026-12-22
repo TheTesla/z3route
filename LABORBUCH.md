@@ -3910,3 +3910,13 @@ Dict-Keys) und meldet `net <id>: not routed`, statt sich nur auf
 Gesamtzahl Tests jetzt 56 (Suite-Update bei nächstem Lauf).
 
 
+## V124 — Gesamtsuite 56/56 grün (2026-12-22)
+
+**Beobachtung:** Paralleler Lauf aller 7 unittest-Module: **56/56 OK**,
+Wall 49,75 s (centerline 3, polyroute 27, grid_router 6, blinker 4,
+branch 8, isolation_proto 3, isolation_45 5); JSON
+`results/runs/test_suite_20261222_extended.json`.
+
+**Conclusion:** Suite inklusive neuem `verify_board`-Test 56/56 grün.
+
+

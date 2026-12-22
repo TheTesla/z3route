@@ -26,23 +26,27 @@ Akzeptanzkriterien in `ROADMAP.md`.
   Rip-up/Reroute, Layer/Vias, Demo `demo_grid_router.py`. Belege: Bus 1000
   0,287 s, Bus 5000 54,5 s (vor Flat-Array), Bus 10000 2,808 s,
   Bus 20000 5,530 s alle `verify_ok=True`; random 500/4L 25,2 s,
-  random 1000/6L 109,2 s; **Blocker**: random 1000/4L >125–130 s Timeout,
-  Via-/Qualitätsvergleich fehlt; Tests `test_grid_router` 6/6.
+  random 700/4L 58,3 s, random 850/4L **108,76 s**, random 1000/6L
+  109,2 s; **Blocker**: random 860/4L >135 s (nur 857/860), random
+  1000/4L >300 s Timeout, Via-/Qualitätsvergleich fehlt; Tests
+  `test_grid_router` 7/7.
 - [x] **R-B** — Bauteile in 90°-Schritten drehbar (Platzierungs-Freiheitsgrad)
 - [x] **R-C** — polygonbasiertes Routing als Parallelspur zum Trace-Ansatz
   (geschlossene Schleife mit Trace-Rand; verzweigte Netze = ein Polygon)
   *(bus10_s8 37,763 s, bus12_s8 68,287 s, bus14_s8 105,195 s verifiziert;
-  bus16_s8 >200 s Timeout; bus2_s24 99,868 s; V102–V106.)*
+  bus16_s8 >250 s Timeout; bus5_s10 99,805 s; bus1_s42 4,216 s
+  (Segmentrekord); V102–V106, V130, V141.)*
 - [x] **R-D** — Verzweigungen im Trace-Ansatz (Junction/Zweige,
   Cross-Netz-Kollisionen über alle Zweigsegmente)
 - [>] **R-G** — Isolationsrouting als Dual-Partition (Stefan-Idee):
   nur Trennung zwischen Netzen routen, Polygone grenzen an. Prototypen
   `isolation_proto.py` (Zellen) und `isolation_45_proto.py` (45°-Dreiecke,
-  optional `--clearance`); `shuffle4` 12×10 11,283 s, `shuffle3_45` 7,497 s,
-  `shuffle3_big --clearance` 58,499 s, alle verifiziert; Tests 5/5+3/3.
+  optional `--clearance`, `--no-pinch`, `--tactic`); `shuffle4` 12×10
+  11,283 s, `shuffle3_45` 7,497 s, `shuffle3_45 --no-pinch` 1,966 s,
+  `shuffle3_big --clearance` 58,499 s, alle verifiziert; Tests 9/9+3/3.
   **Blocker:** freie Konturen/SA9-Kopplung nicht implementiert,
-  `shuffle4_45` >70 s Timeout, Pinch in Clearance-Grenzen; kein
-  Geschwindigkeitsvorteil gemessen.
+  `shuffle3_big --no-pinch` >65 s Timeout, `shuffle4_45 --no-pinch` >65 s,
+  kein Geschwindigkeitsvorteil gemessen.
 
 ## Offen
 

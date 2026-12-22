@@ -114,7 +114,12 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   **82,022 s**/10 Runden, `verify_ok=True`. V58/O79: `--order-mode shuffle`
   tangle4 **4,881 s**/4 Runden (statt 7,558 s), tangle3 3,091 s, shuffle5
   schlechter 53,899 s. V59/O80: adaptive Order-Mode für tangle: tangle3
-  **0,721 s**/11 Runden, tangle4 **5,026 s**/4 Runden, beide verifiziert.)*
+  **0,721 s**/11 Runden, tangle4 **5,026 s**/4 Runden, beide verifiziert.)
+  V94/O112: adaptive netpair-Batching für T≤5: shuffle3_n8 **0,427 s**
+  (14,66× vs. Orig 6,261 s), shuffle3_n12 **1,619 s** (22,32× vs. 36,14 s),
+  shuffle3_n16 2,882 s, shuffle4 4,961 s, shuffle5 7,440 s, tangle3 2,260 s,
+  tangle4 5,725 s, crossing2 0,280 s, crossing4 6,998 s, alle verifiziert;
+  T=6/7 netpair `unknown`, Pair+Cap bleibt. Faktor 100 Entflechtung offen.*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

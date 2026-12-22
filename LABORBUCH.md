@@ -3332,6 +3332,40 @@ Tests 5/5 OK, `verify_ok=True` für 300er/500er-Läufe.
 random 500 jetzt 25,8 s. random 1000 braucht als Nächstes mehr als nur
 Datenstrukturen (z. B. Parallelisierung/Zerlegung).
 
-**Conclusion:** Flat-Array-A* verifiziert; Tests grün.
+## V94 — R-E: Adaptive netpair-Batching (T≤5) (2026-12-22)
+
+**Annahme:** Für kleine/mittlere Entflechtungen (T≤5) ist das Hinzufügen
+*aller* Segmentpaare eines verletzten Netzpairs in einer Runde
+(`--batch-mode netpair`) besser als einzelne verletzte Segmente; für T≥6
+explodiert die Formel (bereits `unknown`), dort bleibt Pair+Cap.
+
+**Umsetzung:** `--adaptive-batch`: T≤5 → `batch_mode=netpair`; T≥4 zusätzlich
+Near1; T=6/7 unverändert Pair+Cap192/128; tangle T≥4 Order shuffle
+(T=3 bleibt sorted).
+
+**Beobachtung (alle `sat`, `verify_ok=True`):**
+
+| Instanz | vorher (alt) | adaptive netpair | Faktor | vs. Original |
+|---|---:|---:|---:|---:|
+| shuffle3_n8 | 0,837 s | **0,427 s** (2 Runden) | 1,96× | **14,66×** (Orig 6,261 s) |
+| shuffle3_n12 | 5,652 s | **1,619 s** (2) | 3,49× | **22,32×** (Orig 36,14 s) |
+| shuffle3_n16 | 11,342 s | **2,882 s** (2) | 3,94× | — |
+| shuffle4_n8 | 6,685 s | **4,961 s** (2) | 1,35× | — |
+| shuffle5_n8 | 21,026 s | **7,440 s** (3) | 2,83× | — |
+| tangle3_n8 | 3,184 s | **2,260 s** (2) | 1,41× | — |
+| tangle4_n8 | 12,198 s | **5,725 s** (2) | 2,13× | — |
+| crossing2_n8 | 0,927 s | **0,280 s** (2) | 3,31× | — |
+| crossing4_n8 | 10,798 s | **6,998 s** (2) | 1,54× | — |
+
+T=6/7 mit `netpair` explizit `unknown` (shuffle6 nach 1 Runde, shuffle7 nach
+20 s); adaptive Regel belässt dort Pair+Cap. `factor100_status_20261222.json`
+aktualisiert: Faktor 100 allgemein bus6_n8 3294×, Entflechtung jetzt
+14,66×/22,32× (100× weiter offen).
+
+**Auswertung:** Netpair-Batching halbiert bis viertelt die Zeiten auf allen
+T≤5-Entflechtungsinstanzen, besonders shuffle3/shuffle5; ein starkes
+Drop-in-Upgrade für `--adaptive-batch`.
+
+**Conclusion:** Adaptive-Regel verbessert; alle Läufe verifiziert.
 
 

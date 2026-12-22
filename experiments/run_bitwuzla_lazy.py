@@ -153,7 +153,7 @@ def main():
     ap.add_argument("--max-new", type=int, default=0,
                     help="cap newly asserted pairs per round (0 = all)")
     ap.add_argument("--adaptive-batch", action="store_true",
-                    help="T<=3 defaults; T>=4 near-margin 1; T=6 cap 192; T>=7 cap 128; tangle order shuffle")
+                    help="T<=5 netpair batching; T>=4 near-margin 1; T=6 cap 192; T>=7 cap 128; tangle order shuffle")
     ap.add_argument("--lazy-intervals", action="store_true",
                     help="assert SA9 interval definitions only when a segment is first used")
     ap.add_argument("--opt", action="append", default=[], metavar="KEY=VALUE",
@@ -164,13 +164,16 @@ def main():
 
     wall0 = time.perf_counter()
     board = make_board(args.family, args.T, args.n)
-    if args.adaptive_batch and board.T >= 4:
-        if args.near_margin == 0 and args.max_new == 0:
-            args.near_margin = 1
-        if board.T >= 6 and args.near_margin == 1 and args.max_new == 0:
-            args.max_new = 192 if board.T == 6 else 128
-    if args.adaptive_batch and board.family == "tangle":
-        args.order_mode = "shuffle"
+    if args.adaptive_batch:
+        if board.T <= 5:
+            args.batch_mode = "netpair"
+        if board.T >= 4:
+            if args.near_margin == 0 and args.max_new == 0:
+                args.near_margin = 1
+            if board.T >= 6 and args.near_margin == 1 and args.max_new == 0:
+                args.max_new = 192 if board.T == 6 else 128
+        if board.family == "tangle" and board.T >= 4:
+            args.order_mode = "shuffle"
     os.makedirs(args.smt2_dir, exist_ok=True)
     smt2_path = os.path.join(args.smt2_dir, f"{board.name}_lazy_{os.getpid()}.smt2")
     t0 = time.perf_counter()

@@ -721,3 +721,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   10,498 s), random 500 25,757 s (vorher 44,947 s), Tests 1,586 s (vorher
   3,394 s); Routen identisch; random 1000 >130 s Timeout.
 - Verifikation: `results/runs/grid_random{300_l4_vc5_cp20_flat,500_l4_vc5_cp20_p12_flat}_20261222.json`.
+
+## 2026-12-22 — R-E adaptive netpair-Batching T≤5
+
+- `--adaptive-batch` setzt T≤5 auf `batch_mode=netpair` (T≥4 Near1; T=6/7
+  unverändert Pair+Cap; tangle T≥4 shuffle).
+- Ergebnis: shuffle3_n8 0,427 s (14,66× vs. Orig), shuffle3_n12 1,619 s
+  (22,32×), shuffle3_n16 2,882 s, shuffle4 4,961 s, shuffle5 7,440 s,
+  tangle3 2,260 s, tangle4 5,725 s, crossing2 0,280 s, crossing4 6,998 s;
+  alle sat/`verify_ok=True`.
+- Verifikation: `results/runs/*_adaptive_netpair_20261222.json`,
+  `factor100_status_20261222.json`; T=6/7 netpair `unknown`.

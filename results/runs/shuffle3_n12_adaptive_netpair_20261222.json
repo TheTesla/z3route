@@ -1,0 +1,193 @@
+{
+  "board": "shuffle3_n12",
+  "family": "shuffle",
+  "T": 3,
+  "n": 12,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.08,
+  "t_build_s": 0.005,
+  "t_parse_s": 0.003,
+  "t_solve_s": 1.603,
+  "t_total_s": 1.619,
+  "near_margin": 0,
+  "adaptive_batch": true,
+  "batch_mode": "netpair",
+  "order_mode": "sorted",
+  "max_new": 0,
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.079,
+      "decode_s": 0.002,
+      "violated": 1,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 1.523,
+      "decode_s": 0.002,
+      "violated": 0,
+      "added_total": 121
+    }
+  ],
+  "n_rounds": 2,
+  "n_added": 121,
+  "n_collision_pairs_total": 363,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "polys": [
+    [
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        5,
+        25
+      ],
+      [
+        5,
+        25
+      ],
+      [
+        13,
+        33
+      ],
+      [
+        14,
+        33
+      ],
+      [
+        17,
+        30
+      ],
+      [
+        17,
+        30
+      ],
+      [
+        39,
+        30
+      ],
+      [
+        47,
+        22
+      ],
+      [
+        54,
+        22
+      ]
+    ],
+    [
+      [
+        6,
+        22
+      ],
+      [
+        31,
+        22
+      ],
+      [
+        31,
+        22
+      ],
+      [
+        40,
+        13
+      ],
+      [
+        40,
+        8
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        31,
+        0
+      ],
+      [
+        31,
+        0
+      ],
+      [
+        30,
+        1
+      ],
+      [
+        30,
+        9
+      ],
+      [
+        31,
+        10
+      ],
+      [
+        54,
+        10
+      ]
+    ],
+    [
+      [
+        6,
+        34
+      ],
+      [
+        7,
+        35
+      ],
+      [
+        7,
+        40
+      ],
+      [
+        8,
+        41
+      ],
+      [
+        8,
+        42
+      ],
+      [
+        6,
+        44
+      ],
+      [
+        4,
+        44
+      ],
+      [
+        4,
+        44
+      ],
+      [
+        3,
+        43
+      ],
+      [
+        3,
+        42
+      ],
+      [
+        11,
+        34
+      ],
+      [
+        54,
+        34
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "board": "crossing2_n8",
+  "family": "crossing",
+  "T": 2,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.04,
+  "t_build_s": 0.001,
+  "t_parse_s": 0.001,
+  "t_solve_s": 0.275,
+  "t_total_s": 0.28,
+  "near_margin": 0,
+  "adaptive_batch": true,
+  "batch_mode": "netpair",
+  "order_mode": "sorted",
+  "max_new": 0,
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.024,
+      "decode_s": 0.0,
+      "violated": 1,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 0.251,
+      "decode_s": 0.001,
+      "violated": 0,
+      "added_total": 49
+    }
+  ],
+  "n_rounds": 2,
+  "n_added": 49,
+  "n_collision_pairs_total": 49,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "polys": [
+    [
+      [
+        6,
+        10
+      ],
+      [
+        63,
+        67
+      ],
+      [
+        64,
+        67
+      ],
+      [
+        65,
+        66
+      ],
+      [
+        66,
+        66
+      ],
+      [
+        66,
+        66
+      ],
+      [
+        70,
+        70
+      ],
+      [
+        74,
+        70
+      ]
+    ],
+    [
+      [
+        6,
+        70
+      ],
+      [
+        6,
+        78
+      ],
+      [
+        8,
+        80
+      ],
+      [
+        72,
+        80
+      ],
+      [
+        75,
+        77
+      ],
+      [
+        75,
+        77
+      ],
+      [
+        75,
+        11
+      ],
+      [
+        74,
+        10
+      ]
+    ]
+  ]
+}

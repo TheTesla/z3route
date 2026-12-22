@@ -475,11 +475,10 @@ gerade · `[ ]` offen
   `results/shuffle5_n8_lazy_demo_20261220.svg/png` (V45).
 
 - [~] **O69 — Faktor-100-Status allgemein vs. Entflechtung.**
-  `bus6_n8` allgemein-exakt Lazy 0,067 s vs. Original 220,70 s = **3294×**;
-  `shuffle3_n8` Lazy 0,837 s vs. frisches Original 6,261 s = **7,48×**;
-  `shuffle3_n12` Lazy 5,652 s vs. Original 36,14 s = **6,39×**;
-  `shuffle3_n16` Lazy 11,342 s; verifizierte Entflechtungsbestwerte bis
-  `shuffle7_n8` 82,022 s. Faktor 100 für Entflechtung offen (V46/V56/V57).
+  Allgemein bus6_n8: 3294× vs. Original 220,7 s belegt. Entflechtung nach
+  adaptive netpair (V94): `shuffle3_n8` 0,427 s vs. Original 6,261 s =
+  **14,66×**; `shuffle3_n12` 1,619 s vs. 36,14 s = **22,32×**;
+  `shuffle3_n16` 2,882 s; Faktor 100 dort weiter offen.
 
 - [x] **O78 — Adaptive Cap-Regel T=6→192, T≥7→128 (R-E).**
   T=7-Cap-Sweep: Cap128 **82,022 s**/10 Runden (frisch adaptiv), Cap192
@@ -650,6 +649,13 @@ gerade · `[ ]` offen
   `seen/gscore/parent`-Arrays statt Set-/Dict-Kopien: random 300 10,498→6,141 s
   (1,71×), random 500 44,947→25,757 s (1,74×), Tests 3,394→1,586 s (2,14×),
   Routen identisch (V93). random 1000 >130 s Timeout.
+
+- [x] **O112 — R-E adaptive netpair-Batching T≤5 (R-E).**
+  `--adaptive-batch`: T≤5 netpair, T≥4 Near1; shuffle3_n8 0,427 s (14,66×
+  vs. Orig), shuffle3_n12 1,619 s (22,32×), shuffle3_n16 2,882 s,
+  shuffle4 4,961 s, shuffle5 7,440 s, tangle3 2,260 s, tangle4 5,725 s,
+  crossing2 0,280 s, crossing4 6,998 s; alle `verify_ok=True` (V94).
+  T=6/7 netpair `unknown`, Pair+Cap bleibt.
 
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);

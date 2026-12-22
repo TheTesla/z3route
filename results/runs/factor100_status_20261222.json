@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-22",
+  "general_exact_bus6_n8": {
+    "original_reference_s": 220.7,
+    "original_reference_source": "LABORBUCH V10 original z3 pipeline, bus6_n8 orig 220.70 s",
+    "current_lazy_bitwuzla_s": 0.067,
+    "verify_ok": true,
+    "factor_vs_original": 3294.0
+  },
+  "entanglement_shuffle3_n8": {
+    "original_z3_orig_s": 6.261,
+    "adaptive_netpair_s": 0.427,
+    "verify_ok": true,
+    "factor_vs_original": 14.66,
+    "previous_lazy_s": 0.837
+  },
+  "entanglement_shuffle3_n12": {
+    "original_z3_orig_s": 36.14,
+    "adaptive_netpair_s": 1.619,
+    "verify_ok": true,
+    "factor_vs_original": 22.32,
+    "previous_lazy_s": 5.652
+  },
+  "entanglement_shuffle3_n16_adaptive_s": 2.882,
+  "entanglement_status": {
+    "shuffle3_n8": {
+      "adaptive_netpair_s": 0.427,
+      "verify_ok": true,
+      "rounds": 2
+    },
+    "shuffle3_n12": {
+      "adaptive_netpair_s": 1.619,
+      "verify_ok": true,
+      "rounds": 2
+    },
+    "shuffle3_n16": {
+      "adaptive_netpair_s": 2.882,
+      "verify_ok": true,
+      "rounds": 2
+    },
+    "shuffle4_n8": {
+      "adaptive_netpair_s": 4.961,
+      "verify_ok": true,
+      "rounds": 2
+    },
+    "shuffle5_n8": {
+      "adaptive_netpair_s": 7.44,
+      "verify_ok": true,
+      "rounds": 3
+    },
+    "shuffle6_n8": {
+      "lazy_s": 35.463,
+      "verify_ok": true,
+      "rounds": 7,
+      "note": "netpair unknown; adaptive pair+cap192 retained"
+    },
+    "shuffle7_n8": {
+      "lazy_s": 82.022,
+      "verify_ok": true,
+      "rounds": 10,
+      "note": "netpair unknown; adaptive pair+cap128 retained"
+    },
+    "tangle3_n8": {
+      "adaptive_netpair_s": 2.26,
+      "verify_ok": true,
+      "rounds": 2
+    },
+    "tangle4_n8": {
+      "adaptive_netpair_s": 5.725,
+      "verify_ok": true,
+      "rounds": 2
+    },
+    "crossing2_n8": {
+      "adaptive_netpair_s": 0.28,
+      "verify_ok": true,
+      "rounds": 2
+    },
+    "crossing4_n8": {
+      "adaptive_netpair_s": 6.998,
+      "verify_ok": true,
+      "rounds": 2
+    }
+  },
+  "note": "Faktor 100 ist auf bus6_n8 allgemein-exakt belegt (3294x vs historischem Original). Auf echter Entflechtung verbessert adaptive netpair-Batching shuffle3_n8 auf 14.66x, shuffle3_n12 auf 22.32x; 100x bleibt offen. T=6/7 nutzen weiter pair+cap (netpair unknown)."
+}

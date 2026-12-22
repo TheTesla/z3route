@@ -1,0 +1,145 @@
+{
+  "board": "tangle3_n8",
+  "family": "tangle",
+  "T": 3,
+  "n": 8,
+  "mode": "bitwuzla_sa9_lazy_bw",
+  "smt2_size_mb": 0.05,
+  "t_build_s": 0.002,
+  "t_parse_s": 0.002,
+  "t_solve_s": 2.245,
+  "t_total_s": 2.26,
+  "near_margin": 0,
+  "adaptive_batch": true,
+  "batch_mode": "netpair",
+  "order_mode": "sorted",
+  "max_new": 0,
+  "lazy_intervals": false,
+  "options": {},
+  "iterations": [
+    {
+      "iter": 1,
+      "solve_s": 0.045,
+      "decode_s": 0.002,
+      "violated": 3,
+      "added_total": 0
+    },
+    {
+      "iter": 2,
+      "solve_s": 2.2,
+      "decode_s": 0.002,
+      "violated": 0,
+      "added_total": 147
+    }
+  ],
+  "n_rounds": 2,
+  "n_added": 147,
+  "n_collision_pairs_total": 147,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "polys": [
+    [
+      [
+        6,
+        18
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        78,
+        15
+      ],
+      [
+        80,
+        17
+      ],
+      [
+        80,
+        52
+      ],
+      [
+        74,
+        58
+      ]
+    ],
+    [
+      [
+        6,
+        58
+      ],
+      [
+        16,
+        58
+      ],
+      [
+        32,
+        42
+      ],
+      [
+        32,
+        38
+      ],
+      [
+        14,
+        20
+      ],
+      [
+        14,
+        19
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        74,
+        18
+      ]
+    ],
+    [
+      [
+        40,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        64
+      ],
+      [
+        3,
+        65
+      ],
+      [
+        3,
+        67
+      ],
+      [
+        10,
+        74
+      ],
+      [
+        40,
+        74
+      ]
+    ]
+  ]
+}

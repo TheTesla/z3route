@@ -1,0 +1,10 @@
+{
+  "case": "shuffle4_45",
+  "W": 8,
+  "H": 8,
+  "faces": 256,
+  "T": 4,
+  "result": "timeout",
+  "timeout_s": 70,
+  "note": "8x8 (also 10x8) exceeded 70 s timeout in distance-connectivity model"
+}

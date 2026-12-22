@@ -3800,3 +3800,20 @@ gemessen werden.
 Speedup; Geometrie-Äquivalenz bleibt der nächste kritische Schritt.
 
 
+## V117 — R-G: 4-Netz-45°-Partition Timeout (Skalierungsgrenze) (2026-12-22)
+
+**Versuch:** `shuffle4_45` (4 Netze, Permutation, 45°-Dreieckszellen, ohne
+Clearance) auf 8×8 (256 Dreiecke) und 10×8 (320 Dreiecke) mit dem
+z3-Distanzmodell; beide blieben nach 70 s im Timeout.
+
+**Auswertung:** Die 45°-Dual-Partition ist für 3 Netze/8×6 (7,5 s) und
+3 Netze/10×8 mit Korridor (58,5 s) machbar; 4 Netze sind mit der aktuellen
+z3-Distanz-Kodierung noch zu teuer. Das ist eine Encoding-/Solver-Grenze des
+Prototyps, keine prinzipielle Unmöglichkeit. JSON/Meta:
+`results/isolation45_shuffle4_45_timeout_20261222.json`.
+
+**Conclusion:** R-G-45°-Skalierung bei 4 Netzen blockiert; nächste Hebel
+sind kompaktere Konnektivitätskodierung (Flow/Kanal/Dijkstra) und
+Free-Contour-Kopplung.
+
+

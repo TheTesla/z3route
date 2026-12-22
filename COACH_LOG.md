@@ -850,6 +850,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   Separatorkanten; kein Speedup-Vorteil auf kleinen Gittern, aber
   Redundanzrichtung gemessen; Doku V116/O133.
 
+## 2026-12-22 — R-G 4-Netz-45° Timeout
+
+- `shuffle4_45` 8×8 und 10×8: >70 s Timeout im z3-Distanzmodell;
+  `results/isolation45_shuffle4_45_timeout_20261222.json`; Doku V117/O134.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

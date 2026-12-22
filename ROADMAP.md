@@ -403,3 +403,5 @@ Paar-/Clearance-Constraints entfällt.
   (`poly_constraint_counts_20261222.json`): bus T=2/3/4/6/8 n=8 →
   278/519/828/1650/2744 Constraints, inter 64/192/384/960/1792; Dual T=4
   608/71 Separatoren; Redundanzrichtung sichtbar, aber noch kein Speedup.
+  V117/O134: `shuffle4_45` (4 Netze, 8×8/10×8) >70 s Timeout im
+  z3-Distanzmodell — Prototyp-Skalierungsgrenze.

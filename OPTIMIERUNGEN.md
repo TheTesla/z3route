@@ -751,6 +751,10 @@ gerade · `[ ]` offen
   T4 608 Constraints/71 Separatoren; Vorteil auf kleinen Gittern noch klein,
   kein gemessener Speedup (V116).
 
+- [~] **O134 — R-G 4-Netz-45°-Partition (R-G).**
+  `shuffle4_45` 8×8/256 Dreiecke und 10×8/320 Dreiecke: >70 s Timeout im
+  z3-Distanzmodell; Skalierungsgrenze des Prototyps (V117).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

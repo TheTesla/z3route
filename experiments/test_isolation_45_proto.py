@@ -21,6 +21,16 @@ class TestIsolation45Proto(unittest.TestCase):
                                   clearance=True)
         self.assertEqual(probs, [])
 
+    def test_two45_region_boundaries_are_integer_45deg(self):
+        W, H, T, pads = iso.make_case("two45")
+        meta, labels, edges, faces = iso.solve_case(W, H, T, pads)
+        self.assertEqual(meta["result"], "sat")
+        bnd = iso.extract_region_boundaries(faces, edges, labels, T)
+        for t in range(T):
+            self.assertTrue(bnd[t]["loops"])
+            self.assertTrue(bnd[t]["all_45"], bnd[t])
+            self.assertEqual(bnd[t]["problems"], [])
+
     def test_verifier_detects_disconnected_region(self):
         W, H, T, pads = iso.make_case("two45")
         faces, fsq, _, edges, nbrs = iso.build_faces(W, H)

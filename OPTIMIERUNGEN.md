@@ -755,6 +755,11 @@ gerade · `[ ]` offen
   `shuffle4_45` 8×8/256 Dreiecke und 10×8/320 Dreiecke: >70 s Timeout im
   z3-Distanzmodell; Skalierungsgrenze des Prototyps (V117).
 
+- [x] **O136 — R-G Regionengrenzen-Extraktion (R-G).**
+  `extract_region_boundaries()`: ganzzahlige 45°-Schleifen je Netz;
+  `two45` 1 Schleife/Netz (24/22 Punkte), `shuffle3_45` 1 Schleife/Netz
+  (56/29/35), alle `all_45=True`, keine Probleme; Test ergänzt (V119).
+
 - [x] **O135 — R-C Polygon bus15_s8 (R-C).**
   bus15_s8: 114,095 s, SMT2 1192,90 MB, sat + `verify_ok=True`; Grenze
   jetzt zwischen bus15 (sat) und bus16 (Timeout >200 s) (V118).

@@ -861,6 +861,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   bus15 sat / bus16 timeout.
 - Verifikation: `results/runs/poly_bus15_s8_20261222.json`; Doku V118/O135.
 
+## 2026-12-22 — R-G Regionengrenzen-Extraktion
+
+- `extract_region_boundaries()`: two45 1 Schleife/Netz (24/22 Punkte),
+  shuffle3_45 1 Schleife/Netz (56/29/35), alle all_45=True, keine Probleme;
+  Test ergänzt; JSONs `results/isolation45_two45_demo_20261222.json`,
+  `isolation45_shuffle3_45_demo_20261222.json`; Doku V119/O136.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

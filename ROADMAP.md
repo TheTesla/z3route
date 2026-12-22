@@ -407,3 +407,6 @@ Paar-/Clearance-Constraints entfällt.
   z3-Distanzmodell — Prototyp-Skalierungsgrenze.
   V118/O135: Polygon bus15_s8 114,095 s (1192,90 MB), sat/verifiziert;
   bus16_s8 bleibt Timeout >200 s.
+  V119/O136: Regionengrenzen-Extraktion in `isolation_45_proto.py`:
+  ganzzahlige 45°-Schleifen je Netz (two45 24/22 Punkte, shuffle3_45
+  56/29/35), `all_45=True`, Test ergänzt.

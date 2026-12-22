@@ -3817,6 +3817,25 @@ sind kompaktere Konnektivitätskodierung (Flow/Kanal/Dijkstra) und
 Free-Contour-Kopplung.
 
 
+## V119 — R-G: Regionengrenzen als ganzzahlige 45°-Polygone extrahiert (2026-12-22)
+
+**Umsetzung:** `extract_region_boundaries()` in `isolation_45_proto.py`:
+gerichtete Randkanten je Netz werden zu Schleifen verkettet, auf das
+ganzzahlige Gitter skaliert (×2) und auf 45°-Richtungen geprüft; JSON
+enthält `region_boundaries` pro Netz.
+
+**Beobachtung:** `two45`: je Netz 1 Schleife (24/22 Punkte), `all_45=True`,
+keine Pinch/Open-Probleme; `shuffle3_45`: 1 Schleife je Netz (56/29/35
+Punkte), `all_45=True`, keine Probleme; Verifier weiter `verify_ok=True`.
+Unit-Test `test_two45_region_boundaries_are_integer_45deg` ergänzt.
+
+**Auswertung:** Die Dual-Partition lässt sich direkt in ganzzahlige
+45°-Kupferpolygone zurückübersetzen — Brücke zum `polyroute`-Modell
+sichtbar; als Nächstes ist der echte Vergleich/Anschluss an SA9 zu messen.
+
+**Conclusion:** Regionengrenzen-Extraktion verifiziert.
+
+
 ## V118 — R-C: Polygon bus15_s8 gelöst (2026-12-22)
 
 **Beobachtung (`bench_poly_parallel.py`, STP Default, 1 Worker):**

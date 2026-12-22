@@ -156,6 +156,62 @@ def verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels, clearance=Fals
     return problems
 
 
+
+def extract_region_boundaries(faces, edges, labels, T):
+    """Extract directed boundary loops (copper contours) for each net.
+    Returns {t: {"loops": [...], "problems": [...], "all_45": bool}}.
+    Coordinates are scaled by 2 to the integer lattice."""
+    from collections import defaultdict
+    out = {}
+    for t in range(T):
+        dir_edges = []
+        for e, fs in edges.items():
+            for fi in fs:
+                if labels[fi] != t:
+                    continue
+                tri = faces[fi]
+                for k in range(3):
+                    a, b = tri[k], tri[(k + 1) % 3]
+                    if (a, b) == e or (b, a) == e:
+                        others = [g for g in fs if g != fi]
+                        if not others or labels[others[0]] != t:
+                            dir_edges.append((a, b))
+                        break
+        nxt = defaultdict(list)
+        for a, b in dir_edges:
+            nxt[a].append(b)
+        loops, problems = [], []
+        while any(nxt.values()):
+            start = next(a for a, bs in nxt.items() if bs)
+            cur = start
+            loop = [cur]
+            while True:
+                if not nxt.get(cur):
+                    problems.append(["open", cur])
+                    break
+                if len(nxt[cur]) > 1:
+                    problems.append(["pinch", cur, len(nxt[cur])])
+                nb = nxt[cur].pop(0)
+                if nb == start:
+                    break
+                loop.append(nb)
+                cur = nb
+                if len(loop) > 10000:
+                    problems.append(["too_long"])
+                    break
+            loops.append(loop)
+        all45 = True
+        scaled_loops = []
+        for loop in loops:
+            pts2 = [(int(2 * x), int(2 * y)) for x, y in loop]
+            scaled_loops.append(pts2)
+            for p, q in zip(pts2, pts2[1:] + pts2[:1]):
+                dx, dy = q[0] - p[0], q[1] - p[1]
+                if not (dx == 0 or dy == 0 or abs(dx) == abs(dy)):
+                    all45 = False
+        out[t] = {"loops": scaled_loops, "problems": problems, "all_45": all45}
+    return out
+
 def render(W, H, T, faces, edges, labels, pads, out_prefix, clearance=False):
     import matplotlib
     matplotlib.use("Agg")
@@ -210,6 +266,7 @@ def main():
         meta["problems"] = probs[:8]
         meta["separator_edges"] = render(W, H, T, faces, edges, labels, pads,
                                          args.out, clearance=args.clearance)
+        meta["region_boundaries"] = extract_region_boundaries(faces, edges, labels, T)
         with open(args.out + ".json", "w") as f:
             json.dump(meta, f, indent=2)
     print(json.dumps(meta, indent=2), flush=True)

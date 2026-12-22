@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
+import arc_contours
 import opamp_board
 import polyroute as pr
 import run_arcs
@@ -39,6 +40,8 @@ POLY = [("bus2_s24", "STP 99,9 s", "V75"), ("bus16_s24", "nicht gemessen", ""),
 ISO = [("shuffle3_big", "", "z3/Bitwuzla-Dreiecksmodell 7,75 s (mit no-pinch)", "V169"),
        ("rev6", "", "neu", ""), ("wide3", "--clearance", "neu", "")]
 ARCS = ["crossing2", "shuffle3", "tangle4", "shuffle4", "shuffle5"]
+ARC_POLY = ["bus4_n8", "staggered3_n10", "bus2_n16"]
+ARC_ISO = ["shuffle3_big", "rev4", "rev6"]
 
 
 def color(i):
@@ -175,6 +178,29 @@ def main():
             f"{d['T']} Netze, {d['n_arcs']} Bögen, tangential, Abstand mind. {d['gap']} Raster, 4 Prozesse, geprüft",
             b.xlim, b.ylim, body)
         rows["arc"].append((name, d["T"], de(d["t_total_s"]), cnt, "neu", "", fn))
+    rows["arcpoly"], rows["arciso"] = [], []
+    for key, name, pat in ([("arcpoly", n, f"arcpoly_{n}_s*_20261222.json") for n in ARC_POLY]
+                           + [("arciso", n, f"arcs_iso_{n}_20261222.json") for n in ARC_ISO]):
+        d, cnt = median_run(pat)
+        tan = {(x, y): t for x, y, t in d["corners"]}
+
+        def body(X, Y, s):
+            out = []
+            for i, region in enumerate(d["loops"]):
+                cmd = []
+                for lp in region:
+                    for k, (a, b, R, sg) in enumerate(arc_contours.pieces([tuple(v) for v in lp], tan)):
+                        cmd.append(f"{'L' if k else 'M'}{X(a[0])},{Y(a[1])}")
+                        if R:
+                            cmd.append(f"A{R * s:.2f} {R * s:.2f} 0 0 {int(sg < 0)} {X(b[0])},{Y(b[1])}")
+                    cmd.append("Z")
+                out.append(f'<path d="{" ".join(cmd)}" fill="{color(i)}" fill-opacity="0.4" fill-rule="evenodd" '
+                           f'stroke="{color(i) if key == "arcpoly" else "#222"}" stroke-width="2"/>')
+            return out + pads(X, Y, s, [(i, f"N{i}", p) for i, ps in enumerate(d["pads"]) for p in ps], 6)
+        fn = f"{key}_{name}.svg"
+        svg(fn, f"{'Polygon' if key == 'arcpoly' else 'Isolation'} mit Bögen {name}: {de(d['t_total_s'])}",
+            f"{d['T']} Netze, {d['n_arcs']} Bögen, geprüft", d["xlim"], d["ylim"], body)
+        rows[key].append((name, d["T"], de(d["t_total_s"]), cnt, "neu", "", fn))
     ops = sorted((json.load(open(f)) for f in glob.glob(os.path.join(ROOT, "results", "opamp_preamp_s*_20261222.json"))),
                  key=lambda r: (not r["verify_ok"], r["t_total_s"]))
     good = [r for r in ops if r["verify_ok"]]
@@ -189,6 +215,8 @@ def main():
           "Trace-Läufe: 5 Seeds seriell, bei shuffle6-8 und crossing4 weitere 12 Seeds mit 5 parallelen Läufen.", ""]
     for key, head in (("op", "Echte Schaltung: Doppel-OPV, 19 Bauteile (Platzierung und Routing, 4 Prozesse)"),
                       ("arc", "Kreisbögen und Strecken (netzweise SAT-Suche, 4 Prozesse)"),
+                      ("arcpoly", "Polygone mit Kreisbögen (1 Prozess, 9 Läufe gleichzeitig)"),
+                      ("arciso", "Isolation mit Kreisbögen (1 Prozess, Gesamtzeit)"),
                       ("trace", "Trace (netzweise SAT-Suche, 1 Prozess, Gesamtzeit)"),
                       ("poly", "Polygon (netzweise SAT-Suche, 1 Prozess, Gesamtzeit)"),
                       ("iso", "Isolation (Wege-Reduktion, reine Lösezeit)")):

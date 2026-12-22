@@ -1000,6 +1000,9 @@ gerade · `[ ]` offen
 - [ ] **O195 — Platzierung/Pintausch mit SAT statt Simulated Annealing.**
 - [ ] **O196 — Isolation: Netze mit mehr als zwei Pads, netzweise Suche.**
 
+- [x] **O197 — Polygon und Isolation mit Kreisbögen** (V177, Radien nach SAT).
+- [ ] **O198 — Bogenradien im SAT-Modell wählen** (Mindestradius als Bedingung).
+
 ## Verworfen / aussichtslos (Kurzliste)
 
 | ID | Idee | Warum verworfen |

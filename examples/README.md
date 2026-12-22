@@ -45,6 +45,46 @@ Trace-Läufe: 5 Seeds seriell, bei shuffle6-8 und crossing4 weitere 12 Seeds mit
 
 ![shuffle5](arcs_shuffle5.svg)
 
+## Polygone mit Kreisbögen (1 Prozess, 9 Läufe gleichzeitig)
+
+| Board | Netze | Zeit (Median) | gelöst/Läufe | längster gelöster Lauf | Vorher | Quelle vorher |
+|---|---:|---:|---:|---:|---|---|
+| [bus4_n8](arcpoly_bus4_n8.svg) | 4 | **3,36 s** | 3/3 | 3,54 s | neu |  |
+| [staggered3_n10](arcpoly_staggered3_n10.svg) | 3 | **21,24 s** | 3/3 | 29,42 s | neu |  |
+| [bus2_n16](arcpoly_bus2_n16.svg) | 2 | **3,00 s** | 3/3 | 3,51 s | neu |  |
+
+### bus4_n8: 3,36 s
+
+![bus4_n8](arcpoly_bus4_n8.svg)
+
+### staggered3_n10: 21,24 s
+
+![staggered3_n10](arcpoly_staggered3_n10.svg)
+
+### bus2_n16: 3,00 s
+
+![bus2_n16](arcpoly_bus2_n16.svg)
+
+## Isolation mit Kreisbögen (1 Prozess, Gesamtzeit)
+
+| Board | Netze | Zeit (Median) | gelöst/Läufe | längster gelöster Lauf | Vorher | Quelle vorher |
+|---|---:|---:|---:|---:|---|---|
+| [shuffle3_big](arciso_shuffle3_big.svg) | 3 | **0,32 s** | 1/1 | 0,32 s | neu |  |
+| [rev4](arciso_rev4.svg) | 4 | **0,68 s** | 1/1 | 0,68 s | neu |  |
+| [rev6](arciso_rev6.svg) | 6 | **3,90 s** | 1/1 | 3,90 s | neu |  |
+
+### shuffle3_big: 0,32 s
+
+![shuffle3_big](arciso_shuffle3_big.svg)
+
+### rev4: 0,68 s
+
+![rev4](arciso_rev4.svg)
+
+### rev6: 3,90 s
+
+![rev6](arciso_rev6.svg)
+
 ## Trace (netzweise SAT-Suche, 1 Prozess, Gesamtzeit)
 
 | Board | Netze | Zeit (Median) | gelöst/Läufe | längster gelöster Lauf | Vorher | Quelle vorher |

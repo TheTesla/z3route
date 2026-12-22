@@ -4691,3 +4691,33 @@ Mindestabstand 2; Verifier misst fein abgetastete Bögen. 4 Prozesse, 3 Seeds,
 alle gelösten geprüft (Median): crossing2 0,67 s, shuffle3 0,87 s, shuffle4 4,35 s,
 tangle4 4,99 s (max 21,5), shuffle5 14,2 s; zeitweise parallel zu V175.
 crossing4 und shuffle6 nicht gemessen (Zeitbudget).
+
+
+## V177 — Polygon und Isolation mit Kreisbögen (R-C/R-G, 2026-12-22)
+
+`arc_contours.py`. Die Radien werden **nach** dem SAT-Schritt gewählt, nicht vom
+Solver: gierig aus festen Tangentenlängen, jede Vergrößerung geprüft.
+
+- **Polygon:** SAT verlangt Kantenlänge >= 2, damit jede Ecke einen Bogen mit
+  Tangente >= 1 aufnehmen kann. Abstand der Konturen >= 0,7, Pad-Rand >= 0,3.
+- **Isolation:** Grenzen erst durch Umfärben einzelner Dreiecke verkürzt
+  (Zusammenhang bleibt), dann die gemeinsame Grenzlinie gerundet; dadurch bleibt
+  die Aufteilung lückenlos. Dreinetz-Ecken, Punktkontakte und Brettrand bleiben
+  spitz. Nur Netze mit zwei Pads, kein Abstandsmodus.
+
+Verifier unabhängig mit shapely auf abgetasteten Bögen (12 Schritte je Bogen).
+
+| Fall | Gesamtzeit | Bögen |
+|---|---|---|
+| Polygon bus4, 8 Kanten (Seeds 0-2) | 3,35 / 3,36 / 3,55 s | 32 |
+| Polygon staggered3, 10 Kanten | 8,7 / 21,2 / 29,4 s | 30 |
+| Polygon bus2, 16 Kanten | 2,7 / 3,0 / 3,5 s | 32 |
+| Isolation shuffle3_big | 0,32 s, Grenze 37,4 -> 33,2 | 20 |
+| Isolation rev4 | 0,68 s, 55,8 -> 45,1 | 24 |
+| Isolation rev6 | 3,90 s, 113,2 -> 100,4 | 60 |
+
+Polygon: 9 Läufe gleichzeitig; Isolation: Einzelläufe, 4 gleichzeitig. Alle
+`verify_ok=True`. Das Runden kostet höchstens 0,1 s (Polygon), die Zeit steckt
+im SAT-Teil. Fehler unterwegs: Rundungsrauschen (2e-17), wo zwei Bögen sich in
+der Kantenmitte treffen, meldete zwei gültige Konturen als selbstschneidend;
+Abtastpunkte werden jetzt auf 1e-9 gerundet (Regressionstest vorhanden).

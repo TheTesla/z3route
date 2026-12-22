@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 667 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Polygon mit Bögen staggered3_n10: 21,24 s</text>
+<text x="20" y="52" font-size="15" fill="#444">3 Netze, 30 Bögen, geprüft</text>
+<rect x="20" y="70" width="626.7" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<path d="M29.4,572.8 A32.19 32.19 0 0 1 20.0,550.0 L20.0,550.0 A32.19 32.19 0 0 1 29.4,527.2 L32.5,524.1 A48.28 48.28 0 0 1 66.7,510.0 L560.0,510.0 A48.28 48.28 0 0 1 594.1,524.1 L597.2,527.2 A32.19 32.19 0 0 1 606.7,550.0 L606.7,550.0 A32.19 32.19 0 0 1 597.2,572.8 L591.0,579.0 A128.76 128.76 0 0 1 500.0,616.7 L140.0,616.7 A32.19 32.19 0 0 1 117.2,607.2 L114.1,604.1 A48.28 48.28 0 0 0 80.0,590.0 L66.7,590.0 A48.28 48.28 0 0 1 32.5,575.9 Z" fill="#b62020" fill-opacity="0.4" fill-rule="evenodd" stroke="#b62020" stroke-width="2"/>
+<path d="M74.1,430.8 A48.28 48.28 0 0 1 60.0,396.7 L60.0,323.3 A64.38 64.38 0 0 1 78.9,277.8 L81.1,275.5 A64.38 64.38 0 0 1 126.7,256.7 L473.3,256.7 A193.14 193.14 0 0 1 609.9,313.2 L610.6,313.9 A32.19 32.19 0 0 1 620.0,336.7 L620.0,336.7 A32.19 32.19 0 0 1 610.6,359.4 L607.5,362.5 A48.28 48.28 0 0 1 573.3,376.7 L300.0,376.7 A96.57 96.57 0 0 0 231.7,405.0 L231.0,405.6 A128.76 128.76 0 0 1 140.0,443.3 L100.0,443.3 A32.19 32.19 0 0 1 77.2,433.9 Z" fill="#20b64c" fill-opacity="0.4" fill-rule="evenodd" stroke="#20b64c" stroke-width="2"/>
+<path d="M29.4,252.8 A32.19 32.19 0 0 1 20.0,230.0 L20.0,230.0 A32.19 32.19 0 0 1 29.4,207.2 L35.6,201.0 A128.76 128.76 0 0 1 126.7,163.3 L600.0,163.3 A48.28 48.28 0 0 1 634.1,177.5 L637.2,180.6 A32.19 32.19 0 0 1 646.7,203.3 L646.7,203.3 A32.19 32.19 0 0 1 637.2,226.1 L634.1,229.2 A48.28 48.28 0 0 1 600.0,243.3 L120.0,243.3 A48.28 48.28 0 0 0 85.9,257.5 L82.8,260.6 A32.19 32.19 0 0 1 60.0,270.0 L60.0,270.0 A32.19 32.19 0 0 1 37.2,260.6 Z" fill="#7820b6" fill-opacity="0.4" fill-rule="evenodd" stroke="#7820b6" stroke-width="2"/>
+<circle cx="73.3" cy="550.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>N0</title></circle>
+<circle cx="593.3" cy="550.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>N0</title></circle>
+<circle cx="73.3" cy="390.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>N1</title></circle>
+<circle cx="593.3" cy="310.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>N1</title></circle>
+<circle cx="73.3" cy="230.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>N2</title></circle>
+<circle cx="593.3" cy="230.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>N2</title></circle>
+</svg>

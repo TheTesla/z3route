@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 541 730" font-family="sans-serif"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="20" font-weight="bold">Polygon mit Bögen bus4_n8: 3,36 s</text>
+<text x="20" y="52" font-size="15" fill="#444">4 Netze, 32 Bögen, geprüft</text>
+<rect x="20" y="70" width="501.3" height="640.0" fill="#f6f8f6" stroke="#333"/>
+<path d="M31.3,625.3 A38.63 38.63 0 0 1 20.0,598.0 L20.0,598.0 A38.63 38.63 0 0 1 31.3,570.7 L33.8,568.2 A25.75 25.75 0 0 1 52.0,560.7 L446.7,560.7 A77.25 77.25 0 0 1 501.3,583.3 L503.1,585.1 A25.75 25.75 0 0 1 510.7,603.3 L510.7,603.3 A25.75 25.75 0 0 1 503.1,621.5 L500.6,624.0 A38.63 38.63 0 0 1 473.3,635.3 L52.0,635.3 A25.75 25.75 0 0 1 33.8,627.8 Z" fill="#b62020" fill-opacity="0.4" fill-rule="evenodd" stroke="#b62020" stroke-width="2"/>
+<path d="M63.3,465.3 A38.63 38.63 0 0 1 52.0,438.0 L52.0,438.0 A38.63 38.63 0 0 1 63.3,410.7 L65.8,408.2 A25.75 25.75 0 0 1 84.0,400.7 L468.0,400.7 A51.50 51.50 0 0 1 504.4,415.8 L506.2,417.6 A51.50 51.50 0 0 1 521.3,454.0 L521.3,475.3 A25.75 25.75 0 0 1 513.8,493.5 L511.3,496.0 A38.63 38.63 0 0 1 484.0,507.3 L148.0,507.3 A103.01 103.01 0 0 1 75.2,477.2 Z" fill="#20b64c" fill-opacity="0.4" fill-rule="evenodd" stroke="#20b64c" stroke-width="2"/>
+<path d="M59.5,354.9 A25.75 25.75 0 0 1 52.0,336.7 L52.0,336.7 A25.75 25.75 0 0 1 59.5,318.5 L61.4,316.6 A77.25 77.25 0 0 1 116.0,294.0 L446.7,294.0 A77.25 77.25 0 0 1 501.3,316.6 L503.1,318.5 A25.75 25.75 0 0 1 510.7,336.7 L510.7,336.7 A25.75 25.75 0 0 1 503.1,354.9 L500.6,357.4 A38.63 38.63 0 0 1 473.3,368.7 L89.3,368.7 A38.63 38.63 0 0 1 62.0,357.4 Z" fill="#7820b6" fill-opacity="0.4" fill-rule="evenodd" stroke="#7820b6" stroke-width="2"/>
+<path d="M38.2,237.5 A25.75 25.75 0 0 1 30.7,219.3 L30.7,219.3 A25.75 25.75 0 0 1 38.2,201.1 L40.7,198.6 A38.63 38.63 0 0 1 68.0,187.3 L473.3,187.3 A38.63 38.63 0 0 1 500.6,198.6 L503.1,201.1 A25.75 25.75 0 0 1 510.7,219.3 L510.7,219.3 A25.75 25.75 0 0 1 503.1,237.5 L500.6,240.0 A38.63 38.63 0 0 1 473.3,251.3 L68.0,251.3 A38.63 38.63 0 0 1 40.7,240.0 Z" fill="#b6a320" fill-opacity="0.4" fill-rule="evenodd" stroke="#b6a320" stroke-width="2"/>
+<circle cx="62.7" cy="582.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>N0</title></circle>
+<circle cx="478.7" cy="582.0" r="6" fill="#fff" stroke="#b62020" stroke-width="2.5"><title>N0</title></circle>
+<circle cx="62.7" cy="454.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>N1</title></circle>
+<circle cx="478.7" cy="454.0" r="6" fill="#fff" stroke="#20b64c" stroke-width="2.5"><title>N1</title></circle>
+<circle cx="62.7" cy="326.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>N2</title></circle>
+<circle cx="478.7" cy="326.0" r="6" fill="#fff" stroke="#7820b6" stroke-width="2.5"><title>N2</title></circle>
+<circle cx="62.7" cy="198.0" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>N3</title></circle>
+<circle cx="478.7" cy="198.0" r="6" fill="#fff" stroke="#b6a320" stroke-width="2.5"><title>N3</title></circle>
+</svg>

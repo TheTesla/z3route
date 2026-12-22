@@ -28,10 +28,10 @@ import polyroute as pr
 class OneNet(pr.Problem):
     """Contour of one net around fixed foreign segments and pads."""
 
-    def __init__(self, layout, net, n_seg, fixed, xlim, ylim):
+    def __init__(self, layout, net, n_seg, fixed, xlim, ylim, min_l=1):
         self.foreign = [p for i, o in enumerate(layout.nets) if i != net for p in o.pads]
         self.fixed = fixed
-        super().__init__(pr.Layout([layout.nets[net]], layout.xlim, layout.ylim), n_seg)
+        super().__init__(pr.Layout([layout.nets[net]], layout.xlim, layout.ylim), n_seg, min_l=min_l)
         self.layout.xlim, self.layout.ylim = xlim, ylim
 
     def build(self, b):
@@ -55,7 +55,7 @@ class OneNet(pr.Problem):
         return cons
 
 
-def solve_one(layout, net, n_seg, placed, box, tmp, timeout):
+def solve_one(layout, net, n_seg, placed, box, tmp, timeout, min_l=1):
     """Returns {var: value} for net-local names, or None (unsat or timeout)."""
     W = pr.Problem(layout, n_seg).W   # width of the full board (8 or 16)
     fixed = [(pr.sgn8(s[f"p0_{k}_x"], W), pr.sgn8(s[f"p0_{k}_y"], W), s[f"d0_{k}"],
@@ -65,7 +65,7 @@ def solve_one(layout, net, n_seg, placed, box, tmp, timeout):
         ps = layout.nets[net].pads
         xl = (max(xl[0], min(p.x for p in ps) - box), min(xl[1], max(p.x for p in ps) + box))
         yl = (max(yl[0], min(p.y for p in ps) - box), min(yl[1], max(p.y for p in ps) + box))
-    prob = OneNet(layout, net, n_seg, fixed, xl, yl)
+    prob = OneNet(layout, net, n_seg, fixed, xl, yl, min_l)
     assert prob.W == W
     st, _, out = pr.solve_cmd(prob, os.path.join(tmp, "one.smt2"), timeout=timeout, solver=pr.STP)
     if st == "error":
@@ -73,7 +73,7 @@ def solve_one(layout, net, n_seg, placed, box, tmp, timeout):
     return pr.parse_model_text(out, set(prob.varnames())) if st == "sat" else None
 
 
-def search(layout, n_seg, box, call_timeout, seed, deadline, out):
+def search(layout, n_seg, box, call_timeout, seed, deadline, out, min_l=1):
     rng = random.Random(seed)
     T, calls = len(layout.nets), 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -94,7 +94,7 @@ def search(layout, n_seg, box, call_timeout, seed, deadline, out):
                         if left <= 0:
                             return
                         calls += 1
-                        s = solve_one(layout, net, n_seg, obs, bx, tmp, min(call_timeout, left))
+                        s = solve_one(layout, net, n_seg, obs, bx, tmp, min(call_timeout, left), min_l)
                         if s:
                             break
                     if s is None:

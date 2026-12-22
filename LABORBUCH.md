@@ -3702,3 +3702,24 @@ Unmöglichkeit auf größerem Board.
 shuffle3_45 als kleine-Board-UNSAT-Grenze dokumentiert.
 
 
+## V111 — R-G: Isolationskorridor shuffle3 auf größerem Board (2026-12-22)
+
+**Annahme:** Das UNSAT von `shuffle3_45` 8×6 mit Korridor ist eine
+Platzgrenze; auf 10×8 sollte dieselbe Permutation mit einer
+Dreieckszelle Isolationskorridor lösbar sein.
+
+**Beobachtung:** `isolation_45_proto.py --case shuffle3_big --clearance`
+(10×8 Quadrate, 320 Dreiecke, 3 Netze, Permutation): **sat**,
+`verify_ok=True`, Wall **58,499 s**, **147 Separatorkanten**, 1766
+Constraint-Zeilen; JSON/SVG/PNG:
+`results/isolation45_shuffle3_big_clearance_demo_20261222.*`.
+
+**Auswertung:** Der Korridor ist auf größerem Board machbar; die
+8×6-Unsat-Grenze war Platzmangel, nicht prinzipielle Unmöglichkeit. Die
+Laufzeit (58,5 s) zeigt, dass der Prototyp für größere Gitter noch
+Optimierung (Distanzkodierung/Dijkstra-Kopplung/Free-Contour-Anbindung)
+braucht.
+
+**Conclusion:** Korridor-Variante skaliert auf 10×8/3 Netze verifiziert.
+
+

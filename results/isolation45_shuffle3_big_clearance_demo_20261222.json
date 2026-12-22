@@ -1,0 +1,45 @@
+{
+  "result": "sat",
+  "wall_s": 58.499,
+  "W": 10,
+  "H": 8,
+  "T": 3,
+  "clearance": true,
+  "n_faces": 320,
+  "n_constraints": 1766,
+  "pads": {
+    "0": [
+      [
+        1,
+        2
+      ],
+      [
+        8,
+        6
+      ]
+    ],
+    "1": [
+      [
+        1,
+        4
+      ],
+      [
+        8,
+        2
+      ]
+    ],
+    "2": [
+      [
+        1,
+        6
+      ],
+      [
+        8,
+        4
+      ]
+    ]
+  },
+  "verify_ok": true,
+  "problems": [],
+  "separator_edges": 147
+}

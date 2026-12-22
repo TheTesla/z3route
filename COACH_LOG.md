@@ -844,3 +844,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `shuffle3_45` 8×6 unsat (0,005 s) als kleine-Board-Grenze.
 - Verifikation: `results/isolation45_two45_clearance_demo_20261222.*`,
   `isolation45_shuffle3_45_clearance_unsat_20261222.json`; Doku V110/O127.
+
+## 2026-12-22 — R-G Isolationskorridor shuffle3_big
+
+- `shuffle3_big` 10×8 `--clearance`: sat, `verify_ok=True`, 58,499 s,
+  147 Separatorkanten, 320 Dreiecke; 8×6-Unsat war Platzgrenze.
+- Verifikation:
+  `results/isolation45_shuffle3_big_clearance_demo_20261222.*`; Doku
+  V111/O128.

@@ -393,3 +393,5 @@ Paar-/Clearance-Constraints entfällt.
   `results/isolation45_shuffle3_45_demo_20261222.{svg,png}`.
   V110/O127: `--clearance` (Isolationskorridor): `two45` sat 0,143 s/37
   Kanten, `shuffle3_45` 8×6 unsat (0,005 s) — kleine-Board-Grenze.
+  V111/O128: `shuffle3_big` 10×8 `--clearance`: sat/verifiziert in 58,499 s
+  (147 Kanten); Demo `results/isolation45_shuffle3_big_clearance_demo_20261222.*`.

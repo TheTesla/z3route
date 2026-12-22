@@ -28,6 +28,9 @@ def make_case(name):
     elif name == "shuffle3_45":
         W, H, T = 8, 6, 3
         pads = {0: [(1, 1), (6, 4)], 1: [(1, 3), (6, 1)], 2: [(1, 5), (6, 3)]}
+    elif name == "shuffle3_big":
+        W, H, T = 10, 8, 3
+        pads = {0: [(1, 2), (8, 6)], 1: [(1, 4), (8, 2)], 2: [(1, 6), (8, 4)]}
     else:
         raise ValueError(name)
     return W, H, T, pads
@@ -189,7 +192,7 @@ def render(W, H, T, faces, edges, labels, pads, out_prefix, clearance=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--case", default="shuffle3_45", choices=["two45", "shuffle3_45"])
+    ap.add_argument("--case", default="shuffle3_45", choices=["two45", "shuffle3_45", "shuffle3_big"])
     ap.add_argument("--out", default="results/isolation45_shuffle3_demo_20261222")
     ap.add_argument("--clearance", action="store_true")
     args = ap.parse_args()

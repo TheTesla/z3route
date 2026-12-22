@@ -724,6 +724,10 @@ gerade · `[ ]` offen
   `two45` sat/verify 0,143 s, 37 Separatorkanten; `shuffle3_45` 8×6 unsat
   (0,005 s) — kleine-Board-Grenze (V110).
 
+- [x] **O128 — R-G Isolationskorridor shuffle3_big (R-G).**
+  `shuffle3_big` 10×8: sat, `verify_ok=True`, 58,499 s, 147
+  Separatorkanten, 320 Dreiecke (V111).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

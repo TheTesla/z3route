@@ -367,3 +367,5 @@ Paar-/Clearance-Constraints entfällt.
   Encoder mit reinem Python-CNF noch nicht abgeschlossen.
 - V134/O150: Grid-Router `--seed`, Test 7/7; 8-Seed-Portfolio random1000/4L
   >135 s Timeout; Goal entblockt.
+- V135/O151: Gimsatul 8 Threads stm32 T30 n8 timeout 180,7 s (CNF 7,46M/23,98M);
+  Grid-Via-Kosten-Sweep 1/2 und 320×320 timeout.

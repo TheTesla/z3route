@@ -4080,5 +4080,19 @@ kürzeste Netze zuerst); 8 Seeds parallel auf `random 1000/4L/300×300`
 4-Layer-1000-Netz-Board bleibt mit 135 s Timeout hart.
 
 
+## V135 — Externe Hebel: Gimsatul-8-Threads stm32 + Via-Kosten-Sweep (2026-12-22)
+
+**Beobachtung:** `run_gimsatul_custom.py --family stm32 --T 30 --n 8
+--threads 8 --timeout 180`: Encode 23,439 s, Write 10,907 s, CNF 7.458.116
+Vars / 23.980.658 Clauses (507 MB), Gimsatul **timeout** nach 180,742 s,
+`verify_ok=None`. Grid-Router `random 1000/4L/300×300` mit `via_cost 1/2`
+(je Timeout 130 s) sowie 320×320 (Timeout 125 s) ebenfalls ohne Ergebnis.
+
+**Conclusion:** Externe SAT-Backends und Via-Kosten-Sweep entblocken
+`stm32 T30 n8` bzw. das dichte 4-Layer-Board noch nicht; Goal bleibt aktiv,
+nächste Hebel sind CNF-Komprimierung/Encoder und bessere Rip-up-Strategie.
+
+
+
 
 

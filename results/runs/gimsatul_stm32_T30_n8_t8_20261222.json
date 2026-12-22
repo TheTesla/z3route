@@ -1,0 +1,18 @@
+{
+  "backend": "gimsatul-threads8",
+  "board": "stm3230_n8",
+  "family": "stm32",
+  "T": 30,
+  "n": 8,
+  "collision": "sa9",
+  "t_encode_s": 23.439,
+  "t_write_s": 10.907,
+  "t_solve_s": 180.742,
+  "t_recover_s": null,
+  "cnf_vars": 7458116,
+  "cnf_clauses": 23980658,
+  "result": "timeout",
+  "verify_ok": null,
+  "verify_problems": [],
+  "cnf_file": "/home/stefan/testing/z3route/results/runs/gimsatul_stm32_T30_n8_t8_20261222.cnf"
+}

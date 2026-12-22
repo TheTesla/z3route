@@ -4129,6 +4129,17 @@ timeout >70 s. Neue Tests `test_shuffle3_no_pinch_sat_and_simple_loops`,
 Clearance; mit Clearance wird das 8×6-Board mit 3 Netzen unsat.
 
 
+## V138 — Gesamtsuite 61/61 grün (2026-12-22)
+
+**Beobachtung:** 7 unittest-Module parallel: **61/61 OK**, Wall 41,80 s
+(centerline 3, polyroute 28, grid_router 7, blinker 4, branch 8,
+isolation_proto 3, isolation_45 8); JSON
+`results/runs/test_suite_20261222_extended.json`.
+
+**Conclusion:** Suite inklusive Seed- und no-pinch-Tests 61/61 grün.
+
+
+
 
 
 

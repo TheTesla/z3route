@@ -373,3 +373,4 @@ Paar-/Clearance-Constraints entfällt.
   0,33 s, einfache Schleifen, `unique_vertices=True`; Test 6/6.
 - V137/O153: no-pinch shuffle3_45 sat 1,966 s (flächenerhaltend 48,
   unique True); clearance no-pinch unsat 0,009 s; Tests 8/8.
+- V138/O154: Gesamtsuite 61/61 OK (Wall 41,80 s).

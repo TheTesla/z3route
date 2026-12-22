@@ -837,6 +837,9 @@ gerade · `[ ]` offen
   15.75+12.5+19.75=48, unique True; clearance no-pinch unsat 0,009 s;
   shuffle3_big clearance >70 s Timeout; Tests 6/6→8/8 (V137).
 
+- [x] **O154 — Gesamtsuite 61/61 (alle Module).**
+  7 Module parallel: 61/61 OK, Wall 41,80 s (V138).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

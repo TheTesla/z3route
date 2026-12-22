@@ -1,53 +1,49 @@
 {
   "date": "2026-12-22",
-  "parallel_wall_s": 50.37,
+  "parallel_wall_s": 41.8,
   "modules": {
     "test_centerline": {
       "rc": 0,
       "ok": true,
       "tests": 3,
-      "time_s": 1.298
+      "time_s": 0.656
     },
     "test_polyroute": {
       "rc": 0,
       "ok": true,
       "tests": 28,
-      "time_s": 50.114
+      "time_s": 41.663
     },
     "test_grid_router": {
       "rc": 0,
       "ok": true,
-      "tests": 6,
-      "time_s": 2.343
+      "tests": 7,
+      "time_s": 1.359
     },
     "test_blinker_rotation": {
       "rc": 0,
       "ok": true,
       "tests": 4,
-      "time_s": 0.025
+      "time_s": 0.011
     },
     "test_branch_model": {
       "rc": 0,
       "ok": true,
       "tests": 8,
-      "time_s": 0.009
+      "time_s": 0.007
     },
     "test_isolation_proto": {
       "rc": 0,
       "ok": true,
       "tests": 3,
-      "time_s": 3.605
+      "time_s": 1.913
     },
     "test_isolation_45_proto": {
       "rc": 0,
       "ok": true,
-      "tests": 5,
-      "time_s": 1.622
+      "tests": 8,
+      "time_s": 11.088
     }
   },
-  "team_cnf_pp_scripts": {
-    "test_elim_only.py": "elim-only mismatches: 0 /500",
-    "test_p2_random.py": "mismatches: 0 /300"
-  },
-  "note": "All 57 unittest tests including per-net n_seg build test passed in parallel."
+  "note": "All unittest tests including no-pinch isolation and per-net n_seg tests passed in parallel."
 }

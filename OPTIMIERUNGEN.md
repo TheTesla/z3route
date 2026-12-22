@@ -814,6 +814,11 @@ gerade · `[ ]` offen
   Je timeout 150 s (259,36 MB bzw. 151,75 MB); bus5_s10/bus4_s10 bleiben
   Bestwerte (V131).
 
+- [x] **O149 — Externe CNF-Solver + bus5_s10-Demo (R-A/R-C).**
+  demo bus5_s10 sat/verify (5 Netze padcov=1, islands=0); custom CNF mit
+  Gimsatul/Kissat: shuffle3 2,45/8,50 s, shuffle4 12,54/21,41 s, tangle3
+  3,84/8,80 s, alle verify; stm32 T30 n8 Encoder nicht fertig (V133).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

@@ -4037,3 +4037,34 @@ dokumentierten Blocker; der aktuelle autonome Lauf ist damit blockiert statt
 weiter ohne neuen Hebel zu iterieren.
 
 
+## V133 — bus5_s10-Demo + externe CNF-Solver (Kissat/Gimsatul) (2026-12-22)
+
+**Demo:** `demo_poly_instance.py --nets 5 --n-seg 10 --pitch 8`: sat,
+`verify_ok=True`, alle 5 Netze `padcov=1.0`, `islands=0`, Dateien
+`results/poly_bus5_s10_demo_20261222.{svg,png,json}`.
+
+**Externer Hebel (z3-freier CNF-Encoder + Kissat/Gimsatul):**
+
+| Fall | Solver | Ergebnis | Solve | Encode |
+|---|---|---:|---:|---:|
+| `shuffle3_n8` | Gimsatul | sat, verify | 2,45 s | 0,38 s |
+| `shuffle3_n8` | Kissat | sat, verify | 8,50 s | 0,44 s |
+| `shuffle4_n8` | Kissat | sat, verify | 12,54 s | 0,94 s |
+| `shuffle4_n8` | Gimsatul | sat, verify | 21,41 s | 0,75 s |
+| `tangle3_n8` | Gimsatul | sat, verify | 3,84 s | 0,34 s |
+| `tangle3_n8` | Kissat | sat, verify | 8,80 s | 0,41 s |
+
+`run_custom_cnf.py` auf `stm32 T30 n8`: Kissat nach 260 s (Encoding/Preprocessing)
+ohne JSON beendet; Gimsatul-Pfad war falsch (`/home/stefan/tools/gimsatul` ist
+die Binary, nicht ein Verzeichnis) und ist korrigiert. Gegenüber dem
+Lazy-Bitwuzla-Pfad (shuffle3 0,43 s, tangle3 1,75 s) sind die externen
+CNF-Läufe auf diesen kleinen Fällen langsamer, liefern aber unabhängige
+`verify_ok=True`-Bestätigung. Für `stm32 T30 n8` bleibt der reine
+Python-CNF-Encoder zu teuer (nicht abgeschlossen).
+
+**Conclusion:** Externe Solver funktionieren und verifizieren; für kleine
+Entflechtungsfälle bleibt der Lazy-Pfad schneller, für `stm32 T30 n8` braucht
+es einen effizienteren CNF-Encoder oder anderen Encoder/Solver.
+
+
+

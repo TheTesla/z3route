@@ -1,0 +1,16 @@
+{
+  "board": "shuffle3_n8",
+  "family": "shuffle",
+  "T": 3,
+  "n": 8,
+  "mode": "custom_cnf_gimsatul_sa9",
+  "t_encode_s": 0.378,
+  "t_write_s": 0.243,
+  "t_solve_s": 2.45,
+  "cnf_vars": 65201,
+  "cnf_clauses": 211390,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_pairs": 147
+}

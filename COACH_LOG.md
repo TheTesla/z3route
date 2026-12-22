@@ -932,6 +932,14 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - bus6_s10 timeout 150,109 s (259,36 MB), bus4_s12 timeout 150,116 s
   (151,75 MB); Doku V131/O148.
 
+## 2026-12-22 — Externe CNF-Solver + bus5_s10-Demo
+
+- `demo_poly_instance.py --nets 5 --n-seg 10`: sat/verify, padcov=1,
+  islands=0; `results/poly_bus5_s10_demo_20261222.*`.
+- custom CNF: Gimsatul/Kissat shuffle3 2,45/8,50 s, shuffle4 12,54/21,41 s,
+  tangle3 3,84/8,80 s, alle verify; stm32 T30 n8 Encoder nicht fertig;
+  Gimsatul-Pfad korrigiert; Doku V133/O149.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

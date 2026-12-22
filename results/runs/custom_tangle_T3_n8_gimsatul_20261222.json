@@ -1,0 +1,16 @@
+{
+  "board": "tangle3_n8",
+  "family": "tangle",
+  "T": 3,
+  "n": 8,
+  "mode": "custom_cnf_gimsatul_sa9",
+  "t_encode_s": 0.337,
+  "t_write_s": 0.198,
+  "t_solve_s": 3.836,
+  "cnf_vars": 65293,
+  "cnf_clauses": 211662,
+  "result": "sat",
+  "verify_ok": true,
+  "verify_problems": [],
+  "n_collision_pairs": 147
+}

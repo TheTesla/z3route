@@ -12,7 +12,7 @@ from cnf_encoder import encode_board
 SOLVERS = {
     "kissat": "/home/stefan/tools/kissat/kissat",
     "cadical": "/home/stefan/testing/cadical/build/cadical",
-    "gimsatul": "/home/stefan/tools/gimsatul/gimsatul",
+    "gimsatul": "/home/stefan/tools/gimsatul",
 }
 DIRS = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
 

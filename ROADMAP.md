@@ -387,3 +387,7 @@ Paar-/Clearance-Constraints entfällt.
   V108/O125: `shuffle4` 12×10/4 Netze sat/verifiziert in 11,283 s (71
   Separatorkanten); 14×10 >50 s Timeout; Demo
   `results/isolation_shuffle4_demo_20261222.*`.
+  V109/O126: 45°-Dual-Partition mit Dreieckszellen
+  (`experiments/isolation_45_proto.py`): `two45` 0,188 s/13 Kanten,
+  `shuffle3_45` 7,497 s/46 Kanten, beide sat/verifiziert; Demo
+  `results/isolation45_shuffle3_45_demo_20261222.{svg,png}`.

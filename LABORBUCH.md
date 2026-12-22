@@ -3644,3 +3644,33 @@ Klausel-Äquivalent, aber die Redundanzrichtung ist sichtbar.)
 Clearance bleiben der nächste nötige Schritt.
 
 
+## V109 — R-G: 45°-Dual-Partition (Dreieckszellen) (2026-12-22)
+
+**Idee:** Jedes Einheitsquadrat wird am Zentrum in vier Dreiecke geteilt;
+alle Dreieckskanten sind horizontal, vertikal oder 45°-diagonal. Damit
+lässt sich die Dual-Partition direkt mit 45°-Separatoren modellieren, ohne
+die 4-Nachbar-Beschränkung des ersten Prototyps.
+
+**Umsetzung:** `experiments/isolation_45_proto.py` — Dreiecksflächen, Labels
++ Distanzabstieg zum Root-Dreieck, Pad-Quadrat fixiert alle vier Dreiecke,
+Separatorkanten = geteilte Dreieckskanten zwischen verschiedenen Labels,
+unabhängiger BFS-Verifier, SVG/PNG-Render.
+
+**Beobachtung (z3 QF_BV, sat, `verify_ok=True`):**
+
+| Fall | Quadrate | Dreiecke | Netze | Wall | Separatorkanten |
+|---|---:|---:|---:|---:|---:|
+| `two45` | 6×4 | 96 | 2 | 0,188 s | 13 |
+| `shuffle3_45` | 8×6 | 192 | 3 | 7,497 s | 46 |
+
+Demos: `results/isolation45_{two45,shuffle3_45}_demo_20261222.{svg,png,json}`;
+visuell geprüft (diagonale Separatoren vorhanden, drei zusammenhängende
+Regionen, Pads korrekt).
+
+**Grenzen:** noch Zellpartition, keine freien Polygonkonturen mit
+Mindestbreite/Clearance; Layer/Vias/Pin-Klassen fehlen; Anbindung an den
+SA9-Polygonlöser und Klauselvergleich offen.
+
+**Conclusion:** 45°-Isolationsrouting als Dual-Partition feasibility-belegt.
+
+

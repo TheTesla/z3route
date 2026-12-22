@@ -713,6 +713,12 @@ gerade · `[ ]` offen
   `shuffle4` 12×10, 4 Netze: sat, `verify_ok=True`, 11,283 s, 71
   Separatorkanten; 14×10 >50 s Timeout (V108).
 
+- [>] **O126 — R-G 45°-Dual-Partition (Dreieckszellen).**
+  `isolation_45_proto.py`: `two45` 6×4 Quadrate/96 Dreiecke sat 0,188 s
+  (13 Separatorkanten), `shuffle3_45` 8×6/192 Dreiecke sat 7,497 s (46),
+  beide `verify_ok=True`; 45°-Separatoren sichtbar (V109). Offen:
+  Clearancebreite, freie Konturen, SA9-Kopplung.
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

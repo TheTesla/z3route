@@ -829,3 +829,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - `shuffle4` 12×10/4 Netze: sat, `verify_ok=True`, 11,283 s, 71
   Separatorkanten; 14×10 >50 s Timeout.
 - Verifikation: `results/isolation_shuffle4_demo_20261222.*`; Doku V108/O125.
+
+## 2026-12-22 — R-G 45°-Dual-Partition
+
+- `experiments/isolation_45_proto.py`: Dreieckszellen (4 pro Quadrat),
+  `two45` 0,188 s/13 Separatorkanten, `shuffle3_45` 7,497 s/46, beide
+  sat/`verify_ok=True`; diagonale Separatoren visuell bestätigt.
+- Verifikation: `results/isolation45_*_demo_20261222.*`; Doku V109/O126.

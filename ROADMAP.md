@@ -391,3 +391,5 @@ Paar-/Clearance-Constraints entfällt.
   (`experiments/isolation_45_proto.py`): `two45` 0,188 s/13 Kanten,
   `shuffle3_45` 7,497 s/46 Kanten, beide sat/verifiziert; Demo
   `results/isolation45_shuffle3_45_demo_20261222.{svg,png}`.
+  V110/O127: `--clearance` (Isolationskorridor): `two45` sat 0,143 s/37
+  Kanten, `shuffle3_45` 8×6 unsat (0,005 s) — kleine-Board-Grenze.

@@ -836,3 +836,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   `two45` 0,188 s/13 Separatorkanten, `shuffle3_45` 7,497 s/46, beide
   sat/`verify_ok=True`; diagonale Separatoren visuell bestätigt.
 - Verifikation: `results/isolation45_*_demo_20261222.*`; Doku V109/O126.
+
+## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
+
+- `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft
+  verboten; `two45` sat/`verify_ok=True` 0,143 s, 37 Separatorkanten;
+  `shuffle3_45` 8×6 unsat (0,005 s) als kleine-Board-Grenze.
+- Verifikation: `results/isolation45_two45_clearance_demo_20261222.*`,
+  `isolation45_shuffle3_45_clearance_unsat_20261222.json`; Doku V110/O127.

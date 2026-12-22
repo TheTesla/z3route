@@ -67,16 +67,24 @@ def build_faces(W, H):
     return faces, face_square, face_side, edges, nbrs
 
 
-def solve_case(W, H, T, pads, timeout=40.0):
+def solve_case(W, H, T, pads, timeout=40.0, clearance=False):
     faces, fsq, fside, edges, nbrs = build_faces(W, H)
     N = len(faces)
-    lab_w = max(1, (T - 1).bit_length())
+    iso = T if clearance else None
+    max_lab = T if clearance else T - 1
+    lab_w = max(1, max_lab.bit_length())
     dist_w = max(1, (N - 1).bit_length())
     lab = [z3.BitVec(f"lab_{i}", lab_w) for i in range(N)]
     dist = [z3.BitVec(f"dist_{i}", dist_w) for i in range(N)]
     s = z3.SolverFor("QF_BV")
     for i in range(N):
-        s.add(z3.ULE(lab[i], z3.BitVecVal(T - 1, lab_w)))
+        s.add(z3.ULE(lab[i], z3.BitVecVal(max_lab, lab_w)))
+    if clearance:
+        iso_v = z3.BitVecVal(iso, lab_w)
+        for e, fs in edges.items():
+            if len(fs) == 2:
+                a, b = fs
+                s.add(z3.Or(lab[a] == lab[b], lab[a] == iso_v, lab[b] == iso_v))
     def faces_of_square(sx, sy):
         return [i for i, q in enumerate(fsq) if q == (sx, sy)]
     roots = {}
@@ -99,7 +107,8 @@ def solve_case(W, H, T, pads, timeout=40.0):
     r = s.check()
     wall = time.perf_counter() - t0
     meta = {"result": str(r), "wall_s": round(wall, 3), "W": W, "H": H, "T": T,
-            "n_faces": N, "n_constraints": len(s.assertions()),
+            "clearance": clearance, "n_faces": N,
+            "n_constraints": len(s.assertions()),
             "pads": {str(k): v for k, v in pads.items()}}
     if r != z3.sat:
         return meta, None, edges, faces
@@ -108,11 +117,19 @@ def solve_case(W, H, T, pads, timeout=40.0):
     return meta, labels, edges, faces
 
 
-def verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels):
+def verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels, clearance=False):
     problems = []
     N = len(faces)
-    if len(labels) != N or any(l < 0 or l >= T for l in labels):
+    max_lab = T if clearance else T - 1
+    if len(labels) != N or any(l < 0 or l > max_lab for l in labels):
         return ["label range"]
+    if clearance:
+        for e, fs in edges.items():
+            if len(fs) == 2:
+                a, b = fs
+                la, lb = labels[a], labels[b]
+                if la != lb and la != T and lb != T:
+                    problems.append(f"net-net contact {e} {la}/{lb}")
     def faces_of_square(sx, sy):
         return [i for i, q in enumerate(fsq) if q == (sx, sy)]
     for t, pts in pads.items():
@@ -136,16 +153,22 @@ def verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels):
     return problems
 
 
-def render(W, H, T, faces, edges, labels, pads, out_prefix):
+def render(W, H, T, faces, edges, labels, pads, out_prefix, clearance=False):
     cmap = plt.get_cmap("tab10")
     fig, ax = plt.subplots(figsize=(max(4, W / 1.5), max(3, H / 1.5)), dpi=160)
     polys = [faces[i] for i in range(len(faces))]
-    cols = [cmap(labels[i] % 10) for i in range(len(faces))]
-    ax.add_collection(PolyCollection(polys, facecolors=cols, edgecolors="none", alpha=0.35))
+    cols = [("0.82" if clearance and labels[i] == T else cmap(labels[i] % 10))
+            for i in range(len(faces))]
+    ax.add_collection(PolyCollection(polys, facecolors=cols, edgecolors="none", alpha=0.45))
     cuts = []
     for e, fs in edges.items():
-        if len(fs) == 2 and labels[fs[0]] != labels[fs[1]]:
-            cuts.append([e[0], e[1]])
+        if len(fs) == 2:
+            la, lb = labels[fs[0]], labels[fs[1]]
+            if clearance:
+                if (la == T) != (lb == T) and la != lb:
+                    cuts.append([e[0], e[1]])
+            elif la != lb:
+                cuts.append([e[0], e[1]])
     if cuts:
         ax.add_collection(LineCollection(cuts, colors="black", linewidths=1.8))
     for t, pts in pads.items():
@@ -168,15 +191,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", default="shuffle3_45", choices=["two45", "shuffle3_45"])
     ap.add_argument("--out", default="results/isolation45_shuffle3_demo_20261222")
+    ap.add_argument("--clearance", action="store_true")
     args = ap.parse_args()
     W, H, T, pads = make_case(args.case)
-    meta, labels, edges, faces = solve_case(W, H, T, pads)
+    meta, labels, edges, faces = solve_case(W, H, T, pads, clearance=args.clearance)
     if meta["result"] == "sat":
         _, fsq, _, _, nbrs = build_faces(W, H)
-        probs = verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels)
+        probs = verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels,
+                              clearance=args.clearance)
         meta["verify_ok"] = not probs
         meta["problems"] = probs[:8]
-        meta["separator_edges"] = render(W, H, T, faces, edges, labels, pads, args.out)
+        meta["separator_edges"] = render(W, H, T, faces, edges, labels, pads,
+                                         args.out, clearance=args.clearance)
         with open(args.out + ".json", "w") as f:
             json.dump(meta, f, indent=2)
     print(json.dumps(meta, indent=2), flush=True)

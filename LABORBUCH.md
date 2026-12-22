@@ -3674,3 +3674,31 @@ SA9-Polygonlöser und Klauselvergleich offen.
 **Conclusion:** 45°-Isolationsrouting als Dual-Partition feasibility-belegt.
 
 
+## V110 — R-G: Isolationskorridor (Clearance-Flag) im 45°-Prototyp (2026-12-22)
+
+**Annahme:** Wenn nicht nur Separatorkanten, sondern ein **Isolationskorridor**
+(eine Dreieckszelle Breite) zwischen verschiedenen Netzen liegen muss, kann
+man das durch ein zusätzliches Label `T` (Isolation) und das Verbot direkter
+Netz-Netz-Nachbarschaft modellieren; Pads bleiben fix, Regionen bleiben
+zusammenhängend.
+
+**Beobachtung (`isolation_45_proto.py --clearance`):**
+
+| Fall | Grid | Netze | Wall | Separatorkanten | Ergebnis |
+|---|---:|---:|---:|---:|---|
+| `two45` | 6×4 | 2 | 0,143 s | 37 | **sat**, `verify_ok=True` |
+| `shuffle3_45` | 8×6 | 3 | 0,005 s | — | **unsat** |
+
+Demo: `results/isolation45_two45_clearance_demo_20261222.{svg,png,json}`;
+UNSAT-Meta: `results/isolation45_shuffle3_45_clearance_unsat_20261222.json`.
+
+**Auswertung:** Auf dem kleinen 6×4-Board funktioniert der Korridor;
+`shuffle3_45` ist mit einer Dreieckszelle Isolation auf 8×6 sofort UNSAT
+(vermutlich zu enger Rand/zu wenig Platz für drei versetzte Korridore).
+Das belegt die Sensitivität gegenüber der Korridorbreite, nicht die
+Unmöglichkeit auf größerem Board.
+
+**Conclusion:** Clearance-Variante implementiert; zwei45 verifiziert,
+shuffle3_45 als kleine-Board-UNSAT-Grenze dokumentiert.
+
+

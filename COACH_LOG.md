@@ -1060,6 +1060,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - 930 193,605 s (20 Runden), 940 143,810 s (11 Runden), beide 100 %
   verify; 950 >230 s; Doku V157/O173.
 
+## 2026-12-22 — R-F 4L 945
+
+- random945 945/945 in 133,590 s (10 Runden, 19708 Vias); Doku V158/O174.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

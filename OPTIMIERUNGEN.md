@@ -911,6 +911,9 @@ gerade · `[ ]` offen
   930: 193,605 s/20 Runden/21672 Vias; 940: 143,810 s/11 Runden/20430 Vias;
   beide 100 %, verify; 950 >230 s Timeout (V157).
 
+- [x] **O174 — R-F 4-Layer random 945 verifiziert (R-F).**
+  945/945, 133,590 s, 10 Runden, 19708 Vias; 950 >230 s (V158).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

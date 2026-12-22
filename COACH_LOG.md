@@ -809,3 +809,9 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation:
   `results/shuffle3_n12_adaptive_netpair_demo_20261222.{svg,png}`; Doku
   V105/O122.
+
+## 2026-12-22 — R-C Polygon bus16_s8 Timeout
+
+- bus16_s8: timeout nach 200,19 s, SMT2 1405,66 MB, verify_ok=None;
+  Grenze zwischen bus14_s8 (105,2 s sat) und bus16_s8.
+- Verifikation: `results/runs/poly_bus16_s8_20261222.json`; Doku V106/O123.

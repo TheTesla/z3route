@@ -360,5 +360,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   V104: Polygon bus14_s8 105,195 s (1036,88 MB), sat/`verify_ok=True`.
   V105: R-E-Demo `shuffle3_n12_adaptive_netpair_demo_20261222.{svg,png}`
   (adaptive netpair, 1,619 s, verifiziert).
+  V106: Polygon bus16_s8 Timeout nach 200 s (1405,66 MB, kein Modell);
+  Grenze zwischen bus14_s8 sat und bus16_s8 timeout.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

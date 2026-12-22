@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T11:26:07",
+  "workers": 1,
+  "timeout_s": 200.0,
+  "wall_s": 205.19,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus16_s8",
+      "nets": 16,
+      "n_seg": 8,
+      "pitch": 8,
+      "result": "timeout",
+      "verify_ok": null,
+      "problems": [],
+      "t_build_s": 4.877,
+      "t_solve_s": 200.187,
+      "size_mb": 1405.66,
+      "smt2": "/tmp/poly_par_bus16_s8_h5yf96_t.smt2"
+    }
+  ]
+}

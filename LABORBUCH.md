@@ -3575,3 +3575,19 @@ nicht eingeschränkt).
 **Conclusion:** R-E-Demo für die schnellste 3-Netz-Entflechtung aktualisiert.
 
 
+## V106 — R-C: Polygon bus16_s8 Timeout (Grenze) (2026-12-22)
+
+**Beobachtung (`bench_poly_parallel.py`, STP Default, 1 Worker, Timeout 200 s):**
+`bus16_s8` (16 Netze × 8 Segmente, Pitch 8): **timeout** nach 200,19 s,
+Build 4,877 s, SMT2 **1405,66 MB**, kein Modell (`verify_ok=None`). JSON
+`results/runs/poly_bus16_s8_20261222.json`.
+
+**Auswertung:** Die verifizierte R-C-Grenze liegt zwischen `bus14_s8`
+(105,2 s, sat) und `bus16_s8` (>200 s Timeout), vermutlich auch durch die
+volle Pitch-8-Höhe (y bis 124) und die steigende SMT2-Größe begründet.
+`bus15_s8` und höhere Pitch-/Segmentzahlen bleiben offen.
+
+**Conclusion:** bus16_s8 ehrlich als Timeout dokumentiert; bus14_s8 bleibt
+verifizierter Bestwert.
+
+

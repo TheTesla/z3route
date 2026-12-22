@@ -698,6 +698,10 @@ gerade · `[ ]` offen
   SVG/PNG-Demo des 1,619-s-Laufs (`shuffle3_n12_adaptive_netpair_demo_20261222.*`,
   V105).
 
+- [~] **O123 — R-C Polygon bus16_s8 (R-C).**
+  Timeout nach 200,19 s, SMT2 1405,66 MB, kein Modell (`verify_ok=None`);
+  Grenze zwischen bus14_s8 (105,2 s sat) und bus16_s8 (V106).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

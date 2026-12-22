@@ -1088,6 +1088,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - random950/4L vc5 950/950 in 182,899 s (19 Runden, 18824 Vias); 960 >230 s;
   Doku V163/O179.
 
+## 2026-12-22 — R-F 4L 952/955
+
+- 952/955 vc5/p40 timeout >230 s; 950 bleibt Bestwert; Doku V164/O180.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

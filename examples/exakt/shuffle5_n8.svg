@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="22" font-weight="bold">shuffle5_n8: 1,07 ms</text>
+<text x="20" y="58" font-size="15" fill="#444">5 Netze, max. 7 Segmente, geprüft. Original: 70,4 s. Faktor 65.677×</text>
+<rect x="20.0" y="144.1" width="720.0" height="526.8" fill="#f6f8f6" stroke="#333"/>
+<polyline points="81.5,574.3 90.2,583.1 678.5,583.1 687.3,574.3 687.3,504.1 669.8,486.5 669.8,407.5 678.5,398.7" fill="none" stroke="#b62020" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<circle cx="81.5" cy="574.3" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<circle cx="678.5" cy="398.7" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<polyline points="81.5,486.5 90.2,477.7 90.2,337.3 72.7,319.7 72.7,310.9 160.5,223.1 678.5,223.1" fill="none" stroke="#20b64c" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<circle cx="81.5" cy="486.5" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<circle cx="678.5" cy="223.1" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<polyline points="81.5,398.7 72.7,407.5 72.7,486.5 160.5,574.3 678.5,574.3" fill="none" stroke="#7820b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<circle cx="81.5" cy="398.7" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<circle cx="678.5" cy="574.3" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<polyline points="81.5,310.9 678.5,310.9" fill="none" stroke="#b6a320" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<circle cx="81.5" cy="310.9" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<circle cx="678.5" cy="310.9" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<polyline points="81.5,223.1 90.2,214.3 678.5,214.3 687.3,223.1 687.3,477.7 678.5,486.5" fill="none" stroke="#209db6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>GND</title></polyline>
+<circle cx="81.5" cy="223.1" r="7" fill="#209db6" stroke="#222"><title>GND</title></circle>
+<circle cx="678.5" cy="486.5" r="7" fill="#209db6" stroke="#222"><title>GND</title></circle>
+</svg>

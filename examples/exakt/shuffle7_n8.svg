@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="22" font-weight="bold">shuffle7_n8: 30,37 ms</text>
+<text x="20" y="58" font-size="15" fill="#444">7 Netze, max. 7 Segmente, geprüft. Original: &gt; 604,5 s (ungelöst). Faktor &gt; 19.904×</text>
+<rect x="20.0" y="129.0" width="720.0" height="557.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="67.5,611.3 94.7,638.4 678.9,638.4 699.2,618.1 699.2,543.3 706.0,536.6 706.0,217.3 692.5,203.7" fill="none" stroke="#b62020" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<circle cx="67.5" cy="611.3" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<circle cx="692.5" cy="203.7" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<polyline points="67.5,543.3 40.4,516.2 40.4,292.0 74.3,258.1 169.4,258.1 196.6,285.2 678.9,285.2 692.5,271.7" fill="none" stroke="#20b64c" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<circle cx="67.5" cy="543.3" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<circle cx="692.5" cy="271.7" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<polyline points="67.5,475.4 67.5,421.1 60.8,414.3 60.8,332.8 81.1,312.4 570.2,312.4 597.4,339.6 692.5,339.6" fill="none" stroke="#7820b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<circle cx="67.5" cy="475.4" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<circle cx="692.5" cy="339.6" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<polyline points="67.5,407.5 189.8,407.5 196.6,400.7 447.9,400.7 454.7,393.9 624.5,393.9 638.1,407.5 692.5,407.5" fill="none" stroke="#b6a320" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<circle cx="67.5" cy="407.5" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<circle cx="692.5" cy="407.5" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<polyline points="67.5,339.6 468.3,339.6 515.8,387.1 692.5,387.1 699.2,393.9 699.2,427.9 692.5,434.7 692.5,475.4" fill="none" stroke="#209db6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>GND</title></polyline>
+<circle cx="67.5" cy="339.6" r="7" fill="#209db6" stroke="#222"><title>GND</title></circle>
+<circle cx="692.5" cy="475.4" r="7" fill="#209db6" stroke="#222"><title>GND</title></circle>
+<polyline points="67.5,271.7 47.2,292.0 47.2,468.6 60.8,482.2 284.9,482.2 359.6,556.9 678.9,556.9 692.5,543.3" fill="none" stroke="#b62071" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>RST</title></polyline>
+<circle cx="67.5" cy="271.7" r="7" fill="#b62071" stroke="#222"><title>RST</title></circle>
+<circle cx="692.5" cy="543.3" r="7" fill="#b62071" stroke="#222"><title>RST</title></circle>
+<polyline points="67.5,203.7 67.5,237.7 33.6,271.7 33.6,516.2 81.1,563.7 631.3,563.7 678.9,611.3 692.5,611.3" fill="none" stroke="#45b620" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENA</title></polyline>
+<circle cx="67.5" cy="203.7" r="7" fill="#45b620" stroke="#222"><title>ENA</title></circle>
+<circle cx="692.5" cy="611.3" r="7" fill="#45b620" stroke="#222"><title>ENA</title></circle>
+</svg>

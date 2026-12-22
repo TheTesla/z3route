@@ -14,6 +14,8 @@ SOLVERS = {
     "cadical": "/home/stefan/testing/cadical/build/cadical",
     "gimsatul": "/home/stefan/tools/gimsatul",
 }
+# elsewhere (e.g. CI) the installed programs
+SOLVERS = {k: p if os.path.exists(p) else k for k, p in SOLVERS.items()}
 DIRS = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
 
 

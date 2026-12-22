@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="22" font-weight="bold">rand23: 0,13 ms</text>
+<text x="20" y="58" font-size="15" fill="#444">5 Netze, max. 4 Segmente, geprüft. Original: 2,33 s. Faktor 18.516×</text>
+<rect x="221.0" y="75.0" width="318.0" height="665.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="336.6,209.9 288.4,258.1 288.4,614.7" fill="none" stroke="#b62020" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>N0</title></polyline>
+<circle cx="336.6" cy="209.9" r="7" fill="#b62020" stroke="#222"><title>N0</title></circle>
+<circle cx="288.4" cy="614.7" r="7" fill="#b62020" stroke="#222"><title>N0</title></circle>
+<polyline points="375.2,373.8 471.6,470.1 471.6,576.2" fill="none" stroke="#20b64c" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>N1</title></polyline>
+<circle cx="375.2" cy="373.8" r="7" fill="#20b64c" stroke="#222"><title>N1</title></circle>
+<circle cx="471.6" cy="576.2" r="7" fill="#20b64c" stroke="#222"><title>N1</title></circle>
+<polyline points="365.5,634.0 317.4,634.0 307.7,624.3" fill="none" stroke="#7820b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>N2</title></polyline>
+<circle cx="365.5" cy="634.0" r="7" fill="#7820b6" stroke="#222"><title>N2</title></circle>
+<circle cx="307.7" cy="624.3" r="7" fill="#7820b6" stroke="#222"><title>N2</title></circle>
+<polyline points="404.1,123.2 404.1,296.7 327.0,373.8" fill="none" stroke="#b6a320" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>N3</title></polyline>
+<circle cx="404.1" cy="123.2" r="7" fill="#b6a320" stroke="#222"><title>N3</title></circle>
+<circle cx="327.0" cy="373.8" r="7" fill="#b6a320" stroke="#222"><title>N3</title></circle>
+<polyline points="355.9,431.6 384.8,460.5 384.8,576.2" fill="none" stroke="#209db6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>N4</title></polyline>
+<circle cx="355.9" cy="431.6" r="7" fill="#209db6" stroke="#222"><title>N4</title></circle>
+<circle cx="384.8" cy="576.2" r="7" fill="#209db6" stroke="#222"><title>N4</title></circle>
+</svg>

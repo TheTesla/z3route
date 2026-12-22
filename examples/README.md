@@ -5,6 +5,12 @@ haben den exakten Verifier bestanden. Bei mehreren Läufen ist der Medianlauf ge
 Vergleichszeiten sind Einzelläufe, teils unter Parallellast; Quelle siehe Tabelle.
 Trace-Läufe: 5 Seeds seriell, bei shuffle6-8 und crossing4 weitere 12 Seeds mit 5 parallelen Läufen.
 
+## Exakter Löser
+
+[Alle Bilder mit Zeit und Faktor gegenüber dem Original](exakt/README.md) (`python experiments/exact_gallery.py`)
+
+![Exakter Löser](exakt/uebersicht.svg)
+
 ## OPV-Board in allen Varianten
 
 Gleiche Platzierung und gleiches SAT-Routing; die Varianten werden daraus ohne weitere SAT-Aufrufe abgeleitet

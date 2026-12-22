@@ -45,17 +45,18 @@ def drc(pcb, save=False):
             raise RuntimeError(r.stdout + r.stderr)
         with open(d + "/r.json") as f:
             rep = json.load(f)
-        erc = None
+        erc, kinds = None, collections.Counter()
         if sch:
             subprocess.run(command(d) + ["sch", "erc", "--severity-all", "--format", "json", "-o", d + "/e.json",
                                          f"{d}/{name}.kicad_sch"], capture_output=True, timeout=900)
             with open(d + "/e.json") as f:
-                erc = sum(len(s["violations"]) for s in json.load(f)["sheets"])
+                kinds.update(v["type"] for s in json.load(f)["sheets"] for v in s["violations"])
+            erc = sum(kinds.values())
         if save:
             shutil.copy(f"{d}/{name}.kicad_pcb", base + ".kicad_pcb")
     count = lambda s: collections.Counter(v["type"] for v in rep["violations"] if v["severity"] == s)
     return {"version": rep["kicad_version"], "errors": count("error"), "warnings": count("warning"),
-            "unconnected": len(rep["unconnected_items"]), "parity": len(rep["schematic_parity"]) if sch else None, "erc": erc,
+            "unconnected": len(rep["unconnected_items"]), "parity": len(rep["schematic_parity"]) if sch else None, "erc": erc, "erc_types": dict(kinds),
             "samples": [v["description"] for v in rep["violations"] if v["severity"] == "error" or v["type"] not in SKIP][:4]}
 
 

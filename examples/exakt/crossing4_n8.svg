@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="22" font-weight="bold">crossing4_n8: 4,41 ms</text>
+<text x="20" y="58" font-size="15" fill="#444">4 Netze, max. 7 Segmente, geprüft. Original: 11,5 s. Faktor 2.602×</text>
+<rect x="47.5" y="75.0" width="665.0" height="665.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="104.3,650.8 371.9,383.2 371.9,375.1 623.3,123.7 631.4,123.7 655.7,148.0 655.7,164.2" fill="none" stroke="#b62020" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<circle cx="104.3" cy="650.8" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<circle cx="655.7" cy="164.2" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<polyline points="104.3,164.2 96.2,172.3 96.2,650.8 136.7,691.3 623.3,691.3 655.7,658.9 655.7,650.8" fill="none" stroke="#20b64c" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<circle cx="104.3" cy="164.2" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<circle cx="655.7" cy="650.8" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<polyline points="136.7,683.2 136.7,658.9 623.3,172.3 623.3,131.8" fill="none" stroke="#7820b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<circle cx="136.7" cy="683.2" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<circle cx="623.3" cy="131.8" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<polyline points="623.3,683.2 623.3,204.8 663.8,164.2 663.8,148.0 631.4,115.5 152.9,115.5 136.7,131.8" fill="none" stroke="#b6a320" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<circle cx="623.3" cy="683.2" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<circle cx="136.7" cy="131.8" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+</svg>

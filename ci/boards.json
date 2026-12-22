@@ -1,0 +1,8 @@
+[
+ {"boards": "examples/kicad/**/*_ungeroutet.kicad_pcb", "unrouted": true},
+ {"boards": "examples/kicad/opamp.kicad_pcb", "unrouted": true},
+ {"boards": "examples/kicad/opamp_noplane.kicad_pcb", "unrouted": true},
+ {"boards": "examples/kicad/srs/srs.kicad_pcb", "schematic": true, "erc": 1, "reason": "IMU pin SDX is tied to GND as the datasheet asks; KiCad only dislikes the pin type"},
+ {"boards": "examples/kicad/airbag/airbag.kicad_pcb", "schematic": true},
+ {"boards": "examples/kicad/**/*.kicad_pcb"}
+]

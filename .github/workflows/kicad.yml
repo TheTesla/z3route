@@ -1,0 +1,67 @@
+name: KiCad
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  router:
+    name: Router and solver
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ci/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y cadical g++
+      - run: pip install -r ci/requirements.txt
+      - run: python experiments/test_exact_route.py
+      - run: python experiments/test_kicad.py
+      - run: python experiments/test_kicad_variants.py
+
+  boards:
+    name: Boards (DRC, ERC, schematic)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: kicad/kicad:10.0.8
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - name: KiCad's own libraries (the container has no user settings yet)
+        run: mkdir -p "$HOME/.config/kicad/10.0" && cp /usr/share/kicad/template/*-lib-table "$HOME/.config/kicad/10.0/"
+      - name: The check itself notices broken boards
+        run: python3 ci/test_kicad_check.py
+      - name: All example boards
+        run: python3 ci/kicad_check.py --junit kicad.xml --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kicad-report
+          path: kicad.xml
+          if-no-files-found: ignore
+
+  plugin:
+    name: Plugin in KiCad's Python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: kicad/kicad:10.0.8
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ci/plugin_test.sh

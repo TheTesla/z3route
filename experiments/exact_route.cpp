@@ -13,8 +13,9 @@
 // gives the clause "one of them is reserved for net i".  Disjoint witness
 // paths are a solution; a conflict without decisions proves UNSAT.
 //
-// Second stage for n <= 5, if the first one does not finish: all paths of every
-// net are listed.  a(i,c) then means "net i runs through c", so cells common to
+// Second stage, if the first one does not finish: all paths of every net that
+// leave each other net a path are listed (n > 5: within a budget that grows in
+// turns with the first stage, as large boards can have too many).  a(i,c) then means "net i runs through c", so cells common to
 // all remaining paths are implied, which makes proofs of UNSAT short.
 //
 // Stage 0, before all this: list the paths with at most 3 segments by solving
@@ -519,7 +520,9 @@ struct Solver {
     // Keep only paths beside which every other net still has some path.  This is
     // tested while a path grows, so a blocking prefix ends the whole branch.
     vector<uint64_t> cov, have; vector<int> nw; vector<vector<vector<int>>> sup;      // up to 64 sample paths per net, cov: bit set of samples on a cell
+    long nodes = 0, budget = 1L << 60; double until = 1e300; bool over = false;    // prefixes tried; over: given up, the lists are incomplete
     void list_all() {
+        nodes = 0; over = false;
         cov.assign(size_t(NC) * T, 0); have.assign(T, 0); nw.assign(T, 0); sup.assign(T, vector<vector<int>>(64));
         for (int j = 0; j < T; j++) if (!wit[j].empty()) { sup[j][0] = wit[j]; have[j] = 1; nw[j] = 1; for (int c : wit[j]) cov[size_t(c) * T + j] |= 1; }
         for (int i = 0; i < T; i++) list_paths(i);
@@ -530,6 +533,8 @@ struct Solver {
         vector<uint64_t> stack;                              // saved hit per open segment
         auto push = [&](int c) { cur.push_back(c); for (int j = 0; j < T; j++) hit[j] |= cov[size_t(c) * T + j]; };
         auto fits = [&] {                                    // does every other net still have a path beside cur?
+            if (++nodes > budget || (!(nodes & 1023) && now() > until)) over = true;
+            if (over) return false;
             for (int j = 0; j < T; j++) if (j != i && !(have[j] & ~hit[j])) {
                 bits.P = okP[j]; bits.C = okC[j]; checks++;
                 for (int c : cur) { const int q = c >= g.N ? c - g.N : c; (c >= g.N ? bits.C : bits.P)[g.y(q)] &= ~(B128(1) << g.x(q)); }
@@ -570,16 +575,18 @@ struct Solver {
             }
         };
         push(s[i]);
-        if (!fits()) return;
+        if (over || !fits()) return;
         if (s[i] == t[i]) out.push_back(cur); else rec(rec, s[i], K, -1);
     }
-    bool start_table() {                                     // false: UNSAT
-        back(0);
-        table = true; all.resize(T); dom.resize(T); pick.assign(T, -1);
+    int start_table(long most, double end) {                             // -1: UNSAT, 0: too many paths, back to the first stage
+        back(0); budget = most; until = end;
+        all.assign(T, {}); dom.assign(T, {}); pick.assign(T, -1);
         list_all();
+        if (over) return 0;                                  // before anything of the first stage was changed
+        table = true;
         for (int i = 0; i < T; i++) {
             const size_t n = all[i].size(), w = (n + 63) / 64;
-            if (!n) return false;
+            if (!n) return -1;
             dom[i].assign(w, ~0ull); if (n % 64) dom[i][w - 1] = (1ull << (n % 64)) - 1;
             for (size_t p = 0; p < n; p++) for (int c : all[i][p]) {
                 int& r = row[var(i, c)];
@@ -588,7 +595,7 @@ struct Solver {
             }
         }
         // a path must leave every other net one of its remaining paths
-        for (bool change = true; change;) {
+        for (bool change = true; change && now() < end;) {
             change = false;
             for (int j = 0; j < T; j++) {
                 const size_t w = dom[j].size(); vector<uint64_t> left(w); size_t hint = 0;
@@ -600,12 +607,12 @@ struct Solver {
                     if (!ok) { dom[i][p / 64] &= ~(1ull << (p % 64)); change = true; }
                 }
             }
-            for (auto& d : dom) if (empty(d)) return false;
+            for (auto& d : dom) if (empty(d)) return -1;
         }
         dom0 = dom;
         cls.clear(); freed.clear(); for (auto& w : watch) w.n = 0;           // clauses of the first stage: same meaning not guaranteed
-        for (int i = 0; i < T; i++) if (!implied(i)) return false;
-        return true;
+        for (int i = 0; i < T; i++) if (!implied(i)) return -1;
+        return 1;
     }
     static bool empty(const vector<uint64_t>& d) { for (uint64_t x : d) if (x) return false; return true; }
     bool implied(int i) {                                    // cells on all remaining paths; false: no path left
@@ -841,8 +848,14 @@ int main(int argc, char** argv) {
     }
     Solver S(P, seed);
     const bool small = P.n <= 5; int stage = 1;
-    int r = S.run(t0 + limit, small ? 0 : 1L << 60);
-    if (!r && small && now() < t0 + limit) { stage = 2; r = S.start_table() ? S.run(t0 + limit, 1L << 60) : -1; }
+    long most = 10, room = 20000;                             // conflicts and path prefixes per turn, tuned on dense0-199
+    int r = S.run(t0 + limit, small ? 0 : most);
+    for (; !r && now() < t0 + limit; most *= 4, room *= 4) {
+        const int q = S.start_table(small ? 1L << 60 : room, t0 + limit);
+        if (q) stage = 2;
+        r = q < 0 ? -1 : S.run(t0 + limit, q ? 1L << 60 : S.conflicts + most);
+        if (q) break;
+    }
     printf("{\"result\": \"%s\", \"t_s\": %.6f, \"stage\": %d, \"conflicts\": %ld, \"cuts\": %ld, \"checks\": %ld, \"decisions\": %ld, \"paths_computed\": %ld, \"restarts\": %ld",
            r > 0 ? "sat" : r < 0 ? "unsat" : "unknown", now() - t0, stage, S.conflicts, S.cuts, S.checks, S.decisions, S.paths, S.restarts);
     if (r > 0) {

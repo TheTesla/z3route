@@ -18,6 +18,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import time
 
@@ -388,8 +389,12 @@ def arc_tracks(board, layers, tracks):
 
 
 def strip_tracks(text):
-    """Board text without tracks (the file is written by add_routes, one per line)."""
-    return "\n".join(l for l in text.splitlines() if not l.startswith("  (segment "))
+    """Board text without tracks: one per line (add_routes) or over several lines (saved by KiCad)."""
+    text = re.sub(r"^\t\(segment\n.*?^\t\)\n", "", text, flags=re.S | re.M)
+    text = re.sub(r"^ *\(segment .*\n", "", text, flags=re.M)
+    if "(segment" in text:
+        raise ValueError("unknown track format in the board file")
+    return text
 
 
 def write(path, board, zones=None, tracks=None, arcs=()):

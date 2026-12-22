@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="22" font-weight="bold">tangle4_n8: 1,42 ms</text>
+<text x="20" y="58" font-size="15" fill="#444">4 Netze, max. 7 Segmente, geprüft. Original: 22,2 s. Faktor 15.705×</text>
+<rect x="47.5" y="75.0" width="665.0" height="665.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="104.3,585.9 209.7,691.3 558.4,691.3 663.8,585.9 663.8,269.6 655.7,261.5" fill="none" stroke="#b62020" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<circle cx="104.3" cy="585.9" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<circle cx="655.7" cy="261.5" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<polyline points="104.3,261.5 96.2,269.6 96.2,407.5 274.6,585.9 655.7,585.9" fill="none" stroke="#20b64c" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<circle cx="104.3" cy="261.5" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<circle cx="655.7" cy="585.9" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<polyline points="380.0,683.2 363.8,683.2 88.0,407.5 88.0,269.6 225.9,131.8 380.0,131.8" fill="none" stroke="#7820b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<circle cx="380.0" cy="683.2" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<circle cx="380.0" cy="131.8" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<polyline points="655.7,407.5 104.3,407.5" fill="none" stroke="#b6a320" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<circle cx="655.7" cy="407.5" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<circle cx="104.3" cy="407.5" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+</svg>

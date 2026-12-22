@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="22" font-weight="bold">fanout18_n5: 0,63 ms</text>
+<text x="20" y="58" font-size="15" fill="#444">18 Netze, max. 4 Segmente, geprüft. Original: 91,2 s. Faktor 144.030×</text>
+<rect x="88.0" y="75.0" width="583.9" height="665.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="104.3,439.9 136.7,407.5 258.4,407.5" fill="none" stroke="#b62020" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<circle cx="104.3" cy="439.9" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<circle cx="258.4" cy="407.5" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<polyline points="104.3,456.2 225.9,456.2 274.6,407.5" fill="none" stroke="#20b64c" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<circle cx="104.3" cy="456.2" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<circle cx="274.6" cy="407.5" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<polyline points="104.3,472.4 225.9,472.4 290.8,407.5" fill="none" stroke="#7820b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<circle cx="104.3" cy="472.4" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<circle cx="290.8" cy="407.5" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<polyline points="104.3,488.6 225.9,488.6 307.0,407.5" fill="none" stroke="#b6a320" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<circle cx="104.3" cy="488.6" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<circle cx="307.0" cy="407.5" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<polyline points="104.3,504.8 225.9,504.8 323.2,407.5" fill="none" stroke="#209db6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>GND</title></polyline>
+<circle cx="104.3" cy="504.8" r="7" fill="#209db6" stroke="#222"><title>GND</title></circle>
+<circle cx="323.2" cy="407.5" r="7" fill="#209db6" stroke="#222"><title>GND</title></circle>
+<polyline points="104.3,521.0 225.9,521.0 339.5,407.5" fill="none" stroke="#b62071" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>RST</title></polyline>
+<circle cx="104.3" cy="521.0" r="7" fill="#b62071" stroke="#222"><title>RST</title></circle>
+<circle cx="339.5" cy="407.5" r="7" fill="#b62071" stroke="#222"><title>RST</title></circle>
+<polyline points="104.3,537.3 225.9,537.3 355.7,407.5" fill="none" stroke="#45b620" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENA</title></polyline>
+<circle cx="104.3" cy="537.3" r="7" fill="#45b620" stroke="#222"><title>ENA</title></circle>
+<circle cx="355.7" cy="407.5" r="7" fill="#45b620" stroke="#222"><title>ENA</title></circle>
+<polyline points="104.3,553.5 225.9,553.5 371.9,407.5" fill="none" stroke="#2720b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENB</title></polyline>
+<circle cx="104.3" cy="553.5" r="7" fill="#2720b6" stroke="#222"><title>ENB</title></circle>
+<circle cx="371.9" cy="407.5" r="7" fill="#2720b6" stroke="#222"><title>ENB</title></circle>
+<polyline points="104.3,569.7 225.9,569.7 388.1,407.5" fill="none" stroke="#b65220" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENC</title></polyline>
+<circle cx="104.3" cy="569.7" r="7" fill="#b65220" stroke="#222"><title>ENC</title></circle>
+<circle cx="388.1" cy="407.5" r="7" fill="#b65220" stroke="#222"><title>ENC</title></circle>
+<polyline points="104.3,585.9 225.9,585.9 404.3,407.5" fill="none" stroke="#20b67e" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>END</title></polyline>
+<circle cx="104.3" cy="585.9" r="7" fill="#20b67e" stroke="#222"><title>END</title></circle>
+<circle cx="404.3" cy="407.5" r="7" fill="#20b67e" stroke="#222"><title>END</title></circle>
+<polyline points="104.3,602.1 225.9,602.1 420.5,407.5" fill="none" stroke="#aa20b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENE</title></polyline>
+<circle cx="104.3" cy="602.1" r="7" fill="#aa20b6" stroke="#222"><title>ENE</title></circle>
+<circle cx="420.5" cy="407.5" r="7" fill="#aa20b6" stroke="#222"><title>ENE</title></circle>
+<polyline points="104.3,618.4 225.9,618.4 436.8,407.5" fill="none" stroke="#97b620" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENF</title></polyline>
+<circle cx="104.3" cy="618.4" r="7" fill="#97b620" stroke="#222"><title>ENF</title></circle>
+<circle cx="436.8" cy="407.5" r="7" fill="#97b620" stroke="#222"><title>ENF</title></circle>
+<polyline points="104.3,634.6 225.9,634.6 453.0,407.5" fill="none" stroke="#206bb6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENG</title></polyline>
+<circle cx="104.3" cy="634.6" r="7" fill="#206bb6" stroke="#222"><title>ENG</title></circle>
+<circle cx="453.0" cy="407.5" r="7" fill="#206bb6" stroke="#222"><title>ENG</title></circle>
+<polyline points="104.3,650.8 225.9,650.8 469.2,407.5" fill="none" stroke="#b6203f" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENH</title></polyline>
+<circle cx="104.3" cy="650.8" r="7" fill="#b6203f" stroke="#222"><title>ENH</title></circle>
+<circle cx="469.2" cy="407.5" r="7" fill="#b6203f" stroke="#222"><title>ENH</title></circle>
+<polyline points="104.3,667.0 225.9,667.0 485.4,407.5" fill="none" stroke="#20b62d" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENI</title></polyline>
+<circle cx="104.3" cy="667.0" r="7" fill="#20b62d" stroke="#222"><title>ENI</title></circle>
+<circle cx="485.4" cy="407.5" r="7" fill="#20b62d" stroke="#222"><title>ENI</title></circle>
+<polyline points="104.3,683.2 225.9,683.2 501.6,407.5" fill="none" stroke="#5920b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENJ</title></polyline>
+<circle cx="104.3" cy="683.2" r="7" fill="#5920b6" stroke="#222"><title>ENJ</title></circle>
+<circle cx="501.6" cy="407.5" r="7" fill="#5920b6" stroke="#222"><title>ENJ</title></circle>
+<polyline points="104.3,699.5 225.9,699.5 517.9,407.5" fill="none" stroke="#b68420" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENK</title></polyline>
+<circle cx="104.3" cy="699.5" r="7" fill="#b68420" stroke="#222"><title>ENK</title></circle>
+<circle cx="517.9" cy="407.5" r="7" fill="#b68420" stroke="#222"><title>ENK</title></circle>
+<polyline points="104.3,715.7 225.9,715.7 534.1,407.5" fill="none" stroke="#20b6b0" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>ENL</title></polyline>
+<circle cx="104.3" cy="715.7" r="7" fill="#20b6b0" stroke="#222"><title>ENL</title></circle>
+<circle cx="534.1" cy="407.5" r="7" fill="#20b6b0" stroke="#222"><title>ENL</title></circle>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="32" font-size="22" font-weight="bold">shuffle4_n8: 0,53 ms</text>
+<text x="20" y="58" font-size="15" fill="#444">4 Netze, max. 7 Segmente, geprüft. Original: 7,06 s. Faktor 13.353×</text>
+<rect x="20.0" y="117.5" width="720.0" height="580.0" fill="#f6f8f6" stroke="#333"/>
+<polyline points="90.0,587.5 80.0,577.5 80.0,467.5 200.0,347.5 670.0,347.5" fill="none" stroke="#b62020" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>VCC</title></polyline>
+<circle cx="90.0" cy="587.5" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<circle cx="670.0" cy="347.5" r="7" fill="#b62020" stroke="#222"><title>VCC</title></circle>
+<polyline points="90.0,467.5 210.0,587.5 670.0,587.5" fill="none" stroke="#20b64c" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SCL</title></polyline>
+<circle cx="90.0" cy="467.5" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<circle cx="670.0" cy="587.5" r="7" fill="#20b64c" stroke="#222"><title>SCL</title></circle>
+<polyline points="90.0,347.5 210.0,227.5 670.0,227.5" fill="none" stroke="#7820b6" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>SDA</title></polyline>
+<circle cx="90.0" cy="347.5" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<circle cx="670.0" cy="227.5" r="7" fill="#7820b6" stroke="#222"><title>SDA</title></circle>
+<polyline points="90.0,227.5 100.0,217.5 670.0,217.5 680.0,227.5 680.0,457.5 670.0,467.5" fill="none" stroke="#b6a320" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><title>MFP</title></polyline>
+<circle cx="90.0" cy="227.5" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+<circle cx="670.0" cy="467.5" r="7" fill="#b6a320" stroke="#222"><title>MFP</title></circle>
+</svg>

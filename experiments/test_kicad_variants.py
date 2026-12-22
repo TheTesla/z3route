@@ -40,6 +40,10 @@ class Variants(unittest.TestCase):
             with open(t + "/v.json") as f:
                 v = json.load(f)["variants"]
             self.assertEqual({k for k in v if v[k]["verify_ok"]}, set(kv.TITLE))
+            old = {tuple(sorted(i.pts)) for i in kio.load(f"{EX}/airbag/airbag.kicad_pcb").items if i.kind == "track"}
+            new = [tuple(sorted(i.pts)) for i in kio.load(f"{t}/v_arc.kicad_pcb").items if i.kind == "track"]
+            self.assertLess(sum(p in old for p in new), len(old))      # the tracks are replaced, not doubled
+            self.assertEqual(len(new), len(set(new)))
             for n in ("iso", "arc"):                         # written files load and keep all pads
                 self.assertEqual(sum(i.kind == "pad" for i in kio.load(f"{t}/v_{n}.kicad_pcb").items), sum(i.kind == "pad" for i in kio.load(f"{EX}/airbag/airbag.kicad_pcb").items))
 

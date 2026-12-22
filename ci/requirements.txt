@@ -1,0 +1,5 @@
+bitwuzla
+numpy
+scipy
+shapely
+z3-solver

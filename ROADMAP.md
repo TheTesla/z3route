@@ -321,5 +321,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   und exaktem Geometrie-Verifier (`experiments/grid_router.py`).
   *(2026-12-22: 2-Netz-Kreuzung 1/2 Layer verifiziert; Bus 1000 Netze in
   1,78 s, Bus 2000 Netze in 7,21 s, alle `verify_ok=True`; Tests 4/4.
-  Nächste Schritte: Rip-up/Reroute, Via-Kosten, realistische Multi-Layer-
+  V87: Rip-up/Reroute + eindeutige Zufalls-Terminals: random 20/20 (0,057 s),
+  random 100/100 (4 Layer, 1,591 s), Tests 5/5; random 500 nach 60 s Timeout.
+  Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

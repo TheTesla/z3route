@@ -17,6 +17,7 @@ import heapq
 import json
 import math
 import os
+import random
 import time
 
 DIRS8 = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
@@ -51,8 +52,11 @@ class Router:
     def inside(self, x, y, layer):
         return 0 <= layer < self.layers and 0 <= x < self.width and 0 <= y < self.height
 
-    def route_net(self, nid, start, goal):
-        """start/goal = (layer,x,y). Returns list of points or None."""
+    def route_net(self, nid, start, goal, soft=False, conflict_penalty=200):
+        """start/goal = (layer,x,y). Returns list of points or None.
+
+        soft=True permits occupied nodes at a high penalty (rip-up search).
+        """
         if start == goal:
             return [start]
         blocked = set(self.node_occ)
@@ -60,7 +64,7 @@ class Router:
         for term, owner in self.net_terms.items():
             if owner != nid:
                 blocked.add(term)
-        if start in blocked or goal in blocked:
+        if not soft and (start in blocked or goal in blocked):
             return None
 
         def h(node):
@@ -84,9 +88,11 @@ class Router:
                 if not self.inside(nx, ny, l):
                     continue
                 nxt = (l, nx, ny)
-                if nxt in blocked:
+                if not soft and nxt in blocked:
                     continue
                 cost = 10 if dx == 0 or dy == 0 else 14
+                if soft and (nxt in self.node_occ or nxt in self.net_terms):
+                    cost += conflict_penalty
                 if dx and dy:
                     sq = (l, min(x, nx), min(y, ny))
                     orient = "\\" if dx * dy > 0 else "/"
@@ -104,9 +110,11 @@ class Router:
                     if not (0 <= nl < self.layers):
                         continue
                     nxt = (nl, x, y)
-                    if nxt in blocked:
+                    if not soft and nxt in blocked:
                         continue
                     ng = g + self.via_cost
+                    if soft and (nxt in self.node_occ or nxt in self.net_terms):
+                        ng += conflict_penalty
                     if ng < gscore.get(nxt, math.inf) - 1e-9:
                         gscore[nxt] = ng
                         parent[nxt] = cur
@@ -136,6 +144,22 @@ class Router:
         self.net_terms[path[0]] = nid
         self.net_terms[path[-1]] = nid
         return True
+
+    def remove_path(self, nid):
+        path = self.paths.pop(nid, None)
+        if path is None:
+            return
+        for node in path:
+            if self.node_occ.get(node) == nid:
+                del self.node_occ[node]
+        for p, q in zip(path, path[1:]):
+            if p[0] == q[0] and p[1] != q[1] and p[2] != q[2]:
+                key = diag_key(p[0], (p[1], p[2]), (q[1], q[2]))
+                if self.diag_occ.get(key[:3]) == key[3]:
+                    del self.diag_occ[key[:3]]
+        for node in (path[0], path[-1]):
+            if self.net_terms.get(node) == nid:
+                del self.net_terms[node]
 
 
 def compress_path(path):
@@ -201,14 +225,15 @@ def make_instance(mode, n_nets, layers, width, height):
                 raise SystemExit(f"bus needs more height (nets={n_nets}, height={height})")
             nets.append(((0, 4, y), (0, width - 4, y)))
     elif mode == "random":
-        # deterministic pseudo-random endpoints on the first layer
+        # deterministic pseudo-random endpoints on the first layer;
+        # terminals are unique cells (no duplicate pads)
+        cells = [(x, y) for x in range(2, width - 2) for y in range(2, height - 2)]
+        if 2 * n_nets > len(cells):
+            raise SystemExit("random: not enough grid cells for unique terminals")
+        rng = random.Random(12345 + 1000 * n_nets + 31 * width + 17 * height)
+        chosen = rng.sample(cells, 2 * n_nets)
         for i in range(n_nets):
-            x0 = 2 + (i * 37) % max(1, width - 8)
-            y0 = 2 + (i * 53) % max(1, height - 8)
-            x1 = 2 + (i * 97 + 11) % max(1, width - 8)
-            y1 = 2 + (i * 71 + 7) % max(1, height - 8)
-            if (x0, y0) == (x1, y1):
-                x1 = (x1 + 1) % (width - 4) + 2
+            (x0, y0), (x1, y1) = chosen[2 * i], chosen[2 * i + 1]
             nets.append(((0, x0, y0), (0, x1, y1)))
     else:
         raise SystemExit("unknown mode")
@@ -222,12 +247,45 @@ def run(mode, n_nets, layers, width, height, timeout=None):
     # route shorter nets first; deterministic tie-break by id
     order = sorted(range(len(nets)),
                    key=lambda i: (abs(nets[i][0][1] - nets[i][1][1]) + abs(nets[i][0][2] - nets[i][1][2]), i))
-    routed = 0
+    failed = []
     for nid in order:
         s, g = nets[nid]
         path = r.route_net(nid, s, g)
         if path is not None and r.commit(nid, path):
-            routed += 1
+            pass
+        else:
+            failed.append(nid)
+    passes = 0
+    max_passes = 5
+    while failed and passes < max_passes:
+        passes += 1
+        new_failed = []
+        ripped_queue = []
+        for nid in failed:
+            s, g = nets[nid]
+            path = r.route_net(nid, s, g, soft=True)
+            if path is None:
+                new_failed.append(nid)
+                continue
+            owners = sorted({r.node_occ[node] for node in path
+                             if node in r.node_occ and r.node_occ[node] != nid})
+            for own in owners:
+                r.remove_path(own)
+            if not r.commit(nid, path):
+                new_failed.append(nid)
+                continue
+            ripped_queue.extend(owners)
+        for nid in sorted(set(ripped_queue)):
+            if nid in r.paths:
+                continue
+            s, g = nets[nid]
+            path = r.route_net(nid, s, g)
+            if path is not None and r.commit(nid, path):
+                pass
+            else:
+                new_failed.append(nid)
+        failed = sorted(set(new_failed))
+    routed = len(r.paths)
     wall = time.perf_counter() - t0
     full_paths = {i: list(p) for i, p in r.paths.items()}
     paths = {i: compress_path(p) for i, p in r.paths.items()}
@@ -236,6 +294,7 @@ def run(mode, n_nets, layers, width, height, timeout=None):
     return {
         "mode": mode, "nets": len(nets), "routed": routed, "layers": layers,
         "width": width, "height": height, "wall_s": round(wall, 3),
+        "ripup_passes": passes, "failed": failed[:8],
         "verify_ok": not probs, "problems": probs[:8],
         "paths": paths,
     }

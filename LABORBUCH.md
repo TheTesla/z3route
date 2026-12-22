@@ -3146,3 +3146,37 @@ Modell.
 **Conclusion:** R-F gestartet; Raster-/A*-Prototyp verifiziert und getestet.
 
 
+## V87 — R-F Rip-up/Reroute + zufällige Multi-Layer-Boards (2026-12-22)
+
+**Annahme:** Sequenzielles A* scheitert auf zufälligen Boards an
+Reihenfolgeblockaden; ein Soft-Conflict-A*-Rip-up (belegte Knoten mit hoher
+Strafe erlauben, kollidierende Netze entfernen, danach neu routen) hebt die
+Erfolgsquote. Außerdem muss der Zufallsgenerator eindeutige Pads erzeugen
+(vorher kollidierten zwei Terminals).
+
+**Begründung:** `experiments/grid_router.py`: `route_net(soft=True)`,
+`remove_path`, Rip-up-Schleife (max. 5 Runden), eindeutige Zufalls-Terminals;
+Tests erweitert.
+
+**Beobachtung (alle `verify_ok=True`):**
+
+| Instanz | Layer | Grid | Netz | Wall | Runden | geroutet |
+|---|---:|---|---:|---:|---:|---:|
+| random | 2 | 60×60 | 20 | 0,057 s | 1 | **20/20** |
+| random | 4 | 100×100 | 100 | **1,591 s** | 2 | **100/100** |
+| bus | 1 | 80×8004 | 2000 | 7,223 s | 0 | 2000/2000 |
+| random | 4 | 200×200 | 500 | >60 s Timeout | — | offen |
+
+JSON: `results/runs/grid_random20_l2_20261222.json`,
+`grid_random100_l4_20261222.json`; Tests `experiments/test_grid_router.py`:
+**5/5 OK**.
+
+**Auswertung:** Rip-up/Reroute löst die zufälligen 20-/100-Netz-Boards
+vollständig verifiziert; 500 Netze auf 200×200×4 brauchen noch mehr
+Optimierung (Suchraum/Priorität). Der Bus-2000-Fall bleibt unverändert
+schnell.
+
+**Conclusion:** R-F-Rip-up implementiert/verifiziert; nächste Schritte:
+500-Netz-Performance, Via-/Layer-Kosten, realistische Boards.
+
+

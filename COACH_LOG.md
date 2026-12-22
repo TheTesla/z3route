@@ -664,3 +664,13 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - Verifikation: `results/runs/grid_bus{1000,2000}_20261221.json`,
   `experiments/test_grid_router.py`.
 - Nächster Schritt: Rip-up/Reroute + Multi-Layer-Qualität.
+
+## 2026-12-22 — R-F Rip-up/Reroute + zufällige Multi-Layer-Boards
+
+- Aufgabe: Soft-Conflict-A*-Rip-up/Reroute, eindeutige Terminal-Generierung,
+  Tests erweitern.
+- Ergebnis: random 20/20 (0,057 s), random 100/100 4 Layer (1,591 s),
+  verify_ok=True; Bus 2000 weiter 7,223 s; random 500 >60 s Timeout;
+  Tests 5/5.
+- Verifikation: `results/runs/grid_random{20_l2,100_l4}_20261222.json`.
+- Nächster Schritt: 500-Netz-Performance/Via-Kosten.

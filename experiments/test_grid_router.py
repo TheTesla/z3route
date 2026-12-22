@@ -18,9 +18,14 @@ class TestGridRouter(unittest.TestCase):
         self.assertEqual(res["routed"], 1000)
         self.assertTrue(res["verify_ok"], res["problems"])
 
-    def test_random_two_layers_verifies(self):
+    def test_random_two_layers_all_routed(self):
         res = gr.run("random", 20, 2, 60, 60)
-        self.assertGreaterEqual(res["routed"], 18)
+        self.assertEqual(res["routed"], 20)
+        self.assertTrue(res["verify_ok"], res["problems"])
+
+    def test_random_100_four_layers_all_routed(self):
+        res = gr.run("random", 100, 4, 100, 100)
+        self.assertEqual(res["routed"], 100)
         self.assertTrue(res["verify_ok"], res["problems"])
 
 

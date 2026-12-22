@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T12:07:39",
+  "workers": 1,
+  "timeout_s": 180.0,
+  "wall_s": 180.75,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus2_s26",
+      "nets": 2,
+      "n_seg": 26,
+      "pitch": 8,
+      "result": "timeout",
+      "verify_ok": null,
+      "problems": [],
+      "t_build_s": 0.625,
+      "t_solve_s": 180.111,
+      "size_mb": 136.42,
+      "smt2": "/tmp/poly_par_bus2_s26_ev4d805u.smt2"
+    }
+  ]
+}

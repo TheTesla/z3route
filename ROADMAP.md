@@ -426,3 +426,5 @@ Paar-/Clearance-Constraints entfällt.
   V127/O144: P5 n_seg pro Netz in `polyroute.py`: bus2 [8,10] sat/verifiziert
   in 1,491 s; Test `test_per_net_segments_build`.
   V128/O145: Gesamtsuite 57/57 OK (Wall 50,37 s).
+  V129/O146: Polygon bus2_s26 Timeout 180 s (136,42 MB); bus2_s24 bleibt
+  Bestwert (Segmentgrenze 24↔26).

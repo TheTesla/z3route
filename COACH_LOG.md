@@ -917,6 +917,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - 7 unittest-Module parallel: 57/57 OK, Wall 50,37 s;
   `results/runs/test_suite_20261222_extended.json`; Doku V128/O145.
 
+## 2026-12-22 — R-C bus2_s26 Timeout
+
+- bus2_s26: timeout 180,11 s, SMT2 136,42 MB, verify_ok=None;
+  `results/runs/poly_bus2_s26_20261222.json`; Doku V129/O146.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

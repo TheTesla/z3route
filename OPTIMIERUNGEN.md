@@ -802,6 +802,10 @@ gerade · `[ ]` offen
 - [x] **O145 — Gesamtsuite 57/57 (Polygon).**
   Alle 7 unittest-Module parallel: 57/57 OK, Wall 50,37 s (V128).
 
+- [~] **O146 — R-C Polygon bus2_s26 Timeout (R-C).**
+  bus2_s26: timeout 180,11 s (SMT2 136,42 MB); bus2_s24 99,868 s bleibt
+  Bestwert, Segmentgrenze 24↔26 (V129).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

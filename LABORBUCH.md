@@ -3984,3 +3984,14 @@ isolation_proto 3, isolation_45 5); JSON
 **Conclusion:** Suite inklusive per-Netz-n_seg-Test 57/57 grün.
 
 
+## V129 — R-C: Polygon bus2_s26 Timeout (Segmentgrenze) (2026-12-22)
+
+**Beobachtung:** `bench_poly_parallel.py --workers 1 --timeout 180
+--cases bus2_s26:2:26`: **timeout** nach 180,11 s, Build 0,625 s, SMT2
+136,42 MB, `verify_ok=None`; JSON
+`results/runs/poly_bus2_s26_20261222.json`. bus2_s24 bleibt mit 99,868 s
+verifiziert; die Segmentgrenze liegt damit zwischen 24 und 26.
+
+**Conclusion:** bus2_s26 ehrlich als Timeout dokumentiert.
+
+

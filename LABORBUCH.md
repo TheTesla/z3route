@@ -4302,6 +4302,23 @@ JSON `results/runs/grid_random850_l4_vc3_cp20_p20_20261222.json`.
 (nur 1–3 fehlende Netze, nicht verifiziert).
 
 
+## V151 — R-F: `--long-first` + random 855 verifiziert (2026-12-22)
+
+**Umsetzung:** `grid_router.py` neue Option `--long-first`
+(längste Netze zuerst; sonst kürzeste zuerst); Test
+`test_long_first_order`; `test_grid_router` **8/8 OK**.
+
+**Beobachtung:** `random 855/4L/300×300`, vc3, cp20, p20, `--long-first`:
+**855/855, `verify_ok=True`**, 9 Runden, **106,01 s**, Länge 150470,35,
+15640 Vias; `860` long-first timeout >125 s.
+
+JSON `results/runs/grid_random855_l4_vc3_cp20_p20_longfirst_20261222.json`.
+
+**Conclusion:** Long-first bringt 855 zur Vollständigkeit (neuer
+4-Layer-Bestwert); 860 bleibt außerhalb.
+
+
+
 
 
 

@@ -1026,6 +1026,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 
 - 855 854/855, 860 p30 857/860, 860 vc2/4 >140 s Timeout; Doku V150/O166.
 
+## 2026-12-22 — R-F long-first 855
+
+- `--long-first`: 855/855 in 106,01 s (9 Runden, 15640 Vias); 860 >125 s;
+  Tests 8/8; Doku V151/O167.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

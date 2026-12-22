@@ -33,6 +33,11 @@ class TestGridRouter(unittest.TestCase):
         self.assertEqual(res["routed"], 20)
         self.assertTrue(res["verify_ok"], res["problems"])
 
+    def test_long_first_order(self):
+        res = gr.run("random", 20, 2, 60, 60, long_first=True)
+        self.assertEqual(res["routed"], 20)
+        self.assertTrue(res["verify_ok"], res["problems"])
+
     def test_verify_board_reports_missing_net(self):
         width = height = 6
         nets = {0: ((0, 1, 1), (0, 3, 1)), 1: ((0, 1, 4), (0, 3, 4))}

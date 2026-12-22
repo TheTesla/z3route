@@ -886,6 +886,10 @@ gerade · `[ ]` offen
   855 p20 854/855 (109,22 s); 860 p30 857/860 (140,98 s); 860 vc2/4
   >140 s Timeout; 850 bleibt höchster vollständiger Wert (V150).
 
+- [x] **O167 — R-F `--long-first` + 855 verifiziert (R-F).**
+  long-first: 855/855 106,01 s, 9 Runden, 15640 Vias; 860 >125 s; Test
+  8/8 OK (V151).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

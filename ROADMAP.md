@@ -346,5 +346,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   schneller, Routen identisch; random 1000 >130 s Timeout.
   V96: random 1000 / 6 Layer / 300×300: **1000/1000**, 109,232 s,
   4 Runden, `verify_ok=True`; 4 Layer >125–130 s Timeout.
+  V98: `verify_ok` verlangt alle Netze; 500-Netz/4-Layer-Demo
+  (`grid_random500_l4_demo_20261222.png`) mit 500/500, 25,201 s, 5564 Vias.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

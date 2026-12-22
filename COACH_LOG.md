@@ -754,3 +754,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   --adaptive-batch 0,090 s (vorher 0,337 s), diagbus6 0,088 s, fanout6
   0,086 s; shuffle3/tangle3 weiter sat/verifiziert.
 - Verifikation: frische Läufe `/tmp/bw_adapt2_*.json`; Doku V97/O115.
+
+## 2026-12-22 — R-F Verifikationsschärfe + 500-Netz-Demo
+
+- `verify_ok` verlangt jetzt `routed == len(nets)`; Demo auf
+  `LineCollection`/Sammel-Scatter umgestellt.
+- random 500/4 L/200×200 vc5 cp20 p12: 500/500, 25,201 s, 5564 Vias,
+  `verify_ok=True`; Demo `results/grid_random500_l4_demo_20261222.{svg,png,json}`;
+  Tests 5/5.
+- Verifikation: Demo-JSON + Testlauf; Doku V98/O116.

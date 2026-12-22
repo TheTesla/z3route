@@ -377,7 +377,8 @@ def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=
         "mode": mode, "nets": len(nets), "routed": routed, "layers": layers,
         "width": width, "height": height, "wall_s": round(wall, 3),
         "ripup_passes": passes, "failed": failed[:8],
-        "verify_ok": not probs, "problems": probs[:8],
+        "verify_ok": (not probs) and (routed == len(nets)),
+        "problems": probs[:8],
         "total_length": round(total_length, 2), "vias": vias,
         "paths": paths,
     }

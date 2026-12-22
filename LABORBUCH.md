@@ -3433,3 +3433,26 @@ Entflechtung bleibt netpair-optimiert.
 **Conclusion:** Adaptive Regel sauber auf Entflechtung begrenzt.
 
 
+## V98 — R-F Verifikationsschärfe + großer Demo-Plot (500 Netze) (2026-12-22)
+
+**Annahme:** `verify_ok` muss zusätzlich zu geometrisch korrekten Pfaden
+verlangen, dass *alle* Netze geroutet sind; außerdem muss die Demo für
+hunderte Netze mit `LineCollection`/Sammel-Scatter statt Einzel-`plot`-
+Aufrufen effizient renderbar sein.
+
+**Umsetzung:** `verify_ok = (not probs) and (routed == len(nets))`;
+`demo_grid_router.py` nutzt `LineCollection` je Layer, gesammelte Via-/Pad-
+Scatter und Optionen `--via-cost/--conflict-penalty/--max-passes`.
+
+**Beobachtung:** random 500 / 4 Layer / 200×200, vc5 cp20 p12:
+**500/500**, `verify_ok=True`, Wall **25,201 s**, Länge 55617, 5564 Vias,
+8 Runden; Demo `results/grid_random500_l4_demo_20261222.{svg,png,json}`
+(PNG 1,2 MB, SVG 5,0 MB); Tests `test_grid_router` **5/5 OK** (1,353 s).
+
+**Auswertung:** Ein unvollständiger Lauf (z. B. max-passes 5, 491/500) wird
+jetzt ehrlich `verify_ok=False`; komplette Läufe bleiben True. Große Demos
+sind ohne Einzelplot-Overhead renderbar.
+
+**Conclusion:** Verifikationssemantik geschärft und 500-Netz-Demo gebaut.
+
+

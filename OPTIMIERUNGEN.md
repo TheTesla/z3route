@@ -671,6 +671,11 @@ gerade · `[ ]` offen
   `--adaptive-batch` greift nur bei `shuffle`/`tangle`/`crossing`; bus6_n8
   0,337→0,090 s, diagbus6 0,088 s, fanout6 0,086 s (V97).
 
+- [x] **O116 — R-F Verifikationsschärfe + 500-Netz-Demo (R-F).**
+  `verify_ok` verlangt jetzt alle Netze geroutet; Demo mit `LineCollection`
+  und Sammel-Scatter. random 500/4 L/200×200 vc5 cp20 p12: 500/500, 25,201 s,
+  5564 Vias, `verify_ok=True`; Tests 5/5 (V98).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

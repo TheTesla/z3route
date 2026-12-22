@@ -164,7 +164,7 @@ def main():
 
     wall0 = time.perf_counter()
     board = make_board(args.family, args.T, args.n)
-    if args.adaptive_batch:
+    if args.adaptive_batch and board.family in ("shuffle", "tangle", "crossing"):
         if board.T <= 6:
             args.batch_mode = "netpair"
         if board.T >= 4:

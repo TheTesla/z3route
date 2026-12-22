@@ -122,7 +122,8 @@ Ausgangspunkt ist der Lazy-CEGAR-Pfad mit Bitwuzla
   T=6/7 netpair `unknown`, Pair+Cap bleibt. Faktor 100 Entflechtung offen.
   V95/O113: T=6 netpair + Near1 + Cap192: shuffle6_n8 **25,000 s**/6 Runden
   (1,42× vs. 35,463 s), `verify_ok=True`; T=7 netpair+Cap128 `unknown`,
-  bleibt Pair+Cap128 82,022 s.*
+  bleibt Pair+Cap128 82,022 s. V97/O115: adaptive Batch nur noch für
+  shuffle/tangle/crossing; bus6_n8 0,090 s, diagbus6 0,088 s, fanout6 0,086 s.*
 
 **Zwischenstand 2026-12-19 (LABORBUCH V19):** `--lazy-intervals` in
 `run_bitwuzla_lazy.py` (Intervallgleichheiten erst bei Gebrauch) bringt auf

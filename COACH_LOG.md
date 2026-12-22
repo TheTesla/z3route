@@ -747,3 +747,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   109,232 s, `verify_ok=True`; 4 Layer (300/400) >125–130 s Timeout.
 - Verifikation:
   `results/runs/grid_random1000_l6_vc5_cp20_p12_flat_20261222.json`.
+
+## 2026-12-22 — R-E adaptive Batch auf Entflechtungsfamilien begrenzt
+
+- `--adaptive-batch` greift nur bei shuffle/tangle/crossing; bus6_n8
+  --adaptive-batch 0,090 s (vorher 0,337 s), diagbus6 0,088 s, fanout6
+  0,086 s; shuffle3/tangle3 weiter sat/verifiziert.
+- Verifikation: frische Läufe `/tmp/bw_adapt2_*.json`; Doku V97/O115.

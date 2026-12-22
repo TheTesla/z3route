@@ -3412,3 +3412,24 @@ Bus 5000 (1 Layer) bleibt der große Skalierungsbeleg.
 **Conclusion:** random-1000-Meilenstein auf 6 Layern erreicht.
 
 
+## V97 — R-E: Adaptive-Batch nicht auf allgemeine Familien anwenden (2026-12-22)
+
+**Annahme:** Die für Entflechtung optimierte adaptive Regel (netpair/Near1/
+Cap) ist auf `bus`/`diagbus`/`fanout` kontraproduktiv; sie soll nur für
+`shuffle`/`tangle`/`crossing` greifen.
+
+**Umsetzung:** `if args.adaptive_batch and board.family in
+("shuffle","tangle","crossing")`; andere Familien behalten die Default-
+Parameter.
+
+**Beobachtung:** `bus6_n8 --adaptive-batch` vorher 0,337 s, jetzt **0,090 s**
+(1 Runde, 0 hinzugefügt); `diagbus6_n8` 0,088 s; `fanout6_n8` 0,086 s;
+`shuffle3_n8` 0,598 s (2 Runden, 49), `tangle3_n8` 1,754 s (2 Runden, 147),
+alle `sat`/`verify_ok=True`.
+
+**Auswertung:** Verhindert ungewollte Regressionen auf allgemeinen Familien;
+Entflechtung bleibt netpair-optimiert.
+
+**Conclusion:** Adaptive Regel sauber auf Entflechtung begrenzt.
+
+

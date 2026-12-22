@@ -21,10 +21,6 @@ import sys
 from collections import deque
 
 import z3
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.collections import LineCollection
 
 
 def make_case(name):
@@ -133,6 +129,10 @@ def verify_labels(W, H, T, pads, labels):
 
 
 def render(W, H, T, pads, labels, out_prefix):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.collections import LineCollection
     cmap = plt.get_cmap("tab10")
     fig, ax = plt.subplots(figsize=(max(4, W / 2), max(3, H / 2)), dpi=160)
     for y in range(H):

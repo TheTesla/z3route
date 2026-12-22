@@ -15,10 +15,6 @@ import time
 from collections import deque
 
 import z3
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.collections import PolyCollection, LineCollection
 
 
 def make_case(name):
@@ -157,6 +153,10 @@ def verify_labels(W, H, T, pads, faces, fsq, edges, nbrs, labels, clearance=Fals
 
 
 def render(W, H, T, faces, edges, labels, pads, out_prefix, clearance=False):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.collections import PolyCollection, LineCollection
     cmap = plt.get_cmap("tab10")
     fig, ax = plt.subplots(figsize=(max(4, W / 1.5), max(3, H / 1.5)), dpi=160)
     polys = [faces[i] for i in range(len(faces))]

@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-22",
+  "parallel_wall_s": 49.76,
+  "modules": {
+    "test_centerline": {
+      "rc": 0,
+      "ok": true,
+      "tests": 3,
+      "time_s": 1.254
+    },
+    "test_polyroute": {
+      "rc": 0,
+      "ok": true,
+      "tests": 27,
+      "time_s": 49.603
+    },
+    "test_grid_router": {
+      "rc": 0,
+      "ok": true,
+      "tests": 5,
+      "time_s": 2.243
+    },
+    "test_blinker_rotation": {
+      "rc": 0,
+      "ok": true,
+      "tests": 4,
+      "time_s": 0.012
+    },
+    "test_branch_model": {
+      "rc": 0,
+      "ok": true,
+      "tests": 8,
+      "time_s": 0.005
+    },
+    "test_isolation_proto": {
+      "rc": 0,
+      "ok": true,
+      "tests": 3,
+      "time_s": 3.361
+    },
+    "test_isolation_45_proto": {
+      "rc": 0,
+      "ok": true,
+      "tests": 4,
+      "time_s": 1.124
+    }
+  },
+  "team_cnf_pp_scripts": {
+    "test_elim_only.py": "elim-only mismatches: 0 /500",
+    "test_p2_random.py": "mismatches: 0 /300"
+  },
+  "note": "All unittest modules including R-G prototypes passed in parallel (lazy matplotlib imports)."
+}

@@ -3759,3 +3759,17 @@ JSON `results/grid_bus1000_demo_20261222.json`.
 **Conclusion:** Visueller 1000-Netz-Bus-Demo vorhanden.
 
 
+## V115 — R-G Tests laufen ohne Matplotlib-Import + Gesamtsuite 54/54 (2026-12-22)
+
+**Umsetzung:** Matplotlib/PIL-Importe in `isolation_proto.py` und
+`isolation_45_proto.py` in `render()` verschoben (Tests importieren nur noch
+das Modell; kein PIL/Matplotlib nötig).
+
+**Beobachtung:** Isolationstests 7/7 OK; paralleler Gesamtlauf aller 7
+unittest-Module: **54/54 Tests OK**, Wall 49,76 s (centerline 3, polyroute
+27, grid_router 5, blinker 4, branch 8, isolation_proto 3, isolation_45 4);
+`results/runs/test_suite_20261222_extended.json`.
+
+**Conclusion:** Gesamtsuite inklusive R-G-Prototypen grün.
+
+

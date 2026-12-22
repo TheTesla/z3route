@@ -740,6 +740,11 @@ gerade · `[ ]` offen
   `demo_grid_router.py --mode bus --nets 1000`: 1000/1000, 0,287 s,
   `verify_ok=True`; PNG/JSON `results/grid_bus1000_demo_20261222.*` (V114).
 
+- [x] **O132 — R-G Matplotlib lazy + Gesamtsuite 54/54 (R-G).**
+  matplotlib/PIL-Importe in `render()` verschoben; isolations-Tests 7/7,
+ Gesamtsuite 54/54 OK, Wall 49,76 s
+  (`results/runs/test_suite_20261222_extended.json`, V115).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

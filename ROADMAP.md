@@ -358,5 +358,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   Demo `poly_bus10_s8_demo_20261222.svg` (padcov=1, islands=0).
   V103: Polygon bus12_s8 68,287 s (757,64 MB), sat/`verify_ok=True`.
   V104: Polygon bus14_s8 105,195 s (1036,88 MB), sat/`verify_ok=True`.
+  V105: R-E-Demo `shuffle3_n12_adaptive_netpair_demo_20261222.{svg,png}`
+  (adaptive netpair, 1,619 s, verifiziert).
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

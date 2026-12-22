@@ -800,3 +800,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 
 - bus14_s8: 105,195 s, SMT2 1036,88 MB, sat/`verify_ok=True`.
 - Verifikation: `results/runs/poly_bus14_s8_20261222.json`; Doku V104/O121.
+
+## 2026-12-22 — R-E Demo shuffle3_n12
+
+- Demo SVG/PNG aus `results/runs/shuffle3_n12_adaptive_netpair_20261222.json`
+  gerendert; visuell geprüft (3 Netze, getauschte Pads, keine Cross-Netz-
+  Kreuzungen).
+- Verifikation:
+  `results/shuffle3_n12_adaptive_netpair_demo_20261222.{svg,png}`; Doku
+  V105/O122.

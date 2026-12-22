@@ -694,6 +694,10 @@ gerade · `[ ]` offen
 - [x] **O121 — R-C Polygon bus14_s8 (R-C).**
   bus14_s8: 105,195 s, SMT2 1036,88 MB, sat + `verify_ok=True` (V104).
 
+- [x] **O122 — R-E Demo shuffle3_n12 adaptive netpair (R-E).**
+  SVG/PNG-Demo des 1,619-s-Laufs (`shuffle3_n12_adaptive_netpair_demo_20261222.*`,
+  V105).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

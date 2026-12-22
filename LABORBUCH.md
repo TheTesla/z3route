@@ -3562,3 +3562,16 @@ teuer (bus2_s24 99,9 s); STP-P-Grenze bus3_s16 unverändert.
 **Conclusion:** bus14_s8 verifiziert gelöst.
 
 
+## V105 — R-E Demo für shuffle3_n12 (adaptive netpair) (2026-12-22)
+
+**Beobachtung:** `demo_routing_instance.py` rendert den verifizierten
+`shuffle3_n12`-Lauf (adaptive netpair, 1,619 s, 2 Runden, `verify_ok=True`)
+als SVG/PNG (`results/shuffle3_n12_adaptive_netpair_demo_20261222.{svg,png}`);
+Pads links quadratisch, rechts Rauten, VCC/SCL tauschen die Positionen,
+SDA bleibt waagerecht; keine Kreuzungen zwischen verschiedenen Netzen
+(gemäß Verifier; Same-Net-Selbstberührung ist wie im Centerline-Modell
+nicht eingeschränkt).
+
+**Conclusion:** R-E-Demo für die schnellste 3-Netz-Entflechtung aktualisiert.
+
+

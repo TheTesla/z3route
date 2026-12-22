@@ -819,6 +819,10 @@ gerade · `[ ]` offen
   Gimsatul/Kissat: shuffle3 2,45/8,50 s, shuffle4 12,54/21,41 s, tangle3
   3,84/8,80 s, alle verify; stm32 T30 n8 Encoder nicht fertig (V133).
 
+- [x] **O150 — Grid-Router-Seed-Option + Portfolio-Test (R-F).**
+  `--seed` shuffelt Initialreihenfolge; `test_grid_router` 7/7 OK;
+  8-Seed-Portfolio random1000/4L timeout >135 s (V134).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

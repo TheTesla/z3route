@@ -314,7 +314,7 @@ def make_instance(mode, n_nets, layers, width, height):
     return nets
 
 
-def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=40, conflict_penalty=200, max_passes=5):
+def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=40, conflict_penalty=200, max_passes=5, seed=0):
     nets = make_instance(mode, n_nets, layers, width, height)
     r = Router(width, height, layers, via_cost=via_cost, weight=weight,
                conflict_penalty=conflict_penalty)
@@ -322,6 +322,8 @@ def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=
     # route shorter nets first; deterministic tie-break by id
     order = sorted(range(len(nets)),
                    key=lambda i: (abs(nets[i][0][1] - nets[i][1][1]) + abs(nets[i][0][2] - nets[i][1][2]), i))
+    if seed:
+        random.Random(seed).shuffle(order)
     failed = []
     for nid in order:
         s, g = nets[nid]
@@ -399,12 +401,14 @@ def main():
     ap.add_argument("--via-cost", type=float, default=40)
     ap.add_argument("--conflict-penalty", type=float, default=200)
     ap.add_argument("--max-passes", type=int, default=5)
+    ap.add_argument("--seed", type=int, default=0,
+                    help="0 = shortest-first order; nonzero shuffles initial order")
     ap.add_argument("--out", default="")
     args = ap.parse_args()
     res = run(args.mode, args.nets, args.layers, args.width, args.height,
               weight=args.weight, via_cost=args.via_cost,
               conflict_penalty=args.conflict_penalty,
-              max_passes=args.max_passes)
+              max_passes=args.max_passes, seed=args.seed)
     meta = {k: v for k, v in res.items() if k != "paths"}
     print(json.dumps(meta), flush=True)
     if args.out:

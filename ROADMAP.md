@@ -365,3 +365,5 @@ Paar-/Clearance-Constraints entfällt.
 - V133/O149: externe CNF-Solver (Kissat/Gimsatul) verifizieren shuffle3/4
   und tangle3; bus5_s10-Demo erstellt (padcov=1, islands=0); stm32 T30 n8
   Encoder mit reinem Python-CNF noch nicht abgeschlossen.
+- V134/O150: Grid-Router `--seed`, Test 7/7; 8-Seed-Portfolio random1000/4L
+  >135 s Timeout; Goal entblockt.

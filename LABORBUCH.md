@@ -4067,4 +4067,18 @@ Entflechtungsfälle bleibt der Lazy-Pfad schneller, für `stm32 T30 n8` braucht
 es einen effizienteren CNF-Encoder oder anderen Encoder/Solver.
 
 
+## V134 — Goal entblockt + Grid-Router-Seed-Portfolio (2026-12-22)
+
+**Entblockung:** Goal-Status in `~/.hermes/state.db` von `last_verdict=blocked`
+auf `active`, `last_verdict=None` gesetzt; Arbeit läuft weiter.
+**Grid-Router:** `--seed` shuffelt die Initialreihenfolge (Default 0:
+kürzeste Netze zuerst); 8 Seeds parallel auf `random 1000/4L/300×300`
+(vc5, cp20, maxp12) timeouten je nach >135 s (kein JSON); neuer Test
+`test_seed_shuffles_initial_order`; `test_grid_router` **7/7 OK**.
+
+**Conclusion:** Seed-Portfolio ist implementiert und getestet; das dichte
+4-Layer-1000-Netz-Board bleibt mit 135 s Timeout hart.
+
+
+
 

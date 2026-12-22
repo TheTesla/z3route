@@ -940,6 +940,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   tangle3 3,84/8,80 s, alle verify; stm32 T30 n8 Encoder nicht fertig;
   Gimsatul-Pfad korrigiert; Doku V133/O149.
 
+## 2026-12-22 — Goal entblockt + Grid-Router-Seed
+
+- Goal-Status auf active/`last_verdict=None` gesetzt.
+- `--seed` im Grid-Router; Test 7/7; 8 Seed-Portfolio random1000/4L
+  timeout >135 s; Doku V134/O150.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

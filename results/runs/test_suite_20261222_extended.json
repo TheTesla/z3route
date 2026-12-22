@@ -1,49 +1,49 @@
 {
   "date": "2026-12-22",
-  "parallel_wall_s": 41.8,
+  "parallel_wall_s": 44.47,
   "modules": {
     "test_centerline": {
       "rc": 0,
       "ok": true,
       "tests": 3,
-      "time_s": 0.656
+      "time_s": 0.716
     },
     "test_polyroute": {
       "rc": 0,
       "ok": true,
       "tests": 28,
-      "time_s": 41.663
+      "time_s": 44.343
     },
     "test_grid_router": {
       "rc": 0,
       "ok": true,
       "tests": 7,
-      "time_s": 1.359
+      "time_s": 1.979
     },
     "test_blinker_rotation": {
       "rc": 0,
       "ok": true,
       "tests": 4,
-      "time_s": 0.011
+      "time_s": 0.014
     },
     "test_branch_model": {
       "rc": 0,
       "ok": true,
       "tests": 8,
-      "time_s": 0.007
+      "time_s": 0.005
     },
     "test_isolation_proto": {
       "rc": 0,
       "ok": true,
       "tests": 3,
-      "time_s": 1.913
+      "time_s": 2.955
     },
     "test_isolation_45_proto": {
       "rc": 0,
       "ok": true,
-      "tests": 8,
-      "time_s": 11.088
+      "tests": 9,
+      "time_s": 12.625
     }
   },
-  "note": "All unittest tests including no-pinch isolation and per-net n_seg tests passed in parallel."
+  "note": "All unittest tests including tactic/no-pinch/seed/per-net n_seg passed in parallel."
 }

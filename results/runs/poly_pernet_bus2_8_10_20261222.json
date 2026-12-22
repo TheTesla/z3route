@@ -1,0 +1,14 @@
+{
+  "instance": "bus2_pernet_nseg_8_10",
+  "nets": 2,
+  "n_seg": [
+    8,
+    10
+  ],
+  "result": "sat",
+  "t_build_s": 0.092,
+  "t_solve_s": 1.491,
+  "size_mb": 23.25,
+  "verify_ok": true,
+  "problems": []
+}

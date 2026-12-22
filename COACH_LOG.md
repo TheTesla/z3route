@@ -906,6 +906,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   net1 Pinch (`unique_vertices=False`) als Extraktionsgrenze notiert;
   Tests 5/5; Doku V126/O143.
 
+## 2026-12-22 — P5 n_seg pro Netz
+
+- `Problem`/`verify`/`varnames` unterstützen per-Netz-Segmentzahlen;
+  bus2 [8,10] sat/`verify_ok=True` in 1,491 s; `test_per_net_segments_build`;
+  TestBuilders 5/5; Doku V127/O144.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

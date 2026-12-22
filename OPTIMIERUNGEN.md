@@ -794,6 +794,11 @@ gerade · `[ ]` offen
   [1.0, 16.25] Summe 17.25 (<24, Rest Korridor); net1 Pinch
   (`unique_vertices=False`) als Extraktionsgrenze dokumentiert (V126).
 
+- [x] **O144 — P5 n_seg pro Netz (Polygon).**
+  `Problem`/`verify`/`varnames` unterstützen `n_seg` als Liste; bus2 [8,10]
+  sat/`verify_ok=True` in 1,491 s; `test_per_net_segments_build`; TestBuilders
+  5/5 OK (V127).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

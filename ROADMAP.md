@@ -423,3 +423,5 @@ Paar-/Clearance-Constraints entfällt.
   V126/O143: vorzeichenrichtige Flächen: `two45 --clearance` [1.0,16.25]
   Summe 17.25 (<24, Korridor 6.75); Pinch in net1 (`unique_vertices=False`)
   als Extraktionsgrenze dokumentiert.
+  V127/O144: P5 n_seg pro Netz in `polyroute.py`: bus2 [8,10] sat/verifiziert
+  in 1,491 s; Test `test_per_net_segments_build`.

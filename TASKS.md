@@ -65,8 +65,8 @@ Inselgröße vorgeben, Aufteilungsheuristic, oder erst grob (Signal route) dann
 Massefläche drumherum.
 
 ### P5 — n_seg pro Netz statt global
-Der Kanal-/Bus-Fall will 8 Kanten, der Abzweig 18. Globales n_seg zwingt beide
-auf denselben Wert. Per-Netz-Segmentzahlen machen die Formel kleiner.
+*(2026-12-22 erledigt: `Problem(layout,[8,10])` sat/verifiziert in 1,491 s,
+`verify_ok=True`; V127/O144.)*
 
 ### P6 — layers_via / weitere Feature-Cases abschließen
 `layers_via` läuft (Stand: >580 s); `pour_cutout` >900 s. Beide sollen wie die

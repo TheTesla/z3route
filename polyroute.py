@@ -526,8 +526,18 @@ class Problem:
                  net_boxes=None, skip_cross_net=False):
         self.layout = layout
         self.skip_cross_net = skip_cross_net
-        self.n_seg = n_seg
-        self.hole_seg = hole_seg or n_seg
+        n_nets = len(layout.nets)
+        def _seg_list(v, label):
+            if isinstance(v, int):
+                return [v] * n_nets
+            vals = list(v)
+            if len(vals) != n_nets:
+                raise ValueError("%s list length %d != number of nets %d"
+                                 % (label, len(vals), n_nets))
+            return vals
+        self.n_seg = _seg_list(n_seg, "n_seg")
+        self.hole_seg = _seg_list(hole_seg if hole_seg is not None else n_seg,
+                                  "hole_seg")
         self.W = W
         self.l_max = l_max
         self.min_l = min_l
@@ -552,7 +562,7 @@ class Problem:
                       "skipped": 0, "holes": 0, "via": 0, "sel": 0,
                       "group_unsound": 0}
         self.W = self._effective_W()
-        for n in (n_seg, self.hole_seg):
+        for n in self.n_seg + self.hole_seg:
             if n < 8 or n % 2:
                 raise ValueError("segment counts must be even and >= 8 (bend balance P-M=8)")
 
@@ -691,9 +701,9 @@ class Problem:
         nets = self.layout.nets
         allc = []
         for i, net in enumerate(nets):
-            conts = [self._contour(b, "%d" % i, self.n_seg)]
+            conts = [self._contour(b, "%d" % i, self.n_seg[i])]
             for h in range(net.holes):
-                conts.append(self._contour(b, "%dh%d" % (i, h), self.hole_seg))
+                conts.append(self._contour(b, "%dh%d" % (i, h), self.hole_seg[i]))
                 self.stats["holes"] += 1
             allc.append(conts)
             for c in conts:
@@ -761,12 +771,12 @@ class Problem:
             for i in range(len(nets)):
                 for j in range(i + 1, len(nets)):
                     if channels is not None:
-                        self.stats["skipped"] += self.n_seg * self.n_seg
+                        self.stats["skipped"] += self.n_seg[i] * self.n_seg[j]
                         continue
                     if not set(nets[i].layers) & set(nets[j].layers):
                         continue
                     if self.groups is not None and self.groups[i] != self.groups[j]:
-                        self.stats["skipped"] += self.n_seg * self.n_seg
+                        self.stats["skipped"] += self.n_seg[i] * self.n_seg[j]
                         if getattr(self, "boxes", None) is None:
                             self.stats["group_unsound"] = 1
                         continue
@@ -813,7 +823,7 @@ class Problem:
                     # The pad centre becomes a contour corner; the copper
                     # wedge at that corner covers the pad the same way the
                     # trace model passes through the pad centre.
-                    v = allc[i][0]["pts"][slot % self.n_seg]
+                    v = allc[i][0]["pts"][slot % self.n_seg[i]]
                     cons.append(v[0] == px)
                     cons.append(v[1] == py)
                     self.stats["pad"] += 1
@@ -891,11 +901,11 @@ class Problem:
 
     def varnames(self):
         for i, net in enumerate(self.layout.nets):
-            for k in range(self.n_seg):
+            for k in range(self.n_seg[i]):
                 for c in ("p%d_%d_x", "p%d_%d_y", "d%d_%d", "l%d_%d"):
                     yield c % (i, k)
             for h in range(net.holes):
-                for k in range(self.hole_seg):
+                for k in range(self.hole_seg[i]):
                     for c in ("p%dh%d_%d_x", "p%dh%d_%d_y", "d%dh%d_%d", "l%dh%d_%d"):
                         yield c % ((i, h, k) if c.count("%") == 3 else (i, k))
             for p in net.pads:
@@ -1074,12 +1084,21 @@ def verify(layout, n_seg, sol, hole_seg=None, W=8, pad_ring_mode="centre"):
     """Full geometric re-check of a model. Independent of the formula."""
     global W_EFF
     W_EFF = W
-    hole_seg = hole_seg or n_seg
-    r = Report()
     nets = layout.nets
+    def _seg_list(v, label):
+        if isinstance(v, int):
+            return [v] * len(nets)
+        vals = list(v)
+        if len(vals) != len(nets):
+            raise ValueError("%s list length %d != number of nets %d"
+                             % (label, len(vals), len(nets)))
+        return vals
+    n_seg = _seg_list(n_seg, "n_seg")
+    hole_seg = _seg_list(hole_seg if hole_seg is not None else n_seg, "hole_seg")
+    r = Report()
     conts = []
     for i, net in enumerate(nets):
-        cn = [n_seg] + [hole_seg] * net.holes
+        cn = [n_seg[i]] + [hole_seg[i]] * net.holes
         cl = []
         for c in range(len(cn)):
             pts, drs, ls = [], [], []

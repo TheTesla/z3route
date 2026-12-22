@@ -3958,3 +3958,19 @@ werden müsste. Tests 5/5 OK.
 Regionengrenzen-Extraktion ehrlich dokumentiert.
 
 
+## V127 — P5: n_seg pro Netz im Polygonmodell (2026-12-22)
+
+**Umsetzung:** `Problem` akzeptiert `n_seg` (und `hole_seg`) jetzt als int
+oder Liste pro Netz; `build`, `varnames`, `verify` und Skip-Statistiken
+arbeiten mit per-Netz-Segmentzahlen; Validierung (gerade, >=8, Listenlänge)
+bleibt erhalten.
+
+**Beobachtung:** `Problem(bus_layout(2,pitch=8), [8,10])`: Build 0,092 s,
+SMT2 23,25 MB, STP **sat** in 1,491 s, `verify_ok=True`; Variablen
+`p0_7_x`/`p1_9_x` vorhanden, `p1_10_x` nicht. Test
+`test_per_net_segments_build` ergänzt; `TestBuilders` **5/5 OK** (2,236 s).
+
+**Conclusion:** P5 umgesetzt und verifiziert; Bus-Fall kann 8 Kanten mit
+Abzweig-10+ kombinieren.
+
+

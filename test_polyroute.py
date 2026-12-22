@@ -179,6 +179,22 @@ class TestBuilders(unittest.TestCase):
         self.assertRaises(ValueError, Problem, lay, 7)
         self.assertRaises(ValueError, Problem, lay, 10, hole_seg=9)
 
+    def test_per_net_segments_build(self):
+        lay = Layout([Net("A", [(5, 5), (30, 5)]),
+                      Net("B", [(5, 20), (30, 20)])],
+                     xlim=(-2, 40), ylim=(-2, 30))
+        p = Problem(lay, [8, 10])
+        self.assertEqual(p.n_seg, [8, 10])
+        tb = TextBuilder()
+        p.build(tb)
+        declared = sorted(n for n, _ in tb.decls)
+        self.assertEqual(declared, sorted(p.varnames()))
+        names = set(p.varnames())
+        self.assertIn("p0_7_x", names)
+        self.assertIn("p1_9_x", names)
+        self.assertNotIn("p1_10_x", names)
+        self.assertRaises(ValueError, Problem, lay, [8])
+
     def test_pad_off_board_rejected(self):
         self.assertRaises(ValueError, Layout, [Net("A", [(0, 5)])], (1, 9), (1, 9))
 

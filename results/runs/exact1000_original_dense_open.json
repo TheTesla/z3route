@@ -1,0 +1,79 @@
+{
+ "jobs": 6,
+ "cpus": 16,
+ "timeout_s": 100,
+ "runs": [
+  {
+   "board": "dense6",
+   "result": "unknown",
+   "t_s": 106.258,
+   "verify_ok": null
+  },
+  {
+   "board": "dense3",
+   "result": "unknown",
+   "t_s": 110.489,
+   "verify_ok": null
+  },
+  {
+   "board": "dense1",
+   "result": "unknown",
+   "t_s": 112.267,
+   "verify_ok": null
+  },
+  {
+   "board": "dense25",
+   "result": "unknown",
+   "t_s": 114.488,
+   "verify_ok": null
+  },
+  {
+   "board": "dense13",
+   "result": "unknown",
+   "t_s": 117.155,
+   "verify_ok": null
+  },
+  {
+   "board": "dense4",
+   "result": "unknown",
+   "t_s": 148.273,
+   "verify_ok": null
+  },
+  {
+   "board": "dense30",
+   "result": "unknown",
+   "t_s": 106.784,
+   "verify_ok": null
+  },
+  {
+   "board": "dense37",
+   "result": "unknown",
+   "t_s": 102.757,
+   "verify_ok": null
+  },
+  {
+   "board": "dense35",
+   "result": "unknown",
+   "t_s": 104.694,
+   "verify_ok": null
+  },
+  {
+   "board": "dense38",
+   "result": "unknown",
+   "t_s": 101.437,
+   "verify_ok": null
+  },
+  {
+   "board": "dense40",
+   "result": "unknown",
+   "t_s": 105.335,
+   "verify_ok": null
+  },
+  {
+   "board": "dense41",
+   "result": "unknown",
+   "t_s": 105.402,
+   "verify_ok": null
+  }
+ ]
+}

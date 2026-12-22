@@ -1010,6 +1010,10 @@ gerade · `[ ]` offen
 - [x] **O202 — Jeder Flächenanschluss als eigene Verbindung** (V179).
 - [x] **O203 — KiCad: DRC, ERC und Schaltplan-Abgleich automatisch** (V181).
 - [ ] **O204 — KiCad: `.kicad_dru`, Sackloch-Vias, mehr als zwei Signallagen.**
+- [x] **O205 — Eigener exakter Löser mit Klausellernen über Zellen** (V182).
+  Faktor >= 1000 auf allen Boards mit Originalzeit ab 3 s.
+- [x] **O206 — Geometrischer CNF-Präprozessor** (V183).
+- [ ] **O207 — Beweise für n >= 6 im eigenen Löser** (bisher über O206).
 
 ## Verworfen / aussichtslos (Kurzliste)
 

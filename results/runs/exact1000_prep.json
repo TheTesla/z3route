@@ -1,0 +1,125 @@
+{
+ "solver": "cadical",
+ "timeout_s": 20,
+ "runs": [
+  {
+   "board": "tight15",
+   "full": {
+    "vars": 25826,
+    "clauses": 83574,
+    "solve_s": 0.793,
+    "result": "unsat"
+   },
+   "reduced": {
+    "vars": 3364,
+    "clauses": 4921,
+    "prep_s": 0.0046,
+    "solve_s": 0.0212,
+    "result": "unsat",
+    "verify_ok": null
+   }
+  },
+  {
+   "board": "rand2",
+   "full": {
+    "vars": 24248,
+    "clauses": 78709,
+    "solve_s": 0.387,
+    "result": "sat"
+   },
+   "reduced": {
+    "vars": 6572,
+    "clauses": 9593,
+    "prep_s": 0.0087,
+    "solve_s": 0.0074,
+    "result": "sat",
+    "verify_ok": true
+   }
+  },
+  {
+   "board": "shuffle3_n8",
+   "full": {
+    "vars": 65201,
+    "clauses": 211390,
+    "solve_s": 2.364,
+    "result": "sat"
+   },
+   "reduced": {
+    "vars": 129190,
+    "clauses": 298145,
+    "prep_s": 0.0737,
+    "solve_s": 0.1481,
+    "result": "sat",
+    "verify_ok": true
+   }
+  },
+  {
+   "board": "dense6",
+   "full": {
+    "vars": 144023,
+    "clauses": 465202,
+    "solve_s": 20.016,
+    "result": "unknown"
+   },
+   "reduced": {
+    "vars": 2049,
+    "clauses": 4565,
+    "prep_s": 0.0052,
+    "solve_s": 0.0617,
+    "result": "unsat",
+    "verify_ok": null
+   }
+  },
+  {
+   "board": "dense48",
+   "full": {
+    "vars": 148785,
+    "clauses": 480278,
+    "solve_s": 14.622,
+    "result": "unsat"
+   },
+   "reduced": {
+    "vars": 1596,
+    "clauses": 3195,
+    "prep_s": 0.0038,
+    "solve_s": 0.0243,
+    "result": "unsat",
+    "verify_ok": null
+   }
+  },
+  {
+   "board": "dense190",
+   "full": {
+    "vars": 149004,
+    "clauses": 481055,
+    "solve_s": 20.022,
+    "result": "unknown"
+   },
+   "reduced": {
+    "vars": 4454,
+    "clauses": 9855,
+    "prep_s": 0.0054,
+    "solve_s": 0.433,
+    "result": "unsat",
+    "verify_ok": null
+   }
+  },
+  {
+   "board": "tight1",
+   "full": {
+    "vars": 57306,
+    "clauses": 184966,
+    "solve_s": 1.43,
+    "result": "unsat"
+   },
+   "reduced": {
+    "vars": 6099,
+    "clauses": 9344,
+    "prep_s": 0.0084,
+    "solve_s": 0.0457,
+    "result": "unsat",
+    "verify_ok": null
+   }
+  }
+ ]
+}

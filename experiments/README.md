@@ -40,6 +40,12 @@ Highlights: `../HIGHLIGHTS.md`.
 * `team_cnf_pp/`, `team_backends/`, `team_lazy/` — Team-Artefakte siehe
   `../TEAM.md` und jeweilige `REPORT.md`.
 
+* `exact_route.cpp`, `run_exact.py` — eigener exakter Löser für das Original-
+  modell (SAT und UNSAT), `--hybrid` zusätzlich mit reduzierter CNF
+* `cnf_prep.cpp`, `run_prep.py`, `bench_prep.py` — geometrischer CNF-Präprozessor
+* `exact_boards.py`, `bench_original.py` — Testboards und Referenzzeiten des Originals
+* `test_exact_route.py` — Tests, auch gegen z3
+
 ## Board-Familien
 
 Alle Boards liegen in `0..60 × 0..60` (8-Bit-signed-sicher für das

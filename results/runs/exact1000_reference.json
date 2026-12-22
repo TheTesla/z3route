@@ -1,0 +1,746 @@
+{
+ "note": "alone = one board at a time; the 6 boards without answer stem from runs with 5 boards side by side",
+ "runs": [
+  {
+   "board": "shuffle3_n8",
+   "result": "sat",
+   "t_s": 5.507,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "shuffle4_n8",
+   "result": "sat",
+   "t_s": 7.064,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "shuffle3_n12",
+   "result": "sat",
+   "t_s": 21.228,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "fanout6_n8",
+   "result": "sat",
+   "t_s": 42.831,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "fanout18_n5",
+   "result": "sat",
+   "t_s": 91.171,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "shuffle5_n8",
+   "result": "sat",
+   "t_s": 70.406,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tangle3_n8",
+   "result": "sat",
+   "t_s": 9.521,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "crossing2_n8",
+   "result": "sat",
+   "t_s": 0.46,
+   "verify_ok": false,
+   "problems": [
+    "cross_trace_collisions=1"
+   ],
+   "load": "alone"
+  },
+  {
+   "board": "tangle4_n8",
+   "result": "sat",
+   "t_s": 22.223,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "crossing4_n8",
+   "result": "sat",
+   "t_s": 11.473,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand1",
+   "result": "sat",
+   "t_s": 0.983,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand2",
+   "result": "sat",
+   "t_s": 0.472,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand3",
+   "result": "sat",
+   "t_s": 7.109,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand0",
+   "result": "sat",
+   "t_s": 29.599,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand4",
+   "result": "sat",
+   "t_s": 7.907,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "shuffle6_n8",
+   "result": "sat",
+   "t_s": 68.092,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "bus6_n8",
+   "result": "sat",
+   "t_s": 99.961,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand8",
+   "result": "sat",
+   "t_s": 3.597,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand7",
+   "result": "sat",
+   "t_s": 7.162,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand10",
+   "result": "sat",
+   "t_s": 8.477,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand9",
+   "result": "sat",
+   "t_s": 31.273,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand12",
+   "result": "sat",
+   "t_s": 35.177,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "shuffle7_n8",
+   "result": "unknown",
+   "t_s": 604.472,
+   "verify_ok": null,
+   "load": "5 jobs"
+  },
+  {
+   "board": "rand14",
+   "result": "sat",
+   "t_s": 1.065,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand15",
+   "result": "sat",
+   "t_s": 1.661,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand13",
+   "result": "sat",
+   "t_s": 11.174,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand11",
+   "result": "sat",
+   "t_s": 76.46,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand18",
+   "result": "sat",
+   "t_s": 1.774,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand19",
+   "result": "sat",
+   "t_s": 0.755,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand16",
+   "result": "sat",
+   "t_s": 7.398,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand6",
+   "result": "sat",
+   "t_s": 90.152,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand20",
+   "result": "sat",
+   "t_s": 4.321,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand22",
+   "result": "sat",
+   "t_s": 3.32,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand23",
+   "result": "sat",
+   "t_s": 2.333,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand21",
+   "result": "sat",
+   "t_s": 3.762,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "rand5",
+   "result": "unknown",
+   "t_s": 604.657,
+   "verify_ok": null,
+   "load": "5 jobs"
+  },
+  {
+   "board": "rand17",
+   "result": "unknown",
+   "t_s": 607.113,
+   "verify_ok": null,
+   "load": "5 jobs"
+  },
+  {
+   "board": "tight0",
+   "result": "unsat",
+   "t_s": 0.254,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight4",
+   "result": "sat",
+   "t_s": 0.228,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight5",
+   "result": "unsat",
+   "t_s": 0.343,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight2",
+   "result": "sat",
+   "t_s": 0.586,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight8",
+   "result": "unsat",
+   "t_s": 0.071,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight7",
+   "result": "sat",
+   "t_s": 1.201,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight3",
+   "result": "sat",
+   "t_s": 1.184,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight9",
+   "result": "unsat",
+   "t_s": 1.039,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight12",
+   "result": "unsat",
+   "t_s": 0.42,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight11",
+   "result": "unsat",
+   "t_s": 0.942,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight13",
+   "result": "unsat",
+   "t_s": 0.572,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight15",
+   "result": "unsat",
+   "t_s": 1.113,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight10",
+   "result": "unsat",
+   "t_s": 5.23,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight16",
+   "result": "sat",
+   "t_s": 1.43,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight18",
+   "result": "unsat",
+   "t_s": 0.56,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight19",
+   "result": "sat",
+   "t_s": 0.066,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight14",
+   "result": "sat",
+   "t_s": 3.44,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight1",
+   "result": "unsat",
+   "t_s": 8.537,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight21",
+   "result": "unsat",
+   "t_s": 0.272,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight23",
+   "result": "unsat",
+   "t_s": 1.442,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight6",
+   "result": "sat",
+   "t_s": 9.58,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight25",
+   "result": "unsat",
+   "t_s": 0.767,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight24",
+   "result": "unsat",
+   "t_s": 3.314,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight27",
+   "result": "unsat",
+   "t_s": 0.195,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight22",
+   "result": "unsat",
+   "t_s": 7.655,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight29",
+   "result": "unsat",
+   "t_s": 0.863,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight30",
+   "result": "sat",
+   "t_s": 0.974,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight17",
+   "result": "sat",
+   "t_s": 13.91,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight26",
+   "result": "unsat",
+   "t_s": 6.635,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight31",
+   "result": "unsat",
+   "t_s": 2.382,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight34",
+   "result": "sat",
+   "t_s": 0.797,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight20",
+   "result": "sat",
+   "t_s": 6.315,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight36",
+   "result": "sat",
+   "t_s": 0.487,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight35",
+   "result": "sat",
+   "t_s": 0.985,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight37",
+   "result": "unsat",
+   "t_s": 0.752,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight32",
+   "result": "sat",
+   "t_s": 13.345,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight40",
+   "result": "unsat",
+   "t_s": 0.497,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight39",
+   "result": "sat",
+   "t_s": 3.512,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight42",
+   "result": "sat",
+   "t_s": 0.113,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight43",
+   "result": "sat",
+   "t_s": 3.382,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight44",
+   "result": "unsat",
+   "t_s": 0.257,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight38",
+   "result": "unsat",
+   "t_s": 12.631,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight46",
+   "result": "sat",
+   "t_s": 3.326,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight47",
+   "result": "sat",
+   "t_s": 0.069,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight41",
+   "result": "sat",
+   "t_s": 9.761,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight48",
+   "result": "unsat",
+   "t_s": 0.118,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight49",
+   "result": "sat",
+   "t_s": 1.428,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight50",
+   "result": "sat",
+   "t_s": 1.807,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight33",
+   "result": "sat",
+   "t_s": 18.319,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight52",
+   "result": "unsat",
+   "t_s": 0.435,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight53",
+   "result": "unsat",
+   "t_s": 0.88,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight55",
+   "result": "unsat",
+   "t_s": 0.818,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight56",
+   "result": "unsat",
+   "t_s": 3.0,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight57",
+   "result": "unsat",
+   "t_s": 0.368,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight58",
+   "result": "unsat",
+   "t_s": 2.761,
+   "verify_ok": null,
+   "load": "alone"
+  },
+  {
+   "board": "tight59",
+   "result": "sat",
+   "t_s": 0.59,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight28",
+   "result": "unknown",
+   "t_s": 303.772,
+   "verify_ok": null,
+   "load": "5 jobs"
+  },
+  {
+   "board": "tight54",
+   "result": "sat",
+   "t_s": 27.29,
+   "verify_ok": true,
+   "problems": [],
+   "load": "alone"
+  },
+  {
+   "board": "tight45",
+   "result": "unknown",
+   "t_s": 302.963,
+   "verify_ok": null,
+   "load": "5 jobs"
+  },
+  {
+   "board": "tight51",
+   "result": "unknown",
+   "t_s": 302.374,
+   "verify_ok": null,
+   "load": "5 jobs"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "jobs": 5,
+ "cpus": 16,
+ "timeout_s": 600,
+ "runs": [
+  {
+   "board": "shuffle3_n8",
+   "result": "sat",
+   "t_s": 9.181,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "shuffle4_n8",
+   "result": "sat",
+   "t_s": 19.187,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "shuffle3_n12",
+   "result": "sat",
+   "t_s": 80.734,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "fanout6_n8",
+   "result": "sat",
+   "t_s": 105.588,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "fanout18_n5",
+   "result": "sat",
+   "t_s": 283.865,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "shuffle5_n8",
+   "result": "sat",
+   "t_s": 267.673,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "tangle3_n8",
+   "result": "sat",
+   "t_s": 27.434,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "crossing2_n8",
+   "result": "sat",
+   "t_s": 1.17,
+   "verify_ok": false,
+   "problems": [
+    "cross_trace_collisions=1"
+   ]
+  },
+  {
+   "board": "tangle4_n8",
+   "result": "sat",
+   "t_s": 43.662,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "crossing4_n8",
+   "result": "sat",
+   "t_s": 36.222,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand1",
+   "result": "sat",
+   "t_s": 2.592,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand2",
+   "result": "sat",
+   "t_s": 1.132,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand3",
+   "result": "sat",
+   "t_s": 15.373,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand0",
+   "result": "sat",
+   "t_s": 45.418,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand4",
+   "result": "sat",
+   "t_s": 24.177,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "shuffle6_n8",
+   "result": "sat",
+   "t_s": 332.676,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "bus6_n8",
+   "result": "sat",
+   "t_s": 423.811,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand8",
+   "result": "sat",
+   "t_s": 8.274,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand7",
+   "result": "sat",
+   "t_s": 20.025,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand10",
+   "result": "sat",
+   "t_s": 20.317,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand9",
+   "result": "sat",
+   "t_s": 125.782,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand12",
+   "result": "sat",
+   "t_s": 131.538,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "shuffle7_n8",
+   "result": "unknown",
+   "t_s": 604.472,
+   "verify_ok": null
+  },
+  {
+   "board": "rand14",
+   "result": "sat",
+   "t_s": 2.493,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand15",
+   "result": "sat",
+   "t_s": 4.893,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand13",
+   "result": "sat",
+   "t_s": 29.887,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand11",
+   "result": "sat",
+   "t_s": 266.976,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand18",
+   "result": "sat",
+   "t_s": 2.23,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand19",
+   "result": "sat",
+   "t_s": 1.244,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand16",
+   "result": "sat",
+   "t_s": 16.696,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand6",
+   "result": "sat",
+   "t_s": 342.104,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand20",
+   "result": "sat",
+   "t_s": 10.174,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand22",
+   "result": "sat",
+   "t_s": 4.287,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand23",
+   "result": "sat",
+   "t_s": 4.345,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand21",
+   "result": "sat",
+   "t_s": 8.389,
+   "verify_ok": true,
+   "problems": []
+  },
+  {
+   "board": "rand5",
+   "result": "unknown",
+   "t_s": 604.657,
+   "verify_ok": null
+  },
+  {
+   "board": "rand17",
+   "result": "unknown",
+   "t_s": 607.113,
+   "verify_ok": null
+  }
+ ]
+}

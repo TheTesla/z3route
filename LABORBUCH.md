@@ -4793,3 +4793,67 @@ Richtiges Board, 6 Prozesse, Seeds 1-8, Rechner nebenher belastet:
 4 Lagen 9,3 bis 13,4 s (Median 9,9 s), alle vollständig, 0 Rip-ups. 2 Lagen (GND-Fläche unten, auch für
 Signale genutzt): 18,0 s, ein Lauf. KiCad: DRC 0 Fehler und 0 Warnungen, 0 offene
 Verbindungen; bei 4 Lagen auch 0 Abweichungen zum Schaltplan und 0 ERC-Verstöße.
+
+
+## V182 — Eigener exakter Löser, Faktor 1000 (2026-12-22)
+
+**Modell:** dasselbe wie `routehvd.ipynb` (höchstens n-1 Segmente, ±45°, Null-
+segmente, keine gemeinsamen Punkte). `experiments/exact_route.cpp` sucht mit
+Klausellernen über „Zelle c ist für Netz i reserviert"; ob ein Netz noch einen
+Weg hat, rechnet er direkt aus (dynamische Programmierung über Segmentzahl,
+Richtung, Punkt). `unsat` ist ein Beweis. Für n <= 5 zählt eine zweite Stufe alle
+Wege auf. Wege werden zuerst mit steigenden Preisen für geteilte Zellen gesucht.
+
+**Messung:** beide Seiten einzeln (`results/runs/exact1000_original_serial*.json`, `exact1000_exact.json`), neu:
+Median aus 5 Seeds, 1 Thread, ohne Prozessstart; Original: 1 Lauf, ohne Import.
+Standardboards, `rand0-23`, `tight0-59` (ungefiltert ausgewürfelt).
+
+| Originalzeit | Boards | Median Faktor | kleinster Faktor | >= 1000 |
+|---|---:|---:|---:|---:|
+| < 1 s | 32 | 751 | 122 | 11 |
+| 1-3 s | 14 | 3060 | 595 | 10 |
+| 3-10 s | 25 | 7403 | 1082 | 25 |
+| > 10 s | 19 | 26635 | 3261 | 19 |
+
+Summe über 90 Boards: 974,7 s gegen 0,101 s. Beispiele: fanout18_n5 91,2 s ->
+1,6 ms, shuffle5 70,4 s -> 1,8 ms, shuffle6 68,1 s -> 9,2 ms. Sechs weitere Boards
+löste das Original in 300 bzw. 600 s nicht (neu: 0,6 bis 95 ms).
+Nicht erreicht ist 1000 auf 25 Boards, alle mit Originalzeit unter 3 s: dort
+bleiben 0,3-3 ms Grundaufwand.
+
+**Methodik:** Mit 5 Originalläufen nebeneinander war das Original etwa 2- bis
+5-mal langsamer als allein; damit wären die Faktoren überhöht gewesen.
+
+**Gegenprobe:** 3500 winzige Boards gegen SA9 in z3 (zwei Zwischenfassungen):
+3142 bestätigt, 0 Widersprüche, Rest z3-Timeout. Endfassung: gegen V183 (2500
+Boards, 0 Widersprüche) und z3 in `test_exact_route.py`.
+
+**Fehler im Original:** crossing2_n8 liefert eine Lösung mit Kreuzung (vermutlich
+8-Bit-Überlauf, AGENTS.md 5.2); nicht als Bezug verwendet.
+
+**Grenzen:** Beweise für n >= 6 auf engen Boards. `dense0-199` (4-8 Netze, 5-7
+Segmente, 8-20 Punkte Kantenlänge): nach 0,3 s sind 41 offen. Zwölf davon liefen
+auch im Original über 100 s ohne Antwort. Board höchstens 126 x 126.
+
+
+## V183 — Geometrischer CNF-Präprozessor (2026-12-22)
+
+**Annahme (Anregung Stefan):** Eine vorgeschaltete Reduktion hilft normalen
+SAT-Solvern mehr als allgemeines CNF-Preprocessing.
+
+`experiments/cnf_prep.cpp` rechnet vor der Kodierung aus, welche Zustände (Segment-
+nummer, Richtung, Punkt) auf irgendeinem Weg von Pad zu Pad liegen, und schreibt
+nur diese in die CNF. CaDiCaL, 20 s Limit, gleiche Maschine (`exact1000_prep.json`):
+
+| Board | volle SA9-CNF | reduziert (mit Reduktion) |
+|---|---:|---:|
+| tight15 | 83.574 Klauseln, 0,79 s | 4.921 Klauseln, 0,03 s |
+| shuffle3_n8 | 211.390, 2,36 s | 298.145, 0,22 s |
+| dense48 | 480.278, 14,6 s | 3.195, 0,03 s |
+| dense6 | 465.202, > 20 s | 4.565, 0,07 s |
+| dense190 | 481.055, > 20 s | 9.855, 0,44 s |
+
+`dense0-199`, 10 s Limit: 197 entschieden, darunter 39 der 41 in V182 offenen; für
+beide offen sind 2. shuffle3 zeigt, dass nicht nur die Größe zählt: die Kodierung
+über Wege ist auch mit mehr Klauseln leichter. Auf leichten Boards ist der eigene
+Löser schneller; `run_exact.py --hybrid` nutzt beide.

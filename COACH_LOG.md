@@ -714,3 +714,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
   491/500.
 - Verifikation:
   `results/runs/grid_random500_l4_vc5_cp20_p12_20261222.json`; Tests 5/5.
+
+## 2026-12-22 — R-F Flat-Array-A*
+
+- `Router` auf flache Integer-IDs/Arrays umgebaut: random 300 6,141 s (vorher
+  10,498 s), random 500 25,757 s (vorher 44,947 s), Tests 1,586 s (vorher
+  3,394 s); Routen identisch; random 1000 >130 s Timeout.
+- Verifikation: `results/runs/grid_random{300_l4_vc5_cp20_flat,500_l4_vc5_cp20_p12_flat}_20261222.json`.

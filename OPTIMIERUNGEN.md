@@ -645,6 +645,12 @@ gerade · `[ ]` offen
   491/500 (40,931 s); max-passes 12 → **500/500** in 8 Runden, **44,947 s**,
   Länge 55617, 5564 Vias, `verify_ok=True` (V92).
 
+- [x] **O111 — R-F Flat-Array-A* (R-F).**
+  Integer-Knotenindizes, `occ`-Liste, `diag`-Bytearray, generationengestempelte
+  `seen/gscore/parent`-Arrays statt Set-/Dict-Kopien: random 300 10,498→6,141 s
+  (1,71×), random 500 44,947→25,757 s (1,74×), Tests 3,394→1,586 s (2,14×),
+  Routen identisch (V93). random 1000 >130 s Timeout.
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

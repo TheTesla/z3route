@@ -3305,3 +3305,33 @@ ist als Option verfügbar (Default 5 bleibt für kleine Boards). Als Nächstes:
 **Conclusion:** random-500-Blocker aufgelöst; 500/500 verifiziert.
 
 
+## V93 — R-F Flat-Array-A* (Datenstruktur-Optimierung) (2026-12-22)
+
+**Annahme:** Der Python-A* verbringt viel Zeit mit Set-/Dict-Kopien
+(`node_occ` als Set pro Netz), Tupel-Hashing und Neuanlage von `gscore`/
+`parent`-Dicts. Flache Integer-Knotenindizes, `bytearray`-Diagonalbelegung
+und generationengestempelte Arrays sollten 2× bringen, ohne die Routen zu
+ändern.
+
+**Umsetzung:** `Router` nutzt flache IDs `(layer*H+y)*W+x`, `occ`-Liste,
+`diag`-Bytearray, `seen/gscore/parent`-Arrays mit Generationenstempel; keine
+Kopien pro Netz.
+
+**Beobachtung (identische Ergebnisse — gleiche Länge/Vias/Runden):**
+
+| Instanz | vorher | nachher | Faktor |
+|---|---:|---:|---:|
+| random 300 / 4 L / vc5 cp20 | 10,498 s | **6,141 s** | **1,71×** |
+| random 500 / 4 L / vc5 cp20 p12 | 44,947 s | **25,757 s** | **1,74×** |
+| Tests `test_grid_router` (5 Tests) | 3,394 s | **1,586 s** | **2,14×** |
+
+random 1000 / 4 L / 300×300 blieb mit Flat-Array-A* nach 130 s Timeout;
+Tests 5/5 OK, `verify_ok=True` für 300er/500er-Läufe.
+
+**Auswertung:** Reine Implementierungsoptimierung ohne Verhaltensänderung;
+random 500 jetzt 25,8 s. random 1000 braucht als Nächstes mehr als nur
+Datenstrukturen (z. B. Parallelisierung/Zerlegung).
+
+**Conclusion:** Flat-Array-A* verifiziert; Tests grün.
+
+

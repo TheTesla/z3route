@@ -333,5 +333,7 @@ nicht als allgemeiner Exaktheits-Speedup gezählt.
   300/300; random 500 bleibt >35 s Timeout.
   V92: `--max-passes 12` random 500: **500/500** in 8 Runden, 44,947 s,
   `verify_ok=True`; max-passes 5 nur 491/500.
+  V93: Flat-Array-A*: random 500 25,757 s, random 300 6,141 s, Tests 2,14×
+  schneller, Routen identisch; random 1000 >130 s Timeout.
   Nächste Schritte: 500-Netz-Performance, Via-Kosten, realistische Multi-Layer-
   Boards, Qualitäts-/Laufzeitvergleich mit bestehenden Lösungen.)*

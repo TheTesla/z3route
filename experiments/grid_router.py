@@ -39,6 +39,12 @@ def diag_key(layer, p, q):
 
 
 class Router:
+    """Sequential grid router with flat array occupancy and A* state.
+
+    Node indices are flat ints: (layer * height + y) * width + x.  A*
+    uses generation-stamped flat arrays, avoiding dict/set copies per net.
+    """
+
     def __init__(self, width, height, layers=1, via_cost=40, weight=1.0,
                  conflict_penalty=200):
         self.width = width
@@ -47,13 +53,23 @@ class Router:
         self.via_cost = via_cost
         self.weight = weight
         self.conflict_penalty = conflict_penalty
-        self.node_occ = {}          # (layer,x,y) -> net id
-        self.diag_occ = {}          # (layer,x0,y0) -> '/' or '\\'
-        self.net_terms = {}         # (layer,x,y) -> net id (terminals only)
+        self.N = width * height * layers
+        self.HW = width * height
+        self.occ = [0] * self.N          # node -> net id + 1, 0 free
+        self.diag = bytearray(self.N)    # square -> bit1 '\\', bit2 '/'
+        self.seen = [0] * self.N
+        self.gscore = [0.0] * self.N
+        self.parent = [-1] * self.N
+        self.gen = 0
         self.paths = {}
 
-    def inside(self, x, y, layer):
-        return 0 <= layer < self.layers and 0 <= x < self.width and 0 <= y < self.height
+    def _nid(self, l, x, y):
+        return (l * self.height + y) * self.width + x
+
+    def _node(self, idx):
+        l, rem = divmod(idx, self.HW)
+        y, x = divmod(rem, self.width)
+        return (l, x, y)
 
     def route_net(self, nid, start, goal, soft=False, conflict_penalty=None):
         """start/goal = (layer,x,y). Returns list of points or None.
@@ -64,73 +80,111 @@ class Router:
             return [start]
         if conflict_penalty is None:
             conflict_penalty = self.conflict_penalty
-        blocked = set(self.node_occ)
-        # terminals of other nets are obstacles
-        for term, owner in self.net_terms.items():
-            if owner != nid:
-                blocked.add(term)
-        if not soft and (start in blocked or goal in blocked):
+        W, H, HW = self.width, self.height, self.HW
+        occ = self.occ
+        diag = self.diag
+        via_cost = self.via_cost
+        pen = conflict_penalty
+        weight = self.weight
+
+        sl, sx, sy = start
+        gl, gx, gy = goal
+        sid = (sl * H + sy) * W + sx
+        gid = (gl * H + gy) * W + gx
+        if not soft and (occ[sid] != 0 or occ[gid] != 0):
             return None
 
-        def h(node):
-            l, x, y = node
-            return (octile((x, y), (goal[1], goal[2])) +
-                    abs(l - goal[0]) * self.via_cost) * self.weight
+        self.gen += 1
+        gen = self.gen
+        seen = self.seen
+        gscore = self.gscore
+        parent = self.parent
+        seen[sid] = gen
+        gscore[sid] = 0.0
+        parent[sid] = -1
 
-        frontier = [(h(start), 0.0, start)]
-        gscore = {start: 0.0}
-        parent = {start: None}
+        def heuristic(l, x, y):
+            dx = x - gx
+            if dx < 0:
+                dx = -dx
+            dy = y - gy
+            if dy < 0:
+                dy = -dy
+            if dx > dy:
+                d = 10.0 * (dx + 0.41421356 * dy)
+            else:
+                d = 10.0 * (dy + 0.41421356 * dx)
+            dl = l - gl
+            if dl < 0:
+                dl = -dl
+            return (d + dl * via_cost) * weight
+
+        frontier = [(heuristic(sl, sx, sy), 0.0, sid)]
+        heapq.heapify(frontier)
         found = False
         while frontier:
             f, g, cur = heapq.heappop(frontier)
-            if g > gscore.get(cur, math.inf) + 1e-9:
+            if g > gscore[cur] + 1e-9:
                 continue
-            if cur == goal:
+            if cur == gid:
                 found = True
                 break
-            l, x, y = cur
+            l, rem = divmod(cur, HW)
+            y, x = divmod(rem, W)
+            # 8 planar neighbours
             for dx, dy in DIRS8:
-                nx, ny = x + dx, y + dy
-                if not self.inside(nx, ny, l):
+                nx = x + dx
+                ny = y + dy
+                if nx < 0 or nx >= W or ny < 0 or ny >= H:
                     continue
-                nxt = (l, nx, ny)
-                if not soft and nxt in blocked:
+                nxt = cur + dx + dy * W
+                own = occ[nxt]
+                if own != 0 and not soft:
                     continue
-                cost = 10 if dx == 0 or dy == 0 else 14
-                if soft and (nxt in self.node_occ or nxt in self.net_terms):
-                    cost += conflict_penalty
-                if dx and dy:
-                    sq = (l, min(x, nx), min(y, ny))
-                    orient = "\\" if dx * dy > 0 else "/"
-                    prev = self.diag_occ.get(sq)
-                    if prev is not None and prev != orient:
+                if dx == 0 or dy == 0:
+                    cost = 10.0
+                else:
+                    cost = 14.0
+                    sx0 = x if dx > 0 else x - 1
+                    sy0 = y if dy > 0 else y - 1
+                    sq = l * HW + sy0 * W + sx0
+                    bit = 1 if dx * dy > 0 else 2
+                    if diag[sq] & (3 ^ bit):
                         continue
+                if own != 0:
+                    cost += pen
                 ng = g + cost
-                if ng < gscore.get(nxt, math.inf) - 1e-9:
+                if seen[nxt] != gen or ng < gscore[nxt] - 1e-9:
+                    seen[nxt] = gen
                     gscore[nxt] = ng
                     parent[nxt] = cur
-                    heapq.heappush(frontier, (ng + h(nxt), ng, nxt))
+                    heapq.heappush(frontier, (ng + heuristic(l, nx, ny), ng, nxt))
+            # vertical layer changes (vias)
             if self.layers > 1:
                 for dl in (-1, 1):
                     nl = l + dl
-                    if not (0 <= nl < self.layers):
+                    if nl < 0 or nl >= self.layers:
                         continue
-                    nxt = (nl, x, y)
-                    if not soft and nxt in blocked:
+                    nxt = cur + dl * HW
+                    own = occ[nxt]
+                    if own != 0 and not soft:
                         continue
-                    ng = g + self.via_cost
-                    if soft and (nxt in self.node_occ or nxt in self.net_terms):
-                        ng += conflict_penalty
-                    if ng < gscore.get(nxt, math.inf) - 1e-9:
+                    ng = g + via_cost
+                    if own != 0:
+                        ng += pen
+                    if seen[nxt] != gen or ng < gscore[nxt] - 1e-9:
+                        seen[nxt] = gen
                         gscore[nxt] = ng
                         parent[nxt] = cur
-                        heapq.heappush(frontier, (ng + h(nxt), ng, nxt))
+                        heapq.heappush(frontier, (ng + heuristic(nl, x, y), ng, nxt))
         if not found:
             return None
         path = []
-        cur = goal
-        while cur is not None:
-            path.append(cur)
+        cur = gid
+        while cur != -1:
+            path.append(self._node(cur))
+            if cur == sid:
+                break
             cur = parent[cur]
         path.reverse()
         return path
@@ -138,35 +192,45 @@ class Router:
     def commit(self, nid, path):
         if path is None:
             return False
-        for node in path:
-            if node in self.node_occ and self.node_occ[node] != nid:
+        W, H, HW = self.width, self.height, self.HW
+        occ = self.occ
+        diag = self.diag
+        ids = []
+        for (l, x, y) in path:
+            idx = (l * H + y) * W + x
+            if occ[idx] != 0 and occ[idx] != nid + 1:
                 raise RuntimeError("node conflict")
-            self.node_occ[node] = nid
+            ids.append(idx)
+        for idx in ids:
+            occ[idx] = nid + 1
         for p, q in zip(path, path[1:]):
             if p[0] == q[0] and p[1] != q[1] and p[2] != q[2]:
-                key = diag_key(p[0], (p[1], p[2]), (q[1], q[2]))
-                self.diag_occ[key[:3]] = key[3]
+                x0 = min(p[1], q[1])
+                y0 = min(p[2], q[2])
+                bit = 1 if (q[1] - p[1]) * (q[2] - p[2]) > 0 else 2
+                diag[p[0] * HW + y0 * W + x0] |= bit
         self.paths[nid] = path
-        self.net_terms[path[0]] = nid
-        self.net_terms[path[-1]] = nid
         return True
 
     def remove_path(self, nid):
         path = self.paths.pop(nid, None)
         if path is None:
             return
-        for node in path:
-            if self.node_occ.get(node) == nid:
-                del self.node_occ[node]
+        W, H, HW = self.width, self.height, self.HW
+        occ = self.occ
+        diag = self.diag
+        token = nid + 1
+        for (l, x, y) in path:
+            idx = (l * H + y) * W + x
+            if occ[idx] == token:
+                occ[idx] = 0
         for p, q in zip(path, path[1:]):
             if p[0] == q[0] and p[1] != q[1] and p[2] != q[2]:
-                key = diag_key(p[0], (p[1], p[2]), (q[1], q[2]))
-                if self.diag_occ.get(key[:3]) == key[3]:
-                    del self.diag_occ[key[:3]]
-        for node in (path[0], path[-1]):
-            if self.net_terms.get(node) == nid:
-                del self.net_terms[node]
-
+                x0 = min(p[1], q[1])
+                y0 = min(p[2], q[2])
+                bit = 1 if (q[1] - p[1]) * (q[2] - p[2]) > 0 else 2
+                idx = p[0] * HW + y0 * W + x0
+                diag[idx] &= (3 ^ bit)
 
 def compress_path(path):
     if len(path) <= 2:
@@ -273,8 +337,12 @@ def run(mode, n_nets, layers, width, height, timeout=None, weight=1.0, via_cost=
             if path is None:
                 new_failed.append(nid)
                 continue
-            owners = sorted({r.node_occ[node] for node in path
-                             if node in r.node_occ and r.node_occ[node] != nid})
+            owners = set()
+            for (l, x, y) in path:
+                own = r.occ[(l * r.height + y) * r.width + x]
+                if own != 0 and own != nid + 1:
+                    owners.add(own - 1)
+            owners = sorted(owners)
             for own in owners:
                 r.remove_path(own)
             if not r.commit(nid, path):

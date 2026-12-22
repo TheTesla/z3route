@@ -4364,6 +4364,18 @@ JSON `results/runs/grid_random920_l4_vc3_cp20_p40_longfirst_20261222.json`.
 >185 s).
 
 
+## V156 — R-F: 4-Layer random 925 verifiziert (2026-12-22)
+
+**Beobachtung:** `random 925/4L/300×300`, vc3, cp20, p40, `--long-first`:
+**925/925, `verify_ok=True`**, 17 Runden, **136,936 s**, Länge 173353,57,
+20242 Vias.
+
+JSON `results/runs/grid_random925_l4_vc3_cp20_p40_longfirst_20261222.json`.
+
+**Conclusion:** 4-Layer-Bestwert auf 925 Netze; 930 bleibt Timeout >185 s.
+
+
+
 
 
 

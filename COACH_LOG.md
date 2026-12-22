@@ -1051,6 +1051,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - 930/940 p40 long-first timeout >185 s; 920 bleibt Bestwert;
   Doku V155/O171.
 
+## 2026-12-22 — R-F 4L 925
+
+- random925 925/925 in 136,936 s (17 Runden, 20242 Vias); Doku V156/O172.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

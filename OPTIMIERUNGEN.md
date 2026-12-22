@@ -904,6 +904,9 @@ gerade · `[ ]` offen
 - [~] **O171 — R-F 4-Layer 930/940 Timeout-Grenze (R-F).**
   930/940 p40 long-first timeout >185 s; 920 bleibt Bestwert (V155).
 
+- [x] **O172 — R-F 4-Layer random 925 verifiziert (R-F).**
+  925/925, 136,936 s, 17 Runden, 20242 Vias; 930 >185 s (V156).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

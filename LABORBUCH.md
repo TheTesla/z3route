@@ -4290,6 +4290,19 @@ JSON `results/runs/grid_random850_l4_vc3_cp20_p20_20261222.json`.
 **Conclusion:** 4-Layer-Bestwert auf 850 Netze; 860 bleibt unvollständig.
 
 
+## V150 — R-F: 4-Layer 855/860-Grenzbefund (2026-12-22)
+
+**Beobachtung:** vc3, cp20:
+- 855 p20: 854/855 nach 20 Runden, 109,22 s (nicht vollständig);
+- 860 p30: 857/860 nach 30 Runden, 140,98 s (nicht vollständig);
+- 860 vc2/vc4: timeout >140 s.
+- 850 p20 bleibt der höchste vollständige Wert (850/850, 108,76 s).
+
+**Conclusion:** Die 4-Layer-Grenze liegt zwischen 850 (sat) und 855/860
+(nur 1–3 fehlende Netze, nicht verifiziert).
+
+
+
 
 
 

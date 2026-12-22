@@ -882,6 +882,10 @@ gerade · `[ ]` offen
 - [x] **O165 — R-F 4-Layer random 850 verifiziert (R-F).**
   850/850, 108,76 s, 14 Runden, 18054 Vias; 860 p24 nur 857/860 (V149).
 
+- [~] **O166 — R-F 4-Layer 855/860 Grenzbefund (R-F).**
+  855 p20 854/855 (109,22 s); 860 p30 857/860 (140,98 s); 860 vc2/4
+  >140 s Timeout; 850 bleibt höchster vollständiger Wert (V150).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

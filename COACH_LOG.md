@@ -1022,6 +1022,10 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - random850 850/850 in 108,76 s (14 Runden, 18054 Vias); 860 p24 857/860;
   Doku V149/O165.
 
+## 2026-12-22 — R-F 4L 855/860
+
+- 855 854/855, 860 p30 857/860, 860 vc2/4 >140 s Timeout; Doku V150/O166.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T11:15:08",
+  "workers": 1,
+  "timeout_s": 120.0,
+  "wall_s": 33.61,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus9_s8",
+      "nets": 9,
+      "n_seg": 8,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 1.16,
+      "t_solve_s": 32.378,
+      "size_mb": 422.13,
+      "smt2": "/tmp/poly_par_bus9_s8_m7nitv45.smt2"
+    }
+  ]
+}

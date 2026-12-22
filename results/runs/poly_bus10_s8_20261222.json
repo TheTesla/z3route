@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-22T11:15:50",
+  "workers": 1,
+  "timeout_s": 110.0,
+  "wall_s": 39.54,
+  "stp_args": [
+    "--merge-same",
+    "1"
+  ],
+  "results": [
+    {
+      "name": "bus10_s8",
+      "nets": 10,
+      "n_seg": 8,
+      "pitch": 8,
+      "result": "sat",
+      "verify_ok": true,
+      "problems": [],
+      "t_build_s": 1.705,
+      "t_solve_s": 37.763,
+      "size_mb": 522.14,
+      "smt2": "/tmp/poly_par_bus10_s8_7pvi6hcw.smt2"
+    }
+  ]
+}

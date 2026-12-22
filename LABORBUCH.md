@@ -3508,3 +3508,29 @@ eigentliche Härtefall (4 Layer/1000 Timeout, 6 Layer/1000 109 s).
 **Conclusion:** 20k-Netz-Bus-Skalierung belegt.
 
 
+## V102 — R-C: Polygon bus9_s8 und bus10_s8 gelöst (2026-12-22)
+
+**Annahme:** Mit SA9 + Symmetrie-/Windungs-/Anchor-Constraints skalieren auch
+größere Polygon-Busse über 8 Netze (bus8_s8 war 38,7 s).
+
+**Beobachtung (`bench_poly_parallel.py`, STP Default, 1 Worker):**
+
+| Instanz | Netze × Segmente | Wall | Solve | SMT2 | Ergebnis |
+|---|---:|---:|---:|---:|---|
+| bus8_s8 (alt) | 8×8 | — | 38,703 s | 332,75 MB | sat, verify |
+| **bus9_s8** | 9×8 | 33,61 s | **32,378 s** | 422,13 MB | **sat, `verify_ok=True`** |
+| **bus10_s8** | 10×8 | 39,54 s | **37,763 s** | 522,14 MB | **sat, `verify_ok=True`** |
+
+Demo `demo_poly_instance.py --nets 10 --n-seg 8 --pitch 8`: sat,
+`verify_ok=True`, Solve 37,835 s, alle 10 Netze `padcov=1.0`,
+`islands=0`; SVG `results/poly_bus10_s8_demo_20261222.svg`.
+JSON: `results/runs/poly_bus9_s8_20261222.json`,
+`poly_bus10_s8_20261222.json`.
+
+**Auswertung:** R-C-Grenze auf 10 Netze × 8 Segmente ausgebaut; alle
+Ergebnisse verifiziert. Nächste Herausforderung bleibt höhere Segmentzahl
+(z. B. bus2_s24 war 99,868 s; bus3_s16 bleibt STP-P `/unknown`).
+
+**Conclusion:** Polygon-Spur auf bus10_s8 verifiziert erweitert.
+
+

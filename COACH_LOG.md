@@ -782,3 +782,11 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - bus 20000 Netze / 1 Layer / 80×80004: 20000/20000 in 5,530 s,
   `verify_ok=True`, Länge 1440000, RSS ~733 MiB; ~1,97× der 10k-Wall.
 - Verifikation: `results/runs/grid_bus20000_20261222.json`; Doku V101/O118.
+
+## 2026-12-22 — R-C Polygon bus9_s8/bus10_s8
+
+- bus9_s8: 32,378 s (422,13 MB), sat/verify_ok=True;
+  bus10_s8: 37,763 s (522,14 MB), sat/verify_ok=True;
+  Demo bus10_s8 SVG (padcov=1, islands=0).
+- Verifikation: `results/runs/poly_bus{9,10}_s8_20261222.json`,
+  `results/poly_bus10_s8_demo_20261222.svg`; Doku V102/O119.

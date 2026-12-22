@@ -684,6 +684,10 @@ gerade · `[ ]` offen
   bus 20000 Netze / 1 Layer / 80×80004: 20000/20000, **5,530 s**, 0 Runden,
   Länge 1440000, `verify_ok=True`, RSS ~733 MiB (V101).
 
+- [x] **O119 — R-C Polygon bus9_s8/bus10_s8 (R-C).**
+  bus9_s8 32,378 s (422,13 MB), bus10_s8 37,763 s (522,14 MB), beide sat +
+  `verify_ok=True`; Demo bus10_s8 SVG, padcov=1, islands=0 (V102).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

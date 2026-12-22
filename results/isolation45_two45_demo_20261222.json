@@ -1,6 +1,6 @@
 {
   "result": "sat",
-  "wall_s": 0.236,
+  "wall_s": 0.239,
   "W": 6,
   "H": 4,
   "T": 2,
@@ -127,7 +127,9 @@
         ]
       ],
       "problems": [],
-      "all_45": true
+      "all_45": true,
+      "unique_vertices": true,
+      "area": 13.5
     },
     "1": {
       "loops": [
@@ -223,7 +225,9 @@
         ]
       ],
       "problems": [],
-      "all_45": true
+      "all_45": true,
+      "unique_vertices": true,
+      "area": 10.5
     }
   },
   "region_boundary_edges": 46

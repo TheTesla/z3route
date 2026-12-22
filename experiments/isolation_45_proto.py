@@ -201,15 +201,36 @@ def extract_region_boundaries(faces, edges, labels, T):
                     break
             loops.append(loop)
         all45 = True
+        unique_vertices = True
         scaled_loops = []
+        area2 = 0.0
+        seen_vertices = set()
         for loop in loops:
+            if len(set(loop)) != len(loop):
+                unique_vertices = False
+                problems.append(["repeat_vertex"])
+            for v in loop:
+                if v in seen_vertices:
+                    unique_vertices = False
+                    problems.append(["loops_share_vertex", v])
+                seen_vertices.add(v)
             pts2 = [(int(2 * x), int(2 * y)) for x, y in loop]
             scaled_loops.append(pts2)
             for p, q in zip(pts2, pts2[1:] + pts2[:1]):
                 dx, dy = q[0] - p[0], q[1] - p[1]
                 if not (dx == 0 or dy == 0 or abs(dx) == abs(dy)):
                     all45 = False
-        out[t] = {"loops": scaled_loops, "problems": problems, "all_45": all45}
+            # shoelace on the x2-scaled lattice; divide by 4 to get unit-grid area
+            poly = pts2
+            a = 0.0
+            for i in range(len(poly)):
+                x1, y1 = poly[i]
+                x2, y2 = poly[(i + 1) % len(poly)]
+                a += x1 * y2 - x2 * y1
+            area2 += abs(a) / 2.0
+        out[t] = {"loops": scaled_loops, "problems": problems,
+                  "all_45": all45, "unique_vertices": unique_vertices,
+                  "area": round(area2 / 4.0, 3)}
     return out
 
 def render(W, H, T, faces, edges, labels, pads, out_prefix, clearance=False):

@@ -418,3 +418,5 @@ Paar-/Clearance-Constraints entfällt.
   V123/O140: `verify_board` meldet fehlende Netze selbst; `test_grid_router`
   6/6 OK (Gesamtzahl Tests 56).
   V124/O141: Gesamtsuite 56/56 OK (Wall 49,75 s).
+  V125/O142: Regionengrenzen zusätzlich mit Fläche/Unique-Vertex-Checks;
+  two45 Summe 24 (=6×4), shuffle3_45 Summe 48 (=8×6), Tests 5/5.

@@ -3920,3 +3920,17 @@ branch 8, isolation_proto 3, isolation_45 5); JSON
 **Conclusion:** Suite inklusive neuem `verify_board`-Test 56/56 grün.
 
 
+## V125 — R-G: Polygon-Areas/Unique-Vertex-Checks der Regionengrenzen (2026-12-22)
+
+**Umsetzung:** `extract_region_boundaries()` prüft zusätzlich eindeutige
+Eckpunkte je Schleife/Netz und berechnet die Kupferfläche per Shoelace
+(auf ×2-Gitter, /4 = Einheitsfläche); Test prüft Flächensumme == Boardfläche.
+
+**Beobachtung:** `two45` Flächen `[13.5, 10.5]` Summe **24.0** (=6×4);
+`shuffle3_45` `[26.0, 8.25, 13.75]` Summe **48.0** (=8×6);
+`unique_vertices=True`, keine Probleme; Tests 5/5 OK.
+
+**Conclusion:** Extrahierte 45°-Polygone partitionieren das Board exakt
+(Flächenerhalt) und sind derzeit eindeutig/schleifenfrei.
+
+

@@ -894,6 +894,12 @@ Details stehen in `LABORBUCH.md`, `OPTIMIERUNGEN.md`, `ROADMAP.md`.
 - 7 unittest-Module parallel: 56/56 OK, Wall 49,75 s;
   `results/runs/test_suite_20261222_extended.json`; Doku V124/O141.
 
+## 2026-12-22 — R-G Flächen/Unique-Vertex-Checks
+
+- Regionengrenzen: two45 `[13.5,10.5]` Summe 24 (=6×4), shuffle3_45
+  `[26,8.25,13.75]` Summe 48 (=8×6), unique_vertices True, Tests 5/5;
+  Doku V125/O142.
+
 ## 2026-12-22 — R-G Isolationskorridor (Clearance-Flag)
 
 - `--clearance`: Label T=Isolation, direkte Netz-Netz-Nachbarschaft

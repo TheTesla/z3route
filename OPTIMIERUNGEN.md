@@ -784,6 +784,11 @@ gerade · `[ ]` offen
 - [x] **O141 — Gesamtsuite 56/56 (R-F).**
   Alle 7 unittest-Module parallel: 56/56 OK, Wall 49,75 s (V124).
 
+- [x] **O142 — R-G Flächen/Unique-Vertex-Checks (R-G).**
+  `extract_region_boundaries`: `area` per Shoelace, `unique_vertices`;
+  two45 `[13.5,10.5]=24` (=6×4), shuffle3_45 `[26,8.25,13.75]=48` (=8×6);
+  Tests 5/5 OK (V125).
+
 - [x] **O70 — Vierseitige Tangle-Instanzen (`tangle3/4_n8`, R-E).**
   `tangle3_n8`: sat + `verify_ok=True` in **3,184 s** (40 Runden, 99/147);
   `tangle4_n8`: **27,523 s** (65 Runden, 273/294); Demos

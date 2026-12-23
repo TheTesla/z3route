@@ -64,7 +64,7 @@ Verschiebt und dreht Bauteile so, dass die Netze (nach den Netzgewichten) kurz w
 
 | Einstellung | Bedeutung |
 |---|---|
-| Bauteile | alle außer Steckern, Bohrungen, gesperrten und über den Rand ragenden; nur die Auswahl; oder nur kleine Teile bis 3 Pads |
+| Bauteile | alle außer Steckern, Bohrungen, gesperrten und über den Rand ragenden; nur die Auswahl; oder nur kleine Teile bis 3 Pads (Schraublöcher zählen mit) |
 | Beginnen | jetzige Platzierung verbessern oder von vorn |
 | Zusätzlicher Abstand | Luft zwischen den Bauteilumrissen für Leiterbahnen |
 

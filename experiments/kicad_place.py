@@ -87,7 +87,8 @@ def parts_of(tree, board):
         lock = kio.kid(fp, "locked")
         uid = kio.kid(fp, "uuid") or kio.kid(fp, "tstamp")
         out.append({"ref": ref, "uuid": str(uid[1]) if uid else "", "at": at, "locked": bool(lock and str(lock[1]) != "no") or "locked" in fp[1:4] or bool(kio.kids(fp, "zone")),
-                    "kind": f"{fp[1]} {back} {at[2] % 360:g}", "side": side, "pads": pads})
+                    "kind": f"{fp[1]} {back} {at[2] % 360:g}", "side": side, "pads": pads,
+                    "holes": len(kio.kids(fp, "pad"))})             # all pads of the file, screw holes included
     return out
 
 
@@ -120,7 +121,7 @@ def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, 
     over = lambda p: any(r and (r[0] < e[0] < r[2] or r[1] < e[1] < r[3] or r[0] < e[2] < r[2] or r[1] < e[3] < r[3]) for r in p["side"])
     chosen = [k for k in chosen if not over(parts[k]) and (connectors or not STAY.search(parts[k]["kind"]))]      # across the outline: meant to be there
     if most_pads:                                            # only small parts
-        chosen = [k for k in chosen if len(parts[k]["pads"]) <= most_pads]
+        chosen = [k for k in chosen if parts[k]["holes"] <= most_pads]
     if not chosen:
         raise ValueError("no part to place (locked, connector, across the outline or none selected)")
     weight = weight or (lambda n: 1.0)

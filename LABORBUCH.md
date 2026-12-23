@@ -5192,3 +5192,8 @@ Signale offen. Platzierung des Entwicklers damit vollständig, aber 4969 statt 4
 Nur Teile bis 3 Pads bewegt (`--small 3`): `interf_u` vollständig, 4290 mm, kein Gewinn;
 ColdFire keine Lösung in 265 s. Auf dichten Boards bleibt die Platzierung von Hand besser.
 Je ein Lauf, starke Fremdlast.
+
+**Korrektur:** Der Commit zu V199 ging mit einem roten Plugin-Test hinaus (Test und Push zugleich
+gestartet). `--small` zählte Schraublöcher nicht mit, so galt der verschraubte Regler U3 von
+`pic_programmer` als kleines Teil. Die CI war nur zufällig grün, weil U3 dort nicht bewegt wurde.
+Jetzt zählen alle Pads der Datei. Neue feste Prüfung in `test_kicad_place.py`.

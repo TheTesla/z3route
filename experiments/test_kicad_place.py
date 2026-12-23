@@ -104,6 +104,15 @@ class Place(unittest.TestCase):
             with self.assertRaises(ValueError):
                 kp.solve(t + "/a.kicad_pcb", patterns=["X*"], seconds=0.1, jobs=1)
 
+    def test_screw_holes_count_as_pads(self):
+        """A regulator with three pins and a screw hole is no small part."""
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "examples", "kicad", "oshw", "pic_programmer.kicad_pcb")
+        b = kio.load(path)
+        u3 = next(p for p in kp.parts_of(kio.parse(b.text), b) if p["ref"] == "U3")
+        self.assertEqual((len(u3["pads"]), u3["holes"]), (3, 4))
+        with self.assertRaises(ValueError):
+            kp.solve(path, patterns=["U3"], most_pads=3, seconds=0.1, jobs=1)
+
     def test_decoupling_capacitors_stay_at_their_pins(self):
         zones = "".join(f'(zone (net "{n}") (layer "{l}.Cu") (connect_pads yes (clearance 0.2)) (min_thickness 0.2) (fill yes) (polygon (pts (xy 0 0) (xy 40 0) (xy 40 40) (xy 0 40))))\n' for n, l in (("GND", "B"), ("VCC", "F")))
         ic = part("U1", (20, 20), 8, 8, [("1", -3, 0, "VCC"), ("2", 0, 3, "GND"), ("3", 3, 0, "VCC"), ("4", 0, -3, "GND"), ("5", 0, 0, "GND")])

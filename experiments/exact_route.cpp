@@ -584,15 +584,33 @@ struct Solver {
     // tested while a path grows, so a blocking prefix ends the whole branch.
     vector<uint64_t> cov, have; vector<int> nw; vector<vector<vector<int>>> sup;      // up to 64 sample paths per net, cov: bit set of samples on a cell
     long nodes = 0, budget = 1L << 60; double until = 1e300; bool over = false;    // prefixes tried; over: given up, the lists are incomplete
-    void list_all() {
+    bool list_all() {                                        // false: UNSAT
         nodes = 0; over = false;
         cov.assign(size_t(NC) * T, 0); have.assign(T, 0); nw.assign(T, 0); sup.assign(T, vector<vector<int>>(64));
         for (int j = 0; j < T; j++) if (!wit[j].empty()) { sup[j][0] = wide ? zone[j] : wit[j]; have[j] = 1; nw[j] = 1; for (int c : sup[j][0]) cov[size_t(c) * T + j] |= 1; }
-        for (int i = 0; i < T; i++) list_paths(i);
+        // the net with the fewest free cells first; what all its paths cover is closed to the others, whose lists get shorter
+        vector<char> done(T);
+        for (int n = 0; n < T && !over; n++) {
+            int i = -1, few = 1 << 30;
+            for (int j = 0; j < T; j++) if (!done[j]) { int k = 0; for (B128 r : okP[j]) k += __builtin_popcountll(uint64_t(r)) + __builtin_popcountll(uint64_t(r >> 64)); if (k < few) few = k, i = j; }
+            done[i] = 1; list_paths(i);
+            if (over) break;
+            if (all[i].empty()) return false;
+            vector<int> common = all[i][0], both;
+            for (size_t p = 1; p < all[i].size() && !common.empty(); p++) { both.clear(); std::set_intersection(common.begin(), common.end(), all[i][p].begin(), all[i][p].end(), std::back_inserter(both)); common.swap(both); }
+            const size_t from = trail.size(); vector<int> confl;
+            for (int c : common) { const int v = var(i, c); if (val[v] < 0) return false; if (!val[v]) put(2 * v, -1); }
+            if (!propagate(confl)) return false;
+            for (size_t k = from; k < trail.size(); k++) if (trail[k] & 1) {         // samples through closed cells do not count any more
+                const int j = (trail[k] >> 1) / NC, c = (trail[k] >> 1) % NC; have[j] &= ~cov[size_t(c) * T + j];
+            }
+        }
+        for (int i = 0; i < T; i++) { rootP[i] = okP[i]; rootC[i] = okC[i]; }
+        return true;
     }
     void add_path(int i, const vector<int>& c) { if (wide) { cores[i].push_back(c); all[i].push_back(grow(c, near)); } else all[i].push_back(c); }
     void list_paths(int i) {                                 // useful paths of net i with at most K segments
-        const int K = P.n - 1, tx = g.x(t[i]), ty = g.y(t[i]); auto& out = all[i];
+        const int K = P.n - 1; auto& out = all[i];
         vector<int> cur; vector<uint64_t> hit(T);            // samples met by cur
         vector<uint64_t> stack;                              // saved hit per open segment
         auto push = [&](int c) { cur.push_back(c); for (int j = 0; j < T; j++) hit[j] |= cov[size_t(c) * T + j]; };
@@ -616,11 +634,21 @@ struct Solver {
             }
             return true;
         };
+        // ray[k][e]: points from which a straight piece in direction e, the first of k, can still lead to the target
+        vector<vector<char>> ray(size_t(K + 1) * 8, vector<char>(g.N, 0));
+        auto leads = [&](int k, int d, int p) { return p == t[i] || (k && (ray[k * 8 + ((d + 1) & 7)][p] || ray[k * 8 + ((d + 7) & 7)][p])); };
+        for (int k = 1; k <= K; k++) for (int e = 0; e < 8; e++) for (int n = 0; n < g.N; n++) {
+            if (forb[var(i, n)] | off[n] || !leads(k - 1, e, n)) continue;
+            for (int m = n; !(forb[var(i, m)] | off[m]);) {                  // backwards along the ray while its cells are allowed
+                const int p = m - dp.off[e], c = g.N + m + dp.cen[e];
+                if ((e & 1 && (forb[var(i, c)] | off[c])) || ray[k * 8 + e][p]) break;
+                ray[k * 8 + e][p] = 1; m = p;
+            }
+        }
         auto rec = [&](auto&& self, int q, int k, int d) -> void {       // k segments left, last direction d (-1: none)
             for (int e = 0; e < 8; e++) {
                 if (d >= 0 && e != ((d + 1) & 7) && e != ((d + 7) & 7)) continue;
-                const int rx = tx - g.x(q), ry = ty - g.y(q);
-                if (k == 1 && (rx * DY[e] != ry * DX[e] || rx * DX[e] + ry * DY[e] <= 0)) continue;
+                if (!ray[k * 8 + e][q]) continue;
                 const size_t keep = cur.size(), top = stack.size(); int p = q;
                 stack.insert(stack.end(), hit.begin(), hit.end());
                 while (true) {
@@ -629,10 +657,7 @@ struct Solver {
                     if (e & 1) push(c);
                     push(n); p = n;
                     if (p == t[i]) { if (!fits()) break; add_path(i, cur); auto& o = out.back(); std::sort(o.begin(), o.end()); o.erase(std::unique(o.begin(), o.end()), o.end()); }
-                    else if (k > 1) {
-                        const int ax = std::abs(tx - g.x(p)), ay = std::abs(ty - g.y(p));
-                        if (k > 2 || !ax || !ay || ax == ay) { if (!fits()) break; self(self, p, k - 1, e); }      // the last segment is a straight line
-                    }
+                    else if (k > 1 && leads(k - 1, e, p)) { if (!fits()) break; self(self, p, k - 1, e); }
                     if (k == 1 && p == t[i]) break;
                 }
                 cur.resize(keep);
@@ -646,7 +671,7 @@ struct Solver {
     int start_table(long most, double end) {                             // -1: UNSAT, 0: too many paths, back to the first stage
         back(0); budget = most; until = end;
         all.assign(T, {}); cores.assign(T, {}); dom.assign(T, {}); pick.assign(T, -1);
-        list_all();
+        if (!list_all()) return -1;
         if (over) return 0;                                  // before anything of the first stage was changed
         table = true;
         for (int i = 0; i < T; i++) {
@@ -660,15 +685,19 @@ struct Solver {
             }
         }
         // a path must leave every other net one of its remaining paths
+        vector<vector<int>> last(T); for (int i = 0; i < T; i++) last[i].assign(all[i].size() * T, 0);      // where net j had a free path last time
+        vector<const uint64_t*> hs;
         for (bool change = true; change && now() < end;) {
             change = false;
             for (int j = 0; j < T; j++) {
                 const size_t w = dom[j].size(); vector<uint64_t> left(w); size_t hint = 0;
                 for (int i = 0; i < T; i++) if (i != j) for (size_t p = 0; p < all[i].size(); p++) {
                     if (!(dom[i][p / 64] >> (p % 64) & 1)) continue;
-                    auto free_in = [&](size_t k) { uint64_t x = dom[j][k]; for (int c : all[i][p]) if (int r = row[var(j, c)]) if (!(x &= ~thru[r - 1][k])) break; return x; };
-                    bool ok = free_in(hint);
-                    for (size_t k = 0; k < w && !ok; k++) if (dom[j][k] && free_in(k)) { ok = true; hint = k; }
+                    hs.clear(); for (int c : all[i][p]) if (int r = row[var(j, c)]) hs.push_back(thru[r - 1].data());
+                    auto free_in = [&](size_t k) { uint64_t x = dom[j][k]; for (size_t m = 0; x && m < hs.size(); m++) x &= ~hs[m][k]; return x; };
+                    int& seen = last[i][p * T + j];
+                    bool ok = free_in(seen) || (free_in(hint) && (seen = hint, true));
+                    for (size_t k = 0; k < w && !ok; k++) if (dom[j][k] && free_in(k)) { ok = true; seen = hint = k; }
                     if (!ok) { dom[i][p / 64] &= ~(1ull << (p % 64)); change = true; }
                 }
             }
@@ -695,31 +724,38 @@ struct Solver {
     }
     // Earlier literals of net i that remove every path (avoiding cell c >= 0).
     vector<int> explain(int i, int c, size_t before) {
-        vector<uint64_t> x = dom0[i];
-        if (c >= 0) { const auto& h = thru[row[var(i, c)] - 1]; for (size_t k = 0; k < x.size(); k++) x[k] &= ~h[k]; }
-        vector<int> out; vector<uint64_t> gone(x.size());
-        auto kills = [&](int l, size_t k) { const uint64_t h = thru[row[l >> 1] - 1][k]; return l & 1 ? h : ~h; };
+        const size_t w = dom0[i].size(); static vector<uint64_t> x, y, rest;
+        // paths removed by literal l: h, or its complement if l reserves the cell
+        auto row_of = [&](int l) { return thru[row[l >> 1] - 1].data(); };
+        x.assign(dom0[i].begin(), dom0[i].end());
+        if (c >= 0) { const uint64_t* h = row_of(2 * var(i, c)); for (size_t k = 0; k < w; k++) x[k] &= ~h[k]; }
+        y.assign(x.begin(), x.end());
+        vector<int> out;
         if (c >= 0) out.push_back(2 * var(i, c));
         const size_t base = out.size();
+        const int lo = i * NC, hi = lo + NC;
         for (size_t p = 0; p < before; p++) {                // earliest literals first
-            const int l = trail[p];
-            if ((l >> 1) / NC != i || !row[l >> 1]) continue;
-            uint64_t any = 0;
-            for (size_t k = 0; k < x.size(); k++) { const uint64_t y = x[k] & kills(l, k); any |= y; x[k] &= ~y; }
-            if (any) { out.push_back(l ^ 1); if (empty(x)) break; }
+            const int l = trail[p], v = l >> 1;
+            if (v < lo || v >= hi || !row[v]) continue;
+            const uint64_t *h = row_of(l), flip = l & 1 ? 0 : ~0ull; uint64_t any = 0, left = 0, *a = x.data();
+            for (size_t k = 0; k < w; k++) { const uint64_t r = h[k] ^ flip; any |= a[k] & r; a[k] &= ~r; left |= a[k]; }
+            if (any) { out.push_back(l ^ 1); if (!left) break; }
         }
-        // drop literals made redundant by later ones
-        vector<uint64_t> all_x = dom0[i];
-        if (c >= 0) { const auto& h = thru[row[var(i, c)] - 1]; for (size_t k = 0; k < all_x.size(); k++) all_x[k] &= ~h[k]; }
-        for (size_t j = base; j < out.size() && out.size() - base < 400;) {
-            bool need = false;
-            for (size_t k = 0; k < all_x.size() && !need; k++) {
-                uint64_t y = all_x[k];
-                for (size_t m = out.size(); y && m-- > base;) if (m != j) y &= ~kills(out[m] ^ 1, k);
-                need = y;
-            }
-            if (need) j++; else out.erase(out.begin() + j);
+        // drop literals made redundant by later ones; rest[j]: paths removed by the literals from j on
+        const size_t m = out.size() - base; size_t keep = base;
+        rest.resize((m + 1) * w); std::fill(rest.begin() + m * w, rest.end(), 0);
+        for (size_t j = m; j-- > 0;) {
+            const int l = out[base + j]; const uint64_t *h = row_of(l), flip = l & 1 ? ~0ull : 0, *b = &rest[(j + 1) * w]; uint64_t* a = &rest[j * w];
+            for (size_t k = 0; k < w; k++) a[k] = b[k] | (h[k] ^ flip);
         }
+        for (size_t j = 0; j < m; j++) {                     // y: paths not removed by the literals kept so far
+            const uint64_t* b = rest.data() + (j + 1) * w; uint64_t *a = y.data(), need = 0;
+            for (size_t k = 0; k < w; k++) need |= a[k] & ~b[k];
+            if (!need) continue;
+            const int l = out[base + j]; const uint64_t *h = row_of(l), flip = l & 1 ? ~0ull : 0; out[keep++] = l;
+            for (size_t k = 0; k < w; k++) a[k] &= ~(h[k] ^ flip);
+        }
+        out.resize(keep);
         return out;
     }
     bool theory(vector<int>& confl) {                        // new literals -> remaining paths -> implied cells

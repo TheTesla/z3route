@@ -1023,6 +1023,8 @@ gerade · `[ ]` offen
 - [x] **O211 — Exakter Löser noch einmal Faktor 100 (V190):** erreicht auf schweren Boards
   (Summe 142x, Median 612x ab 1 s), auf leichten nicht (Median 1,1x).
 - [x] **O212 — ColdFire-Board (279 Netze, 4 Lagen):** vollständig, KiCad 0 Fehler (V194).
+- [~] **O217 — Unlösbarkeitsbeweise schneller:** Faktor 3-4 auf schweren Boards (V196); Wettlauf
+  von Startwerten, Probing, gemerkte Wände bringen nichts. Offen: `dense986` (107 s).
 - [x] **O216 — Pin-/Gattertausch im Plugin:** V195; Tausch während des Verlegens statt vorher offen.
 - [ ] **O215 — Versorgungsflächen schonen:** Preis je Lage (`layers` in der Gewichtsdatei) ist da,
   verlangsamt die Suche aber stark.

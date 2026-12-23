@@ -5108,3 +5108,32 @@ Ein Lauf auf `interf_u` mit 5 % Schwelle hatte sogar ein längeres Ergebnis (ein
 
 **Offen:** Das Zurückschreiben in den Schaltplan (KiCad 10, „Schaltplan aus Platine
 aktualisieren") geht nur in der Oberfläche und ist nicht getestet.
+
+
+## V196 — Exakter Löser: Weglisten ohne nutzlose Anfänge, Faktor 3-4 auf schweren Boards (2026-12-23)
+
+Ausgangslage: 269 von 400 Boards lagen schon unter 1 ms (dort ist Faktor 100 sinnlos), die langsamsten
+5 % machten fast die ganze Zeit aus, fast alles Unlösbarkeitsbeweise. Übernommen:
+
+* **Eigenes Ziel:** Wegtabelle „erreichbar mit k Restsegmenten" je Netz; Anfänge ohne Aussicht
+  werden nicht mehr gegen die anderen Netze geprüft (Tests 1,15 Mio. -> 0,31 Mio. auf `dense587`).
+* **Reihenfolge:** engstes Netz zuerst; Zellen auf allen seinen Wegen sind für die anderen zu.
+* **Begründungen** in einem statt quadratisch vielen Durchgängen, vektorisiert.
+* **Abgleich der Listen:** letzte passende Stelle je Weg und Netz gemerkt.
+
+Alt gegen Neu direkt nacheinander, 4 gleichzeitig, starke Fremdlast (`exact_ab_*.json`):
+
+| Boards | Summe alt | Summe neu | Median ab 0,1 s | Widersprüche |
+|---|---:|---:|---:|---:|
+| `dense200-599` (zum Einstellen angesehen) | 32,7 s | 9,9 s | 3,9x (33 Boards) | 0 |
+| `dense600-999` (frisch) | 89,7 s | 68,3 s | 3,0x (25 Boards) | 0 |
+
+Die Summe der frischen Boards bestimmt `dense986` (60-s-Grenze bei beiden; ohne Grenze
+unlösbar nach 107 s, Kissat und CaDiCaL je 280 s ohne Antwort). Gegen V184: 4051 -> 9,9 s.
+Leichte Boards: unverändert (Median 1,0x), einzelne Ausreißer nach unten.
+Gegenprobe `dense5000-5699` gegen reduzierte CNF + CaDiCaL: 678 von beiden entschieden, 0 Widersprüche.
+
+**Negativ, nicht übernommen:** 8 Startwerte im Wettlauf (Summe nur 20 % kürzer); gemerkte Wände
+(2 % weniger Tests, die Netze scheitern an der Segmentzahl); früherer Abbruch der
+Flutfüllung (kein messbarer Gewinn); Probing aller Zellen an der Wurzel (270 Zellen fest,
+10 % weniger Konflikte, gleiche Zeit).

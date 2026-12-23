@@ -9,7 +9,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.012853
+   "t_s": 0.000476
   },
   {
    "board": "dense201",
@@ -17,7 +17,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.005308
+   "t_s": 0.000132
   },
   {
    "board": "dense202",
@@ -25,7 +25,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.018813
+   "t_s": 0.011212
   },
   {
    "board": "dense203",
@@ -33,7 +33,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.010068
+   "t_s": 0.000188
   },
   {
    "board": "dense204",
@@ -41,7 +41,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001904
+   "t_s": 0.000251
   },
   {
    "board": "dense205",
@@ -49,7 +49,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.283819
+   "t_s": 0.048665
   },
   {
    "board": "dense206",
@@ -57,7 +57,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.019174
+   "t_s": 0.005498
   },
   {
    "board": "dense207",
@@ -65,7 +65,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001047
+   "t_s": 0.000323
   },
   {
    "board": "dense208",
@@ -73,7 +73,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001125
+   "t_s": 0.001094
   },
   {
    "board": "dense209",
@@ -81,7 +81,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000901
+   "t_s": 0.001004
   },
   {
    "board": "dense210",
@@ -89,7 +89,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001771
+   "t_s": 0.000424
   },
   {
    "board": "dense211",
@@ -97,7 +97,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.069009
+   "t_s": 0.05016
   },
   {
    "board": "dense212",
@@ -105,7 +105,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000799
+   "t_s": 0.000502
   },
   {
    "board": "dense213",
@@ -113,7 +113,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00161
+   "t_s": 0.000558
   },
   {
    "board": "dense214",
@@ -121,7 +121,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.004555
+   "t_s": 0.002621
   },
   {
    "board": "dense215",
@@ -129,7 +129,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.260106
+   "t_s": 0.090811
   },
   {
    "board": "dense216",
@@ -137,7 +137,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.003548
+   "t_s": 8.3e-05
   },
   {
    "board": "dense217",
@@ -145,7 +145,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000592
+   "t_s": 0.000461
   },
   {
    "board": "dense218",
@@ -153,7 +153,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000183
+   "t_s": 0.000116
   },
   {
    "board": "dense219",
@@ -161,7 +161,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.231195
+   "t_s": 0.087578
   },
   {
    "board": "dense220",
@@ -169,7 +169,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00152
+   "t_s": 0.000807
   },
   {
    "board": "dense221",
@@ -177,7 +177,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000167
+   "t_s": 0.000153
   },
   {
    "board": "dense222",
@@ -185,7 +185,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000153
+   "t_s": 0.000116
   },
   {
    "board": "dense223",
@@ -193,7 +193,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.388392
+   "t_s": 0.1355
   },
   {
    "board": "dense224",
@@ -201,7 +201,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000376
+   "t_s": 0.000346
   },
   {
    "board": "dense225",
@@ -209,7 +209,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000759
+   "t_s": 0.000552
   },
   {
    "board": "dense226",
@@ -217,7 +217,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.008407
+   "t_s": 0.006802
   },
   {
    "board": "dense227",
@@ -225,7 +225,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000585
+   "t_s": 0.000122
   },
   {
    "board": "dense228",
@@ -233,7 +233,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000354
+   "t_s": 0.000106
   },
   {
    "board": "dense229",
@@ -241,7 +241,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000586
+   "t_s": 0.000397
   },
   {
    "board": "dense230",
@@ -249,7 +249,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.006621
+   "t_s": 9.6e-05
   },
   {
    "board": "dense231",
@@ -257,7 +257,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.030834
+   "t_s": 0.0079
   },
   {
    "board": "dense232",
@@ -265,7 +265,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.038344
+   "t_s": 0.024274
   },
   {
    "board": "dense233",
@@ -273,7 +273,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.004234
+   "t_s": 0.000326
   },
   {
    "board": "dense234",
@@ -281,7 +281,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000133
+   "t_s": 0.000113
   },
   {
    "board": "dense235",
@@ -289,7 +289,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000467
+   "t_s": 0.000104
   },
   {
    "board": "dense236",
@@ -297,7 +297,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.016599
+   "t_s": 0.015768
   },
   {
    "board": "dense237",
@@ -305,7 +305,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001016
+   "t_s": 0.00083
   },
   {
    "board": "dense238",
@@ -313,7 +313,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.219352
+   "t_s": 0.080483
   },
   {
    "board": "dense239",
@@ -321,7 +321,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000177
+   "t_s": 0.000133
   },
   {
    "board": "dense240",
@@ -329,7 +329,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000355
+   "t_s": 0.00023
   },
   {
    "board": "dense241",
@@ -337,7 +337,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000923
+   "t_s": 0.000558
   },
   {
    "board": "dense242",
@@ -345,7 +345,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00276
+   "t_s": 0.001507
   },
   {
    "board": "dense243",
@@ -353,7 +353,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001448
+   "t_s": 0.000499
   },
   {
    "board": "dense244",
@@ -361,7 +361,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00065
+   "t_s": 0.000459
   },
   {
    "board": "dense245",
@@ -369,7 +369,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.008387
+   "t_s": 0.00664
   },
   {
    "board": "dense246",
@@ -377,7 +377,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.092188
+   "t_s": 0.065272
   },
   {
    "board": "dense247",
@@ -385,7 +385,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001138
+   "t_s": 0.000851
   },
   {
    "board": "dense248",
@@ -393,7 +393,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000566
+   "t_s": 0.000457
   },
   {
    "board": "dense249",
@@ -401,7 +401,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.078952
+   "t_s": 0.02046
   },
   {
    "board": "dense250",
@@ -409,7 +409,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000111
+   "t_s": 0.000129
   },
   {
    "board": "dense251",
@@ -417,7 +417,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000461
+   "t_s": 0.000544
   },
   {
    "board": "dense252",
@@ -425,7 +425,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000495
+   "t_s": 0.000528
   },
   {
    "board": "dense253",
@@ -433,7 +433,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000655
+   "t_s": 0.00069
   },
   {
    "board": "dense254",
@@ -441,7 +441,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001332
+   "t_s": 0.001442
   },
   {
    "board": "dense255",
@@ -449,7 +449,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.007005
+   "t_s": 0.006585
   },
   {
    "board": "dense256",
@@ -457,7 +457,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000346
+   "t_s": 0.000364
   },
   {
    "board": "dense257",
@@ -465,7 +465,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00051
+   "t_s": 0.000416
   },
   {
    "board": "dense258",
@@ -473,7 +473,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000226
+   "t_s": 0.000154
   },
   {
    "board": "dense259",
@@ -481,7 +481,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.009537
+   "t_s": 0.00866
   },
   {
    "board": "dense260",
@@ -489,7 +489,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000783
+   "t_s": 0.000898
   },
   {
    "board": "dense261",
@@ -497,7 +497,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000712
+   "t_s": 0.002242
   },
   {
    "board": "dense262",
@@ -505,7 +505,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000565
+   "t_s": 0.002615
   },
   {
    "board": "dense263",
@@ -513,7 +513,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00018
+   "t_s": 0.000102
   },
   {
    "board": "dense264",
@@ -521,7 +521,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000805
+   "t_s": 0.000441
   },
   {
    "board": "dense265",
@@ -529,7 +529,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 1.311714
+   "t_s": 0.277589
   },
   {
    "board": "dense266",
@@ -537,7 +537,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000596
+   "t_s": 0.00041
   },
   {
    "board": "dense267",
@@ -545,7 +545,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000822
+   "t_s": 0.000718
   },
   {
    "board": "dense268",
@@ -553,7 +553,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000164
+   "t_s": 0.000158
   },
   {
    "board": "dense269",
@@ -561,7 +561,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000689
+   "t_s": 0.00057
   },
   {
    "board": "dense270",
@@ -569,7 +569,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001078
+   "t_s": 0.001552
   },
   {
    "board": "dense271",
@@ -577,7 +577,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000136
+   "t_s": 0.000148
   },
   {
    "board": "dense272",
@@ -585,7 +585,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000178
+   "t_s": 0.000232
   },
   {
    "board": "dense273",
@@ -593,7 +593,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000599
+   "t_s": 0.000724
   },
   {
    "board": "dense274",
@@ -601,7 +601,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000204
+   "t_s": 0.000135
   },
   {
    "board": "dense275",
@@ -609,7 +609,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 1.113985
+   "t_s": 0.266397
   },
   {
    "board": "dense276",
@@ -617,7 +617,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000551
+   "t_s": 0.000742
   },
   {
    "board": "dense277",
@@ -625,7 +625,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001408
+   "t_s": 0.000712
   },
   {
    "board": "dense278",
@@ -633,7 +633,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000143
+   "t_s": 0.000141
   },
   {
    "board": "dense279",
@@ -641,7 +641,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000155
+   "t_s": 0.000109
   },
   {
    "board": "dense280",
@@ -649,7 +649,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000385
+   "t_s": 0.003526
   },
   {
    "board": "dense281",
@@ -657,7 +657,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000737
+   "t_s": 0.000527
   },
   {
    "board": "dense282",
@@ -665,7 +665,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000611
+   "t_s": 0.003986
   },
   {
    "board": "dense283",
@@ -673,7 +673,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000154
+   "t_s": 0.000116
   },
   {
    "board": "dense284",
@@ -681,7 +681,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000921
+   "t_s": 0.000673
   },
   {
    "board": "dense285",
@@ -689,7 +689,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000975
+   "t_s": 0.000554
   },
   {
    "board": "dense286",
@@ -697,7 +697,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000592
+   "t_s": 0.004782
   },
   {
    "board": "dense287",
@@ -705,7 +705,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000669
+   "t_s": 0.000586
   },
   {
    "board": "dense288",
@@ -713,7 +713,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001087
+   "t_s": 0.000872
   },
   {
    "board": "dense289",
@@ -721,7 +721,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000153
+   "t_s": 0.00025
   },
   {
    "board": "dense290",
@@ -729,7 +729,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.0002
+   "t_s": 0.000133
   },
   {
    "board": "dense291",
@@ -737,7 +737,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.307398
+   "t_s": 0.115372
   },
   {
    "board": "dense292",
@@ -745,7 +745,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000115
+   "t_s": 0.000137
   },
   {
    "board": "dense293",
@@ -753,7 +753,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000807
+   "t_s": 0.000541
   },
   {
    "board": "dense294",
@@ -761,7 +761,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000543
+   "t_s": 0.000721
   },
   {
    "board": "dense295",
@@ -769,7 +769,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.007344
+   "t_s": 0.007794
   },
   {
    "board": "dense296",
@@ -777,7 +777,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000182
+   "t_s": 0.000162
   },
   {
    "board": "dense297",
@@ -785,7 +785,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.007779
+   "t_s": 0.012439
   },
   {
    "board": "dense298",
@@ -793,7 +793,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000168
+   "t_s": 0.000452
   },
   {
    "board": "dense299",
@@ -801,7 +801,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.553955
+   "t_s": 0.413967
   },
   {
    "board": "dense300",
@@ -809,7 +809,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000248
+   "t_s": 0.000143
   },
   {
    "board": "dense301",
@@ -817,7 +817,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000611
+   "t_s": 0.000447
   },
   {
    "board": "dense302",
@@ -825,7 +825,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000224
+   "t_s": 0.000788
   },
   {
    "board": "dense303",
@@ -833,7 +833,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000784
+   "t_s": 0.000733
   },
   {
    "board": "dense304",
@@ -841,7 +841,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000814
+   "t_s": 0.000583
   },
   {
    "board": "dense305",
@@ -849,7 +849,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000434
+   "t_s": 0.000207
   },
   {
    "board": "dense306",
@@ -857,7 +857,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000241
+   "t_s": 0.000112
   },
   {
    "board": "dense307",
@@ -865,7 +865,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.345445
+   "t_s": 0.060784
   },
   {
    "board": "dense308",
@@ -873,7 +873,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001201
+   "t_s": 0.001162
   },
   {
    "board": "dense309",
@@ -881,7 +881,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000121
+   "t_s": 0.000115
   },
   {
    "board": "dense310",
@@ -889,7 +889,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000133
+   "t_s": 0.00016
   },
   {
    "board": "dense311",
@@ -897,7 +897,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000274
+   "t_s": 0.000206
   },
   {
    "board": "dense312",
@@ -905,7 +905,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000532
+   "t_s": 0.000514
   },
   {
    "board": "dense313",
@@ -913,7 +913,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000399
+   "t_s": 0.000381
   },
   {
    "board": "dense314",
@@ -921,7 +921,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000461
+   "t_s": 0.000437
   },
   {
    "board": "dense315",
@@ -929,7 +929,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000366
+   "t_s": 0.000394
   },
   {
    "board": "dense316",
@@ -937,7 +937,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000376
+   "t_s": 0.000337
   },
   {
    "board": "dense317",
@@ -945,7 +945,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000173
+   "t_s": 0.000146
   },
   {
    "board": "dense318",
@@ -953,7 +953,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001095
+   "t_s": 0.001202
   },
   {
    "board": "dense319",
@@ -961,7 +961,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000265
+   "t_s": 0.000241
   },
   {
    "board": "dense320",
@@ -969,7 +969,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.013319
+   "t_s": 0.011202
   },
   {
    "board": "dense321",
@@ -977,7 +977,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000444
+   "t_s": 0.000338
   },
   {
    "board": "dense322",
@@ -985,7 +985,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000103
+   "t_s": 9.9e-05
   },
   {
    "board": "dense323",
@@ -993,7 +993,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000112
+   "t_s": 0.000115
   },
   {
    "board": "dense324",
@@ -1009,7 +1009,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00064
+   "t_s": 0.000445
   },
   {
    "board": "dense326",
@@ -1017,7 +1017,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00015
+   "t_s": 0.000108
   },
   {
    "board": "dense327",
@@ -1025,7 +1025,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000495
+   "t_s": 0.000335
   },
   {
    "board": "dense328",
@@ -1033,7 +1033,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000653
+   "t_s": 0.000515
   },
   {
    "board": "dense329",
@@ -1041,7 +1041,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00066
+   "t_s": 0.000463
   },
   {
    "board": "dense330",
@@ -1049,7 +1049,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000723
+   "t_s": 0.000641
   },
   {
    "board": "dense331",
@@ -1057,7 +1057,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000723
+   "t_s": 0.00069
   },
   {
    "board": "dense332",
@@ -1065,7 +1065,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001139
+   "t_s": 0.000964
   },
   {
    "board": "dense333",
@@ -1073,7 +1073,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.067329
+   "t_s": 0.02662
   },
   {
    "board": "dense334",
@@ -1081,7 +1081,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.375805
+   "t_s": 0.077758
   },
   {
    "board": "dense335",
@@ -1089,7 +1089,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 3.222478
+   "t_s": 2.036654
   },
   {
    "board": "dense336",
@@ -1097,7 +1097,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001182
+   "t_s": 0.000941
   },
   {
    "board": "dense337",
@@ -1105,7 +1105,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000529
+   "t_s": 0.000401
   },
   {
    "board": "dense338",
@@ -1113,7 +1113,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000514
+   "t_s": 0.002133
   },
   {
    "board": "dense339",
@@ -1121,7 +1121,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.158884
+   "t_s": 0.048254
   },
   {
    "board": "dense340",
@@ -1129,7 +1129,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001919
+   "t_s": 0.002282
   },
   {
    "board": "dense341",
@@ -1137,7 +1137,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.096611
+   "t_s": 0.027463
   },
   {
    "board": "dense342",
@@ -1145,7 +1145,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.090988
+   "t_s": 0.039309
   },
   {
    "board": "dense343",
@@ -1153,7 +1153,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000108
+   "t_s": 0.000129
   },
   {
    "board": "dense344",
@@ -1161,7 +1161,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000177
+   "t_s": 0.000121
   },
   {
    "board": "dense345",
@@ -1169,7 +1169,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000676
+   "t_s": 0.000791
   },
   {
    "board": "dense346",
@@ -1177,7 +1177,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.005196
+   "t_s": 0.006377
   },
   {
    "board": "dense347",
@@ -1185,7 +1185,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00016
+   "t_s": 0.000264
   },
   {
    "board": "dense348",
@@ -1193,7 +1193,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000171
+   "t_s": 0.000115
   },
   {
    "board": "dense349",
@@ -1201,7 +1201,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000473
+   "t_s": 0.000386
   },
   {
    "board": "dense350",
@@ -1209,7 +1209,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000442
+   "t_s": 0.000526
   },
   {
    "board": "dense351",
@@ -1217,7 +1217,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000809
+   "t_s": 0.000854
   },
   {
    "board": "dense352",
@@ -1225,7 +1225,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001178
+   "t_s": 0.001568
   },
   {
    "board": "dense353",
@@ -1233,7 +1233,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.00035
+   "t_s": 0.000339
   },
   {
    "board": "dense354",
@@ -1241,7 +1241,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000113
+   "t_s": 0.00016
   },
   {
    "board": "dense355",
@@ -1249,7 +1249,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.014717
+   "t_s": 0.011822
   },
   {
    "board": "dense356",
@@ -1257,7 +1257,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000155
+   "t_s": 0.000197
   },
   {
    "board": "dense357",
@@ -1265,7 +1265,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.050051
+   "t_s": 0.031867
   },
   {
    "board": "dense358",
@@ -1273,7 +1273,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.362132
+   "t_s": 0.108473
   },
   {
    "board": "dense359",
@@ -1281,7 +1281,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.087945
+   "t_s": 0.035066
   },
   {
    "board": "dense360",
@@ -1289,7 +1289,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000342
+   "t_s": 0.000404
   },
   {
    "board": "dense361",
@@ -1297,7 +1297,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000478
+   "t_s": 0.000526
   },
   {
    "board": "dense362",
@@ -1305,7 +1305,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.045192
+   "t_s": 0.021496
   },
   {
    "board": "dense363",
@@ -1313,7 +1313,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.317298
+   "t_s": 0.051924
   },
   {
    "board": "dense364",
@@ -1321,7 +1321,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000128
+   "t_s": 0.000161
   },
   {
    "board": "dense365",
@@ -1329,7 +1329,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000566
+   "t_s": 0.000734
   },
   {
    "board": "dense366",
@@ -1337,7 +1337,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000436
+   "t_s": 0.000447
   },
   {
    "board": "dense367",
@@ -1345,7 +1345,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000408
+   "t_s": 0.000581
   },
   {
    "board": "dense368",
@@ -1353,7 +1353,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.006343
+   "t_s": 0.006827
   },
   {
    "board": "dense369",
@@ -1361,7 +1361,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000478
+   "t_s": 0.000629
   },
   {
    "board": "dense370",
@@ -1369,7 +1369,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.002564
+   "t_s": 0.003132
   },
   {
    "board": "dense371",
@@ -1377,7 +1377,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000147
+   "t_s": 0.00015
   },
   {
    "board": "dense372",
@@ -1385,7 +1385,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000571
+   "t_s": 0.000522
   },
   {
    "board": "dense373",
@@ -1393,7 +1393,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.002907
+   "t_s": 0.003452
   },
   {
    "board": "dense374",
@@ -1401,7 +1401,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000532
+   "t_s": 0.00057
   },
   {
    "board": "dense375",
@@ -1409,7 +1409,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000167
+   "t_s": 0.000122
   },
   {
    "board": "dense376",
@@ -1417,7 +1417,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.048203
+   "t_s": 0.029275
   },
   {
    "board": "dense377",
@@ -1425,7 +1425,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.012009
+   "t_s": 0.00934
   },
   {
    "board": "dense378",
@@ -1433,7 +1433,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000131
+   "t_s": 0.000226
   },
   {
    "board": "dense379",
@@ -1441,7 +1441,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.023551
+   "t_s": 0.028146
   },
   {
    "board": "dense380",
@@ -1449,7 +1449,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000412
+   "t_s": 0.000338
   },
   {
    "board": "dense381",
@@ -1457,7 +1457,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000779
+   "t_s": 0.001951
   },
   {
    "board": "dense382",
@@ -1465,7 +1465,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000513
+   "t_s": 0.000578
   },
   {
    "board": "dense383",
@@ -1473,7 +1473,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00102
+   "t_s": 0.001553
   },
   {
    "board": "dense384",
@@ -1481,7 +1481,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000213
+   "t_s": 0.000167
   },
   {
    "board": "dense385",
@@ -1489,7 +1489,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000447
+   "t_s": 0.003677
   },
   {
    "board": "dense386",
@@ -1497,7 +1497,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000846
+   "t_s": 0.001169
   },
   {
    "board": "dense387",
@@ -1505,7 +1505,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.053902
+   "t_s": 0.015819
   },
   {
    "board": "dense388",
@@ -1513,7 +1513,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.063951
+   "t_s": 0.030567
   },
   {
    "board": "dense389",
@@ -1521,7 +1521,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000994
+   "t_s": 0.000577
   },
   {
    "board": "dense390",
@@ -1529,7 +1529,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000719
+   "t_s": 0.000438
   },
   {
    "board": "dense391",
@@ -1537,7 +1537,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001165
+   "t_s": 0.00083
   },
   {
    "board": "dense392",
@@ -1545,7 +1545,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000122
+   "t_s": 0.00013
   },
   {
    "board": "dense393",
@@ -1553,7 +1553,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001056
+   "t_s": 0.000945
   },
   {
    "board": "dense394",
@@ -1561,7 +1561,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000299
+   "t_s": 0.000319
   },
   {
    "board": "dense395",
@@ -1569,7 +1569,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.03061
+   "t_s": 0.016255
   },
   {
    "board": "dense396",
@@ -1577,7 +1577,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000124
+   "t_s": 0.000167
   },
   {
    "board": "dense397",
@@ -1585,7 +1585,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.020494
+   "t_s": 0.020643
   },
   {
    "board": "dense398",
@@ -1593,7 +1593,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000523
+   "t_s": 0.00076
   },
   {
    "board": "dense399",
@@ -1601,7 +1601,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000851
+   "t_s": 0.000574
   },
   {
    "board": "dense400",
@@ -1609,7 +1609,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000156
+   "t_s": 0.001212
   },
   {
    "board": "dense401",
@@ -1617,7 +1617,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000408
+   "t_s": 0.000329
   },
   {
    "board": "dense402",
@@ -1625,7 +1625,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000813
+   "t_s": 0.002248
   },
   {
    "board": "dense403",
@@ -1633,7 +1633,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000823
+   "t_s": 0.000966
   },
   {
    "board": "dense404",
@@ -1641,7 +1641,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000119
+   "t_s": 0.00016
   },
   {
    "board": "dense405",
@@ -1649,7 +1649,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.130263
+   "t_s": 0.033947
   },
   {
    "board": "dense406",
@@ -1657,7 +1657,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001051
+   "t_s": 0.001136
   },
   {
    "board": "dense407",
@@ -1665,7 +1665,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001386
+   "t_s": 0.001588
   },
   {
    "board": "dense408",
@@ -1673,7 +1673,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000497
+   "t_s": 0.001687
   },
   {
    "board": "dense409",
@@ -1681,7 +1681,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000142
+   "t_s": 0.000152
   },
   {
    "board": "dense410",
@@ -1689,7 +1689,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000842
+   "t_s": 0.000917
   },
   {
    "board": "dense411",
@@ -1697,7 +1697,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000412
+   "t_s": 0.000392
   },
   {
    "board": "dense412",
@@ -1705,7 +1705,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000396
+   "t_s": 0.000425
   },
   {
    "board": "dense413",
@@ -1713,7 +1713,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000119
+   "t_s": 0.000141
   },
   {
    "board": "dense414",
@@ -1721,7 +1721,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00153
+   "t_s": 0.001438
   },
   {
    "board": "dense415",
@@ -1729,7 +1729,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000302
+   "t_s": 0.000396
   },
   {
    "board": "dense416",
@@ -1737,7 +1737,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001582
+   "t_s": 0.001294
   },
   {
    "board": "dense417",
@@ -1745,7 +1745,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00011
+   "t_s": 0.000143
   },
   {
    "board": "dense418",
@@ -1753,7 +1753,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000436
+   "t_s": 0.000596
   },
   {
    "board": "dense419",
@@ -1761,7 +1761,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000669
+   "t_s": 0.000617
   },
   {
    "board": "dense420",
@@ -1769,7 +1769,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00827
+   "t_s": 0.007082
   },
   {
    "board": "dense421",
@@ -1777,7 +1777,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000413
+   "t_s": 0.000538
   },
   {
    "board": "dense422",
@@ -1785,7 +1785,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000358
+   "t_s": 0.00035
   },
   {
    "board": "dense423",
@@ -1793,7 +1793,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000926
+   "t_s": 0.001332
   },
   {
    "board": "dense424",
@@ -1801,7 +1801,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.02576
+   "t_s": 0.04753
   },
   {
    "board": "dense425",
@@ -1809,7 +1809,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.255507
+   "t_s": 0.093791
   },
   {
    "board": "dense426",
@@ -1817,7 +1817,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00059
+   "t_s": 0.000154
   },
   {
    "board": "dense427",
@@ -1825,7 +1825,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000384
+   "t_s": 0.000164
   },
   {
    "board": "dense428",
@@ -1833,7 +1833,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000286
+   "t_s": 0.000158
   },
   {
    "board": "dense429",
@@ -1841,7 +1841,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.22413
+   "t_s": 0.042021
   },
   {
    "board": "dense430",
@@ -1849,7 +1849,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000306
+   "t_s": 0.000392
   },
   {
    "board": "dense431",
@@ -1857,7 +1857,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.006986
+   "t_s": 0.000213
   },
   {
    "board": "dense432",
@@ -1865,7 +1865,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000237
+   "t_s": 0.00024
   },
   {
    "board": "dense433",
@@ -1873,7 +1873,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000151
+   "t_s": 0.000174
   },
   {
    "board": "dense434",
@@ -1881,7 +1881,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.100511
+   "t_s": 0.04733
   },
   {
    "board": "dense435",
@@ -1889,7 +1889,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000791
+   "t_s": 0.000887
   },
   {
    "board": "dense436",
@@ -1897,7 +1897,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000144
+   "t_s": 0.000179
   },
   {
    "board": "dense437",
@@ -1905,7 +1905,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000988
+   "t_s": 0.000977
   },
   {
    "board": "dense438",
@@ -1913,7 +1913,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.127486
+   "t_s": 0.030725
   },
   {
    "board": "dense439",
@@ -1921,7 +1921,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000433
+   "t_s": 0.000344
   },
   {
    "board": "dense440",
@@ -1929,7 +1929,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000681
+   "t_s": 0.000729
   },
   {
    "board": "dense441",
@@ -1937,7 +1937,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000387
+   "t_s": 0.000479
   },
   {
    "board": "dense442",
@@ -1945,7 +1945,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.069904
+   "t_s": 0.034167
   },
   {
    "board": "dense443",
@@ -1953,7 +1953,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000753
+   "t_s": 0.000579
   },
   {
    "board": "dense444",
@@ -1961,7 +1961,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000652
+   "t_s": 0.000685
   },
   {
    "board": "dense445",
@@ -1969,7 +1969,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000831
+   "t_s": 0.000701
   },
   {
    "board": "dense446",
@@ -1977,7 +1977,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000373
+   "t_s": 0.000131
   },
   {
    "board": "dense447",
@@ -1985,7 +1985,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000395
+   "t_s": 0.000558
   },
   {
    "board": "dense448",
@@ -1993,7 +1993,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000292
+   "t_s": 0.000373
   },
   {
    "board": "dense449",
@@ -2001,7 +2001,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000353
+   "t_s": 0.000389
   },
   {
    "board": "dense450",
@@ -2009,7 +2009,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.008299
+   "t_s": 0.009362
   },
   {
    "board": "dense451",
@@ -2017,7 +2017,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000622
+   "t_s": 0.001222
   },
   {
    "board": "dense452",
@@ -2025,7 +2025,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.003703
+   "t_s": 0.004314
   },
   {
    "board": "dense453",
@@ -2033,7 +2033,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00036
+   "t_s": 0.000629
   },
   {
    "board": "dense454",
@@ -2041,7 +2041,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.008633
+   "t_s": 0.005552
   },
   {
    "board": "dense455",
@@ -2049,7 +2049,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.020972
+   "t_s": 0.019796
   },
   {
    "board": "dense456",
@@ -2057,7 +2057,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000208
+   "t_s": 0.000231
   },
   {
    "board": "dense457",
@@ -2065,7 +2065,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.024904
+   "t_s": 0.013262
   },
   {
    "board": "dense458",
@@ -2073,7 +2073,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.221595
+   "t_s": 0.220651
   },
   {
    "board": "dense459",
@@ -2081,7 +2081,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000286
+   "t_s": 0.000446
   },
   {
    "board": "dense460",
@@ -2089,7 +2089,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000389
+   "t_s": 0.000534
   },
   {
    "board": "dense461",
@@ -2097,7 +2097,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000454
+   "t_s": 0.000498
   },
   {
    "board": "dense462",
@@ -2105,7 +2105,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000656
+   "t_s": 0.000547
   },
   {
    "board": "dense463",
@@ -2113,7 +2113,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.081103
+   "t_s": 0.012448
   },
   {
    "board": "dense464",
@@ -2121,7 +2121,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000325
+   "t_s": 0.000692
   },
   {
    "board": "dense465",
@@ -2129,7 +2129,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.020084
+   "t_s": 0.017564
   },
   {
    "board": "dense466",
@@ -2137,7 +2137,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000441
+   "t_s": 0.001352
   },
   {
    "board": "dense467",
@@ -2145,7 +2145,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.030293
+   "t_s": 0.03531
   },
   {
    "board": "dense468",
@@ -2153,7 +2153,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000117
+   "t_s": 0.000165
   },
   {
    "board": "dense469",
@@ -2161,7 +2161,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000389
+   "t_s": 0.000711
   },
   {
    "board": "dense470",
@@ -2169,7 +2169,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000199
+   "t_s": 0.000139
   },
   {
    "board": "dense471",
@@ -2177,7 +2177,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000721
+   "t_s": 0.000666
   },
   {
    "board": "dense472",
@@ -2185,7 +2185,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000792
+   "t_s": 0.000659
   },
   {
    "board": "dense473",
@@ -2193,7 +2193,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00014
+   "t_s": 0.000134
   },
   {
    "board": "dense474",
@@ -2201,7 +2201,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000619
+   "t_s": 0.001218
   },
   {
    "board": "dense475",
@@ -2209,7 +2209,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.007424
+   "t_s": 0.002136
   },
   {
    "board": "dense476",
@@ -2217,7 +2217,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.007745
+   "t_s": 0.004191
   },
   {
    "board": "dense477",
@@ -2225,7 +2225,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.210252
+   "t_s": 0.059161
   },
   {
    "board": "dense478",
@@ -2233,7 +2233,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000798
+   "t_s": 0.000604
   },
   {
    "board": "dense479",
@@ -2241,7 +2241,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.9e-05
+   "t_s": 0.000185
   },
   {
    "board": "dense480",
@@ -2249,7 +2249,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.010752
+   "t_s": 0.017986
   },
   {
    "board": "dense481",
@@ -2257,7 +2257,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000683
+   "t_s": 0.00071
   },
   {
    "board": "dense482",
@@ -2265,7 +2265,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000579
+   "t_s": 0.000529
   },
   {
    "board": "dense483",
@@ -2273,7 +2273,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000729
+   "t_s": 0.000677
   },
   {
    "board": "dense484",
@@ -2281,7 +2281,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000582
+   "t_s": 0.000924
   },
   {
    "board": "dense485",
@@ -2289,7 +2289,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000652
+   "t_s": 0.000468
   },
   {
    "board": "dense486",
@@ -2297,7 +2297,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000912
+   "t_s": 0.002229
   },
   {
    "board": "dense487",
@@ -2305,7 +2305,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00011
+   "t_s": 0.000123
   },
   {
    "board": "dense488",
@@ -2313,7 +2313,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.031522
+   "t_s": 0.021982
   },
   {
    "board": "dense489",
@@ -2321,7 +2321,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.002215
+   "t_s": 0.00085
   },
   {
    "board": "dense490",
@@ -2329,7 +2329,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000562
+   "t_s": 0.000485
   },
   {
    "board": "dense491",
@@ -2337,7 +2337,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.064059
+   "t_s": 0.029666
   },
   {
    "board": "dense492",
@@ -2345,7 +2345,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.013323
+   "t_s": 0.015531
   },
   {
    "board": "dense493",
@@ -2353,7 +2353,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000448
+   "t_s": 0.000476
   },
   {
    "board": "dense494",
@@ -2361,7 +2361,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000607
+   "t_s": 0.000484
   },
   {
    "board": "dense495",
@@ -2369,7 +2369,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000308
+   "t_s": 0.000501
   },
   {
    "board": "dense496",
@@ -2377,7 +2377,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000489
+   "t_s": 0.000599
   },
   {
    "board": "dense497",
@@ -2385,7 +2385,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.009564
+   "t_s": 0.011253
   },
   {
    "board": "dense498",
@@ -2393,7 +2393,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000144
+   "t_s": 0.000221
   },
   {
    "board": "dense499",
@@ -2401,7 +2401,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000448
+   "t_s": 0.000562
   },
   {
    "board": "dense500",
@@ -2409,7 +2409,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.225648
+   "t_s": 0.130649
   },
   {
    "board": "dense501",
@@ -2417,7 +2417,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000825
+   "t_s": 0.001825
   },
   {
    "board": "dense502",
@@ -2425,7 +2425,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000105
+   "t_s": 0.000189
   },
   {
    "board": "dense503",
@@ -2433,7 +2433,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.025949
+   "t_s": 0.088291
   },
   {
    "board": "dense504",
@@ -2441,7 +2441,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9e-05
+   "t_s": 0.000142
   },
   {
    "board": "dense505",
@@ -2449,7 +2449,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000346
+   "t_s": 0.000469
   },
   {
    "board": "dense506",
@@ -2457,7 +2457,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.266842
+   "t_s": 0.319825
   },
   {
    "board": "dense507",
@@ -2465,7 +2465,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000572
+   "t_s": 0.000946
   },
   {
    "board": "dense508",
@@ -2473,7 +2473,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.8e-05
+   "t_s": 0.000159
   },
   {
    "board": "dense509",
@@ -2481,7 +2481,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000462
+   "t_s": 0.000919
   },
   {
    "board": "dense510",
@@ -2489,7 +2489,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000108
+   "t_s": 0.00014
   },
   {
    "board": "dense511",
@@ -2497,7 +2497,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00017
+   "t_s": 0.000172
   },
   {
    "board": "dense512",
@@ -2505,7 +2505,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000126
+   "t_s": 0.000167
   },
   {
    "board": "dense513",
@@ -2513,7 +2513,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00015
+   "t_s": 0.000178
   },
   {
    "board": "dense514",
@@ -2521,7 +2521,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000506
+   "t_s": 0.000626
   },
   {
    "board": "dense515",
@@ -2529,7 +2529,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000667
+   "t_s": 0.000802
   },
   {
    "board": "dense516",
@@ -2537,7 +2537,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000359
+   "t_s": 0.000644
   },
   {
    "board": "dense517",
@@ -2545,7 +2545,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000369
+   "t_s": 0.000763
   },
   {
    "board": "dense518",
@@ -2553,7 +2553,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000557
+   "t_s": 0.000929
   },
   {
    "board": "dense519",
@@ -2561,7 +2561,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000126
+   "t_s": 0.000168
   },
   {
    "board": "dense520",
@@ -2569,7 +2569,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.4e-05
+   "t_s": 0.000184
   },
   {
    "board": "dense521",
@@ -2577,7 +2577,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000226
+   "t_s": 0.000163
   },
   {
    "board": "dense522",
@@ -2585,7 +2585,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000398
+   "t_s": 0.001132
   },
   {
    "board": "dense523",
@@ -2593,7 +2593,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000249
+   "t_s": 0.000824
   },
   {
    "board": "dense524",
@@ -2601,7 +2601,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000651
+   "t_s": 0.00117
   },
   {
    "board": "dense525",
@@ -2609,7 +2609,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.9e-05
+   "t_s": 0.000138
   },
   {
    "board": "dense526",
@@ -2617,7 +2617,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000424
+   "t_s": 0.00065
   },
   {
    "board": "dense527",
@@ -2625,7 +2625,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000429
+   "t_s": 0.000691
   },
   {
    "board": "dense528",
@@ -2633,7 +2633,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000426
+   "t_s": 0.002784
   },
   {
    "board": "dense529",
@@ -2641,7 +2641,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.009457
+   "t_s": 0.01321
   },
   {
    "board": "dense530",
@@ -2649,7 +2649,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000398
+   "t_s": 0.000679
   },
   {
    "board": "dense531",
@@ -2657,7 +2657,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.3e-05
+   "t_s": 0.000123
   },
   {
    "board": "dense532",
@@ -2665,7 +2665,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000699
+   "t_s": 0.000928
   },
   {
    "board": "dense533",
@@ -2673,7 +2673,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000126
+   "t_s": 0.000177
   },
   {
    "board": "dense534",
@@ -2681,7 +2681,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.049582
+   "t_s": 0.050108
   },
   {
    "board": "dense535",
@@ -2689,7 +2689,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000495
+   "t_s": 0.000617
   },
   {
    "board": "dense536",
@@ -2697,7 +2697,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000388
+   "t_s": 0.000541
   },
   {
    "board": "dense537",
@@ -2705,7 +2705,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000102
+   "t_s": 0.000145
   },
   {
    "board": "dense538",
@@ -2713,7 +2713,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000121
+   "t_s": 0.00015
   },
   {
    "board": "dense539",
@@ -2721,7 +2721,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00038
+   "t_s": 0.000539
   },
   {
    "board": "dense540",
@@ -2729,7 +2729,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000372
+   "t_s": 0.000467
   },
   {
    "board": "dense541",
@@ -2737,7 +2737,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000873
+   "t_s": 0.001127
   },
   {
    "board": "dense542",
@@ -2745,7 +2745,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00044
+   "t_s": 0.00063
   },
   {
    "board": "dense543",
@@ -2753,7 +2753,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.918931
+   "t_s": 0.077033
   },
   {
    "board": "dense544",
@@ -2761,7 +2761,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000681
+   "t_s": 0.000894
   },
   {
    "board": "dense545",
@@ -2769,7 +2769,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000115
+   "t_s": 0.000135
   },
   {
    "board": "dense546",
@@ -2777,7 +2777,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.664724
+   "t_s": 0.307498
   },
   {
    "board": "dense547",
@@ -2785,7 +2785,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.4e-05
+   "t_s": 0.000126
   },
   {
    "board": "dense548",
@@ -2793,7 +2793,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.012336
+   "t_s": 0.015602
   },
   {
    "board": "dense549",
@@ -2801,7 +2801,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.047379
+   "t_s": 0.077933
   },
   {
    "board": "dense550",
@@ -2809,7 +2809,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000153
+   "t_s": 0.000221
   },
   {
    "board": "dense551",
@@ -2817,7 +2817,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000153
+   "t_s": 0.000228
   },
   {
    "board": "dense552",
@@ -2825,7 +2825,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000457
+   "t_s": 0.000701
   },
   {
    "board": "dense553",
@@ -2833,7 +2833,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000308
+   "t_s": 0.000459
   },
   {
    "board": "dense554",
@@ -2841,7 +2841,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.159868
+   "t_s": 0.061775
   },
   {
    "board": "dense555",
@@ -2849,7 +2849,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.010492
+   "t_s": 0.02129
   },
   {
    "board": "dense556",
@@ -2857,7 +2857,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.009563
+   "t_s": 0.010694
   },
   {
    "board": "dense557",
@@ -2865,7 +2865,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000119
+   "t_s": 0.000126
   },
   {
    "board": "dense558",
@@ -2873,7 +2873,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000152
+   "t_s": 0.000162
   },
   {
    "board": "dense559",
@@ -2881,7 +2881,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.101396
+   "t_s": 0.067283
   },
   {
    "board": "dense560",
@@ -2889,7 +2889,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.058379
+   "t_s": 0.023707
   },
   {
    "board": "dense561",
@@ -2897,7 +2897,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00034
+   "t_s": 0.000377
   },
   {
    "board": "dense562",
@@ -2905,7 +2905,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.9e-05
+   "t_s": 0.000116
   },
   {
    "board": "dense563",
@@ -2913,7 +2913,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000659
+   "t_s": 0.000656
   },
   {
    "board": "dense564",
@@ -2921,7 +2921,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000439
+   "t_s": 0.001259
   },
   {
    "board": "dense565",
@@ -2929,7 +2929,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 8.8e-05
+   "t_s": 0.00011
   },
   {
    "board": "dense566",
@@ -2937,7 +2937,7 @@
    "n": 7,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.038376
+   "t_s": 0.015364
   },
   {
    "board": "dense567",
@@ -2945,7 +2945,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.217624
+   "t_s": 0.081759
   },
   {
    "board": "dense568",
@@ -2953,7 +2953,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000536
+   "t_s": 0.000446
   },
   {
    "board": "dense569",
@@ -2961,7 +2961,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.009054
+   "t_s": 0.00892
   },
   {
    "board": "dense570",
@@ -2969,7 +2969,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000807
+   "t_s": 0.000835
   },
   {
    "board": "dense571",
@@ -2977,7 +2977,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000497
+   "t_s": 0.000559
   },
   {
    "board": "dense572",
@@ -2985,7 +2985,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000604
+   "t_s": 0.000816
   },
   {
    "board": "dense573",
@@ -2993,7 +2993,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000647
+   "t_s": 0.001071
   },
   {
    "board": "dense574",
@@ -3001,7 +3001,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.1e-05
+   "t_s": 0.000159
   },
   {
    "board": "dense575",
@@ -3009,7 +3009,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000321
+   "t_s": 0.000685
   },
   {
    "board": "dense576",
@@ -3017,7 +3017,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 9.4e-05
+   "t_s": 0.00013
   },
   {
    "board": "dense577",
@@ -3025,7 +3025,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.003901
+   "t_s": 0.005935
   },
   {
    "board": "dense578",
@@ -3033,7 +3033,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 1.729379
+   "t_s": 0.543321
   },
   {
    "board": "dense579",
@@ -3041,7 +3041,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000422
+   "t_s": 0.00076
   },
   {
    "board": "dense580",
@@ -3049,7 +3049,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000189
+   "t_s": 0.000142
   },
   {
    "board": "dense581",
@@ -3057,7 +3057,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000894
+   "t_s": 0.000816
   },
   {
    "board": "dense582",
@@ -3065,7 +3065,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000561
+   "t_s": 0.000616
   },
   {
    "board": "dense583",
@@ -3073,7 +3073,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 4.432817
+   "t_s": 1.177583
   },
   {
    "board": "dense584",
@@ -3081,7 +3081,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.014157
+   "t_s": 0.015716
   },
   {
    "board": "dense585",
@@ -3089,7 +3089,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00088
+   "t_s": 0.000947
   },
   {
    "board": "dense586",
@@ -3097,7 +3097,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00011
+   "t_s": 0.00015
   },
   {
    "board": "dense587",
@@ -3105,7 +3105,7 @@
    "n": 8,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 7.045692
+   "t_s": 1.202343
   },
   {
    "board": "dense588",
@@ -3113,7 +3113,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000603
+   "t_s": 0.000572
   },
   {
    "board": "dense589",
@@ -3121,7 +3121,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.001323
+   "t_s": 0.001085
   },
   {
    "board": "dense590",
@@ -3129,7 +3129,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.026187
+   "t_s": 0.019031
   },
   {
    "board": "dense591",
@@ -3137,7 +3137,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00082
+   "t_s": 0.000407
   },
   {
    "board": "dense592",
@@ -3145,7 +3145,7 @@
    "n": 6,
    "result": "unsat",
    "verify_ok": null,
-   "t_s": 0.000761
+   "t_s": 0.000315
   },
   {
    "board": "dense593",
@@ -3153,7 +3153,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000674
+   "t_s": 0.000546
   },
   {
    "board": "dense594",
@@ -3161,7 +3161,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.008996
+   "t_s": 0.00682
   },
   {
    "board": "dense595",
@@ -3169,7 +3169,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000457
+   "t_s": 0.000493
   },
   {
    "board": "dense596",
@@ -3177,7 +3177,7 @@
    "n": 6,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000144
+   "t_s": 0.000168
   },
   {
    "board": "dense597",
@@ -3185,7 +3185,7 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.002351
+   "t_s": 0.001651
   },
   {
    "board": "dense598",
@@ -3193,7 +3193,7 @@
    "n": 7,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.00085
+   "t_s": 0.00368
   },
   {
    "board": "dense599",
@@ -3201,7 +3201,8 @@
    "n": 8,
    "result": "sat",
    "verify_ok": true,
-   "t_s": 0.000355
+   "t_s": 0.000167
   }
- ]
+ ],
+ "note": "exact_route.cpp of V196, other jobs were using most of the machine"
 }

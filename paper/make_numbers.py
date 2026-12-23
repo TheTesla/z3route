@@ -38,7 +38,10 @@ out.update(DenseBoards=n(len(B["own"])), DenseUnsat=n(sum(v == "unsat" for v in 
            SumFactor=n(sum(r["t_s"] for r in B["before"].values()) / sum(r["t_s"] for r in B["own"].values())),
            CadFactor=n(sum(r["t_s"] for r in B["cnf"].values()) / sum(r["t_s"] for r in B["own"].values())),
            KisFactor=n(sum(r["t_s"] for r in B["kissat"].values()) / sum(r["t_s"] for r in B["own"].values())))
-out.update(OpenNow=n(st.median(B["own"][b]["t_s"] for b, r in B["before"].items() if r["result"] == "unknown"), 1))
+out.update(OpenNow=n(st.median(B["own"][b]["t_s"] for b, r in B["before"].items() if r["result"] == "unknown"), 2))
+F = runs("exact_ab_fresh.json")
+out.update(LaterBoards=n(len(F)), LaterSolved=n(sum(r["new"]["result"] != "unknown" for r in F)), LaterFactor=n(st.median(r["old"]["t_s"] / r["new"]["t_s"] for r in F if r["old"]["t_s"] >= 0.1), 1),
+           LaterHard=n(sum(r["old"]["t_s"] >= 0.1 for r in F)))
 hard = [b for b, r in B["before"].items() if r["t_s"] >= 1]
 out.update(HardBoards=n(len(hard)), HardMedian=n(st.median(B["before"][b]["t_s"] / B["own"][b]["t_s"] for b in hard)),
            AllMedian=n(st.median(r["t_s"] / B["own"][b]["t_s"] for b, r in B["before"].items()), 1))

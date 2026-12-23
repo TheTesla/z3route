@@ -1021,18 +1021,8 @@ gerade · `[ ]` offen
   Platzieren, Pin-/Gattertausch, Rechenkern als statisches Programm.
 - [x] **O210 — Wegsuche und Preisverhandlung des exakten Lösers (V182) für KiCad-
   Boards** mit Lagen, Vias und Netzklassen (V189): SRS-Board vollständig.
-- [ ] **O211 — Exakter Löser noch einmal Faktor 100:** auf leichten Boards begrenzt durch
-  Einlesen und Speicher; Spielraum bei Beweisen für n >= 6 (`dense`-Serie).
-
-## Verworfen / aussichtslos (Kurzliste)
-
-| ID | Idee | Warum verworfen |
-|---|---|---|
-| O2 | 8→4-Fall-Merge | nur −7 % Klauseln, 8-Bit-Überlauf-Probleme |
-| O3 | flaches Or | kein Klauselgewinn |
-| O5 | SA8 (8-Bit unsigned) | ~5× langsamer als SA9 (Suchpfad) |
-| O8/O24 | Threads/Parallel | 28,5 s vs. 4,2 s (6×5 alt) |
-| O9 | CHB | 22,8 s vs. 4,2 s |
-| O10 | SolverFor/plain | 22,4/37,7 s vs. 4,2 s |
-| O21 | Bounding-Box-Guards | in eager CNF nur mehr Gates, nicht gemessen |
-| O23 | 8-Bit-Überlauf-/4-Fall-Tricks | inkorrekt bzw. kein Gewinn |
+- [x] **O211 — Exakter Löser noch einmal Faktor 100 (V190):** erreicht auf schweren Boards
+  (Summe 142x, Median 612x ab 1 s), auf leichten nicht (Median 1,1x).
+- [ ] **O212 — ColdFire-Board (279 Netze, 4 Lagen):** ein Signal und Teile zweier Flächen offen.
+- [ ] **O213 — Beweisdateien für `unsat`** (unabhängig prüfbar), Breiten und Lagen im exakten Löser.
+- [ ] **O214 — Suche im Board-Kern:** mehr als 90 % der Zeit auf großen Boards; bessere Schranke.

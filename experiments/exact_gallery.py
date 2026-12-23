@@ -70,6 +70,8 @@ def main():
         parts += drawing(d["b"], d["polys"], x + 5, y + 45, cw - 20, ch - 65, 3.5)
         parts += [f'<text x="{x + 5}" y="{y + 18}" font-size="15" font-weight="bold">{d["name"]}</text>',
                   f'<text x="{x + 5}" y="{y + 36}" font-size="13" fill="#444">{d["ms"]}, {d["factor"].replace(">", "&gt;")}</text>']
+    english = [p.replace("Exakter Löser: Zeit und Faktor gegenüber dem Original", "Exact solver: time and factor against the original model") for p in parts]
+    page(f"{ROOT}/paper/fig_boards.svg", cols * cw + 20, 60 + math.ceil(len(done) / cols) * ch, english[1:])
     page(f"{OUT}/uebersicht.svg", cols * cw + 20, 60 + math.ceil(len(done) / cols) * ch, parts)
     md = ["# Exakter Löser: gelöste Boards", "", "Erzeugt mit `python experiments/exact_gallery.py`. Jede gezeigte Lösung hat den Verifier bestanden.",
           "Zeiten: Median aus 5 Seeds, Quelle `results/runs/exact1000_exact.json`; Original: ein Lauf. `>`: das Original war",

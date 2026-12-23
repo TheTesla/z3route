@@ -71,6 +71,44 @@ class Weights(unittest.TestCase):
             self.assertLessEqual(r["cost_bound"], r["cost"])
 
 
+class EngineSpecialCases(unittest.TestCase):
+    """Situations of real boards, built small."""
+    HEAD = """(kicad_pcb (version 20221018) (generator test) (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (44 "Edge.Cuts" user))
+ (net 0 "") (net 1 "VCC") (net 2 "A") (net 3 "GND")
+ (gr_rect (start 0 0) (end 20 14) (stroke (width 0.1) (type solid)) (fill none) (layer "Edge.Cuts"))
+"""
+
+    def route(self, body, classes, patterns, *args):
+        pro = {"board": {"design_settings": {"rules": {"min_track_width": 0.15, "min_copper_edge_clearance": 0.3}}},
+               "net_settings": {"classes": classes, "netclass_patterns": patterns}}
+        with tempfile.TemporaryDirectory() as t:
+            with open(t + "/b.kicad_pcb", "w") as f:
+                f.write(self.HEAD + body + ")")
+            with open(t + "/b.kicad_pro", "w") as f:
+                json.dump(pro, f)
+            r = subprocess.run([sys.executable, HERE + "/board_engine.py", t + "/b.kicad_pcb", "--jobs", "1", "--timeout", "20", "--out", t + "/o", *args], capture_output=True, text=True)
+            with open(t + "/o.json") as f:
+                return json.load(f), r.stderr
+
+    @staticmethod
+    def pad(ref, x, y, net, name, size="0.3 1.5", layer="F.Cu"):
+        return f'(footprint "t" (layer "{layer}") (at {x} {y}) (property "Reference" "{ref}") (pad "1" smd rect (at 0 0) (size {size}) (layers "{layer}") (net {net} "{name}")))\n'
+
+    def test_wide_track_is_narrowed_between_fine_pads(self):
+        c = {"clearance": 0.15, "via_diameter": 0.6, "via_drill": 0.3}
+        body = "".join(self.pad(f"U{k}", round(5.1 + 0.45 * k, 2), 5, 1 if k == 2 else 0, "VCC" if k == 2 else "") for k in range(5)) + self.pad("R1", 15, 10, 1, "VCC", "1 1")
+        r, _ = self.route(body, [{"name": "Default", "track_width": 0.2, **c}, {"name": "P", "track_width": 0.4, **c}], [{"netclass": "P", "pattern": "VCC"}])
+        self.assertEqual((r["result"], r["verify_ok"], r["narrow"]), ("sat", True, {"VCC": 0.2}))
+
+    def test_islands_of_a_cut_plane_are_joined(self):
+        zone = '(zone (net 3) (net_name "GND") (layer "B.Cu") (connect_pads (clearance 0.2)) (min_thickness 0.2) (polygon (pts (xy 0 0) (xy 20 0) (xy 20 14) (xy 0 14))))'
+        wall = '(segment (start 10 0.5) (end 10 13.5) (width 0.2) (layer "B.Cu") (net 2))\n'
+        body = self.pad("C1", 4, 7, 3, "GND", "1 1") + self.pad("C2", 16, 7, 3, "GND", "1 1") + wall + zone
+        r, err = self.route(body, [{"name": "Default", "track_width": 0.2, "clearance": 0.2, "via_diameter": 0.6, "via_drill": 0.3}], [], "--use-planes")
+        self.assertEqual((r["result"], r["verify_ok"]), ("sat", True), r["problems"])
+        self.assertIn("plane islands joined: GND", err)
+
+
 class Engine(unittest.TestCase):
     def route(self, board, *args):
         with tempfile.TemporaryDirectory() as t:

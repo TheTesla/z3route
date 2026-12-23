@@ -5,6 +5,12 @@ haben den exakten Verifier bestanden. Bei mehreren Läufen ist der Medianlauf ge
 Vergleichszeiten sind Einzelläufe, teils unter Parallellast; Quelle siehe Tabelle.
 Trace-Läufe: 5 Seeds seriell, bei shuffle6-8 und crossing4 weitere 12 Seeds mit 5 parallelen Läufen.
 
+## Echte Open-Source-Boards
+
+[Neu geroutet und mit Handlayout und Freerouting verglichen](kicad/oshw/README.md)
+
+![interf_u](kicad/oshw/interf_u.svg)
+
 ## Exakter Löser
 
 [Alle Bilder mit Zeit und Faktor gegenüber dem Original](exakt/README.md) (`python experiments/exact_gallery.py`)

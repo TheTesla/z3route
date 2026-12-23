@@ -4955,3 +4955,53 @@ DRC 0 Fehler, 0 offen. SRS-Isolation: 116 kurze Grenzstücke nicht auf 45 Grad.
 **Fehler dabei:** Begradigte Grenzen konnten sich selbst kreuzen (leere Schleife).
 Splitter unter 0,001 mm² gehen an die Nachbarfläche. Das Plugin nutzt den neuen Kern,
 wenn beim Installieren `g++` vorhanden ist.
+
+
+## V190 — Exakter Löser: Wegtabelle für alle n, noch einmal Faktor 100 auf schweren Boards (2026-12-23)
+
+Die Wegtabelle (Stufe 2) war auf n <= 5 beschränkt, ohne sachlichen Grund. Jetzt für alle
+n, mit Budget: nach 10 Konflikten höchstens 20000 Weganfänge, dann im Wechsel je x4.
+Ein Weg kommt nur in die Liste, wenn neben ihm jedes andere Netz noch einen Weg hat;
+auf vollen Boards bleiben wenige, manchmal keiner (= Beweis).
+
+`dense200-599` (nie zum Einstellen benutzt), 4 gleichzeitig, Limit 60 s, `dense_fresh_*.json`:
+
+| Verfahren | entschieden | Summe | Median |
+|---|---:|---:|---:|
+| Kissat auf reduzierter CNF | 393 | 852 s | 58,9 ms |
+| CaDiCaL auf reduzierter CNF | 391 | 1015 s | 71,0 ms |
+| Löser vorher (V184) | 335 | 4051 s | 0,6 ms |
+| Löser jetzt | 400 | 29 s | 0,6 ms |
+
+Summe 142x, Median 612x auf den 76 Boards, die vorher mindestens 1 s brauchten.
+**Leichte Boards: kein Gewinn** (Median 1,1x). „Vorher" lief neben anderen Aufgaben, das
+begünstigt „jetzt" etwas; die 65 offenen Boards hängen daran kaum.
+Gegenprobe: 2700 Boards mit n 5-9 gegen CNF + CaDiCaL, 0 Widersprüche.
+
+**crossing2 geklärt:** Das 8-Bit-Prädikat des Originals übersieht eine Kreuzung mit einem
+67 langen Segment (`2*l` läuft über), ab 9 Bit erkennt es sie. Alle 90 Boards mit
+gültiger Originalantwort liegen damit über Faktor 1000.
+
+**Negativ:** Nachfolger-, Richtungs- und Linienklauseln in der CNF: Summe höchstens 10 %
+kürzer, 34-35 statt 32 von 35 gelöst; nicht übernommen.
+
+
+## V191 — Echte Boards, Freerouting, KiCad-CI (2026-12-23)
+
+Neun KiCad-Demoprojekte ohne Leiterbahnen neu geroutet (`bench_real_boards.py`,
+`results/runs/real_boards.json`, `examples/kicad/oshw/`). Laut KiCad ohne Kupferfehler und
+offene Verbindungen: von Hand 8, Freerouting 2.6.0 2, hier 8 von 9. ColdFire-Board offen.
+Leiterbahn 20 % kürzer als von Hand (7 Boards, beide sauber). Einschränkung: einige
+Boards dienten zum Finden der Fehler unten; Freerouting mit Voreinstellungen.
+
+**Fehler, die nur KiCad sah:** Text auf Kupfer ignoriert; Flächen galten als
+verbunden, obwohl zerschnitten; Regelbereiche mit erlaubten Leiterbahnen als Sperre;
+Bogenenden ungenau (Umriss offen). Dazu `airbag_arc`: alte Leiterbahnen nicht entfernt.
+Alle behoben, mit Tests.
+
+**Neu:** Inseln zerschnittener Flächen werden verbunden; breite Leiterbahnen werden
+verjüngt, wenn ein Netz sonst unerreichbar ist (Feld `narrow`); sonst halbes Raster.
+Kern: SRS-Eingabe 2,6 -> 1,65 s bei gleichem Ergebnis (Belegung je Netz gemerkt,
+nur Streifen statt Rechteck, Daten je Punkt zusammen).
+
+**CI:** `.github/workflows/kicad.yml`, siehe `ci/README.md`. **Paper:** `paper/paper.pdf`.

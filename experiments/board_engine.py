@@ -32,7 +32,8 @@ def problem(board, a, seed):
     r, cost, rules = kr.Router(board, a.grid, layers, 0, 0), kr.Cost(board, a.cfg), board.rules
     names = sorted({i.net for i in board.items if i.net})
     rule = lambda n: tuple(rules.of(n)[k] for k in ("width", "clearance", "via", "drill"))
-    classes = sorted({rule(n) for n in names})
+    thin = {n: tuple(r[k] for k in ("width", "clearance", "via", "drill")) for n, r in getattr(a, "thin", {}).items()}
+    classes = sorted({rule(n) for n in names} | set(thin.values()))
     num, m = {n: k for k, n in enumerate(names)}, rules.minimum
     mask = lambda ls: sum(1 << k for k, l in enumerate(layers) if l in ls)
     out = []
@@ -50,27 +51,79 @@ def problem(board, a, seed):
     for n in names:
         if not wanted(n):
             continue
-        ls = [l for x, l in board.planes if x == n and n not in getattr(a, "cut", ())]
-        comps = kr.components([i for i in board.items if i.net == n and i.kind in ("pad", "track", "via")], ls)
+        mine = [i for i in board.items if i.net == n and i.kind in ("pad", "track", "via")]
+        if getattr(a, "repair", None):                       # only join the pieces of this net's cut planes
+            if n not in a.repair:
+                continue
+            if n not in board.pieces:
+                board.pieces[n] = kr.components(mine, (), kr.fills(board, board.items, n))
+            ls, comps = [], board.pieces[n]
+        else:
+            ls = [l for x, l in board.planes if x == n and n not in getattr(a, "cut", ())]
+            comps = kr.components(mine, ls)
         if ls:
             comps = [c for c in comps if not any(kr.on_plane(i, ls) for i in c)]
             groups = [[c] for c in comps]                    # every piece is a job of its own
         else:
             groups = [comps] if len(comps) > 1 else []
         for g in groups:
-            nets.append(f"{num[n]} {classes.index(rule(n))} {cost.weight(n):g} {cost.via:g} {int(bool(ls))} {len(g)} " +
-                        " ".join(f"{len(c)} " + " ".join(str(index[id(i)]) for i in c) for c in g))
             eng.append(n + (kr.SEP + next(i.name for i in g[0] if i.kind == "pad") if ls else ""))
+            nets.append(f"{num[n]} {classes.index(thin.get(eng[-1], rule(n)))} {cost.weight(n):g} {cost.via:g} {int(bool(ls))} {len(g)} " +
+                        " ".join(f"{len(c)} " + " ".join(str(index[id(i)]) for i in c) for c in g))
     head = [f"{a.grid} {r.n[0] + 2} {r.n[1] + 2} {len(layers)} {len(classes)} {m['hole_hole']} {a.timeout} {a.optimize} {seed}"]
     head += [f"{w / 2} {c} {v / 2} {d / 2}" for w, c, v, d in classes]
     return "\n".join(head + [str(len(out))] + out + [str(len(nets))] + nets) + "\n", r, eng
 
 
 def route(path, a):
-    """Same result as kicad_route.route: ({items, missing, cost, ...}, seconds)."""
-    board, t0, lock, state = kio.load(path), time.perf_counter(), threading.Lock(), {}
+    """Same result as kicad_route.route: ({items, missing, cost, ...}, seconds).
+
+    Nets that are out of reach even with all others out of the way are first
+    tried with the narrower tracks and vias of the default class (wide power
+    tracks do not fit between fine pads; a.thin), then on a half as wide grid
+    (twice at most, as long as it helps); a.grid holds the one used."""
+    spent, start, before, halved = 0.0, a.grid, None, 0
+    a.thin = getattr(a, "thin", {})
+    while True:
+        hit, dt, far = attempt(path, a, halved < 2)
+        spent += dt
+        if not far:
+            break
+        rules = kio.load(path).rules
+        slim = {**rules.classes["Default"]}
+        slim = {k: max(slim[k], rules.minimum[k]) for k in ("width", "clearance", "via", "drill")}
+        new = {}
+        for n in far:
+            r = rules.of(n.partition(kr.SEP)[0])
+            if n not in a.thin and r["width"] > slim["width"]:
+                new[n] = {"width": slim["width"], "clearance": r["clearance"], "via": min(r["via"], slim["via"]), "drill": min(r["drill"], slim["drill"])}
+        if new:
+            a.thin.update(new)
+            continue
+        if before is not None and len(far) >= before:        # no better: really enclosed, the grid is not the reason
+            a.grid = start
+            hit, dt, _ = attempt(path, a, False)
+            spent += dt
+            break
+        before, halved = len(far), halved + 1
+        a.grid /= 2
+    if hit and "t_first_s" in hit:
+        hit["t_first_s"] = round(hit["t_first_s"] + spent - dt, 3)
+    return hit, spent
+
+
+def board_of(path, a):
+    board = kio.load(path)
+    board.items += getattr(a, "extra", [])                   # tracks kept from an earlier run
+    board.pieces = {}
+    return board
+
+
+def attempt(path, a, finer):
+    """One grid: (result, seconds, [nets out of reach] if given up for this reason)."""
+    board, t0, lock, state = board_of(path, a), time.perf_counter(), threading.Lock(), {}
     exe, copper = program(), frozenset(board.copper)
-    procs = []
+    procs, rule_of = [], lambda n: a.thin.get(n) or board.rules.of(n.partition(kr.SEP)[0])
 
     def read(k, p, r, eng):
         cur, open_ = [], []
@@ -79,12 +132,14 @@ def route(path, a):
             if w[0] == "T":
                 n, l, x0, y0, x1, y1 = map(int, w[1:])
                 net = eng[n].partition(kr.SEP)[0]
-                cur.append((eng[n], kio.Item("track", net, frozenset([r.layers[l]]), [r.mm((x0, y0)), r.mm((x1, y1))], board.rules.of(net)["width"] / 2)))
+                cur.append((eng[n], kio.Item("track", net, frozenset([r.layers[l]]), [r.mm((x0, y0)), r.mm((x1, y1))], rule_of(eng[n])["width"] / 2)))
             elif w[0] == "V":
                 n, x, y = map(int, w[1:])
                 net = eng[n].partition(kr.SEP)[0]
-                rule, c = board.rules.of(net), r.mm((x, y))
+                rule, c = rule_of(eng[n]), r.mm((x, y))
                 cur.append((eng[n], kio.Item("via", net, copper, [c], rule["via"] / 2, "via", drill=rule["drill"], centre=c)))
+            elif w[0] == "U":
+                state["far"] = [eng[int(n)] for n in w[1:]]
             elif w[0] == "O":
                 open_.append(eng[int(w[1])])
             elif w[0] == "P":
@@ -109,6 +164,8 @@ def route(path, a):
         ts[-1].start()
     while any(t.is_alive() for t in ts):
         time.sleep(0.01)
+        if finer and state.get("far"):
+            break
         done = state.get("hit") and not state["hit"]["missing"]
         if (done and not a.optimize) or (a.stop and os.path.exists(a.stop)) or time.perf_counter() - t0 > a.timeout + a.optimize + 20 or \
                 (done and time.perf_counter() - t0 > state["first"][1] + a.optimize):
@@ -118,7 +175,7 @@ def route(path, a):
     hit = state.get("hit")
     if hit and "first" in state and a.optimize:
         hit = dict(hit, cost_first=round(state["first"][0], 2), t_first_s=round(state["first"][1], 3))
-    return hit, time.perf_counter() - t0
+    return hit, time.perf_counter() - t0, state.get("far") if finer else None
 
 
 if __name__ == "__main__":

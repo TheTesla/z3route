@@ -4,5 +4,8 @@
  {"boards": "examples/kicad/opamp_noplane.kicad_pcb", "unrouted": true},
  {"boards": "examples/kicad/srs/srs.kicad_pcb", "schematic": true, "erc": 1, "reason": "IMU pin SDX is tied to GND as the datasheet asks; KiCad only dislikes the pin type"},
  {"boards": "examples/kicad/airbag/airbag.kicad_pcb", "schematic": true},
+ {"boards": "examples/kicad/oshw/interf_u.kicad_pcb", "drc": 2, "reason": "starved thermals, as many as in the original layout"},
+ {"boards": "examples/kicad/oshw/complex_hierarchy.kicad_pcb", "drc": 1, "reason": "silk_overlap of the original board"},
+ {"boards": "examples/kicad/oshw/multichannel_mixer.kicad_pcb", "drc": 1, "reason": "one starved thermal; all connections closed"},
  {"boards": "examples/kicad/**/*.kicad_pcb"}
 ]

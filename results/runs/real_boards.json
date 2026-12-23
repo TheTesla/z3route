@@ -1,0 +1,353 @@
+{
+ "freerouting": "fr.jar",
+ "limit_s": 300,
+ "jobs": 4,
+ "runs": [
+  {
+   "board": "ecc83-pp",
+   "parts": 15,
+   "nets": 14,
+   "layers": 2,
+   "human": {
+    "mm": 211.0,
+    "vias": 0,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 7.4,
+    "result": true,
+    "mm": 161.8,
+    "vias": 0,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   },
+   "ours": {
+    "wall_s": 11.0,
+    "result": "sat",
+    "first_s": 0.082,
+    "mm": 131.0,
+    "vias": 0,
+    "own_check": true,
+    "grid_mm": 0.25,
+    "narrow": 0,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "ecc83-pp_v2",
+   "parts": 15,
+   "nets": 14,
+   "layers": 2,
+   "human": {
+    "mm": 219.1,
+    "vias": 0,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 7.7,
+    "result": true,
+    "mm": 161.8,
+    "vias": 0,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   },
+   "ours": {
+    "wall_s": 10.8,
+    "result": "sat",
+    "first_s": 0.082,
+    "mm": 133.6,
+    "vias": 0,
+    "own_check": true,
+    "grid_mm": 0.25,
+    "narrow": 0,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "sonde_xilinx",
+   "parts": 25,
+   "nets": 43,
+   "layers": 2,
+   "human": {
+    "mm": 637.8,
+    "vias": 3,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 16.3,
+    "result": true,
+    "mm": 595.9,
+    "vias": 6,
+    "copper_errors": {
+     "shorting_items": 1,
+     "clearance": 1
+    },
+    "other_errors": {},
+    "open": 1
+   },
+   "ours": {
+    "wall_s": 23.1,
+    "result": "sat",
+    "first_s": 0.413,
+    "mm": 412.4,
+    "vias": 8,
+    "own_check": true,
+    "grid_mm": 0.25,
+    "narrow": 0,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "complex_hierarchy",
+   "parts": 68,
+   "nets": 54,
+   "layers": 2,
+   "human": {
+    "mm": 1264.7,
+    "vias": 0,
+    "copper_errors": {},
+    "other_errors": {
+     "silk_overlap": 1
+    },
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 165.0,
+    "result": true,
+    "mm": 710.9,
+    "vias": 0,
+    "copper_errors": {
+     "track_width": 72
+    },
+    "other_errors": {
+     "starved_thermal": 1,
+     "silk_overlap": 1
+    },
+    "open": 86
+   },
+   "ours": {
+    "wall_s": 11.7,
+    "result": "sat",
+    "first_s": 0.285,
+    "mm": 839.4,
+    "vias": 1,
+    "own_check": true,
+    "grid_mm": 0.25,
+    "narrow": 0,
+    "copper_errors": {},
+    "other_errors": {
+     "silk_overlap": 1
+    },
+    "open": 0
+   }
+  },
+  {
+   "board": "pic_programmer",
+   "parts": 63,
+   "nets": 112,
+   "layers": 2,
+   "human": {
+    "mm": 1745.7,
+    "vias": 6,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 26.5,
+    "result": true,
+    "mm": 1600.3,
+    "vias": 0,
+    "copper_errors": {
+     "clearance": 2,
+     "track_width": 25
+    },
+    "other_errors": {},
+    "open": 1
+   },
+   "ours": {
+    "wall_s": 11.7,
+    "result": "sat",
+    "first_s": 0.404,
+    "mm": 1288.5,
+    "vias": 1,
+    "own_check": true,
+    "grid_mm": 0.25,
+    "narrow": 0,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "interf_u",
+   "parts": 25,
+   "nets": 174,
+   "layers": 2,
+   "human": {
+    "mm": 5101.5,
+    "vias": 84,
+    "copper_errors": {},
+    "other_errors": {
+     "starved_thermal": 2
+    },
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 62.8,
+    "result": true,
+    "mm": 4604.3,
+    "vias": 55,
+    "copper_errors": {},
+    "other_errors": {
+     "starved_thermal": 8
+    },
+    "open": 3
+   },
+   "ours": {
+    "wall_s": 136.8,
+    "result": "sat",
+    "first_s": 77.871,
+    "mm": 4584.4,
+    "vias": 92,
+    "own_check": true,
+    "grid_mm": 0.25,
+    "narrow": 1,
+    "copper_errors": {},
+    "other_errors": {
+     "starved_thermal": 2
+    },
+    "open": 0
+   }
+  },
+  {
+   "board": "multichannel_mixer",
+   "parts": 114,
+   "nets": 81,
+   "layers": 2,
+   "human": {
+    "mm": 1959.3,
+    "vias": 29,
+    "copper_errors": {
+     "clearance": 12
+    },
+    "other_errors": {},
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 46.2,
+    "result": true,
+    "mm": 2529.4,
+    "vias": 49,
+    "copper_errors": {
+     "track_width": 2
+    },
+    "other_errors": {
+     "starved_thermal": 3
+    },
+    "open": 0
+   },
+   "ours": {
+    "wall_s": 51.7,
+    "result": "sat",
+    "first_s": 1.162,
+    "mm": 1984.4,
+    "vias": 44,
+    "own_check": true,
+    "grid_mm": 0.25,
+    "narrow": 0,
+    "copper_errors": {},
+    "other_errors": {
+     "starved_thermal": 1
+    },
+    "open": 0
+   }
+  },
+  {
+   "board": "StickHub",
+   "parts": 94,
+   "nets": 48,
+   "layers": 2,
+   "human": {
+    "mm": 742.7,
+    "vias": 87,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 269.8,
+    "result": true,
+    "mm": 588.0,
+    "vias": 62,
+    "copper_errors": {
+     "track_width": 6
+    },
+    "other_errors": {
+     "starved_thermal": 1,
+     "solder_mask_bridge": 15
+    },
+    "open": 0
+   },
+   "ours": {
+    "wall_s": 69.3,
+    "result": "sat",
+    "first_s": 12.728,
+    "mm": 500.8,
+    "vias": 57,
+    "own_check": true,
+    "grid_mm": 0.1,
+    "narrow": 0,
+    "copper_errors": {},
+    "other_errors": {
+     "solder_mask_bridge": 1
+    },
+    "open": 0
+   }
+  },
+  {
+   "board": "kit-dev-coldfire-xilinx_5213",
+   "parts": 160,
+   "nets": 279,
+   "layers": 4,
+   "human": {
+    "mm": 9412.3,
+    "vias": 253,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 0
+   },
+   "freerouting": {
+    "wall_s": 301.6,
+    "result": false
+   },
+   "ours": {
+    "wall_s": 179.7,
+    "result": "partial",
+    "first_s": null,
+    "mm": 6621.1,
+    "vias": 315,
+    "own_check": false,
+    "grid_mm": 0.25,
+    "narrow": 20,
+    "copper_errors": {},
+    "other_errors": {},
+    "open": 31
+   }
+  }
+ ]
+}

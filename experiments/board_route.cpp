@@ -12,7 +12,7 @@
 //   K x: half_width clearance via_radius drill_radius
 //   nitems, items: net layers fixed_clearance clr r drill cx cy smd n x y ...   (grid origin = 0, mm)
 //   nnets, nets: class weight via_cost plane ncomp {nidx idx...}
-// stdout: lines "T net layer x y x y", "V net x y", "P seconds cost open", "E"
+// stdout: lines "U net..." (out of reach even if others may be crossed), "T net layer x y x y", "V net x y", "P seconds cost open", "E"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -69,8 +69,10 @@ struct Router {
     double g, hh; int nx, ny, L, K, N; vector<Class> cls; vector<Item> items; vector<Net> nets; std::mt19937 rng;
     // per class: who blocks an edge / a via for good (net + 1, MANY = everybody), and how many routed nets do
     vector<uint16_t> es, vs, eu, vu; vector<float> hist; vector<Route> route;
-    vector<float> gs; vector<uint32_t> stamp; vector<int> from, self; vector<uint8_t> shut; uint32_t tick = 0;
-    size_t eidx(int k, int l, int d, int p) const { return ((size_t(k) * L + l) * 4 + d) * N + p; }
+    vector<vector<uint32_t>> me, mv; vector<uint32_t> se, sv; uint32_t mt = 0;    // places taken by each net; stamps against counting twice
+    struct Node { float g; uint32_t stamp; int from, self; };      // self: state, -1 - state once it is final
+    vector<Node> node; uint32_t tick = 0;
+    size_t eidx(int k, int l, int d, int p) const { return ((size_t(k) * L + l) * N + p) * 4 + d; }     // the edges of a point side by side
     int id(int x, int y) const { return y * nx + x; }
     P2 mm(int x, int y) const { return {x * g, y * g}; }
     void block(uint16_t& v, int net) { v = net < 0 ? MANY : v == FREE || v == net + 1 ? net + 1 : MANY; }
@@ -79,17 +81,26 @@ struct Router {
         const double R = need + s.r;
         const int X0 = std::max(0, int(std::floor((s.x0 - R) / g)) - 1), X1 = std::min(nx - 1, int(std::ceil((s.x1 + R) / g)) + 1);
         const int Y0 = std::max(0, int(std::floor((s.y0 - R) / g)) - 1), Y1 = std::min(ny - 1, int(std::ceil((s.y1 + R) / g)) + 1);
-        for (int y = Y0; y <= Y1; y++) for (int x = X0; x <= X1; x++) {
+        for (int y = Y0; y <= Y1; y++) {
+          int A = X0, B = X1;
+          if (s.h.size() == 2 && Y1 - Y0 > 3) {              // a track: only the strip along it, not its whole box
+            const P2 p = s.h[0], q = s.h[1]; const double m = R + 1.5 * g, dy = q.y - p.y; double t0 = 0, t1 = 1;
+            if (std::abs(dy) > 1e-9) { t0 = (y * g - m - p.y) / dy; t1 = (y * g + m - p.y) / dy; if (t0 > t1) std::swap(t0, t1); t0 = std::max(t0, 0.); t1 = std::min(t1, 1.); if (t0 > t1) continue; }
+            const double u = p.x + t0 * (q.x - p.x), v = p.x + t1 * (q.x - p.x);
+            A = std::max(A, int(std::floor((std::min(u, v) - m) / g))); B = std::min(B, int(std::ceil((std::max(u, v) + m) / g)));
+          }
+          for (int x = A; x <= B; x++) {
             const P2 a = mm(x, y);
             if (!edges) { if (s.dist(a, a) < R - EPS) f(id(x, y), -1); continue; }
             if (s.h.size() < 3 && s.dist(a, a) > R + 1.5 * g) continue;
             for (int d = 0; d < 4; d++) { const int u = x + DX[d], v = y + DY[d]; if (u < 0 || v < 0 || u >= nx || v >= ny) continue; if (s.dist(a, mm(u, v)) < R - EPS) f(id(x, y), d); }
+          }
         }
     }
     void setup() {
         N = nx * ny; es.assign(size_t(K) * L * 4 * N, 0); eu = es; vs.assign(size_t(K) * N, 0); vu = vs; hist.assign(size_t(L) * N, 0);
-        gs.resize(size_t(L) * N * 9); stamp.assign(gs.size(), 0); from.resize(gs.size()); self.resize(gs.size()); shut.resize(gs.size());
-        route.resize(nets.size());
+        node.assign(size_t(L) * N * 9, Node{0, 0, -1, 0});
+        route.resize(nets.size()); me.resize(nets.size()); mv.resize(nets.size()); se.assign(es.size(), 0); sv.assign(vs.size(), 0);
         for (auto& it : items) for (int k = 0; k < K; k++) {
             const double c = it.fixedclr ? it.clr : std::max(it.clr, cls[k].clr);
             for (int l = 0; l < L; l++) if (it.lay >> l & 1) near(it.s, c + cls[k].w, true, [&](int p, int d) { block(es[eidx(k, l, d, p)], it.net); });
@@ -99,21 +110,21 @@ struct Router {
         }
     }
     void mark(int n, int sign) {                             // add or remove the route of a net from the use counts
+        auto &e = me[n], &v = mv[n];                         // each net counts once per place, whatever the number of its pieces
+        if (sign < 0) { for (uint32_t i : e) eu[i]--; for (uint32_t i : v) vu[i]--; e.clear(); v.clear(); return; }
         const Class& c = cls[nets[n].cls]; const Route& r = route[n];
-        // each net counts once per place, whatever the number of its pieces
-        static vector<size_t> e, v; e.clear(); v.clear();
+        mt++;
+        auto E = [&](size_t i) { if (se[i] != mt) { se[i] = mt; e.push_back(i); eu[i]++; } };
+        auto V = [&](size_t i) { if (sv[i] != mt) { sv[i] = mt; v.push_back(i); vu[i]++; } };
         for (int k = 0; k < K; k++) {
             const double clr = std::max(c.clr, cls[k].clr);
-            for (auto& s : r.seg) { Shape h; h.h = {mm(s.x0, s.y0), mm(s.x1, s.y1)}; h.box(); near(h, c.w + clr + cls[k].w, true, [&](int p, int d) { e.push_back(eidx(k, s.l, d, p)); }); near(h, c.w + clr + cls[k].via, false, [&](int p, int) { v.push_back(size_t(k) * N + p); }); }
+            for (auto& s : r.seg) { Shape h; h.h = {mm(s.x0, s.y0), mm(s.x1, s.y1)}; h.box(); near(h, c.w + clr + cls[k].w, true, [&](int p, int d) { E(eidx(k, s.l, d, p)); }); near(h, c.w + clr + cls[k].via, false, [&](int p, int) { V(size_t(k) * N + p); }); }
             for (auto [x, y] : r.via) {
                 Shape h; h.h = {mm(x, y)}; h.box();
-                near(h, c.via + clr + cls[k].w, true, [&](int p, int d) { for (int l = 0; l < L; l++) e.push_back(eidx(k, l, d, p)); });
-                near(h, std::max(c.via + clr + cls[k].via, c.drill + cls[k].drill + hh), false, [&](int p, int) { v.push_back(size_t(k) * N + p); });
+                near(h, c.via + clr + cls[k].w, true, [&](int p, int d) { for (int l = 0; l < L; l++) E(eidx(k, l, d, p)); });
+                near(h, std::max(c.via + clr + cls[k].via, c.drill + cls[k].drill + hh), false, [&](int p, int) { V(size_t(k) * N + p); });
             }
         }
-        for (auto* a : {&e, &v}) { std::sort(a->begin(), a->end()); a->erase(std::unique(a->begin(), a->end()), a->end()); }
-        for (size_t i : e) eu[i] += sign;
-        for (size_t i : v) vu[i] += sign;
     }
     int shared(int n, bool learn) {                          // places where the route is too close to others (its own mark counts 1)
         const Net& t = nets[n]; int bad = 0;
@@ -162,19 +173,19 @@ struct Router {
             tick++;
             using Q = std::pair<float, int>; std::priority_queue<Q, vector<Q>, std::greater<Q>> q;
             auto relax = [&](int s, double c, int f) {
-                const int i = key(s);
-                if (stamp[i] == tick ? shut[i] || c >= gs[i] - 1e-7 : false) return;
-                stamp[i] = tick; shut[i] = 0; gs[i] = c; from[i] = f; self[i] = s;
+                Node& o = node[key(s)];
+                if (o.stamp == tick && (o.self < 0 || c >= o.g - 1e-6)) return;
+                o = {float(c), tick, f, s};
                 const int p = s / 9 % N; q.push({float(c + h(p % nx, p / nx)), s});
             };
             for (auto [p, l] : src) relax((l * N + p) * 9 + 8, 0, -1);
             int end = -1, found = -1;
             while (!q.empty()) {
                 const auto [f, s] = q.top(); q.pop();
-                const int i = key(s);
-                if (shut[i] || self[i] != s) continue;
-                shut[i] = 1;
-                const int d = s % 9, p = s / 9 % N, l = s / 9 / N, x = p % nx, y = p / nx, back = from[i]; const double c = gs[i];
+                Node& o = node[key(s)];
+                if (o.self != s) continue;
+                o.self = -1 - s;
+                const int d = s % 9, p = s / 9 % N, l = s / 9 / N, x = p % nx, y = p / nx, back = o.from; const double c = o.g;
                 if (t.plane) { if (d == 8 && back >= 0 && back / 9 / N != l) { end = s; break; } }
                 else if (goal[size_t(l) * N + p] >= 0) { end = s; found = goal[size_t(l) * N + p]; break; }
                 for (int e = 0; e < 8; e++) {
@@ -190,9 +201,9 @@ struct Router {
                     relax((m * N + p) * 9 + 8, c + viac + vu[vi] * press * 4 * g, s);
             }
             if (end < 0) { ok = false; r.pieces++; if (t.plane) { todo.pop_back(); continue; } return false; }
-            r.cost += gs[key(end)];
+            r.cost += node[key(end)].g;
             // back along the parents: straight runs become one segment
-            vector<int> st; for (int s = end; s >= 0; s = from[key(s)]) st.push_back(s);
+            vector<int> st; for (int s = end; s >= 0; s = node[key(s)].from) st.push_back(s);
             std::reverse(st.begin(), st.end());
             for (size_t i = 1; i < st.size(); i++) {
                 const int a = st[i - 1] / 9, b = st[i] / 9, pa = a % N, pb = b % N;
@@ -230,6 +241,7 @@ struct Router {
         for (int round = 0; now() - t0 < seconds; round++) {
             vector<int> bad; for (int n = 0; n < M; n++) if (shared(n, true)) bad.push_back(n);
             size_t open = 0; for (int f : fails) open += f;
+            if (!round && open) { printf("U"); for (int n = 0; n < M; n++) if (fails[n]) printf(" %d", n); puts(""); fflush(stdout); }     // out of reach even with all others passable: grid too coarse, or impossible
             if (bad.empty()) break;
             if (round % 10 == 0) fprintf(stderr, "round %d: %zu in conflict, %zu unreachable, %.1f s\n", round, bad.size(), open, now() - t0);
             press = std::min(press * 1.3, 200.); hprice = 0.5;

@@ -1,6 +1,6 @@
 """Hard boards (dense<seed>, 5-7 segments): own solver, reduced CNF, both.
 
-  python experiments/bench_dense.py own|cnf|hybrid FROM TO LIMIT [--jobs N] [--out FILE]
+  python experiments/bench_dense.py own|cnf|kissat|hybrid FROM TO LIMIT [--jobs N] [--out FILE]
 """
 import argparse
 import collections
@@ -13,7 +13,7 @@ from run_exact import solve, solve_hybrid
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["own", "cnf", "hybrid"])
+    ap.add_argument("mode", choices=["own", "cnf", "kissat", "hybrid"])
     ap.add_argument("first", type=int)
     ap.add_argument("last", type=int)
     ap.add_argument("limit", type=float)
@@ -24,8 +24,8 @@ if __name__ == "__main__":
 
     def one(i):
         b = board(f"{a.family}{i}")
-        if a.mode == "cnf":
-            r = run_prep.run(b, "cadical", max(1, int(a.limit)))
+        if a.mode in ("cnf", "kissat"):
+            r = run_prep.run(b, "cadical" if a.mode == "cnf" else "kissat", max(1, int(a.limit)))
             r["t_s"] = r["prep_s"] + r["solve_s"]
         else:
             r = (solve if a.mode == "own" else solve_hybrid)(b, a.limit)

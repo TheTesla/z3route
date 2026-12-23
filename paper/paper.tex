@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath,amssymb,caption}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\input{numbers}
+\title{\bfseries Exact single-layer octilinear routing by reasoning about paths instead of bits}
+\author{z3route project\thanks{Manuscript draft, not peer reviewed. Software and text were prepared with the assistance of an AI system (Claude, Anthropic). Code, boards and raw results: \url{https://github.com/TheTesla/z3route}.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Connecting the parts of a circuit board with copper tracks that never touch is computationally hard, and practical tools rely on heuristics that cannot tell an impossible board from an unlucky attempt. Satisfiability (SAT) solvers can, but describing track geometry bit by bit makes them slow. Here we show that a compact bit-vector model of tracks with 45-degree bends and a bounded number of segments can be solved exactly without bits: conflicts are learned over the statement ``this place is reserved for that net'', while path existence is decided by geometric computation. On \RefBoards{} benchmark boards the resulting solver is \RefMedian{} times faster (median) than the original model in an SMT solver. For crowded boards, listing only those paths that leave every other net a path shortens proofs of impossibility from more than a minute to typically \OpenNow{}\,s: all \DenseBoards{} previously unseen boards were decided, against \BeforeSolved{} before. The same path search, extended heuristically to layers, vias and design rules, routed real open-source boards; there KiCad's independent rule check exposed errors that our own verifier had missed. We report these failures, and the cases where the method brings no gain, alongside the successes.
+\end{abstract}
+
+\section*{Introduction}
+Routing is the step of circuit-board design in which the pins of each net are joined by copper without touching any other net. The search for a single connection has been solved since Lee's wave propagation\cite{lee}, but connecting many pairs of points at once on a single-layer grid is NP-complete\cite{richards}. Practical routers therefore negotiate: nets may overlap at first, and contested places become more expensive until the overlap disappears. This principle, introduced for programmable logic with PathFinder\cite{pathfinder}, still underlies many tools. Recent work addresses complete boards, including complicated constraints and differential pairs\cite{lin_unified} and hierarchical routing\cite{lin_complete}. A 2026 benchmark compares rule-based routers with reinforcement learning and language-model agents on real boards; there, the open-source router Freerouting remained ahead of the learned policy on larger boards\cite{pcbworld}.
+
+None of these methods can answer ``no''. If a router fails, the designer does not know whether to wait, to move a part or to add a layer. Exact methods can answer. Boolean satisfiability was used early for detailed routing of programmable logic\cite{nam}, for ordered escape routing on boards\cite{luo08,luo09}, and, with a theory of graph reachability and flow, for multi-layer escape routing of packages with more than a thousand pins\cite{bayless}. Integer programming yields optimal detailed routes for small chip clips\cite{optrouter}. Octilinear drawings, the geometry of metro maps, have been optimised with mixed-integer programs\cite{metro}. These formulations assign variables to the edges of a routing graph.
+
+A different, very compact formulation is the starting point of this work: each track is a chain of at most $k$ segments whose lengths, directions and corner points are small bit vectors, and each corner turns by exactly 45 degrees. It bounds the number of bends, which manufacturers and designers care about, and needs no graph. Handed to an SMT solver\cite{z3}, however, its cost is dominated by the pairwise test that two segments do not touch. We ask how fast this model can be solved \emph{exactly}, that is, with the same set of solutions and with proofs when there is none.
+
+\section*{Results}
+\subsection*{Conflicts belong to places, not bits}
+On an integer grid two octilinear segments can meet only in a grid point or in the centre of a unit square crossed by both diagonals. With these \emph{cells}, ``tracks do not touch'' becomes ``no cell is used by two nets''. We use one Boolean variable $a_{i,c}$ per net $i$ and cell $c$, meaning that $c$ is reserved for $i$, and never represent coordinates in the SAT part. Whether net $i$ still has an admissible path beside the cells reserved for others is decided by dynamic programming over (segments used, direction, point). If it has none, a minimal set $S$ of blocking cells is extracted and the clause $\bigvee_{c\in S}a_{i,c}$ is learned: one of these cells must belong to net $i$. Conflict analysis then proceeds as in modern SAT solvers\cite{grasp}. The scheme is a form of lazy clause generation\cite{lcg}, and its closest relatives are conflict-based search for moving agents\cite{cbs} and its clause-learning variant\cite{lazycbs}; here the ``agents'' are static tracks, whole paths conflict, and the number of bends is bounded.
+
+Before this search, all paths with up to three segments are computed in closed form, and pairs are tested by projections on the four axes $x$, $y$, $x+y$ and $x-y$, which is exact for octilinear segments. For boards limited to three segments this stage is complete.
+
+\subsection*{Four orders of magnitude over the bit-level model}
+We compared the solver with the original bit-vector model in Z3, with each side run alone on the same laptop. Of \RefBoards{} boards that the original model decided, \RefAbove{} were solved at least 1{,}000 times faster (median \RefMedian{}, smallest \RefMin{}); the total time fell from \RefOldSum{}\,s to \RefNewSum{}\,ms (Fig.~\ref{fig:boards}). The smallest factor belongs to a board whose original answer was itself invalid: an 8-bit overflow in the original geometry test, which disappears with nine bits, had hidden a crossing. On \FreshBoards{} random boards that were never used during development the median factor was \FreshMedian{} and the smallest \FreshMin{}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.8\linewidth]{fig_boards.pdf}
+\caption{\textbf{Boards solved exactly.} Each panel gives the median solution time of five seeds and the factor against the original bit-vector model in Z3. ``$>$'' marks boards on which the original model gave no answer before its time limit, so that the factor is a lower bound. All solutions passed a separate verifier. The answer of the original model for \texttt{crossing2} was invalid.}
+\label{fig:boards}
+\end{figure}
+
+\subsection*{Listing useful paths makes impossibility cheap}
+Crowded boards with five to seven segments per net remained difficult: with a limit of 60\,s per board, \BeforeSolved{} of \DenseBoards{} new random boards were decided. Almost all remaining boards were unsolvable. Their contradictions often involve only three to six nets, but clauses about single cells describe them poorly.
+
+We therefore list, for each net, only those paths beside which \emph{every other} net still has a path of its own. The test is applied to every prefix while a path grows, so that a prefix which blocks another net removes its whole subtree. No solution is lost, since in a solution each net does have a path beside all others. On crowded boards this leaves tens to a few thousand paths per net; sometimes none, which is already a proof. The clause-learning search continues on these lists, where cells common to all remaining paths of a net are implied. Because large open boards can have too many paths, listing receives a budget that grows in turns with the first stage.
+
+With this change all \DenseBoards{} boards were decided (\DenseUnsat{} are unsolvable) and the total time fell from \BeforeSum{}\,s to \OwnSum{}\,s, a factor of \SumFactor{} (Table~\ref{tab:dense}). On the \HardBoards{} boards that had needed at least one second the median factor was \HardMedian{}. The gain is confined to such boards: over all boards the median factor is \AllMedian{}, because easy boards were already solved in the first stage.
+
+\begin{table}[t]\centering\small
+\caption{\textbf{Crowded boards.} \DenseBoards{} random boards not used for tuning; 4--8 nets, up to 5--7 segments, limit 60\,s per board, four boards at a time. The SAT solvers receive a formula already reduced by our geometric preprocessor, with states that lie on no pad-to-pad path removed. Unanswered boards count with their run time.}
+\label{tab:dense}
+\begin{tabular}{lrrrr}\toprule
+Method & decided & total time (s) & median (ms) & longest (s)\\\midrule
+Kissat on the reduced formula & \KisSolved & \KisSum & \KisMedian & \KisMax\\
+CaDiCaL\cite{cadical} on the reduced formula & \CadSolved & \CadSum & \CadMedian & \CadMax\\
+Cell clauses only & \BeforeSolved & \BeforeSum & \BeforeMedian & \BeforeMax\\
+Cell clauses and path lists & \OwnSolved & \OwnSum & \OwnMedian & \OwnMax\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Real boards, judged by an independent tool}
+Real boards add layers, vias, widths, clearances and copper areas. For them we kept the geometric path search but replaced exact reasoning by negotiation\cite{pathfinder}; this router finds solutions and proves nothing. We removed all tracks from \RealBoards{} projects shipped with KiCad, routed them again, and let KiCad's design rule check judge the hand-made layout, our result and that of Freerouting 2.6.0 in its default configuration (Table~\ref{tab:real}). Of the \RealBoards{} boards, \RealOurs{} of our layouts had neither copper rule violations nor open connections, against \RealFree{} for Freerouting and \RealHuman{} for the shipped originals (one of which violates the project's own clearance). Our router did not finish the largest board, a four-layer ColdFire development kit, within its limit: one signal and parts of two supply areas remained open. Freerouting returned no result for it either. On the \BothBoards{} boards where both we and the human designers had a clean result, our tracks were \LengthChange{}\,\% shorter in total. This does not make them better layouts: designers also respect return currents, noise, and assembly, about which the router knows only net weights.
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\caption{\textbf{Re-routed open-source boards.} mm: track length; E/O: copper rule errors / open connections reported by KiCad 10.0.8. One run each; Freerouting limited to 300\,s (---: no result file), ours four processes. ``first'': time to the first complete routing, before shortening. Freerouting received the rules through KiCad's Specctra export, so its errors may stem from the export rather than from the router.}
+\label{tab:real}
+\begin{tabular}{lrr@{\hskip 9pt}rrr@{\hskip 9pt}rrrr@{\hskip 9pt}rrrrr}\toprule
+&&&\multicolumn{3}{c}{designer}&\multicolumn{4}{c}{Freerouting}&\multicolumn{5}{c}{this work}\\
+\cmidrule(r{9pt}){4-6}\cmidrule(r{9pt}){7-10}\cmidrule{11-15}
+Board&nets&layers&mm&vias&E/O&mm&vias&E/O&s&mm&vias&E/O&first&s\\\midrule
+\input{table_real}
+\end{tabular}
+\end{table}
+
+\subsection*{What the independent check revealed}
+Our first re-routed boards passed our own verifier and failed KiCad's. Lettering on copper layers had been ignored on import, so that tracks crossed it; copper areas had been assumed to stay connected although tracks had cut them into islands; and wide supply tracks could not leave the pads of fine-pitch parts. An own verifier shares the assumptions of its router. We now compute the islands and join them, treat lettering as an obstacle, and narrow supply tracks where nothing else fits, which is reported to the user. Each repaired case is covered by a regression test, and all example boards are checked by KiCad on every change of the code.
+
+\section*{Discussion}
+The results support a simple reading: the bit-level model is slow because the solver has to rediscover geometry. Once geometry answers questions about single nets and clauses only record which net owns which place, most of the work disappears; what remains, the interaction of a few nets in a crowded area, is captured by paths rather than places. General SAT solvers also profit from geometry: they decide most crowded boards after our reduction, though more slowly.
+
+The limits are clear. The exact solver treats one layer, two pins per net and tracks without width; its guarantee concerns this model, including the bound on segments. An ``impossible'' may become possible with one more bend. Our baseline for the largest factors is the original model, not the best conceivable encoding; the comparison in Table~\ref{tab:dense} is the fairer one. All benchmark boards of the exact part are synthetic, and the solver has not been compared with graph-based exact routers\cite{luo08,bayless,optrouter}, whose problems differ in kind. Published success rates\cite{pcbworld} cannot be compared with ours, as the boards differ. The re-routed projects are few, were not chosen at random, and some served to find the errors described above; Table~\ref{tab:real} is thus evidence of feasibility and not a ranking. Extending proofs to widths, vias and several layers is the natural next step, since path lists need only a different overlap test.
+
+\section*{Methods}
+\textbf{Model.} A net connects two grid points by at most $n-1$ segments of integer length in one of eight directions; consecutive directions differ by exactly 45 degrees. Diagonal steps are $(\pm1,\pm1)$. Traces of different nets share no point; contact of a trace with itself is allowed. The set of solutions equals that of the bit-vector formula with exact arithmetic.
+
+\textbf{Soundness of the path lists.} Let $P_i$ be the paths of net $i$ within the segment bound and $p\in P_i$. If for some $j\neq i$ no path in $P_j$ is disjoint from $p$, no solution contains $p$, and the same holds for every path that contains a prefix with this property. Removing such paths therefore preserves all solutions. If the budget is exhausted, the incomplete lists are discarded and never used for a conclusion.
+
+\textbf{Reduced formula.} For each net, a variable exists for each state (segment number, direction, point) that lies on some path between its pads. Clauses demand a predecessor for each state, a state at the target, and at most one net per cell.
+
+\textbf{Validation.} Solutions are checked by a separate program with integer arithmetic. ``Unsolvable'' was compared with a SAT solver on the reduced formula: 9{,}000 random boards with up to four segments and 2{,}700 with four to eight, without a contradiction; the runs of Table~\ref{tab:dense} contain none either. Unsolvability is thus tested and not formally certified; the solver does not emit proof files.
+
+\textbf{Measurements.} Laptop with 16 hardware threads and 38\,GB of memory under Linux, in normal use, so that times vary by some ten percent. Comparisons of Table~\ref{tab:dense} ran four boards at a time. The row ``cell clauses only'' was measured while other jobs were running, which favours the final version; the number of undecided boards depends little on this. Factors against the original model use the median of five seeds against a single run. Parameters were tuned on boards that are not part of the ``fresh'' sets.
+
+\textbf{Real boards.} Class values below the board minimum were raised before both routers started, as the Specctra export passes on class values only. Copper errors comprise clearance, short, width, via, hole and edge violations; other messages, such as incomplete thermal reliefs, are listed in the raw data. Freerouting ran without network access. Boards start on a 0.25\,mm grid (StickHub: 0.1\,mm), which is halved if pads are out of reach.
+
+\textbf{Data and code availability.} All programs, boards of the exact benchmark and raw results are in the repository named on the first page. References were checked against the Crossref register or arXiv; refs.~\cite{bayless,pcbworld} were additionally compared with the thesis containing the method and the full text, respectively.
+
+\begin{thebibliography}{99}\small
+\bibitem{lee} Lee, C. Y. An algorithm for path connections and its applications. \emph{IRE Trans. Electron. Comput.} \textbf{EC-10}, 346--365 (1961). \href{https://doi.org/10.1109/tec.1961.5219222}{doi:10.1109/tec.1961.5219222}
+\bibitem{richards} Richards, D. Complexity of single-layer routing. \emph{IEEE Trans. Comput.} \textbf{C-33}, 286--288 (1984). \href{https://doi.org/10.1109/tc.1984.1676428}{doi:10.1109/tc.1984.1676428}
+\bibitem{pathfinder} McMurchie, L. \& Ebeling, C. PathFinder: a negotiation-based performance-driven router for FPGAs. In \emph{Proc. ACM Int. Symp. FPGAs}, 111--117 (1995). \href{https://doi.org/10.1145/201310.201328}{doi:10.1145/201310.201328}
+\bibitem{lin_unified} Lin, T.-C., Merrill, D., Wu, Y.-Y., Holtz, C. \& Cheng, C.-K. A unified printed circuit board routing algorithm with complicated constraints and differential pairs. In \emph{Proc. ASP-DAC}, 170--175 (2021). \href{https://doi.org/10.1145/3394885.3431568}{doi:10.1145/3394885.3431568}
+\bibitem{lin_complete} Lin, S.-T., Wang, H.-H., Kuo, C.-Y., Chen, Y. \& Li, Y.-L. A complete PCB routing methodology with concurrent hierarchical routing. In \emph{Proc. DAC}, 1141--1146 (2021). \href{https://doi.org/10.1109/dac18074.2021.9586143}{doi:10.1109/dac18074.2021.9586143}
+\bibitem{pcbworld} Song, H. \emph{et al.} PCBWorld: a benchmark environment for engine-grounded PCB routing automation. Preprint at \href{https://arxiv.org/abs/2607.05915}{arXiv:2607.05915} (2026).
+\bibitem{nam} Nam, G.-J., Sakallah, K. A. \& Rutenbar, R. A. A new FPGA detailed routing approach via search-based Boolean satisfiability. \emph{IEEE Trans. CAD} \textbf{21}, 674--684 (2002). \href{https://doi.org/10.1109/tcad.2002.1004311}{doi:10.1109/tcad.2002.1004311}
+\bibitem{luo08} Luo, L. \& Wong, M. D. F. Ordered escape routing based on Boolean satisfiability. In \emph{Proc. ASP-DAC}, 244--249 (2008). \href{https://doi.org/10.1109/aspdac.2008.4483950}{doi:10.1109/aspdac.2008.4483950}
+\bibitem{luo09} Luo, L. \& Wong, M. D. F. On using SAT to ordered escape problems. In \emph{Proc. ASP-DAC}, 594--599 (2009). \href{https://doi.org/10.1109/aspdac.2009.4796545}{doi:10.1109/aspdac.2009.4796545}
+\bibitem{bayless} Bayless, S., Hoos, H. H. \& Hu, A. J. Scalable, high-quality, SAT-based multi-layer escape routing. In \emph{Proc. ICCAD}, 1--8 (2016). \href{https://doi.org/10.1145/2966986.2967072}{doi:10.1145/2966986.2967072}
+\bibitem{optrouter} Han, K., Kahng, A. B. \& Lee, H. Evaluation of BEOL design rule impacts using an optimal ILP-based detailed router. In \emph{Proc. DAC}, 1--6 (2015). \href{https://doi.org/10.1145/2744769.2744839}{doi:10.1145/2744769.2744839}
+\bibitem{metro} N\"ollenburg, M. \& Wolff, A. Drawing and labeling high-quality metro maps by mixed-integer programming. \emph{IEEE Trans. Vis. Comput. Graph.} \textbf{17}, 626--641 (2011). \href{https://doi.org/10.1109/tvcg.2010.81}{doi:10.1109/tvcg.2010.81}
+\bibitem{z3} de Moura, L. \& Bj{\o}rner, N. Z3: an efficient SMT solver. In \emph{TACAS}, LNCS 4963, 337--340 (2008). \href{https://doi.org/10.1007/978-3-540-78800-3_24}{doi:10.1007/978-3-540-78800-3\_24}
+\bibitem{grasp} Marques-Silva, J. P. \& Sakallah, K. A. GRASP: a search algorithm for propositional satisfiability. \emph{IEEE Trans. Comput.} \textbf{48}, 506--521 (1999). \href{https://doi.org/10.1109/12.769433}{doi:10.1109/12.769433}
+\bibitem{lcg} Ohrimenko, O., Stuckey, P. J. \& Codish, M. Propagation via lazy clause generation. \emph{Constraints} \textbf{14}, 357--391 (2009). \href{https://doi.org/10.1007/s10601-008-9064-x}{doi:10.1007/s10601-008-9064-x}
+\bibitem{cbs} Sharon, G., Stern, R., Felner, A. \& Sturtevant, N. R. Conflict-based search for optimal multi-agent pathfinding. \emph{Artif. Intell.} \textbf{219}, 40--66 (2015). \href{https://doi.org/10.1016/j.artint.2014.11.006}{doi:10.1016/j.artint.2014.11.006}
+\bibitem{lazycbs} Gange, G., Harabor, D. \& Stuckey, P. J. Lazy CBS: implicit conflict-based search using lazy clause generation. In \emph{Proc. ICAPS} \textbf{29}, 155--162 (2019). \href{https://doi.org/10.1609/icaps.v29i1.3471}{doi:10.1609/icaps.v29i1.3471}
+\bibitem{cadical} Biere, A. \emph{et al.} CaDiCaL 2.0. In \emph{Proc. CAV}, LNCS 14681, 133--152 (2024). \href{https://doi.org/10.1007/978-3-031-65627-9_7}{doi:10.1007/978-3-031-65627-9\_7}
+\end{thebibliography}
+\end{document}

@@ -510,8 +510,15 @@ def components(items, planes=(), islands=None):
     return [c for c in out.values() if any(i.kind == "pad" for i in c)]
 
 
-def check(board, new):
-    """Independent DRC: (problems, min copper distance between nets in mm)."""
+def check(board, new, thin=None):
+    """Independent DRC: (problems, min copper distance between nets in mm).
+
+    thin: {net or net + SEP + pad: rule} where the router had to use smaller
+    tracks and vias than the net class says (never below the board minimum)."""
+    slim = {}
+    for n, r in (thin or {}).items():
+        o = slim.setdefault(n.partition(SEP)[0], dict(r))
+        o.update({k: max(mins_k, min(o[k], r[k])) for k, mins_k in board.rules.minimum.items() if k in ("width", "via", "drill")})
     items, mins, bad, best = board.items + new, board.rules.minimum, [], math.inf
     shp = [shape(i) for i in items]
     new_from = len(board.items)
@@ -526,6 +533,7 @@ def check(board, new):
             near[i].append(j)
     for i in range(new_from, len(items)):
         a, ra = items[i], board.rules.of(items[i].net)
+        ra = {**ra, **{k: v for k, v in slim.get(a.net, {}).items() if k != "clearance"}}
         if 2 * a.r < (ra["width"] if a.kind == "track" else ra["via"]) - EPS or (a.kind == "via" and a.drill < ra["drill"] - EPS):
             bad.append(f"{a.net}: {a.kind} too small")
         if (area is not None and not area.contains(shp[i])) or shp[i].distance(cuts) < mins["edge"] - 1e-4:
@@ -831,9 +839,26 @@ def main(engine="sat"):
         a.cut = set()
         hit, dt = board_engine.route(a.pcb, a)
         while hit and not hit["missing"]:                    # planes cut into pieces by the tracks: connect these nets by tracks
-            left = {b.partition(":")[0] for b in check(board, hit["items"])[0] if b.endswith(" pieces")} & {n for n, _ in board.planes} - a.cut
+            left = {b.partition(":")[0] for b in check(board, hit["items"], a.thin)[0] if b.endswith(" pieces")} & {n for n, _ in board.planes} - a.cut
             if not left:
                 break
+            whole = hit
+            for _ in range(4):                               # keep everything, join the islands by a few tracks
+                a.repair, a.extra = left, hit["items"]
+                more, t = board_engine.route(a.pcb, a)
+                dt += t
+                if not more or more["missing"]:
+                    break
+                hit = {**hit, "items": hit["items"] + more["items"], "cost": hit["cost"] + more["cost"]}
+                print("plane islands joined:", *sorted(left), file=sys.stderr)
+                left = {b.partition(":")[0] for b in check(board, hit["items"], a.thin)[0] if b.endswith(" pieces")}
+                if not left:
+                    break
+            a.repair, a.extra = None, []
+            if not left:
+                break
+            hit = whole
+            left = {b.partition(":")[0] for b in check(board, hit["items"], a.thin)[0] if b.endswith(" pieces")} & {n for n, _ in board.planes}
             a.cut |= left
             print("plane cut, routed with tracks:", *sorted(left), file=sys.stderr)
             hit, t = board_engine.route(a.pcb, a)
@@ -844,9 +869,11 @@ def main(engine="sat"):
            "result": "unknown", "verify_ok": None, "t_total_s": round(dt, 3), "warnings": sorted(set(board.warnings))}
     if getattr(a, "cut", None):
         res["planes_cut"] = sorted(a.cut)
+    if getattr(a, "thin", None):
+        res["narrow"] = {n: r["width"] for n, r in sorted(a.thin.items())}
     if hit:
         new = hit.pop("items")
-        bad, best = check(board, new)
+        bad, best = check(board, new, getattr(a, "thin", None))
         nv = sum(i.kind == "via" for i in new)
         open_nets = [b for b in bad if b.endswith(" pieces")]
         partial = bool(hit["missing"]) and len(bad) == len(open_nets)

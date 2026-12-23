@@ -82,7 +82,7 @@ class Dialog(wx.Dialog):
             g.Add(wx.StaticText(p, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
             g.Add(w, 1, wx.EXPAND)
             return w
-        self.p_what = row("Bauteile", wx.Choice(p, choices=["Alle außer Steckern, Bohrungen und Gesperrten", f"Nur die Auswahl ({len(self.chosen)})"]))
+        self.p_what = row("Bauteile", wx.Choice(p, choices=["Alle außer Steckern, Bohrungen und Gesperrten", f"Nur die Auswahl ({len(self.chosen)})", "Nur kleine Teile (bis 3 Pads), ICs bleiben"]))
         self.p_what.SetSelection(1 if self.chosen else 0)
         self.p_fresh = row("Beginnen", wx.Choice(p, choices=["mit der jetzigen Platzierung (verbessern)", "von vorn"]))
         self.p_fresh.SetSelection(0)
@@ -232,7 +232,7 @@ class Dialog(wx.Dialog):
                 return self.say("Zum Platzieren fehlt der übersetzte Rechenkern: g++ installieren, dann install.py noch einmal ausführen.")
             self.stage, self.job = "place", job
             bio.write_copy(self.board, job.board)
-            self.listen(job.place(cfg, self.chosen if only else None, self.p_fresh.GetSelection() == 1, d["place_seconds"], d["place_gap"], d["place_turn"], d["jobs"]))
+            self.listen(job.place(cfg, self.chosen if only else None, self.p_fresh.GetSelection() == 1, d["place_seconds"], d["place_gap"], d["place_turn"], d["jobs"], 3 if self.p_what.GetSelection() == 2 else None))
             self.say(f"Platzieren läuft, {d['place_seconds']} s …")
         except Exception:
             self.failed()

@@ -45,7 +45,7 @@ class Job:
     def can_place(self):
         return any(os.path.exists(os.path.join(HERE, "engine", "board_place" + e)) for e in ("", ".exe"))
 
-    def place(self, cfg, uuids, fresh, seconds, gap, turn, jobs):
+    def place(self, cfg, uuids, fresh, seconds, gap, turn, jobs, small=None):
         """uuids: footprints to move, None = all that may move"""
         with open(os.path.join(self.dir, "weights.json"), "w", encoding="utf-8") as f:
             json.dump(cfg, f)
@@ -54,7 +54,7 @@ class Job:
             with open(os.path.join(self.dir, "uuids"), "w") as f:
                 f.write("\n".join(uuids))
             args += ["--uuids", os.path.join(self.dir, "uuids"), "--connectors"]          # chosen by hand: connectors, too
-        return self.start("kicad_place.py", args + (["--fresh"] if fresh else []) + ([] if turn else ["--no-turn"]))
+        return self.start("kicad_place.py", args + (["--fresh"] if fresh else []) + ([] if turn else ["--no-turn"]) + (["--small", str(small)] if small else []))
 
     def style(self, name):
         return self.start("kicad_variants.py", ["--only", name])

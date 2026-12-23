@@ -110,7 +110,7 @@ def ties(parts, movable, planes, fresh, rng):
     return out
 
 
-def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, fresh=False, seed=1, jobs=4, weight=None, uuids=None, connectors=False):
+def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, fresh=False, seed=1, jobs=4, weight=None, uuids=None, connectors=False, most_pads=None):
     """({part index: (x, y, quarter turns)}, parts, summary) or raises ValueError"""
     board = kio.load(path)
     tree = kio.parse(board.text)
@@ -119,6 +119,8 @@ def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, 
     e = box([p for s in board.edges for p in s])
     over = lambda p: any(r and (r[0] < e[0] < r[2] or r[1] < e[1] < r[3] or r[0] < e[2] < r[2] or r[1] < e[3] < r[3]) for r in p["side"])
     chosen = [k for k in chosen if not over(parts[k]) and (connectors or not STAY.search(parts[k]["kind"]))]      # across the outline: meant to be there
+    if most_pads:                                            # only small parts
+        chosen = [k for k in chosen if len(parts[k]["pads"]) <= most_pads]
     if not chosen:
         raise ValueError("no part to place (locked, connector, across the outline or none selected)")
     weight = weight or (lambda n: 1.0)
@@ -215,6 +217,7 @@ def main():
     ap.add_argument("--parts", default="*", help="references, comma separated, wildcards allowed")
     ap.add_argument("--uuids", help="file with the ids of the parts to move (used by the plugin)")
     ap.add_argument("--connectors", action="store_true", help="move connectors and mounting holes, too")
+    ap.add_argument("--small", type=int, metavar="N", help="move only parts with at most N pads; the others keep the layout's structure")
     ap.add_argument("--fresh", action="store_true", help="forget the present placement of these parts")
     ap.add_argument("--seconds", type=float, default=10)
     ap.add_argument("--gap", type=float, default=0.25, help="extra distance between courtyards in mm, room for tracks")
@@ -237,7 +240,7 @@ def main():
         with open(a.uuids, encoding="utf-8") as f:
             uuids = set(f.read().split())
     try:
-        new, parts, res = solve(a.pcb, a.parts.split(","), a.seconds, a.gap, a.grid, not a.no_turn, a.fresh, a.seed, a.jobs, kr.Cost(kio.load(a.pcb), cfg).weight, uuids, a.connectors)
+        new, parts, res = solve(a.pcb, a.parts.split(","), a.seconds, a.gap, a.grid, not a.no_turn, a.fresh, a.seed, a.jobs, kr.Cost(kio.load(a.pcb), cfg).weight, uuids, a.connectors, a.small)
     except ValueError as e:
         res = {"result": "error", "message": str(e)}
     else:

@@ -64,7 +64,7 @@ Verschiebt und dreht Bauteile so, dass die Netze (nach den Netzgewichten) kurz w
 
 | Einstellung | Bedeutung |
 |---|---|
-| Bauteile | alle außer Steckern, Bohrungen, gesperrten und über den Rand ragenden; oder nur die Auswahl |
+| Bauteile | alle außer Steckern, Bohrungen, gesperrten und über den Rand ragenden; nur die Auswahl; oder nur kleine Teile bis 3 Pads |
 | Beginnen | jetzige Platzierung verbessern oder von vorn |
 | Zusätzlicher Abstand | Luft zwischen den Bauteilumrissen für Leiterbahnen |
 
@@ -73,8 +73,9 @@ Verschiebt und dreht Bauteile so, dass die Netze (nach den Netzgewichten) kurz w
 * Leiterbahnen an bewegten Bauteilen werden entfernt, danach neu **verlegen**.
 * Wärme, Störungen, Bedienung und Montage kennt das Plugin nicht. Solche Teile vorher
   sperren (Taste L). Beschriftungen können danach übereinander liegen.
-* Die Dichte der Leitungen wird nicht beachtet: Auf vollen zweilagigen Platinen kann das
-  Verlegen danach unvollständig bleiben. Dann von Hand platzieren oder nur eine Auswahl nehmen.
+* Auf dichten Platinen ist die Platzierung von Hand bisher besser: Nach dem Platzieren aller
+  Teile blieb das Verlegen dort unvollständig. Dann mit Strg+Z zurück oder nur kleine Teile
+  bewegen. Ob es passt, zeigt erst das Verlegen.
 * Braucht den übersetzten Rechenkern (`g++` beim Installieren).
 
 **Tausch** (Gatter und Pins)

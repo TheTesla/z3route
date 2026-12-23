@@ -100,6 +100,8 @@ class Place(unittest.TestCase):
             self.assertEqual([parts[k]["uuid"] for k in new], ["x1", "x2"])
             self.assertLess(res["estimate_after"], 8)
             with self.assertRaises(ValueError):
+                kp.solve(t + "/a.kicad_pcb", patterns=["U*"], most_pads=0.5, seconds=0.1, jobs=1)
+            with self.assertRaises(ValueError):
                 kp.solve(t + "/a.kicad_pcb", patterns=["X*"], seconds=0.1, jobs=1)
 
     def test_decoupling_capacitors_stay_at_their_pins(self):

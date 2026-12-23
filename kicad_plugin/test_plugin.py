@@ -138,5 +138,11 @@ drain(job, job.place(cfg, one, True, 2, 0.25, True, 2))
 r = job.result(".json")
 job.close()
 assert r["result"] == "ok" and {p[0] for p in r["parts"]} <= set(one), r
+job = Job()
+bio.write_copy(b, job.board)
+drain(job, job.place(cfg, None, False, 2, 0.25, True, 2, 3))   # small parts only
+r = job.result(".json")
+job.close()
+assert r["result"] == "ok" and all(b.FindFootprintByReference(p[1]).GetPadCount() <= 3 for p in r["parts"]), r
 print("place", {k: r2[k] for k in ("track_mm", "vias")}, len(moved), "parts")
 print("PLUGIN TEST OK")

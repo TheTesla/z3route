@@ -1024,8 +1024,8 @@ gerade · `[ ]` offen
   (Summe 142x, Median 612x ab 1 s), auf leichten nicht (Median 1,1x).
 - [x] **O212 — ColdFire-Board (279 Netze, 4 Lagen):** vollständig, KiCad 0 Fehler (V194).
 - [x] **O219 — Automatisches Platzieren im Plugin** (V198).
-- [ ] **O218 — Leitungsdichte beim Platzieren** (dichte Boards danach nicht vollständig verlegbar);
-  Beschriftungen mitbewegen.
+- [ ] **O218 — Platzieren auf dichten Boards:** Leitungsdichte erklärt das Scheitern nicht (V199);
+  nötig ist wohl ein Router im Kreis. Beschriftungen mitbewegen.
 - [~] **O217 — Unlösbarkeitsbeweise schneller:** Faktor 3-4 auf schweren Boards (V196); Wettlauf
   von Startwerten, Probing, gemerkte Wände bringen nichts. Offen: `dense986` (107 s).
 - [x] **O216 — Pin-/Gattertausch im Plugin:** V195; Tausch während des Verlegens statt vorher offen.

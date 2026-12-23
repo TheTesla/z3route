@@ -5176,3 +5176,19 @@ Wärme, Störungen und Lesbarkeit (`complex_hierarchy` hat zwei gleiche, absicht
 **Unterwegs behoben:** Rundungsfehler der fortgeschriebenen Überlappung (von vorn fand nie etwas);
 große Teile zuerst; Router überschritt beim Verbinden von Flächen das Zeitlimit beliebig
 (über 30 min), jetzt höchstens etwa das Vierfache, Rest als offen gemeldet.
+
+
+## V199 — Warum dichte Boards nach dem Platzieren nicht aufgehen (2026-12-23)
+
+**Vermutung aus V198 widerlegt:** Leitungsdichte (Spannbäume auf 5-mm-Felder verteilt) ist auf
+allen neu platzierten Boards im Mittel kleiner als beim Entwickler, auch auf den nicht
+verlegbaren (`interf_u` 0,064 gegen 0,096; ColdFire 0,034 gegen 0,039; Spitzenwerte ähnlich).
+Ein Strafterm dafür hätte nichts getrennt und wurde nicht gebaut.
+
+`interf_u`: bei drei von vier Platzierungen alle Signale verlegt, offen nur GND (22-26 Stücke der
+zerschnittenen Fläche). GND von Anfang an als Leiterbahn (`--track-planes`, neu): dann 2-7
+Signale offen. Platzierung des Entwicklers damit vollständig, aber 4969 statt 4194 mm.
+
+Nur Teile bis 3 Pads bewegt (`--small 3`): `interf_u` vollständig, 4290 mm, kein Gewinn;
+ColdFire keine Lösung in 265 s. Auf dichten Boards bleibt die Platzierung von Hand besser.
+Je ein Lauf, starke Fremdlast.

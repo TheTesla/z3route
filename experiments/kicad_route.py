@@ -870,6 +870,7 @@ def main(engine="sat"):
     ap.add_argument("--grid", type=float, default=0.25, help="routing grid in mm")
     ap.add_argument("--layers", default="F.Cu,B.Cu", help="signal layers, component side first")
     ap.add_argument("--use-planes", action="store_true", help="allow tracks of other nets on plane layers")
+    ap.add_argument("--track-planes", action="store_true", help="connect plane nets by tracks, too, and do not rely on the areas (engine negotiate)")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=55)
@@ -905,7 +906,7 @@ def main(engine="sat"):
         print("warning:", w, file=sys.stderr)
     if a.engine == "negotiate":
         import board_engine
-        a.cut = set()
+        a.cut = {n for n, _ in board.planes} if a.track_planes else set()
         t_end = time.perf_counter() + 4 * a.timeout + a.optimize      # for everything together, however often planes are repaired
         late = lambda: time.perf_counter() > t_end or (a.stop and os.path.exists(a.stop))
         hit, dt = board_engine.route(a.pcb, a)

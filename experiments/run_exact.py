@@ -32,7 +32,7 @@ def binary(name="exact_route.cpp"):
     if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src):
         os.makedirs(d, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=d) as t:
-            subprocess.run(["g++", "-O3", "-march=native", "-std=c++20", "-o", t + "/x", src], check=True)
+            subprocess.run(["g++", "-O3", "-march=native", "-std=c++20", "-static", "-o", t + "/x", src], check=True)
             os.replace(t + "/x", exe)
     return exe
 

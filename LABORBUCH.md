@@ -5137,3 +5137,12 @@ Gegenprobe `dense5000-5699` gegen reduzierte CNF + CaDiCaL: 678 von beiden entsc
 (2 % weniger Tests, die Netze scheitern an der Segmentzahl); früherer Abbruch der
 Flutfüllung (kein messbarer Gewinn); Probing aller Zellen an der Wurzel (270 Zellen fest,
 10 % weniger Konflikte, gleiche Zeit).
+
+
+## V197 — Untergrenze für leichte Boards gemessen (2026-12-23)
+
+260 Boards unter 1 ms, bester von 15 Aufrufen, Median (`bench_floor.py`, `floor.json`, Fremdlast):
+Rechnen 0,24 ms, ganzer Aufruf 1,25 ms, ein Programm, das nur die Aufgabe einliest, 0,76 ms.
+Selbst ohne jede Rechenzeit bliebe also höchstens Faktor 1,7 je Aufruf. **Faktor 100 ist auf
+leichten Boards als Programmaufruf nicht möglich**; die reine Rechenzeit müsste auf 2-3 us sinken.
+Übernommen: Löser statisch gebunden, ganzer Aufruf 2,9-3,7 -> 1,2-1,8 ms (2 Wiederholungen).

@@ -19,7 +19,7 @@ def binary():
     src, out = HERE + "/region_route.cpp", os.path.expanduser("~/.cache/z3route/region_route")
     if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        subprocess.run(["g++", "-O3", "-march=native", "-std=c++20", src, "-o", f"{out}.{os.getpid()}"], check=True)
+        subprocess.run(["g++", "-O3", "-march=native", "-std=c++20", "-static", src, "-o", f"{out}.{os.getpid()}"], check=True)
         os.replace(f"{out}.{os.getpid()}", out)
     return out
 

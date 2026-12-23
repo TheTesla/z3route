@@ -5266,3 +5266,29 @@ lösbar / unlösbar / offen, 2 Vias je Zug bei zwei Lagen, Lösungen mit shapely
 Volle Boards werden als unlösbar **bewiesen**, oft in Millisekunden (Pad eingemauert). **Offen
 bleiben** die volleren zweilagigen (12 von 16) bei nur 20-44 Konflikten in 5 s: Dort kostet die
 Verhandlung die Zeit, nicht das Lernen. Ohne Breite sind dieselben Boards gelöst wie in V200.
+
+
+## V202 — Lagen-Löser: billige Suchknoten statt Verhandlung (2026-12-23)
+
+Profil auf vollen zweilagigen Boards (V201): 85 % in der Preissuche, 3-5 ms je Aufruf, nur 0-40
+Konflikte in 5 s; 60 s statt 5 s entschieden dort keines von vier Boards. Geändert:
+
+* An Suchknoten weicht ein Zug nur noch per Bitzeilen den anderen aus; verhandelt wird am Anfang
+  und nach Neustarts.
+* Wegsuche etwa 66 µs (vorher 0,3-0,4 ms): waagerechte Strahlen durch Verdoppeln, 64-Bit-Zeilen bis
+  64 Spalten, offene Zellen nur um die geänderte Zelle herum neu. Via-Schritt vektorisiert.
+
+Dieselben Tabellen wie V200/V201 noch einmal (5 s, Fremdlast; Dateien überschrieben, alte Werte
+stehen oben), lösbar / unlösbar / offen:
+
+| | vorher | jetzt |
+|---|---|---|
+| Breite, zwei Lagen | 23 / 4 / 13 | 26 / 4 / 10 |
+| Breite, eine Lage | 3 / 31 / 6 | 3 / 32 / 5 |
+| ohne Breite, eine Lage | 13 / 0 / 35 | 15 / 0 / 33 |
+| ohne Breite, zwei Lagen | 48 / 0 / 0 | 48 / 0 / 0 |
+
+3- bis 56-mal so viele Konflikte auf den offenen Gruppen, aber nur 6 Boards mehr entschieden von
+176. **Mehr Durchsatz allein reicht nicht**; gelernte Klauseln sind schon kurz (rund 19 Literale).
+Der nächste Hebel wäre Schlussfolgern über mehrere Netze (Engpässe zählen), nicht Tempo.
+Geprüft: 3000 + 293 Zufallsboards gegen die Aufzählungen, 0 Widersprüche; Adress- und UB-Prüfung.

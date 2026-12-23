@@ -5197,3 +5197,40 @@ Je ein Lauf, starke Fremdlast.
 gestartet). `--small` zählte Schraublöcher nicht mit, so galt der verschraubte Regler U3 von
 `pic_programmer` als kleines Teil. Die CI war nur zufällig grün, weil U3 dort nicht bewegt wurde.
 Jetzt zählen alle Pads der Datei. Neue feste Prüfung in `test_kicad_place.py`.
+
+
+## V200 — Exakter Löser mit Lagen, Vias und Verzweigungen (2026-12-23)
+
+`exact_layers.cpp`, eigener Kern neben `exact_route.cpp`. Klausellernen über „Zelle gehört Netz i".
+Damit sind Verzweigungen fast umsonst: Züge eines Netzes dürfen sich Zellen teilen. Zellen gibt es
+je Lage, ein Via belegt seinen Punkt auf allen Lagen, danach ist die Richtung frei. Beweise gelten
+für dieses Modell: Ein Netz mit k Pins sind k-1 Züge vom **ersten** Pin aus, je höchstens n-1
+Segmente und M Vias. Wegsuche mit Bitzeilen, Begründung minimal, Preissuche vektorisiert.
+
+**Prüfung:** 4000 Zufallsboards (1-3 Lagen, mit und ohne Verzweigung) gegen eine unabhängige
+Aufzählung aller Wege in Python: 0 Widersprüche. 24 Boards gegen `exact_route.cpp`: 22 gleich
+entschieden, 2 hier offen. 120 Fälle mit Adress- und UB-Prüfung sauber. Lösungen prüft ein
+eigener Verifier.
+
+n=6, je 8 Zufallsboards, 5 s Grenze, Fremdlast (`bench_layers.py`, `exact_layers.json`);
+lösbar / unlösbar / offen, 2 Vias je Zug bei zwei Lagen:
+
+| Board | Netze | Pins | Lagen | Ergebnis | Median |
+|---|---|---|---|---|---|
+| 30×30 | 8 | 2 | 1 | 7 / 0 / 1 | 8 ms |
+| 30×30 | 8 | 2 | 2 | 8 / 0 / 0 | 9 ms |
+| 30×30 | 12 | 2 | 1 | 3 / 0 / 5 | 5000 ms |
+| 30×30 | 12 | 2 | 2 | 8 / 0 / 0 | 19 ms |
+| 30×30 | 6 | 3 | 1 | 2 / 0 / 6 | 5000 ms |
+| 30×30 | 6 | 3 | 2 | 8 / 0 / 0 | 16 ms |
+| 30×30 | 8 | 3 | 1 | 0 / 0 / 8 | 5000 ms |
+| 30×30 | 8 | 3 | 2 | 8 / 0 / 0 | 21 ms |
+| 50×50 | 16 | 2 | 1 | 1 / 0 / 7 | 5002 ms |
+| 50×50 | 16 | 2 | 2 | 8 / 0 / 0 | 66 ms |
+| 50×50 | 12 | 3 | 1 | 0 / 0 / 8 | 5002 ms |
+| 50×50 | 12 | 3 | 2 | 8 / 0 / 0 | 97 ms |
+
+Zwei Lagen: alles gelöst, ohne einen Konflikt, die Verhandlung reicht. **Schwach:** volle einlagige
+Boards bleiben meist offen; Unlösbarkeit wurde auf diesen Größen nie bewiesen. Dort fehlen die
+Wegtabellen und die Weitsicht aus `exact_route.cpp`. Für einlagige Zwei-Pin-Boards bleibt dieser
+deshalb erste Wahl. Noch ohne Breite/Abstand, nicht im Plugin.

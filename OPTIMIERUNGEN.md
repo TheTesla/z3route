@@ -1031,6 +1031,8 @@ gerade · `[ ]` offen
 - [x] **O216 — Pin-/Gattertausch im Plugin:** V195; Tausch während des Verlegens statt vorher offen.
 - [ ] **O215 — Versorgungsflächen schonen:** Preis je Lage (`layers` in der Gewichtsdatei) ist da,
   verlangsamt die Suche aber stark.
-- [~] **O213 — Exakter Löser:** Breite und Abstand fertig (V193); offen: Lagen, Verzweigungen,
+- [x] **O220 — Exakt mit Lagen, Vias, Verzweigungen:** eigener Kern `exact_layers.cpp` (V200).
+- [ ] **O221 — Dort Beweise auf vollen Boards, Breite und Abstand;** dann als exakte Prüfung ins Plugin.
+- [~] **O213 — Exakter Löser:** Breite und Abstand fertig (V193); Lagen, Verzweigungen: O220; offen:
   Beweisdateien für `unsat` (unabhängig prüfbar).
 - [ ] **O214 — Suche im Board-Kern:** mehr als 90 % der Zeit auf großen Boards; bessere Schranke.

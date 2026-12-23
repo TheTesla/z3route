@@ -1,0 +1,149 @@
+"""exact_layers.cpp against a complete enumeration written independently, and
+against exact_route.cpp on one layer."""
+import json
+import os
+import random
+import subprocess
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import run_exact
+
+DIR = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
+
+
+def solve(traces, n, X, Y, L, M, limit=60, seed=1):
+    """traces: (net, sx, sy, sl, ex, ey, el)"""
+    text = f"{len(traces)} {n} {X} {Y} {L} {M}\n" + "".join(" ".join(map(str, t)) + "\n" for t in traces)
+    return json.loads(subprocess.run([run_exact.binary("exact_layers.cpp"), str(limit), str(seed)], input=text, capture_output=True, text=True, check=True).stdout)
+
+
+def cells_of(p, n, X, Y, L, M):
+    """Doubled coordinates (so square centres are integers) of a polyline with layers; raises if it breaks a rule."""
+    cells, before, segs, vias = {(2 * p[0][0], 2 * p[0][1], p[0][2])}, None, 0, 0
+    for a, b in zip(p, p[1:]):
+        if a[2] != b[2]:
+            assert a[:2] == b[:2] and before is not None, "via not between two segments"
+            cells |= {(2 * a[0], 2 * a[1], l) for l in range(L)}
+            before, vias = "via", vias + 1
+            continue
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        k = max(abs(dx), abs(dy))
+        assert k and (dx == 0 or dy == 0 or abs(dx) == abs(dy)), "not octilinear"
+        d = DIR.index((dx // k, dy // k))
+        assert before in (None, "via") or (d - before) % 8 in (1, 7), "bend is not 45 degrees"
+        cells |= {(2 * a[0] + s * DIR[d][0], 2 * a[1] + s * DIR[d][1], a[2]) for s in range(2 * k + 1)}
+        before, segs = d, segs + 1
+    assert before != "via" and segs <= n - 1 and vias <= M, "too long"
+    assert all(0 <= x <= 2 * X and 0 <= y <= 2 * Y and 0 <= l < L for x, y, l in cells), "outside"
+    return frozenset(cells)
+
+
+def pads(t, L):
+    return {(2 * t[k], 2 * t[k + 1], l) for k in (1, 4) for l in range(L) if t[k + 2] in (-1, l)}
+
+
+def check(traces, paths, n, X, Y, L, M):
+    owner = {}
+    for t, p in zip(traces, paths):
+        assert tuple(p[0][:2]) == t[1:3] and t[3] in (-1, p[0][2]) and tuple(p[-1][:2]) == t[4:6] and t[6] in (-1, p[-1][2]), "wrong ends"
+        for c in cells_of([tuple(q) for q in p], n, X, Y, L, M) | pads(t, L):
+            assert owner.setdefault(c, t[0]) == t[0], "two nets touch"
+
+
+def all_paths(t, n, X, Y, L, M):
+    """Cell sets of every path of a trace, by plain recursion."""
+    out = set()
+
+    def go(x, y, l, turn, segs, vias, cells):
+        for d in range(8) if turn is None else ((turn + 1) % 8, (turn - 1) % 8):
+            new, px, py = set(cells), x, y
+            while True:
+                qx, qy = px + DIR[d][0], py + DIR[d][1]
+                if not (0 <= qx <= X and 0 <= qy <= Y):
+                    break
+                new |= {(px + qx, py + qy, l), (2 * qx, 2 * qy, l)}
+                px, py = qx, qy
+                if (px, py) == t[4:6] and t[6] in (-1, l):
+                    out.add(frozenset(new | pads(t, L)))
+                if segs + 1 < n - 1:
+                    go(px, py, l, d, segs + 1, vias, new)
+                    if vias < M:
+                        for m in range(L):
+                            if m != l:
+                                go(px, py, m, None, segs + 1, vias + 1, new | {(2 * px, 2 * py, k) for k in range(L)})
+    for l in range(L):
+        if t[3] in (-1, l):
+            go(t[1], t[2], l, None, 0, 0, {(2 * t[1], 2 * t[2], l)})
+    small = []                                               # a superset of another path is never needed
+    for c in sorted(out, key=len):
+        if not any(s <= c for s in small):
+            small.append(c)
+    return small
+
+
+def possible(traces, *board):
+    if any(a[0] != b[0] and pads(a, board[3]) & pads(b, board[3]) for a in traces for b in traces):
+        return False
+    lists = sorted(((t[0], all_paths(t, *board)) for t in traces), key=lambda x: len(x[1]))
+
+    def go(k, used):
+        if k == len(lists):
+            return True
+        net, ps = lists[k]
+        foreign = set().union(*(c for i, c in used if i != net)) if used else set()
+        return any(not (p & foreign) and go(k + 1, used + [(net, p)]) for p in ps)
+    return go(0, [])
+
+
+def random_case(rng, L):
+    X, Y, n = rng.randint(2, 3), rng.randint(2, 4), rng.randint(3, 4)
+    M = rng.randint(0, 1) if L > 1 else 0
+    spots = [(x, y) for x in range(X + 1) for y in range(Y + 1)]
+    rng.shuffle(spots)
+    traces, net = [], 0
+    while len(traces) < 5 and len(spots) >= 3:
+        root = (*spots.pop(), rng.randint(-1, L - 1))
+        for _ in range(rng.choice((1, 1, 2))):
+            traces.append((net, *root, *spots.pop(), rng.randint(-1, L - 1)))
+        net += 1
+        if len(traces) >= 2 and rng.random() < 0.25:
+            break
+    return traces, n, X, Y, L, M
+
+
+class Layers(unittest.TestCase):
+    def test_against_enumeration(self):
+        seen = {}
+        for seed in range(int(os.environ.get("CASES", 300))):
+            rng = random.Random(seed)
+            case = random_case(rng, rng.choice((1, 2, 2, 3)))
+            r, want = solve(*case, seed=seed), possible(*case)
+            self.assertEqual(r["result"], "sat" if want else "unsat", (seed, case))
+            if want:
+                check(case[0], r["paths"], *case[1:])
+            branch = len({t[0] for t in case[0]}) < len(case[0])
+            key = r["result"], "layers" if case[4] > 1 else "one layer", "branches" if branch else "two pins"
+            seen[key] = seen.get(key, 0) + 1
+        print(seen)
+        self.assertEqual(len(seen), 8, seen)                 # every combination occurs
+
+    def test_against_exact_route(self):
+        """One layer, two pins: the same answers as the solver for the original formula."""
+        from exact_boards import board
+        count = {}
+        for name in [f"{k}{s}" for k in ("rand", "tight") for s in range(int(os.environ.get("BOARDS", 12)))]:
+            b = board(name)
+            old = run_exact.solve(b, 20)
+            traces = [(i, *map(int, s), 0, *map(int, e), 0) for i, (s, e) in enumerate(zip(b.starts, b.ends))]
+            new = solve(traces, b.n, b.xlim[1], b.ylim[1], 1, 0, 20)
+            count[old["result"], new["result"]] = count.get((old["result"], new["result"]), 0) + 1
+            if new["result"] == "sat":
+                check(traces, new["paths"], b.n, b.xlim[1], b.ylim[1], 1, 0)
+            self.assertNotIn({old["result"], new["result"]}, [{"sat", "unsat"}], name)
+        print(count)
+
+
+if __name__ == "__main__":
+    unittest.main()

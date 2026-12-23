@@ -1,0 +1,346 @@
+// Exact solver for the 45-degree centerline model with several layers, vias and
+// branching nets.  With one layer and two-pin nets it is the model of
+// exact_route.cpp (n points, every bend exactly 45 degrees, null segments).
+//
+// Trace: at most n-1 segments of length >= 1.  Between two segments either a
+// bend of +-45 degrees on the same layer or a via: it changes the layer, the
+// next direction is free, and it occupies its point on all layers.  At most M
+// vias per trace.  Traces of the same net may share anything, so a net with k
+// pins is k-1 traces from its first pin.  Different nets share no point.
+//
+// Search: conflict-driven clause learning over a(i,c) = "cell c belongs to net
+// i", at most one net per cell.  Cells are the lattice points and the centres
+// of the unit squares of every layer.  A trace may use the cells not denied to
+// its net; without a path, a minimal set of denied cells is the learned reason.
+//
+// arguments: time limit, seed.
+// stdin: T n xmax ymax L M, then T lines "net sx sy sl ex ey el"; layer -1 = pad
+// through all layers.  stdout: one JSON line.
+#include <algorithm>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <random>
+#include <vector>
+using std::vector;
+using B = unsigned __int128;
+static const int DX[8] = {0, 1, 1, 1, 0, -1, -1, -1}, DY[8] = {1, 1, 0, -1, -1, -1, 0, 1};
+static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+static inline B sh(B b, int dx) { return dx > 0 ? b << 1 : dx < 0 ? b >> 1 : b; }
+
+struct Trace { int net, sx, sy, sl, ex, ey, el; };
+struct Node { int x, y, l; };
+struct Way { vector<int> cells; vector<Node> pts; };           // corner points; a via repeats the point on the new layer
+
+struct Solver {
+    int T, K, W, H, L, M, N = 0, A, C;                         // A points per layer, C cells in total
+    vector<Trace> tr; std::mt19937 rng; double end;
+    long conflicts = 0, decisions = 0, searches = 0;
+    int cell(int l, int x, int y) const { return l * 2 * A + y * W + x; }
+    int centre(int l, int x, int y) const { return l * 2 * A + A + y * W + x; }
+    // --- clause learning -------------------------------------------------
+    vector<int8_t> val; vector<int> lev, why, trail, lim; size_t head = 0;
+    vector<vector<int>> cls; vector<vector<int>> watch;        // literal 2v = a true, 2v+1 = a false
+    vector<double> act; double inc = 1; vector<char> seen;
+    int var(int net, int c) const { return c * N + net; }
+    bool isfalse(int lit) const { return val[lit >> 1] && (val[lit >> 1] > 0) == (lit & 1); }
+    bool istrue(int lit) const { return val[lit >> 1] && (val[lit >> 1] > 0) != (lit & 1); }
+    int level() const { return lim.size(); }
+    vector<vector<B>> freeb;                                   // per net: rows of cells not denied
+    void bit(int v, bool on) { int c = v / N; B m = B(1) << (c % W); B& r = freeb[v % N][c / W]; r = on ? r | m : r & ~m; }
+    void put(int lit, int reason) { int v = lit >> 1; val[v] = lit & 1 ? -1 : 1; lev[v] = level(); why[v] = reason; trail.push_back(lit); if (lit & 1) bit(v, false); }
+    void undo(int l) {
+        if (level() <= l) return;
+        for (size_t k = trail.size(); k-- > size_t(lim[l]);) { if (trail[k] & 1) bit(trail[k] >> 1, true); val[trail[k] >> 1] = 0; }
+        trail.resize(lim[l]); lim.resize(l); head = trail.size();
+    }
+    // reason: >= 0 clause, -1 none, <= -2 "cell belongs to net -2-reason"
+    bool propagate(vector<int>& bad) {
+        while (head < trail.size()) {
+            const int lit = trail[head++], v = lit >> 1;
+            if (!(lit & 1)) {
+                const int c = v / N, i = v % N;
+                for (int j = 0; j < N; j++) if (j != i) {
+                    const int w = var(j, c);
+                    if (val[w] > 0) { bad = {2 * v + 1, 2 * w + 1}; return false; }
+                    if (!val[w]) put(2 * w + 1, -2 - i);
+                }
+            }
+            auto& ws = watch[lit ^ 1]; size_t keep = 0;
+            for (size_t k = 0; k < ws.size(); k++) {
+                auto& c = cls[ws[k]]; const int id = ws[k];
+                if (c[0] == (lit ^ 1)) std::swap(c[0], c[1]);
+                if (istrue(c[0])) { ws[keep++] = id; continue; }
+                size_t q = 2; while (q < c.size() && isfalse(c[q])) q++;
+                if (q < c.size()) { std::swap(c[1], c[q]); watch[c[1]].push_back(id); continue; }
+                ws[keep++] = id;
+                if (isfalse(c[0])) { bad = c; for (k++; k < ws.size(); k++) ws[keep++] = ws[k]; ws.resize(keep); return false; }
+                put(c[0], id);
+            }
+            ws.resize(keep);
+        }
+        return true;
+    }
+    bool learn(vector<int> bad) {                              // false: no solution
+        conflicts++;
+        int top = 0; for (int l : bad) top = std::max(top, lev[l >> 1]);
+        if (!top) return false;
+        undo(top);
+        vector<int> out{0}, clear; int open = 0; size_t k = trail.size(); int p = -1;
+        for (;;) {
+            for (int q : bad) if (q != p) {
+                const int v = q >> 1;
+                if (seen[v] || !lev[v]) continue;
+                seen[v] = 1; clear.push_back(v);
+                if ((act[v / N] += inc) > 1e100) { for (double& a : act) a *= 1e-100; inc *= 1e-100; }
+                if (lev[v] == level()) open++; else out.push_back(q);
+            }
+            while (!seen[trail[--k] >> 1]) {}
+            p = trail[k]; const int v = p >> 1;
+            if (--open == 0) { out[0] = p ^ 1; break; }
+            if (why[v] >= 0) bad = cls[why[v]]; else bad = {2 * var(-2 - why[v], v / N) + 1};
+        }
+        for (int v : clear) seen[v] = 0;
+        inc *= 1.05;
+        int back = 0; for (size_t q = 1; q < out.size(); q++) if (lev[out[q] >> 1] > back) { back = lev[out[q] >> 1]; std::swap(out[1], out[q]); }
+        undo(back);
+        if (out.size() == 1) put(out[0], -1);
+        else { cls.push_back(out); const int id = cls.size() - 1; watch[out[0]].push_back(id); watch[out[1]].push_back(id); put(out[0], id); }
+        return true;
+    }
+    // --- reachability on bit rows: R[k][v][l][d] = points reached by the k-th segment ---
+    vector<B> R, V; B full;                                    // V[k][v][l]: points where a via to layer l may stand
+    B* row(int k, int v, int l, int d) { return &R[size_t((((k * (M + 1) + v) * L + l) * 8 + d)) * H]; }
+    B* vrow(int k, int v, int l) { return &V[size_t((k * (M + 1) + v) * L + l) * H]; }
+    bool enter(int k, int v, int l, int d, int x, int y, const Trace& t) {      // may a segment k in direction d begin here?
+        if (k == 1) return !v && x == t.sx && y == t.sy && (t.sl < 0 || t.sl == l);
+        return (row(k - 1, v, l, (d + 1) & 7)[y] | row(k - 1, v, l, (d + 7) & 7)[y] | (v ? vrow(k - 1, v - 1, l)[y] : B(0))) >> x & 1;
+    }
+    int reach(const Trace& t, const B* fr) {                   // number of segments, 0 = no path
+        searches++;
+        for (int k = 1; k <= K; k++) for (int v = 0; v <= std::min(M, k - 1); v++) {
+            for (int l = 0; l < L; l++) {
+                const B *P = fr + 2 * l * H, *Q = P + H;
+                for (int d = 0; d < 8; d++) {
+                    B* F = row(k, v, l, d); const int dx = DX[d], dy = DY[d];
+                    auto begin = [&](int y) -> B {
+                        if (k == 1) return !v && y == t.sy && (t.sl < 0 || t.sl == l) ? B(1) << t.sx : B(0);
+                        return row(k - 1, v, l, (d + 1) & 7)[y] | row(k - 1, v, l, (d + 7) & 7)[y] | (v ? vrow(k - 1, v - 1, l)[y] : B(0));
+                    };
+                    if (!dy) for (int y = 0; y < H; y++) {
+                        B g = begin(y); if (!g) { F[y] = 0; continue; }
+                        B f = 0, p = P[y];
+                        for (B s = sh(g, dx) & p; s & ~f; s = sh(f, dx) & p) f |= s;
+                        F[y] = f;
+                    } else for (int j = 0; j < H; j++) {
+                        const int y = dy > 0 ? j : H - 1 - j, o = y - dy;
+                        if (o < 0 || o >= H) { F[y] = 0; continue; }
+                        B s = begin(o) | F[o];
+                        if (dx) { const B c = Q[std::min(y, o)]; s &= dx > 0 ? c : c << 1; }     // centre: lower left corner of the square
+                        F[y] = sh(s, dx) & P[y] & full;
+                    }
+                }
+            }
+            for (int l = 0; l < L; l++) if ((t.el < 0 || t.el == l))
+                for (int d = 0; d < 8; d++) if (row(k, v, l, d)[t.ey] >> t.ex & 1) { hit = {k, v, l, d}; return k; }
+            if (v < M && k < K) for (int y = 0; y < H; y++) {
+                B all = full; for (int l = 0; l < L; l++) all &= fr[2 * l * H + y];
+                B any[8]; for (int l = 0; l < L; l++) { any[l] = 0; for (int d = 0; d < 8; d++) any[l] |= row(k, v, l, d)[y]; }
+                for (int l = 0; l < L; l++) { B s = 0; for (int m = 0; m < L; m++) if (m != l) s |= any[m]; vrow(k, v, l)[y] = s & all; }
+            }
+        }
+        return 0;
+    }
+    struct Hit { int k, v, l, d; } hit;
+    Way back(const Trace& t) {                                 // one path of the last successful reach()
+        Way w; auto [k, v, l, d] = hit; int x = t.ex, y = t.ey;
+        w.pts.push_back({x, y, l}); w.cells.push_back(cell(l, x, y));
+        for (;;) {
+            const int px = x - DX[d], py = y - DY[d];
+            if (d & 1) w.cells.push_back(centre(l, std::min(x, px), std::min(y, py)));
+            x = px; y = py; w.cells.push_back(cell(l, x, y));
+            if (!enter(k, v, l, d, x, y, t)) continue;
+            w.pts.push_back({x, y, l});
+            if (k == 1) break;
+            int e = -1; for (int q : {(d + 1) & 7, (d + 7) & 7}) if (row(k - 1, v, l, q)[y] >> x & 1) e = q;
+            k--;
+            if (e >= 0) { d = e; continue; }
+            v--;
+            int m = -1; for (int q = 0; q < L && m < 0; q++) if (q != l) for (int f = 0; f < 8; f++) if (row(k, v, q, f)[y] >> x & 1) { m = q; e = f; break; }
+            for (int q = 0; q < L; q++) if (q != l) w.cells.push_back(cell(q, x, y));
+            l = m; d = e; w.pts.push_back({x, y, l});
+        }
+        std::reverse(w.pts.begin(), w.pts.end());
+        return w;
+    }
+    // --- cheapest path for given cell prices, over (segments, vias, layer, direction, point) ---
+    vector<int> D, Z, price, begin; static constexpr int INF = 1 << 28;
+    int* cost(int k, int v, int l, int d) { return &D[size_t(((k * (M + 1) + v) * L + l) * 8 + d) * A]; }
+    int* land(int k, int v, int l) { return &Z[size_t((k * (M + 1) + v) * L + l) * A]; }      // cheapest arrival by via on layer l
+    int first(int k, int v, int l, int d, int x, int y, const Trace& t) {
+        if (k == 1) return !v && x == t.sx && y == t.sy && (t.sl < 0 || t.sl == l) ? 0 : INF;
+        const int p = y * W + x;
+        return std::min({cost(k - 1, v, l, (d + 1) & 7)[p], cost(k - 1, v, l, (d + 7) & 7)[p], v ? land(k - 1, v - 1, l)[p] : INF});
+    }
+    bool cheapest(const Trace& t, Way& w) {
+        int best = INF; Hit h{};
+        for (int k = 1; k <= K; k++) for (int v = 0; v <= M; v++) {
+            for (int l = 0; l < L; l++) for (int d = 0; d < 8; d++) {
+                int* F = cost(k, v, l, d); const int dx = DX[d], dy = DY[d];
+                if (v >= k) { std::fill(F, F + A, INF); continue; }
+                int* from = begin.data();                        // cheapest start of the segment at every point
+                if (k == 1) { std::fill(from, from + A, INF); if (t.sl < 0 || t.sl == l) from[t.sy * W + t.sx] = 0; }
+                else {
+                    const int *a = cost(k - 1, v, l, (d + 1) & 7), *b = cost(k - 1, v, l, (d + 7) & 7);
+                    for (int p = 0; p < A; p++) from[p] = std::min(a[p], b[p]);
+                    if (v) { const int* z = land(k - 1, v - 1, l); for (int p = 0; p < A; p++) from[p] = std::min(from[p], z[p]); }
+                }
+                const int *pp = &price[l * 2 * A], *pc = pp + A;
+                const int lo = std::max(0, dx), hi = W + std::min(0, dx);         // columns with a predecessor
+                for (int j = 0; j < H; j++) {
+                    const int y = dy >= 0 ? j : H - 1 - j, o = y - dy;
+                    int* f = F + y * W;
+                    if (o < 0 || o >= H) { std::fill(f, f + W, INF); continue; }
+                    if (dx) f[dx > 0 ? 0 : W - 1] = INF;
+                    const int *g = F + o * W - dx, *s = from + o * W - dx, *p = pp + y * W, *c = pc + std::min(y, o) * W - (dx > 0);
+                    if (!dy) { if (dx > 0) for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + std::min(f[x - 1], s[x])); else for (int x = hi; x-- > lo;) f[x] = std::min(INF, p[x] + std::min(f[x + 1], s[x])); }
+                    else if (!dx) {
+#pragma GCC ivdep
+                        for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + std::min(g[x], s[x]));
+                    } else {
+#pragma GCC ivdep
+                        for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + c[x] + std::min(g[x], s[x]));
+                    }
+                }
+                if ((t.el < 0 || t.el == l) && F[t.ey * W + t.ex] < best) { best = F[t.ey * W + t.ex]; h = {k, v, l, d}; }
+            }
+            if (v < M && k < K) for (int p = 0; p < A; p++) {
+                long all = 0; for (int l = 0; l < L; l++) all += price[l * 2 * A + p];
+                for (int l = 0; l < L; l++) {
+                    long c = INF; for (int m = 0; m < L; m++) if (m != l) for (int d = 0; d < 8; d++) c = std::min<long>(c, cost(k, v, m, d)[p] + all - price[m * 2 * A + p]);
+                    land(k, v, l)[p] = std::min<long>(c, INF);
+                }
+            }
+        }
+        if (best >= INF) return false;
+        w = {}; auto [k, v, l, d] = h; int x = t.ex, y = t.ey;
+        w.pts.push_back({x, y, l}); w.cells.push_back(cell(l, x, y));
+        for (;;) {
+            int c = cost(k, v, l, d)[y * W + x] - price[cell(l, x, y)]; const int px = x - DX[d], py = y - DY[d];
+            if (d & 1) { const int q = centre(l, std::min(x, px), std::min(y, py)); c -= price[q]; w.cells.push_back(q); }
+            x = px; y = py; w.cells.push_back(cell(l, x, y));
+            if (first(k, v, l, d, x, y, t) != c) continue;
+            w.pts.push_back({x, y, l});
+            if (k == 1) break;
+            const int p = y * W + x; int e = -1;
+            for (int q : {(d + 1) & 7, (d + 7) & 7}) if (cost(k - 1, v, l, q)[p] == c) e = q;
+            k--;
+            if (e >= 0) { d = e; continue; }
+            v--;
+            long all = 0; for (int q = 0; q < L; q++) all += price[q * 2 * A + p];
+            int m = -1; for (int q = 0; q < L && m < 0; q++) if (q != l) for (int f = 0; f < 8; f++) if (cost(k, v, q, f)[p] + all - price[q * 2 * A + p] == c) { m = q; e = f; break; }
+            for (int q = 0; q < L; q++) if (q != l) w.cells.push_back(cell(q, x, y));
+            l = m; d = e; w.pts.push_back({x, y, l});
+        }
+        std::reverse(w.pts.begin(), w.pts.end());
+        return true;
+    }
+    // --- together --------------------------------------------------------
+    vector<Way> way; vector<int> used, hist, nets;                   // used[c*N+i]: traces of net i through c
+    void count(int t, int s) { std::sort(way[t].cells.begin(), way[t].cells.end()); way[t].cells.erase(std::unique(way[t].cells.begin(), way[t].cells.end()), way[t].cells.end());
+                               for (int c : way[t].cells) { int& u = used[c * N + tr[t].net]; nets[c] -= u > 0; u += s; nets[c] += u > 0; } }
+    int others(int c, int net) const { return nets[c] - (used[c * N + net] > 0); }
+    bool reroute(int t, int press) {
+        const int net = tr[t].net; count(t, -1);
+        unsigned noise = rng() | 1;                              // cheap random bits
+        for (int c = 0; c < C; c++) { noise = noise * 1664525u + 1013904223u; const int a = val[var(net, c)]; price[c] = a < 0 ? INF : a > 0 ? 1 : 2 + (noise >> 31) + hist[c] + press * others(c, net); }
+        Way w; const bool ok = cheapest(tr[t], w);
+        if (ok) way[t] = w;
+        count(t, 1); return ok;
+    }
+    vector<int> explain(int t) {                               // minimal set of denied cells that leaves no path
+        const int net = tr[t].net;
+        vector<B> fr(size_t(2) * L * H, full); vector<int> S;
+        auto flip = [&](int c) { fr[c / W] ^= B(1) << (c % W); };
+        for (size_t k = 0; k < (lim.empty() ? trail.size() : size_t(lim[0])); k++) if ((trail[k] & 1) && (trail[k] >> 1) % N == net) flip((trail[k] >> 1) / N);
+        while (reach(tr[t], fr.data())) {
+            Way w = back(tr[t]); int b = -1;
+            for (int c : w.cells) if (val[var(net, c)] < 0 && (b < 0 || lev[var(net, c)] < lev[var(net, b)])) b = c;
+            if (b < 0) { fprintf(stderr, "internal error: path without denied cells\n"); exit(3); }
+            flip(b); S.push_back(b);
+        }
+        vector<int> out;
+        for (size_t k = S.size(); k-- > 0;) { flip(S[k]); if (reach(tr[t], fr.data())) { flip(S[k]); out.push_back(2 * var(net, S[k])); } }
+        return out;                                            // "one of them belongs to the net"
+    }
+    const char* run() {
+        for (auto& t : tr) for (int s = 0; s < 2; s++) for (int l = 0; l < L; l++) {
+            const int x = s ? t.ex : t.sx, y = s ? t.ey : t.sy, p = s ? t.el : t.sl, v = var(t.net, cell(l, x, y));
+            if (p >= 0 && p != l) continue;
+            if (val[v] < 0) return "unsat";
+            if (!val[v]) { put(2 * v, -1); vector<int> bad; if (!propagate(bad)) return "unsat"; }
+        }
+        for (int t = 0; t < T; t++) {
+            if (!reach(tr[t], freeb[tr[t].net].data())) return "unsat";
+            way[t] = back(tr[t]); count(t, 1);
+        }
+        vector<int> bad; int rounds = 40; long next = 100, step = 100;
+        for (;;) {
+            if (now() > end) return "unknown";
+            bool ok = propagate(bad);
+            if (ok) for (int t = 0; t < T && ok; t++) {
+                bool cut = false; for (int c : way[t].cells) if (val[var(tr[t].net, c)] < 0) { cut = true; break; }
+                if (!cut) continue;
+                if (!reach(tr[t], freeb[tr[t].net].data())) { bad = explain(t); ok = false; }
+                else reroute(t, 40);
+            }
+            if (!ok) {
+                if (!learn(bad)) return "unsat";
+                if (conflicts >= next) { undo(0); next = conflicts + (step = step * 11 / 10); rounds = 5; }
+                continue;
+            }
+            for (int r = 0;; r++) {                            // negotiate, then decide on a contested cell
+                vector<char> hot(T, 0); int pick = -1, n = 0;
+                for (int t = 0; t < T; t++) for (int c : way[t].cells) if (others(c, tr[t].net)) {
+                    hot[t] = 1;
+                    if (pick < 0 || act[c] > act[pick]) { pick = c; n = 1; } else if (act[c] == act[pick] && rng() % ++n == 0) pick = c;
+                }
+                if (pick < 0) return "sat";
+                if (r >= rounds || now() > end) {
+                    vector<int> who; for (int i = 0; i < N; i++) if (used[pick * N + i]) who.push_back(i);
+                    lim.push_back(trail.size()); decisions++; put(2 * var(who[rng() % who.size()], pick), -1); break;
+                }
+                for (int t = 0; t < T; t++) for (int c : way[t].cells) if (others(c, tr[t].net)) hist[c]++;
+                for (int t = 0; t < T; t++) if (hot[t]) reroute(t, 4 + 4 * r);
+            }
+            rounds = 1;
+        }
+    }
+    Solver(vector<Trace> t, int n, int W, int H, int L, int M, unsigned seed, double limit)
+        : T(t.size()), K(n - 1), W(W), H(H), L(L), M(L > 1 ? M : 0), A(W * H), C(2 * L * W * H), tr(t), rng(seed), end(now() + limit) {
+        for (auto& x : tr) N = std::max(N, x.net + 1);
+        full = W == 128 ? ~B(0) : (B(1) << W) - 1;
+        const size_t nv = size_t(C) * N; val.resize(nv); lev.resize(nv); why.resize(nv); seen.resize(nv); watch.resize(2 * nv); act.resize(C); used.resize(nv);
+        hist.resize(C); price.resize(C); begin.resize(A); nets.resize(C); freeb.assign(N, vector<B>(size_t(2) * L * H, full)); way.resize(T);
+        const size_t st = size_t(K + 1) * (this->M + 1) * L; R.resize(st * 8 * H); V.resize(st * H); D.resize(st * 8 * A); Z.resize(st * A);
+    }
+};
+int main(int argc, char** argv) {
+    int T, n, X, Y, L, M; if (scanf("%d %d %d %d %d %d", &T, &n, &X, &Y, &L, &M) != 6 || T < 1 || n < 2 || X < 0 || X > 127 || Y < 0 || L < 1 || L > 8 || M < 0) { fprintf(stderr, "bad input\n"); return 2; }
+    vector<Trace> tr(T);
+    for (auto& t : tr) {
+        if (scanf("%d %d %d %d %d %d %d", &t.net, &t.sx, &t.sy, &t.sl, &t.ex, &t.ey, &t.el) != 7) { fprintf(stderr, "bad input\n"); return 2; }
+        if (t.net < 0 || t.net >= T || std::min({t.sx, t.sy, t.ex, t.ey}) < 0 || std::max(t.sx, t.ex) > X || std::max(t.sy, t.ey) > Y || std::max(t.sl, t.el) >= L || (t.sx == t.ex && t.sy == t.ey)) { fprintf(stderr, "bad trace\n"); return 2; }
+    }
+    const double t0 = now();
+    Solver s(tr, n, X + 1, Y + 1, L, M, argc > 2 ? atoi(argv[2]) : 1, argc > 1 ? atof(argv[1]) : 60);
+    const char* r = s.run();
+    printf("{\"result\": \"%s\", \"t_s\": %.6f, \"conflicts\": %ld, \"decisions\": %ld, \"searches\": %ld", r, now() - t0, s.conflicts, s.decisions, s.searches);
+    if (r[0] == 's') {
+        printf(", \"paths\": [");
+        for (int t = 0; t < T; t++) { printf("%s[", t ? ", " : ""); auto& p = s.way[t].pts; for (size_t k = 0; k < p.size(); k++) printf("%s[%d, %d, %d]", k ? ", " : "", p[k].x, p[k].y, p[k].l); printf("]"); }
+        printf("]");
+    }
+    printf("}\n");
+}

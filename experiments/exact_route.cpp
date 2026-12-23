@@ -22,6 +22,13 @@
 // for the segment lengths, no grid needed.  Complete (also for UNSAT) if n <= 4,
 // otherwise only a quick attempt at a solution.
 //
+// Width: with a > 0 every track covers the octagon |x|, |y| <= a, |x|+|y| <= b
+// around its centre line (a <= b <= 2a), and these areas must neither touch nor
+// leave the board.  Corners of overlapping areas are cells again, so a(i,c)
+// means "the area of net i covers c", and a point is open to the centre line if
+// no cell of the octagon around it is reserved for others.
+//
+// arguments: time limit, seed, a, b.
 // stdin: T n xmax ymax, then T lines "sx sy ex ey".  stdout: one JSON line.
 #include <immintrin.h>
 #include <sys/mman.h>
@@ -82,7 +89,7 @@ struct WList {                                       // growing list, valid when
     Watch* p; unsigned n, cap;
     void push(Watch w) { if (n == cap) { cap = cap ? 2 * cap : 4; p = (Watch*)realloc(p, cap * sizeof(Watch)); } p[n++] = w; }
 };
-struct Problem { int T, n, W, H; vector<int> sx, sy, ex, ey; };
+struct Problem { int T, n, W, H; vector<int> sx, sy, ex, ey; int a = 0, b = 0; };
 using V = __m256i;
 static inline V ld(const u16* p) { return _mm256_loadu_si256((const V*)p); }
 static inline V adds(V a, V b) { return _mm256_adds_epu16(a, b); }
@@ -190,16 +197,16 @@ struct Dp {
 struct Direct {
     struct Box { __m128i a, b; };                            // a = (min, -max), b = (max, -min) of the 4 projections
     struct Path { Box hull, seg[3]; int n; int16_t x[4], y[4]; };
-    const Problem& P; const int K; long tests = 0, budget;
+    const Problem& P; const int K; long tests = 0, budget; const __m128i gap;
     vector<vector<Path>> all;
-    Direct(const Problem& P, long budget) : P(P), K(std::min(P.n - 1, 3)), budget(budget), all(P.T) {}
+    Direct(const Problem& P, long budget) : P(P), K(std::min(P.n - 1, 3)), budget(budget), gap(_mm_setr_epi16(2 * P.a, 2 * P.a, 2 * P.b, 2 * P.b, 2 * P.a, 2 * P.a, 2 * P.b, 2 * P.b)), all(P.T) {}
     static Box box(int x0, int y0, int x1, int y1) {
         const __m128i p = _mm_setr_epi16(x0, y0, x0 + y0, x0 - y0, -x0, -y0, -x0 - y0, y0 - x0), q = _mm_setr_epi16(x1, y1, x1 + y1, x1 - y1, -x1, -y1, -x1 - y1, y1 - x1);
         const __m128i a = _mm_min_epi16(p, q), m = _mm_max_epi16(p, q);
         return {a, m};
     }
-    static bool apart(const Box& p, const Box& q) {          // min p > max q or -max p > -min q on some axis
-        return _mm_movemask_epi8(_mm_cmpgt_epi16(p.a, q.b));
+    bool apart(const Box& p, const Box& q) const {           // min p > max q or -max p > -min q on some axis (more than the width apart)
+        return _mm_movemask_epi8(_mm_cmpgt_epi16(p.a, _mm_add_epi16(q.b, gap)));
     }
     bool disjoint(const Path& p, const Path& q) {
         tests++;
@@ -209,7 +216,7 @@ struct Direct {
     }
     void list(int i, const vector<Box>& pads) {
         const int W = P.W, H = P.H, sx = P.sx[i], sy = P.sy[i], tx = P.ex[i], ty = P.ey[i];
-        auto inside = [&](int x, int y) { return x >= 0 && y >= 0 && x < W && y < H; };
+        auto inside = [&](int x, int y) { return x >= P.a && y >= P.a && x < W - P.a && y < H - P.a; };
         auto clear = [&](const Box& b) { for (int j = 0; j < 2 * P.T; j++) if (j / 2 != i && !apart(b, pads[j])) return false; return true; };
         Path p;
         auto start = [&] { p.n = 0; p.x[0] = sx; p.y[0] = sy; };
@@ -358,23 +365,38 @@ struct Solver {
     static constexpr int PRICE = 16, HISTORY = 16, ROUNDS = 20, ROUNDS_DEEP = 3, START = 60, STRICT = 2000, TRIES = 6, NOISE = 8, TRIES_4SEG = 10; static constexpr float GROW = 1.6;
     Lazy<u16> forb, use, hist; Arr off;                      // forb: INF where forbidden, per net; use: witnesses per cell; off: INF outside the board
     vector<vector<B128>> okP, okC, rootP, rootC;             // allowed cells per net: now / before any decision
+    // width: offsets from a cell to the cells of the octagon around it, [point or centre][point or centre]
+    const bool wide; vector<int> near[2][2], far[2][2]; vector<vector<int>> core, zone; Lazy<u16> cnt, zu; Lazy<char> mk; vector<vector<vector<int>>> cores;
+    vector<int> grow(const vector<int>& cells, const vector<int> (&by)[2][2]) {      // union of the octagons inside the board
+        vector<int> out;
+        for (int c : cells) { const int k = c >= g.N, q = c - k * g.N; for (int m = 0; m < 2; m++) for (int o : by[k][m]) { const int p = q + o; if (p < 0 || p >= g.N) continue; const int x = g.x(p), y = g.y(p); if (x < 0 || y < 0 || x >= g.W - m || y >= g.H - m) continue; const int e = p + m * g.N; if (!mk[e]) { mk[e] = 1; out.push_back(e); } } }
+        for (int e : out) mk[e] = 0;
+        return out;
+    }
     // second stage: explicit paths
     bool table = false; static constexpr int IMPLIED = -2000000000;
     vector<vector<vector<int>>> all; vector<vector<uint64_t>> dom, dom0; vector<vector<uint64_t>> thru; Lazy<int> row, tpos;   // row: 1 + index in thru
     struct Saved { int level, net; vector<uint64_t> d; }; vector<Saved> saved; vector<int> pick; size_t thead = 0;
     long conflicts = 0, cuts = 0, checks = 0, decisions = 0, paths = 0, restarts = 0; bool dead = false;
     Solver(const Problem& P, unsigned seed) : P(P), g(P.W, P.H), dp(g, P.n - 1), bits(P.W, P.H, P.n - 1), pt(g.N, INF), ct(g.N, INF), NC(2 * g.N), T(P.T), rng(seed),
-        val(T * NC), lev(T * NC), why(T * NC), watch(2 * T * NC), act(T * NC), wit(T), pts(T), in(size_t(T) * NC), dirty(T, 1), seen(T * NC), forb(size_t(T) * NC), use(NC), hist(NC), off(NC, INF), row(T * NC), tpos(T * NC) {
+        val(T * NC), lev(T * NC), why(T * NC), watch(2 * T * NC), act(T * NC), wit(T), pts(T), in(size_t(T) * NC), dirty(T, 1), seen(T * NC), forb(size_t(T) * NC), use(NC), hist(NC), off(NC, INF), wide(P.a > 0), core(T), zone(T), cnt(wide ? size_t(T) * NC : 1), zu(wide ? NC : 1), mk(NC), row(T * NC), tpos(T * NC) {
         if (T <= 8) populate(forb.p, size_t(T) * NC * 2);    // read as a whole for every path
         populate(use.p, NC * 2); populate(hist.p, NC * 2);
-        const B128 all = bits.full;
-        for (int y = 0; y < g.H; y++) { u16* o = off.p + g.id(0, y); std::fill(o, o + g.W, 0); if (y + 1 < g.H) std::fill(o + g.N, o + g.N + g.W - 1, 0); }
+        const B128 all = wide ? bits.full >> 2 * P.a << P.a : bits.full; const int a = P.a;
+        if (wide) for (int k = 0; k < 2; k++) for (int m = 0; m < 2; m++) for (int f = 1; f < 3; f++) for (int y = -2 * a - 1; y <= 2 * a + 1; y++) for (int x = -2 * a - 1; x <= 2 * a + 1; x++) {
+            const int u = std::abs(2 * x + m - k), v = std::abs(2 * y + m - k);          // twice the distance
+            if (u <= 2 * f * a && v <= 2 * f * a && u + v <= 2 * f * P.b) (f == 1 ? near : far)[k][m].push_back(y * g.S + x);
+        }
+        for (int y = a; y < g.H - a; y++) { u16* o = off.p + g.id(a, y); std::fill(o, o + g.W - 2 * a, 0); if (y + 1 < g.H - a) std::fill(o + g.N, o + g.N + g.W - 1 - 2 * a, 0); }
         for (int i = 0; i < T; i++) {
             s.push_back(g.id(P.sx[i], P.sy[i])); t.push_back(g.id(P.ex[i], P.ey[i]));
-            okP.push_back(vector<B128>(g.H, all)); okC.push_back(vector<B128>(g.H, all >> 1)); okC[i][g.H - 1] = 0;
+            okP.push_back(vector<B128>(g.H, all)); okC.push_back(vector<B128>(g.H, all & all >> 1)); okC[i][g.H - 1] = 0;
+            for (int y = 0; y < g.H; y++) { if (y < a || y >= g.H - a) okP[i][y] = okC[i][y] = 0; if (y == g.H - 1 - a) okC[i][y] = 0; }
+            if (off[s[i]] || off[t[i]]) { dead = true; return; }
         }
-        for (int i = 0; i < T; i++) for (int j = 0; j < T; j++) if (i != j) for (int c : {s[i], t[i]}) if (!val[var(j, c)]) put(2 * var(j, c) + 1, -1);
+        for (int i = 0; i < T; i++) for (int j = 0; j < T; j++) if (i != j) for (int c : wide ? grow({s[i], t[i]}, near) : vector<int>{s[i], t[i]}) if (!val[var(j, c)]) put(2 * var(j, c) + 1, -1);
         for (int i = 0; i < T; i++) for (int j = 0; j < i; j++) if (s[i] == s[j] || s[i] == t[j] || t[i] == s[j] || t[i] == t[j]) dead = true;
+        if (wide) for (int i = 0; i < T; i++) dead |= forb[var(i, s[i])] || forb[var(i, t[i])];
         dead |= forced_crossing();
         rootP = okP; rootC = okC;
     }
@@ -394,6 +416,15 @@ struct Solver {
     int var(int i, int c) const { return i * NC + c; }
     int8_t value(int l) const { int8_t v = val[l >> 1]; return l & 1 ? -v : v; }
     void mark(int v, bool allowed) {
+        if (wide) {
+            const int c = v % NC, base = v - c, k = c >= g.N, q = c - k * g.N;
+            for (int m = 0; m < 2; m++) for (int o : near[k][m]) {
+                const int p = q + o; if (p < 0 || p >= g.N || off[p + m * g.N]) continue;
+                u16& n = cnt[base + p + m * g.N]; if (allowed ? !--n : !n++) open(base + p + m * g.N, allowed);
+            }
+        } else open(v, allowed);
+    }
+    void open(int v, bool allowed) {
         const int i = v / NC, c = v % NC, q = c >= g.N ? c - g.N : c, x = q % g.S - 8, y = q / g.S - 1;
         forb[v] = allowed ? 0 : INF;
         B128& r = c >= g.N ? okC[i][y] : okP[i][y];
@@ -441,7 +472,37 @@ struct Solver {
         if (table) { thead = std::min(thead, trail.size()); while (!saved.empty() && saved.back().level > L) { dom[saved.back().net].swap(saved.back().d); saved.pop_back(); } }
         if (!L) for (int i = 0; i < T; i++) { rootP[i] = okP[i]; rootC[i] = okC[i]; }
     }
+    vector<int> cut_wide(int i) {                            // the same with one variable blocking many points
+        const int ax = P.sx[i], ay = P.sy[i], bx = P.ex[i], by = P.ey[i];
+        bits.P = okP[i]; bits.C = okC[i];
+        for (int r = 0; r < 4; r++) {
+            if (r & 1) bits.run<true>(bx, by, ax, ay); else bits.run<true>(ax, ay, bx, by);
+            checks++;
+            for (int y = 0; y < g.H; y++) { bits.P[y] = rootP[i][y] & ~(bits.hitP[y] & rootP[i][y]); bits.C[y] = rootC[i][y] & ~(bits.hitC[y] & rootC[i][y]); }
+        }
+        vector<int> cur, met; vector<u16> n(NC);
+        for (int y = 0; y < g.H; y++) for (int k = 0; k < 2; k++) for (B128 b = k ? rootC[i][y] & ~bits.C[y] : rootP[i][y] & ~bits.P[y]; b; b &= b - 1) { const int x = uint64_t(b) ? __builtin_ctzll(uint64_t(b)) : 64 + __builtin_ctzll(uint64_t(b >> 64)); met.push_back(k * g.N + g.id(x, y)); }
+        for (int c : grow(met, near)) if (val[var(i, c)] < 0 && lev[var(i, c)] > 0) cur.push_back(c);
+        auto cell = [&](int p) -> std::pair<B128*, B128> { const int k = p >= g.N, q = p - k * g.N; return {(k ? &bits.C[g.y(q)] : &bits.P[g.y(q)]), B128(1) << g.x(q)}; };
+        bits.P = rootP[i]; bits.C = rootC[i];
+        auto change = [&](int c, int by) { const int k = c >= g.N, q = c - k * g.N; for (int m = 0; m < 2; m++) for (int o : near[k][m]) { const int p = q + o, e = p + m * g.N; if (p < 0 || p >= g.N || off[e] || !((m ? rootC : rootP)[i][g.y(p)] >> g.x(p) & 1)) continue; if (by > 0 ? !n[e]++ : !--n[e]) { auto [w, b] = cell(e); *w ^= b; } } };
+        for (int c : cur) change(c, 1);
+        std::sort(cur.begin(), cur.end(), [&](int a, int b) { return tpos[var(i, a)] > tpos[var(i, b)]; });
+        for (size_t block = std::max<size_t>(1, cur.size() / 4);; block = std::max<size_t>(1, block / 4)) {
+            for (size_t k = 0; k < cur.size();) {
+                const size_t e = std::min(cur.size(), k + block);
+                for (size_t j = k; j < e; j++) change(cur[j], -1);
+                checks++;
+                if (!bits.run<false>(ax, ay, bx, by)) cur.erase(cur.begin() + k, cur.begin() + e);
+                else { for (size_t j = k; j < e; j++) change(cur[j], 1); k = e; }
+            }
+            if (block == 1) break;
+        }
+        for (int& q : cur) q = 2 * var(i, q);
+        return cur;
+    }
     vector<int> cut(int i) {                                 // minimal clause: one of these cells is reserved for net i
+        if (wide) return cut_wide(i);
         const int ax = P.sx[i], ay = P.sy[i], bx = P.ex[i], by = P.ey[i];
         bits.P = okP[i]; bits.C = okC[i];
         int last = 1 << 30;
@@ -481,12 +542,13 @@ struct Solver {
     // witness on it.  False only if no path exists at all.
     bool witness(int i, int press, bool quick = false) {
         for (int c : wit[i]) { use[c]--; in[var(i, c)] = 0; }
-        wit[i].clear(); paths++;
+        if (wide) for (int c : zone[i]) zu[c]--;
+        wit[i].clear(); zone[i].clear(); paths++;
         const int far = std::max(std::abs(P.sx[i] - P.ex[i]), std::abs(P.sy[i] - P.ey[i]));
         for (bool plain = false;; plain = true) {            // plain: costs too small for the 16-bit sums to saturate
             const V pr = _mm256_set1_epi16(press), cap = _mm256_set1_epi16(6000);
             for (int k = 0; k < 2; k++) {
-                const u16 *u = use.p + k * g.N, *b = &forb[size_t(i) * NC + k * g.N], *h = hist.p + k * g.N; u16* o = k ? ct.p : pt.p; const V base = _mm256_set1_epi16(k ? 1 : 4);
+                const u16 *u = (wide ? zu : use).p + k * g.N, *b = &forb[size_t(i) * NC + k * g.N], *h = hist.p + k * g.N; u16* o = k ? ct.p : pt.p; const V base = _mm256_set1_epi16(k ? 1 : 4);
                 const u16* m = off.p + k * g.N;
                 for (int row = g.id(0, 0); row < g.N - g.S; row += g.S) for (int q = row; q < row + g.W; q += 16) {
                     V v = plain ? base : vmin(cap, adds(adds(base, ld(h + q)), _mm256_mullo_epi16(pr, ld(u + q))));
@@ -499,6 +561,7 @@ struct Solver {
             if (!bits.run<false>(P.sx[i], P.sy[i], P.ex[i], P.ey[i])) return false;
         }
         wit[i] = dp.cells; pts[i] = dp.pts;
+        if (wide) { core[i] = dp.cells; wit[i] = grow(core[i], near); zone[i] = grow(core[i], this->far); for (int c : zone[i]) zu[c]++; }
         for (int c : wit[i]) { use[c]++; in[var(i, c)] = 1; }
         dirty[i] = 0;
         return true;
@@ -510,7 +573,7 @@ struct Solver {
         std::shuffle(order.begin(), order.end(), rng);
         for (int r = 0;; r++) {
             bool shared = false;
-            for (int i = 0; i < T; i++) for (int c : wit[i]) if (use[c] > 1) { shared = true; hist[c] = std::min(hist[c] + HISTORY, 3000); }
+            for (int i = 0; i < T; i++) for (int c : wide ? core[i] : wit[i]) if ((wide ? zu : use)[c] > 1) { shared = true; hist[c] = std::min(hist[c] + HISTORY, 3000); }
             if (!shared || r == rounds) return !shared;
             for (int i : order) { bool bad = false; for (int c : wit[i]) bad |= use[c] > 1; if (bad) witness(i, press); }
             press = std::min(press * GROW, 1000.f);
@@ -524,9 +587,10 @@ struct Solver {
     void list_all() {
         nodes = 0; over = false;
         cov.assign(size_t(NC) * T, 0); have.assign(T, 0); nw.assign(T, 0); sup.assign(T, vector<vector<int>>(64));
-        for (int j = 0; j < T; j++) if (!wit[j].empty()) { sup[j][0] = wit[j]; have[j] = 1; nw[j] = 1; for (int c : wit[j]) cov[size_t(c) * T + j] |= 1; }
+        for (int j = 0; j < T; j++) if (!wit[j].empty()) { sup[j][0] = wide ? zone[j] : wit[j]; have[j] = 1; nw[j] = 1; for (int c : sup[j][0]) cov[size_t(c) * T + j] |= 1; }
         for (int i = 0; i < T; i++) list_paths(i);
     }
+    void add_path(int i, const vector<int>& c) { if (wide) { cores[i].push_back(c); all[i].push_back(grow(c, near)); } else all[i].push_back(c); }
     void list_paths(int i) {                                 // useful paths of net i with at most K segments
         const int K = P.n - 1, tx = g.x(t[i]), ty = g.y(t[i]); auto& out = all[i];
         vector<int> cur; vector<uint64_t> hit(T);            // samples met by cur
@@ -537,17 +601,18 @@ struct Solver {
             if (over) return false;
             for (int j = 0; j < T; j++) if (j != i && !(have[j] & ~hit[j])) {
                 bits.P = okP[j]; bits.C = okC[j]; checks++;
-                for (int c : cur) { const int q = c >= g.N ? c - g.N : c; (c >= g.N ? bits.C : bits.P)[g.y(q)] &= ~(B128(1) << g.x(q)); }
+                const vector<int> full = wide ? grow(cur, far) : cur;
+                for (int c : full) { const int q = c >= g.N ? c - g.N : c; (c >= g.N ? bits.C : bits.P)[g.y(q)] &= ~(B128(1) << g.x(q)); }
                 if (!bits.run<false>(P.sx[j], P.sy[j], P.ex[j], P.ey[j])) return false;
                 paths++;
                 for (int k = 0; k < 2; k++) { const u16 *b = &forb[size_t(j) * NC + k * g.N], *m = off.p + k * g.N; u16* o = k ? ct.p : pt.p; for (int q = 0; q < g.N; q++) o[q] = b[q] | m[q] | (k ? 1 : 4); }
-                for (int c : cur) (c >= g.N ? ct[c - g.N] : pt[c]) = INF;
+                for (int c : full) (c >= g.N ? ct[c - g.N] : pt[c]) = INF;
                 if (!dp.run(s[j], t[j], pt.p, ct.p, INF)) return false;
                 const int k = nw[j]++ % 64; const uint64_t b = 1ull << k;
                 for (int c : sup[j][k]) cov[size_t(c) * T + j] &= ~b;
-                sup[j][k] = dp.cells; have[j] |= b; hit[j] &= ~b;
+                sup[j][k] = wide ? grow(dp.cells, far) : dp.cells; have[j] |= b; hit[j] &= ~b;
                 for (size_t q = j; q < stack.size(); q += T) stack[q] &= ~b;
-                for (int c : dp.cells) cov[size_t(c) * T + j] |= b;
+                for (int c : sup[j][k]) cov[size_t(c) * T + j] |= b;
             }
             return true;
         };
@@ -563,7 +628,7 @@ struct Solver {
                     if (forb[var(i, n)] | off[n] || (e & 1 && (forb[var(i, c)] | off[c]))) break;
                     if (e & 1) push(c);
                     push(n); p = n;
-                    if (p == t[i]) { if (!fits()) break; out.push_back(cur); auto& o = out.back(); std::sort(o.begin(), o.end()); o.erase(std::unique(o.begin(), o.end()), o.end()); }
+                    if (p == t[i]) { if (!fits()) break; add_path(i, cur); auto& o = out.back(); std::sort(o.begin(), o.end()); o.erase(std::unique(o.begin(), o.end()), o.end()); }
                     else if (k > 1) {
                         const int ax = std::abs(tx - g.x(p)), ay = std::abs(ty - g.y(p));
                         if (k > 2 || !ax || !ay || ax == ay) { if (!fits()) break; self(self, p, k - 1, e); }      // the last segment is a straight line
@@ -576,11 +641,11 @@ struct Solver {
         };
         push(s[i]);
         if (over || !fits()) return;
-        if (s[i] == t[i]) out.push_back(cur); else rec(rec, s[i], K, -1);
+        if (s[i] == t[i]) add_path(i, cur); else rec(rec, s[i], K, -1);
     }
     int start_table(long most, double end) {                             // -1: UNSAT, 0: too many paths, back to the first stage
         back(0); budget = most; until = end;
-        all.assign(T, {}); dom.assign(T, {}); pick.assign(T, -1);
+        all.assign(T, {}); cores.assign(T, {}); dom.assign(T, {}); pick.assign(T, -1);
         list_all();
         if (over) return 0;                                  // before anything of the first stage was changed
         table = true;
@@ -692,7 +757,7 @@ struct Solver {
     void finish_table() {
         for (int i = 0; i < T; i++) {
             pt.p[0] = INF; std::fill(pt.p, pt.p + g.N, INF); std::fill(ct.p, ct.p + g.N, INF);
-            for (int c : wit[i]) (c >= g.N ? ct[c - g.N] : pt[c]) = 1;
+            for (int c : wide ? cores[i][pick[i]] : wit[i]) (c >= g.N ? ct[c - g.N] : pt[c]) = 1;
             dp.run(s[i], t[i], pt.p, ct.p, 0); pts[i] = dp.pts;
         }
     }
@@ -818,7 +883,7 @@ struct Solver {
 
 int main(int argc, char** argv) {
     const double t0 = now(), limit = argc > 1 ? atof(argv[1]) : 60; const unsigned seed = argc > 2 ? atoi(argv[2]) : 1;
-    Problem P; int xm, ym;
+    Problem P; int xm, ym; if (argc > 4) { P.a = atoi(argv[3]); P.b = atoi(argv[4]); if (P.a < 0 || P.a > 3 || P.b < P.a || P.b > 2 * P.a) return 2; }
     if (scanf("%d %d %d %d", &P.T, &P.n, &xm, &ym) != 4 || xm > 126 || ym > 126 || xm < 0 || ym < 0 || P.n < 2) return 2;
     const bool turn = xm > 63 && ym <= 63;                    // rows of at most 64 points are faster; the model is symmetric
     if (turn) std::swap(xm, ym);
@@ -829,6 +894,12 @@ int main(int argc, char** argv) {
         if (turn) { std::swap(a, b); std::swap(c, d); }
         if (std::min({a, b, c, d}) < 0 || std::max(a, c) > xm || std::max(b, d) > ym) return 2;
         P.sx.push_back(a); P.sy.push_back(b); P.ex.push_back(c); P.ey.push_back(d);
+    }
+    if (P.a) {                                               // areas of pads: on the board and apart?
+        bool bad = false; vector<Direct::Box> pads; Direct D(P, 0);
+        for (int i = 0; i < P.T; i++) for (int k = 0; k < 2; k++) { const int x = k ? P.ex[i] : P.sx[i], y = k ? P.ey[i] : P.sy[i]; bad |= x < P.a || y < P.a || x > xm - P.a || y > ym - P.a; pads.push_back(Direct::box(x, y, x, y)); }
+        for (int i = 0; i < 2 * P.T; i++) for (int j = 0; j < i; j++) bad |= i / 2 != j / 2 && !D.apart(pads[i], pads[j]);
+        if (bad) { printf("{\"result\": \"unsat\", \"t_s\": %.6f, \"stage\": 0}\n", now() - t0); return 0; }
     }
     Direct D(P, P.n <= 4 ? 5000000 : 3000 * P.T);
     if (const int r = P.n > 4 && P.T < 3 ? 0 : D.run(); r > 0 || (r < 0 && P.n <= 4)) {

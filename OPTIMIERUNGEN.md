@@ -1023,5 +1023,6 @@ gerade · `[ ]` offen
 - [x] **O211 — Exakter Löser noch einmal Faktor 100 (V190):** erreicht auf schweren Boards
   (Summe 142x, Median 612x ab 1 s), auf leichten nicht (Median 1,1x).
 - [ ] **O212 — ColdFire-Board (279 Netze, 4 Lagen):** ein Signal und Teile zweier Flächen offen.
-- [ ] **O213 — Beweisdateien für `unsat`** (unabhängig prüfbar), Breiten und Lagen im exakten Löser.
+- [~] **O213 — Exakter Löser:** Breite und Abstand fertig (V193); offen: Lagen, Verzweigungen,
+  Beweisdateien für `unsat` (unabhängig prüfbar).
 - [ ] **O214 — Suche im Board-Kern:** mehr als 90 % der Zeit auf großen Boards; bessere Schranke.

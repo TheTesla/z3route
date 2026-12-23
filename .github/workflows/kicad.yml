@@ -31,6 +31,7 @@ jobs:
       - run: pip install -r ci/requirements.txt
       - run: python experiments/test_exact_route.py
       - run: python experiments/test_regions.py
+      - run: python experiments/test_wide.py
       - run: python experiments/test_kicad.py
       - run: python experiments/test_kicad_variants.py
 

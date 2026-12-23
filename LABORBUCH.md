@@ -5035,3 +5035,25 @@ beide Verfahren gegeneinander; dazu 600 Boards, 0 Widersprüche.
 Klausellernen allein übersieht Pads, die sich am Rand abwechseln -> Jordan-Test ergänzt.
 **Negativ:** Entscheidungen entlang des Weges, lange Neustart-Abstände, schnelleres
 Vergessen (0,8) und Neuaufbau aller Wege je Neustart: gemischt bis schlechter.
+
+
+## V193 — Exakter Löser mit Breite und Abstand; Polygone (2026-12-23)
+
+`exact_route.cpp ZEIT SEED A B`: jede Leiterbahn belegt das Achteck |x|,|y| <= A,
+|x|+|y| <= B um ihre Mittellinie; Flächen verschiedener Netze berühren sich nicht.
+Gleiches Verfahren, „Platz gehört Netz" gilt nun für die Fläche. Ohne A, B unverändert
+(177 Boards: gleiche Antworten, Median-Zeitverhältnis 0,99).
+
+**Prüfung:** Vollsuche über alle Mittellinien mit Shapely-Flächen, ohne gemeinsamen Code:
+329 Boards, 0 Abweichungen (Sanitizer-Build); weitere kleine Boards in `test_wide.py` (CI).
+
+**Polygone:** s Segmente ergeben eine Kontur mit 2s+6 Kanten (`run_wide.py`), geprüft mit
+`polyroute.verify()`. 40 Zufallslayouts, 12 Kanten, Limit 30 s, `polygon_wide.json`:
+netzweise STP-Suche löst 9, neu 11 (alle 9 enthalten), auf den 9 mindestens 15 686x,
+Median 37 935x. bus8_s8: 17,5 s (V168) -> 0,3 ms.
+**Grenze:** nur Konturen fester Breite. Bei den 29 übrigen Layouts ist nur dafür
+bewiesen, dass es keine Lösung gibt; über beliebige Konturen sagt das nichts. Verzweigte
+Netze und Inseln weiterhin nur mit `polyroute.py`.
+
+Belastung (150 dichte Boards, 4-7 Netze, bis 7 Segmente, A=2, B=3, 5 s): 147 entschieden,
+Median 2 ms, 3 offen. Offen ist also noch die Geschwindigkeit bei engen Boards mit Breite.

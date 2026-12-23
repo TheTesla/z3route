@@ -43,6 +43,16 @@ hard = [b for b, r in B["before"].items() if r["t_s"] >= 1]
 out.update(HardBoards=n(len(hard)), HardMedian=n(st.median(B["before"][b]["t_s"] / B["own"][b]["t_s"] for b in hard)),
            AllMedian=n(st.median(r["t_s"] / B["own"][b]["t_s"] for b, r in B["before"].items()), 1))
 
+iso = runs("isolation_fresh.json")
+for K, c in (("IsoFull", False), ("IsoGap", True)):
+    R = [r for r in iso if r["clearance"] == c]
+    assert all(r["verify_ok"] is not False and ("unknown" in (r["old"], r["new"]) or r["old"] == r["new"]) for r in R)
+    out.update({K + "Old": n(sum(r["old"] != "unknown" for r in R)), K + "New": n(sum(r["new"] != "unknown" for r in R)), K + "N": n(len(R)),
+                K + "Median": n(st.median(r["old_ms"] / r["new_ms"] for r in R)), K + "Sum": n(sum(r["old_ms"] for r in R) / sum(r["new_ms"] for r in R))})
+poly = runs("polygon_wide.json")
+both = [r["old_ms"] / r["new_ms"] for r in poly if r["old"] == r["new"] == "sat"]
+assert not any(r["old"] == "sat" and r["new"] != "sat" for r in poly)
+out.update(PolyN=n(len(poly)), PolyOld=n(sum(r["old"] == "sat" for r in poly)), PolyNew=n(sum(r["new"] == "sat" for r in poly)), PolyMin=n(min(both)))
 rows, clean = [], {"human": 0, "freerouting": 0, "ours": 0}
 real = runs("real_boards.json")
 for r in real:

@@ -1034,7 +1034,7 @@ gerade · `[ ]` offen
 - [x] **O220 — Exakt mit Lagen, Vias, Verzweigungen:** eigener Kern `exact_layers.cpp` (V200).
 - [~] **O221 — Dort:** Breite und Abstand fertig (V201); Tempo erhöht (V202), hilft wenig;
   Engpässe zählen beweist nichts (V203); offen: Kreuzungsfreiheit ausnutzen (Reihenfolge um Pads),
-  KiCad-Platinen gehen (V205/V206, 6 echte Boards bis 200 Verbindungen); offen: `interf_u`, dann als exakte Prüfung ins Plugin.
+  KiCad-Platinen gehen (V205/V206, 6 echte Boards bis 200 Verbindungen); im Plugin als Reiter „Exakt" (V207); offen: `interf_u`, einlagig.
 - [~] **O213 — Exakter Löser:** Breite und Abstand fertig (V193); Lagen, Verzweigungen: O220; offen:
   Beweisdateien für `unsat` (unabhängig prüfbar).
 - [ ] **O214 — Suche im Board-Kern:** mehr als 90 % der Zeit auf großen Boards; bessere Schranke.

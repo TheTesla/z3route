@@ -30,6 +30,7 @@ def main():
         src = os.path.join(a.folder, name, "ungeroutet")
         r = ke.solve(src + ".kicad_pcb", layers, g, 7, vias, limit=a.timeout)
         text = r.pop("text", None)
+        r.pop("tracks", None), r.pop("via_list", None)
         if text:
             out = os.path.join(a.work, f"{name}_{g}_{len(layers)}")
             with open(out + ".kicad_pcb", "w", encoding="utf-8") as f:

@@ -145,4 +145,29 @@ r = job.result(".json")
 job.close()
 assert r["result"] == "ok" and all(b.FindFootprintByReference(p[1]).GetPadCount() <= 3 for p in r["parts"]), r
 print("place", {k: r2[k] for k in ("track_mm", "vias")}, len(moved), "parts")
+
+# exact solver: a small board completely, and a proof that one layer and one segment are not enough
+SRC = os.path.join(os.path.dirname(SRC), "ecc83-pp")
+for ext in (".kicad_pcb", ".kicad_pro"):
+    shutil.copy(SRC + ext, os.path.join(work, "e" + ext))
+b = pcbnew.LoadBoard(os.path.join(work, "e.kicad_pcb"))
+before = len(b.GetTracks())
+job = Job()
+assert job.can("exact_layers")
+bio.write_copy(b, job.board, [])
+assert before and len(b.GetTracks()) == before
+drain(job, job.exact(["F.Cu", "B.Cu"], [0.635, 0.5], 7, 2, 60))
+r = job.result(".json")
+job.close()
+assert r["result"] == "sat" and r["verify_ok"], r["tried"]
+bio.apply_route(b, r, [])
+pcbnew.SaveBoard(os.path.join(work, "exact.kicad_pcb"), b, True)
+shutil.copy(SRC + ".kicad_pro", os.path.join(work, "exact.kicad_pro"))
+job = Job()
+bio.write_copy(b, job.board, [])
+drain(job, job.exact(["B.Cu"], [0.635], 1, 0, 60))
+r2 = job.result(".json")
+job.close()
+assert r2["result"] == "unsat", r2
+print("exact", r["track_mm"], r["vias"], r2["tried"])
 print("PLUGIN TEST OK")

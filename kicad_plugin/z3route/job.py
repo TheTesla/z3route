@@ -42,8 +42,14 @@ class Job:
                 "--weights", os.path.join(self.dir, "weights.json"), "--progress", "--stop", self.stop_file]
         return self.start("kicad_route.py", args + (["--use-planes"] if use_planes else []) + (["--nets", ",".join(nets)] if nets else []))
 
+    def can(self, program):
+        return any(os.path.exists(os.path.join(HERE, "engine", program + e)) for e in ("", ".exe"))
+
     def can_place(self):
-        return any(os.path.exists(os.path.join(HERE, "engine", "board_place" + e)) for e in ("", ".exe"))
+        return self.can("board_place")
+
+    def exact(self, layers, grids, segments, vias, seconds):
+        return self.start("kicad_exact.py", ["--layers", ",".join(layers), "--grid", ",".join(map(str, grids)), "--segments", str(segments), "--vias", str(vias), "--timeout", str(seconds)])
 
     def place(self, cfg, uuids, fresh, seconds, gap, turn, jobs, small=None):
         """uuids: footprints to move, None = all that may move"""

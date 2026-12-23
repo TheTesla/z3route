@@ -35,6 +35,10 @@
 #include <random>
 #include <string>
 #include <vector>
+#ifdef __linux__
+#include <signal.h>
+#include <sys/prctl.h>
+#endif
 using std::vector;
 static const int DX[8] = {0, 1, 1, 1, 0, -1, -1, -1}, DY[8] = {1, 1, 0, -1, -1, -1, 0, 1};
 static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
@@ -482,6 +486,9 @@ template <class B> static void solve(const vector<Trace>& tr, int n, int X, int 
     }
 }
 int main(int argc, char** argv) {
+#ifdef __linux__
+    prctl(PR_SET_PDEATHSIG, SIGKILL);                          // cancelled with the calling program
+#endif
     int T, n, X, Y, L, M; if (scanf("%d %d %d %d %d %d", &T, &n, &X, &Y, &L, &M) != 6 || T < 1 || n < 2 || X < 0 || X > 511 || Y < 0 || L < 1 || L > 8 || M < 0) { fprintf(stderr, "bad input\n"); return 2; }
     vector<Trace> tr(T);
     for (auto& t : tr) {

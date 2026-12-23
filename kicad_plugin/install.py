@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ENGINE = ["kicad_route.py", "board_engine.py", "kicad_io.py", "kicad_variants.py", "kicad_swap.py", "kicad_place.py", "run_custom_cnf.py", "cnf_encoder.py"]
+ENGINE = ["kicad_route.py", "board_engine.py", "kicad_io.py", "kicad_variants.py", "kicad_swap.py", "kicad_place.py", "kicad_exact.py", "run_custom_cnf.py", "cnf_encoder.py"]
 PACKAGES = ["bitwuzla", "shapely", "scipy", "numpy"]
 APP = "org.kicad.KiCad"
 
@@ -62,9 +62,9 @@ def main():
         for f in ENGINE:
             shutil.copy(os.path.join(HERE, "..", "experiments", f), dst + "/engine")
         fast = shutil.which("g++") and all(subprocess.run(["g++", "-O3", "-march=native", "-std=c++20", "-static", "-w", os.path.join(HERE, "..", "experiments", n + ".cpp"),
-                                                           "-o", dst + "/engine/" + n]).returncode == 0 for n in ("board_route", "board_place"))
+                                                           "-o", dst + "/engine/" + n]).returncode == 0 for n in ("board_route", "board_place", "exact_layers"))
         if not fast:
-            print("Hinweis: g++ fehlt, es bleibt beim langsameren SAT-Router, und Platzieren geht nicht.")
+            print("Hinweis: g++ fehlt, es bleibt beim langsameren SAT-Router, und Platzieren und Exakt gehen nicht.")
         print(f"{name}: {dst}\nLade {', '.join(PACKAGES)} …", flush=True)
         r = subprocess.run([*py, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "--target", dst + "/lib", *PACKAGES])
         if r.returncode:

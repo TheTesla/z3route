@@ -185,13 +185,21 @@ def items_of(names, lines, paths, back, rule, layers, copper):
     return out
 
 
-def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1, exe=None, star=False):
+def program():
+    """The compiled solver: beside this file (plugin) or built on demand (repository)."""
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "exact_layers")
+    if os.path.exists(here):
+        return here
     import run_exact
+    return run_exact.binary("exact_layers.cpp")
+
+
+def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1, exe=None, star=False):
     board = kio.load(path)
     text, names, lines, put, back, rule = model(board, layers, g, segments, vias, use_planes, star)
     t_end, spent = time.perf_counter() + limit, 0.0
     for again in range(20):
-        r = json.loads(subprocess.run([exe or run_exact.binary("exact_layers.cpp"), str(max(0.1, t_end - time.perf_counter())), str(seed)], input=text, capture_output=True, text=True, check=True).stdout)
+        r = json.loads(subprocess.run([exe or program(), str(max(0.1, t_end - time.perf_counter())), str(seed)], input=text, capture_output=True, text=True, check=True).stdout)
         spent += r["t_s"]
         near = []
         if r["result"] == "sat":
@@ -207,13 +215,15 @@ def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1,
         r["result"] = "unknown"                              # after such a ban "unsat" proves nothing
     r.update(t_s=round(spent, 3), rounds=again + 1, grid_mm=g, segments=segments, vias_per_connection=vias, layers=layers, nets=len(names), connections=len(lines))
     if r["result"] == "unsat" and not r["conflicts"]:
-        r["note"] = "one connection alone, or two neighbouring pads, find no room: probably rounding, try another grid"
+        r["note"] = "one connection alone, or two neighbouring pads, find no room: too few segments, or rounding on this grid"
     if r["result"] == "sat":
         if not use_planes:
             board.planes = []
         bad, _ = kr.check(board, new)
         r.update(verify_ok=not bad, problems=bad, track_mm=round(sum(math.dist(*i.pts) for i in new if i.kind == "track"), 1), vias=len(holes))
-        r["text"] = kio.add_routes(board, [(i.net, *i.layers, *i.pts, 2 * i.r) for i in new if i.kind == "track"], [(i.net, i.centre, 2 * i.r, i.drill) for i in new if i.kind == "via"])
+        r["tracks"] = [(i.net, *i.layers, *i.pts, 2 * i.r) for i in new if i.kind == "track"]
+        r["via_list"] = [(i.net, i.centre, 2 * i.r, i.drill) for i in new if i.kind == "via"]
+        r["text"] = kio.add_routes(board, r["tracks"], r["via_list"])
     return r
 
 
@@ -221,7 +231,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pcb")
     ap.add_argument("--layers", default="F.Cu,B.Cu")
-    ap.add_argument("--grid", type=float, default=0.5)
+    ap.add_argument("--grid", default="0.635,0.3175,0.5,0.25", help="one or more, tried in this order until one has a layout")
     ap.add_argument("--segments", type=int, default=7)
     ap.add_argument("--vias", type=int, default=2)
     ap.add_argument("--star", action="store_true", help="connect every pin with the first one instead of along the shortest spanning tree")
@@ -231,10 +241,20 @@ def main():
     ap.add_argument("--out")
     a = ap.parse_args()
     layers = a.layers.split(",")
-    try:
-        r = solve(a.pcb, layers, a.grid, a.segments, a.vias if len(layers) > 1 else 0, a.use_planes, a.timeout, a.seed, star=a.star)
-    except NotPossible as e:
-        r = {"result": "not applicable", "message": str(e)}
+    grids, tried, t_end = [float(g) for g in a.grid.split(",")], [], time.perf_counter() + a.timeout
+    for k, g in enumerate(grids):
+        left = max(1, t_end - time.perf_counter())
+        try:
+            r = solve(a.pcb, layers, g, a.segments, a.vias if len(layers) > 1 else 0, a.use_planes, left / (len(grids) - k), a.seed, star=a.star)
+            if r["result"] == "sat" and not r["verify_ok"]:
+                r["result"] = "unknown"                      # rejected by the design rule check
+        except NotPossible as e:
+            r = {"result": "not applicable", "grid_mm": g, "message": str(e)}
+        tried.append({k: r[k] for k in ("grid_mm", "result", "note", "message", "t_s", "problems") if r.get(k)})
+        print("grid", g, r["result"], flush=True)
+        if r["result"] == "sat":
+            break
+    r["tried"] = tried
     text = r.pop("text", None)
     if a.out:
         with open(a.out + ".json", "w") as f:
@@ -242,7 +262,7 @@ def main():
         if text:
             with open(a.out + ".kicad_pcb", "w", encoding="utf-8") as f:
                 f.write(text)
-    print(json.dumps(r))
+    print(json.dumps({k: v for k, v in r.items() if k not in ("tracks", "via_list")}))
 
 
 if __name__ == "__main__":

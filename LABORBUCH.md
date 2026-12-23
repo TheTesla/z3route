@@ -5389,3 +5389,15 @@ Höchstens 7 Segmente, 2 Vias, 300 s, starke Fremdlast (30-70), ein Lauf (`exact
 KiCad: alle 0 Kupferfehler, 0 offen (`silk_overlap` vom Original). Alle Lösungen entstanden durch
 Verhandlung ohne einen Konflikt: Das Klausellernen trägt hier nichts bei, es zählt nur für Beweise.
 **Offen:** beide einlagigen Fälle trotz bis zu 70 000 Konflikten, `interf_u`.
+
+
+## V207 — Exakter Löser im Plugin (2026-12-23)
+
+Reiter „Exakt": verlegt kleine Platinen vollständig neu oder meldet „bewiesen unmöglich". Mehrere
+Raster der Reihe nach, erstes mit Lösung gewinnt. Die Meldung unterscheidet Beweis, einzelne
+Verbindung ohne Weg (Segmentzahl oder Rundung), Zeit abgelaufen und nicht anwendbar. Lösungen gehen
+nur nach grüner Regelprüfung ins Board. Der Rechenkern endet mit dem aufrufenden Programm (Linux).
+
+Test im KiCad-10-Container (ohne Oberfläche): `ecc83-pp` verlegt, 259 mm, 1 Via, KiCad-DRC sauber;
+mit einem Segment auf einer Lage richtig als unmöglich gemeldet. Der Dialog selbst wurde nicht
+von Hand bedient.

@@ -78,6 +78,21 @@ Verschiebt und dreht Bauteile so, dass die Netze (nach den Netzgewichten) kurz w
   bewegen. Ob es passt, zeigt erst das Verlegen.
 * Braucht den übersetzten Rechenkern (`g++` beim Installieren).
 
+**Exakt** (kleine Platinen, bis etwa 200 Verbindungen)
+
+Verlegt alles neu oder beweist, dass es mit diesen Vorgaben nicht geht.
+
+| Meldung | Bedeutung |
+|---|---|
+| vollständig verlegt | fertig, von einer zweiten Rechnung geprüft |
+| bewiesen unmöglich | keine Lösung mit diesem Raster, so vielen Segmenten und Vias je Verbindung, aufgerundeten Abständen und Verbindungen von Pin zu nächstem Pin. Andere Vorgaben oder ein anderer Weg können trotzdem gehen |
+| ein Pad oder eine einzelne Verbindung findet schon für sich keinen Weg | mehr Segmente erlauben oder ein anderes Raster versuchen |
+| nicht entschieden | Zeit abgelaufen, keine Aussage |
+
+* Alle Leiterbahnen werden ersetzt; alle Netze werden Leiterbahnen, auch solche mit Fläche.
+* Die Länge wird nicht optimiert, Netzgewichte wirken nicht. Zum normalen Verlegen ist der
+  Reiter **Verlegen** besser. Braucht `g++` beim Installieren.
+
 **Tausch** (Gatter und Pins)
 
 Vor dem Verlegen dürfen gleichwertige Gatter und Pins die Netze tauschen, damit die Wege
@@ -105,7 +120,7 @@ kürzer werden. Getauscht wird nur, was du freigibst, im Reiter **Tausch** oder 
 * Breite, Abstand und Via-Maße kommen aus den Netzklassen der **gespeicherten**
   `.kicad_pro`. Eigene Regeln (`.kicad_dru`) werden nicht ausgewertet.
 * Differentielle Paare und Längenabgleich gibt es nicht.
-* Die Suche ist hier nicht vollständig: „offen" heißt nicht „unmöglich". Die
+* Die Suche im Reiter Verlegen ist nicht vollständig: „offen" heißt nicht „unmöglich". Die
   angezeigte untere Schranke ist grob; der Abstand dazu ist kein Beweis für Luft.
 * Nach jedem Lauf den DRC von KiCad starten.
 

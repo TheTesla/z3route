@@ -20,6 +20,15 @@ def number(text, default=None):
         return default
 
 
+def exact_text(t):
+    """One line per grid; only a real proof is called impossible."""
+    if t["result"] == "unsat":
+        return "ein Pad oder eine einzelne Verbindung findet schon für sich keinen Weg: zu wenige Segmente, oder das Aufrunden auf dieses Raster" if t.get("note") else "bewiesen unmöglich (mit diesen Segmenten und Vias)"
+    if t["result"] == "unknown":
+        return "nicht entschieden, die Zeit hat nicht gereicht" if not t.get("problems") else "Ergebnis von der Regelprüfung abgelehnt"
+    return "nicht anwendbar: " + t.get("message", t["result"])
+
+
 class Dialog(wx.Dialog):
     def __init__(self, parent, board):
         super().__init__(parent, title="z3route Autorouter", style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
@@ -100,6 +109,30 @@ class Dialog(wx.Dialog):
                               "Wärme, Störungen, Bedienung und Montage kennt das Plugin nicht: Solche Bauteile vorher sperren (Taste L)."), 0, wx.ALL, 10)
         p.SetSizer(box)
         book.AddPage(p, "Platzieren")
+        # --- exact answer
+        p = wx.Panel(book)
+        g = wx.FlexGridSizer(cols=2, vgap=6, hgap=10)
+        g.AddGrowableCol(1)
+
+        def row(label, w):
+            g.Add(wx.StaticText(p, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
+            g.Add(w, 1, wx.EXPAND)
+            return w
+        self.e_grids = row("Raster (mm), der Reihe nach", wx.TextCtrl(p, value=str(opt.get("exact_grids", "0.635; 0.3175; 0.5; 0.25"))))
+        self.e_segments = row("Segmente je Verbindung", wx.SpinCtrl(p, min=1, max=12, initial=int(opt.get("exact_segments", 7))))
+        self.e_vias = row("Vias je Verbindung", wx.SpinCtrl(p, min=0, max=4, initial=int(opt.get("exact_vias", 2))))
+        self.e_seconds = row("Höchstens rechnen (s)", wx.SpinCtrl(p, min=5, max=7200, initial=int(opt.get("exact_seconds", 120))))
+        box = wx.BoxSizer(wx.VERTICAL)
+        box.Add(g, 0, wx.EXPAND | wx.ALL, 10)
+        self.b_exact = wx.Button(p, label="Alles neu verlegen oder Unmöglichkeit beweisen")
+        self.b_exact.Bind(wx.EVT_BUTTON, self.on_exact)
+        box.Add(self.b_exact, 0, wx.LEFT | wx.BOTTOM, 10)
+        box.Add(wx.StaticText(p, label="Für kleine Platinen (bis etwa 200 Verbindungen). Lagen: wie im Reiter Verlegen.\n"
+                              "Ersetzt alle Leiterbahnen. Alle Netze werden Leiterbahnen, auch die von Flächen.\n"
+                              "„Unmöglich“ gilt nur für diese Raster, Segmente und Vias, mit aufgerundeten Abständen\n"
+                              "und Verbindungen von Pin zu nächstem Pin. Die Länge wird nicht optimiert."), 0, wx.ALL, 10)
+        p.SetSizer(box)
+        book.AddPage(p, "Exakt")
         # --- exchange of gates and pins
         p = wx.Panel(book)
         box = wx.BoxSizer(wx.VERTICAL)
@@ -185,7 +218,8 @@ class Dialog(wx.Dialog):
                 "nets": col(self.ng, nets, 3), "max_mm": col(self.ng, nets, 4), "swap": self.swaps(), "swap_gain": max(0, number(self.gain.GetValue(), 10)),
                 "dialog": {"style": STYLES[self.style.GetSelection()][1], "layers": self.checked(), "seconds": self.seconds.GetValue(),
                            "optimize": self.optimize.GetValue(), "jobs": self.jobs.GetValue(), "place_seconds": self.p_seconds.GetValue(),
-                           "place_gap": max(0, number(self.p_gap.GetValue(), 0.25)), "place_turn": self.p_turn.GetValue()}}
+                           "place_gap": max(0, number(self.p_gap.GetValue(), 0.25)), "place_turn": self.p_turn.GetValue(),
+                           "exact_grids": self.e_grids.GetValue(), "exact_segments": self.e_segments.GetValue(), "exact_vias": self.e_vias.GetValue(), "exact_seconds": self.e_seconds.GetValue()}}
 
     def checked(self):
         return [n for k, n in enumerate(self.names) if self.layers.IsChecked(k)]
@@ -200,6 +234,7 @@ class Dialog(wx.Dialog):
     def busy(self, on):
         self.b_go.Enable(not on)
         self.b_place.Enable(not on)
+        self.b_exact.Enable(not on)
         self.b_save.Enable(not on)
         self.b_stop.Enable(on and self.stage == "route")
         self.b_close.SetLabel("Abbrechen" if on else "Schließen")
@@ -234,6 +269,24 @@ class Dialog(wx.Dialog):
             bio.write_copy(self.board, job.board)
             self.listen(job.place(cfg, self.chosen if only else None, self.p_fresh.GetSelection() == 1, d["place_seconds"], d["place_gap"], d["place_turn"], d["jobs"], 3 if self.p_what.GetSelection() == 2 else None))
             self.say(f"Platzieren läuft, {d['place_seconds']} s …")
+        except Exception:
+            self.failed()
+
+    def on_exact(self, _):
+        grids = [v for t in self.e_grids.GetValue().replace(";", " ").split() if (v := number(t)) and v > 0]
+        if not self.checked() or not grids:
+            return self.say("Mindestens eine Signallage und ein Raster angeben.")
+        self.on_save(None)
+        d = self.settings()["dialog"]
+        try:
+            job = Job()
+            if not job.can("exact_layers"):
+                job.close()
+                return self.say("Dafür fehlt der übersetzte Rechenkern: g++ installieren, dann install.py noch einmal ausführen.")
+            self.stage, self.job = "exact", job
+            bio.write_copy(self.board, job.board, [])
+            self.listen(job.exact(d["layers"], grids, d["exact_segments"], d["exact_vias"], d["exact_seconds"]))
+            self.say("Exakte Suche läuft …")
         except Exception:
             self.failed()
 
@@ -292,6 +345,14 @@ class Dialog(wx.Dialog):
                 self.what.SetSelection(0)
                 self.end(f"{r['moved']} Bauteile bewegt, geschätzte gewichtete Länge {r['estimate_before']:.0f} -> {r['estimate_after']:.0f}. "
                          "Bitte ansehen, dann im Reiter Verlegen auf Start. Beschriftungen können übereinander liegen." if r["moved"] else "Nichts Besseres gefunden, alles bleibt.")
+            elif self.stage == "exact":
+                r = job.result(".json") if os.path.exists(job.out + ".json") else {"result": "error", "tried": [{"grid_mm": 0, "result": "error", "message": f"Rechenkern endete mit {code}"}]}
+                if r["result"] == "sat":
+                    bio.apply_route(self.board, r, [])
+                    return self.end(f"Vollständig verlegt: Raster {r['grid_mm']} mm, {r['vias']} Vias, {r['track_mm']} mm. Bitte Flächen füllen (B) und den DRC starten.")
+                for t in r["tried"]:
+                    self.say(f"Raster {t['grid_mm']} mm: " + exact_text(t))
+                self.end("Keine Lösung, das Board bleibt unverändert.")
             elif self.stage == "route":
                 r = job.result(".json")
                 if "tracks" not in r or r["result"] == "error":

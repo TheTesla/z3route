@@ -5307,3 +5307,18 @@ wäre über 1. An Platz fehlt es dort nicht. Wahrscheinlicher Grund für die Sch
 sich auf einer Lage nicht kreuzen, und in der Relaxierung kreuzen sich halbe Wege ungestraft.
 Nicht eingebaut. Ob diese Boards überhaupt unlösbar sind, ist offen. Erste Fassung der Probe war
 falsch (Pads mitgezählt, Verhältnis klebte bei 1).
+
+
+## V204 — Lagen-Löser: Hindernisse und Breite je Netz (2026-12-23)
+
+`exact_layers.cpp` liest nach den Zügen `w` (eigene Achtecke eines Netzes für Bahn und Via) und `o`
+(Hindernis: Rechteck mit gekappten Ecken, je Lage oder alle, optional nur für ein Netz erlaubt).
+Hindernisse sind verbotene Zellen auf Ebene 0, Suche und Lernen bleiben gleich.
+
+**Prüfung:** 1500 Zufallsboards (1-2 Lagen, gemischte Breiten, 1-4 Hindernisse, Verzweigungen) gegen
+die Aufzählung mit echten Flächen: 0 Widersprüche (453 lösbar, 1047 unlösbar). Adress- und
+UB-Prüfung mit 150 Fällen sauber. Tempo ohne Hindernisse auf drei Gruppen: 103 / 199 / 168 ms statt
+107 / 211 / 142 ms (Median, Fremdlast), kein klarer Unterschied.
+
+**Offen:** Anbindung an KiCad-Platinen (Pads liegen neben dem Raster, Flächen, Rundung nach außen);
+„unlösbar" gälte dann nur für Raster und Segmentzahl, nicht für die Platine an sich.

@@ -16,9 +16,11 @@ import run_exact
 DIR = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
 
 
-def solve(traces, n, X, Y, L, M, limit=60, seed=1, width=()):
-    """traces: (net, sx, sy, sl, ex, ey, el); width: a, b of tracks and a, b of vias"""
+def solve(traces, n, X, Y, L, M, limit=60, seed=1, width=(), widths=None, blocks=()):
+    """traces: (net, sx, sy, sl, ex, ey, el); width: a, b of tracks and a, b of vias;
+    widths: {net: the same for one net}; blocks: (net, layer, x0, y0, x1, y1, cut)"""
     text = f"{len(traces)} {n} {X} {Y} {L} {M}\n" + "".join(" ".join(map(str, t)) + "\n" for t in traces)
+    text += "".join("w %d %d %d %d %d\n" % (i, *w) for i, w in (widths or {}).items()) + "".join("o %d %d %d %d %d %d %d\n" % o for o in blocks)
     return json.loads(subprocess.run([run_exact.binary("exact_layers.cpp"), str(limit), str(seed), *map(str, width)], input=text, capture_output=True, text=True, check=True).stdout)
 
 
@@ -149,11 +151,20 @@ def lines(t, n, X, Y, L, M, width):
     return out
 
 
-def possible_wide(traces, n, X, Y, L, M, width):
+def block_areas(o, L):
+    _, l, x0, y0, x1, y1, c = o
+    c = min(c, (x1 - x0) / 2, (y1 - y0) / 2)                 # the tests only use cuts that leave a full octagon
+    g = MultiPoint([(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]).convex_hull
+    return [g if l in (-1, k) else box(-9, -9, -8, -8) for k in range(L)]
+
+
+def possible_wide(traces, n, X, Y, L, M, width, widths=None, blocks=()):
     """Tries all combinations of paths by their areas."""
     lists = []
+    default, widths = width, widths or {}
     for t in traces:
-        bars = [[box(-9, -9, -8, -8)] * L] + [[MultiPoint(octagon(x // 2, y // 2, *width[:2])).convex_hull if l == k else box(-9, -9, -8, -8) for k in range(L)]
+        width = widths.get(t[0], default)
+        bars = [block_areas(o, L) for o in blocks if o[0] != t[0]] + [[MultiPoint(octagon(x // 2, y // 2, *widths.get(o[0], default)[:2])).convex_hull if l == k else box(-9, -9, -8, -8) for k in range(L)]
                                              for o in traces if o[0] != t[0] for x, y, l in pads(o, L)]
         seen = {}
         for p in lines(t, n, X, Y, L, M, width):
@@ -168,15 +179,17 @@ def possible_wide(traces, n, X, Y, L, M, width):
     return go(0, [])
 
 
-def check_wide(traces, paths, n, X, Y, L, M, width):
-    done = []
+def check_wide(traces, paths, n, X, Y, L, M, width, widths=None, blocks=()):
+    done, default = [], width
     for t, p in zip(traces, paths):
+        width = (widths or {}).get(t[0], default)
         p = [tuple(q) for q in p]
         assert p[0][:2] == t[1:3] and t[3] in (-1, p[0][2]) and p[-1][:2] == t[4:6] and t[6] in (-1, p[-1][2]), "wrong ends"
         cells_of(p, n, X, Y, L, M)                           # bends, vias, number of segments
         g = areas(p, t, L, width)
         assert all(s.is_empty or box(0, 0, X, Y).covers(s) for s in g), "outside"
         assert all(i == t[0] or apart(g, u) for i, u in done), "two nets touch"
+        assert all(o[0] == t[0] or apart(g, block_areas(o, L)) for o in blocks), "obstacle touched"
         done.append((t[0], g))
 
 
@@ -241,6 +254,40 @@ class Layers(unittest.TestCase):
                 check_wide(traces, r["paths"], n, X, Y, L, M, width)
             seen[r["result"], L] = seen.get((r["result"], L), 0) + 1
         print("width", seen)
+        self.assertEqual(len(seen), 4, seen)
+
+    def test_obstacles_and_widths_per_net(self):
+        seen = {}
+        for seed in range(int(os.environ.get("BLOCKS", 200))):
+            rng = random.Random(seed)
+            L = rng.choice((1, 2, 2))
+            X, Y = rng.randint(7, 10), rng.randint(7, 10)
+            n, M = (3, 1) if L > 1 else (4, 0)
+            widths = {}
+            for net in range(rng.choice((1, 2, 2, 3))):
+                a, b = rng.choice(((0, 0), (1, 1), (1, 2), (2, 3)))
+                widths[net] = (a, b, *rng.choice(((a, b), (a + 1, a + 1), (a + 1, a + 2))))
+            traces, taken = [], []
+            for net, w in widths.items():
+                a, p = w[0], []
+                while len(p) < 2 or len(p) < 3 and rng.random() < 0.3:
+                    x, y = rng.randint(a, X - a), rng.randint(a, Y - a)
+                    if rng.random() < 0.05 or all(max(abs(x - u), abs(y - v)) > (a + c if m != net else 0) for u, v, c, m in taken):
+                        if (x, y) not in [q[:2] for q in p]:
+                            taken.append((x, y, a, net))
+                            p.append((x, y, rng.randint(-1, L - 1)))
+                traces += [(net, *p[0], *q) for q in p[1:]]
+            blocks = []
+            for _ in range(rng.randint(1, 4)):
+                x, y, w, h = rng.randint(-1, X), rng.randint(-1, Y), rng.randint(0, 5), rng.randint(0, 3)
+                blocks.append((rng.randint(-1, max(widths)), rng.randint(-1, L - 1), x, y, x + w, y + h, rng.randint(0, min(w, h) // 2)))
+            case = traces, n, X, Y, L, M
+            r, want = solve(*case, seed=seed, widths=widths, blocks=blocks), possible_wide(*case, None, widths, blocks)
+            self.assertEqual(r["result"], "sat" if want else "unsat", (seed, case, widths, blocks))
+            if want:
+                check_wide(traces, r["paths"], n, X, Y, L, M, None, widths, blocks)
+            seen[r["result"], L] = seen.get((r["result"], L), 0) + 1
+        print("obstacles", seen)
         self.assertEqual(len(seen), 4, seen)
 
     def test_width_against_exact_route(self):

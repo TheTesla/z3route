@@ -20,7 +20,11 @@
 //
 // arguments: time limit, seed, then optionally a, b of tracks and a, b of vias.
 // stdin: T n xmax ymax L M, then T lines "net sx sy sl ex ey el"; layer -1 = pad
-// through all layers.  stdout: one JSON line.
+// through all layers.  Then any number of
+//   "w net a b va vb"             own widths of a net
+//   "o net l x0 y0 x1 y1 cut"     obstacle: closed rectangle with cut corners on
+//                                 layer l (-1: all), only this net may touch it (-1: none)
+// stdout: one JSON line.
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
@@ -36,6 +40,7 @@ template <class B> static inline B sh(B b, int dx) { return dx > 0 ? b << 1 : dx
 
 struct Trace { int net, sx, sy, sl, ex, ey, el; };
 struct Node { int x, y, l; };
+struct Block { int net, l, x0, y0, x1, y1, cut; };              // closed rectangle with cut corners; net -1: nobody may touch it
 struct Way { vector<int> cells; vector<Node> pts; };           // corner points; a via repeats the point on the new layer
 
 struct Shape {                                                 // offsets to the covered cells, from a point [0] or a centre [1], to points [0] or centres [1]
@@ -48,7 +53,9 @@ struct Shape {                                                 // offsets to the
     }
 };
 template <class B> struct Solver {                           // B: one row of the board as bits
-    Shape line, drill;
+    vector<Shape> lines, drills; int cur = 0;                  // per net; cur: net of the trace being searched
+    const Shape& line() const { return lines[cur]; }
+    const Shape& drill() const { return drills[cur]; }
     int T, K, W, H, L, M, N = 0, A, C;                         // A points per layer, C cells in total
     vector<Trace> tr; std::mt19937 rng; double end;
     long conflicts = 0, decisions = 0, searches = 0;
@@ -143,22 +150,22 @@ template <class B> struct Solver {                           // B: one row of th
     }
     void open(const B* fr, int c = -1) {                       // c: only this cell has changed since the last call
         int y0 = 0, y1 = H, l0 = 0, l1 = L;
-        if (c >= 0) { const int y = c / W % H, far = std::max(line.a, drill.a) + 1; l0 = c / (2 * A); l1 = l0 + 1; y0 = std::max(0, y - far); y1 = std::min(H, y + far + 1); }
-        const B in = full >> 2 * line.a << line.a, iv = full >> 2 * drill.a << drill.a;
-        for (int y = y0; y < y1; y++) OV[y] = y >= drill.a && y < H - drill.a ? iv : 0;
-        if (M && c >= 0) for (int l = 0; l < L; l++) if (l != l0) for (int y = y0; y < y1; y++) if (OV[y]) OV[y] &= erode(drill, 0, fr + 2 * l * H, y);
+        if (c >= 0) { const int y = c / W % H, far = std::max(line().a, drill().a) + 1; l0 = c / (2 * A); l1 = l0 + 1; y0 = std::max(0, y - far); y1 = std::min(H, y + far + 1); }
+        const B in = full >> 2 * line().a << line().a, iv = full >> 2 * drill().a << drill().a;
+        for (int y = y0; y < y1; y++) OV[y] = y >= drill().a && y < H - drill().a ? iv : 0;
+        if (M && c >= 0) for (int l = 0; l < L; l++) if (l != l0) for (int y = y0; y < y1; y++) if (OV[y]) OV[y] &= erode(drill(), 0, fr + 2 * l * H, y);
         for (int l = l0; l < l1; l++) for (int y = y0; y < y1; y++) {
             const B* q = fr + 2 * l * H;
-            OP[2 * l * H + y] = y >= line.a && y < H - line.a ? in & erode(line, 0, q, y) : 0;
-            OP[(2 * l + 1) * H + y] = y >= line.a && y < H - line.a - 1 ? erode(line, 1, q, y) : line.a ? 0 : q[H + y];
-            if (M && OV[y]) OV[y] &= erode(drill, 0, q, y);
+            OP[2 * l * H + y] = y >= line().a && y < H - line().a ? in & erode(line(), 0, q, y) : 0;
+            OP[(2 * l + 1) * H + y] = y >= line().a && y < H - line().a - 1 ? erode(line(), 1, q, y) : line().a ? 0 : q[H + y];
+            if (M && OV[y]) OV[y] &= erode(drill(), 0, q, y);
         }
     }
     void cover(Way& w, const Shape& s, int f, int l, int x, int y) const {
         for (int g = 0; g < 2; g++) for (auto [dx, dy] : s.to[f][g]) w.cells.push_back(g ? centre(l, x + dx, y + dy) : cell(l, x + dx, y + dy));
     }
     int reach(const Trace& t, const B* cells, int changed = -1) {      // number of segments, 0 = no path
-        searches++; open(cells, changed); const B* fr = OP.data();
+        searches++; cur = t.net; open(cells, changed); const B* fr = OP.data();
         for (int k = 1; k <= K; k++) for (int v = 0; v <= std::min(M, k - 1); v++) {
             for (int l = 0; l < L; l++) {
                 const B *P = fr + 2 * l * H, *Q = P + H;
@@ -197,11 +204,11 @@ template <class B> struct Solver {                           // B: one row of th
     struct Hit { int k, v, l, d; } hit;
     Way back(const Trace& t) {                                 // one path of the last successful reach()
         Way w; auto [k, v, l, d] = hit; int x = t.ex, y = t.ey;
-        w.pts.push_back({x, y, l}); cover(w, line, 0, l, x, y);
+        w.pts.push_back({x, y, l}); cover(w, line(), 0, l, x, y);
         for (;;) {
             const int px = x - DX[d], py = y - DY[d];
-            if (d & 1) cover(w, line, 1, l, std::min(x, px), std::min(y, py));
-            x = px; y = py; cover(w, line, 0, l, x, y);
+            if (d & 1) cover(w, line(), 1, l, std::min(x, px), std::min(y, py));
+            x = px; y = py; cover(w, line(), 0, l, x, y);
             if (!enter(k, v, l, d, x, y, t)) continue;
             w.pts.push_back({x, y, l});
             if (k == 1) break;
@@ -210,7 +217,7 @@ template <class B> struct Solver {                           // B: one row of th
             if (e >= 0) { d = e; continue; }
             v--;
             int m = -1; for (int q = 0; q < L && m < 0; q++) if (q != l) for (int f = 0; f < 8; f++) if (row(k, v, q, f)[y] >> x & 1) { m = q; e = f; break; }
-            for (int q = 0; q < L; q++) cover(w, drill, 0, q, x, y);
+            for (int q = 0; q < L; q++) cover(w, drill(), 0, q, x, y);
             l = m; d = e; w.pts.push_back({x, y, l});
         }
         std::reverse(w.pts.begin(), w.pts.end());
@@ -237,8 +244,9 @@ template <class B> struct Solver {                           // B: one row of th
         }
     }
     bool cheapest(const Trace& t, Way& w) {
+        cur = t.net;
         std::fill(SP.begin(), SP.end(), 0); std::fill(VP.begin(), VP.end(), 0);
-        for (int l = 0; l < L; l++) { for (int f = 0; f < 2; f++) add(&SP[size_t(2 * l + f) * A], line, f, l); if (M) add(VP.data(), drill, 0, l); }
+        for (int l = 0; l < L; l++) { for (int f = 0; f < 2; f++) add(&SP[size_t(2 * l + f) * A], line(), f, l); if (M) add(VP.data(), drill(), 0, l); }
         int best = INF; Hit h{};
         for (int k = 1; k <= K; k++) for (int v = 0; v <= M; v++) {
             for (int l = 0; l < L; l++) for (int d = 0; d < 8; d++) {
@@ -283,11 +291,11 @@ template <class B> struct Solver {                           // B: one row of th
         }
         if (best >= INF) return false;
         w = {}; auto [k, v, l, d] = h; int x = t.ex, y = t.ey;
-        w.pts.push_back({x, y, l}); cover(w, line, 0, l, x, y);
+        w.pts.push_back({x, y, l}); cover(w, line(), 0, l, x, y);
         for (;;) {
             int c = cost(k, v, l, d)[y * W + x] - SP[cell(l, x, y)]; const int px = x - DX[d], py = y - DY[d];
-            if (d & 1) { const int q = centre(l, std::min(x, px), std::min(y, py)); c -= SP[q]; cover(w, line, 1, l, std::min(x, px), std::min(y, py)); }
-            x = px; y = py; cover(w, line, 0, l, x, y);
+            if (d & 1) { const int q = centre(l, std::min(x, px), std::min(y, py)); c -= SP[q]; cover(w, line(), 1, l, std::min(x, px), std::min(y, py)); }
+            x = px; y = py; cover(w, line(), 0, l, x, y);
             if (first(k, v, l, d, x, y, t) != c) continue;
             w.pts.push_back({x, y, l});
             if (k == 1) break;
@@ -297,7 +305,7 @@ template <class B> struct Solver {                           // B: one row of th
             if (e >= 0) { d = e; continue; }
             v--;
             int m = -1; for (int q = 0; q < L && m < 0; q++) if (q != l) for (int f = 0; f < 8; f++) if (cost(k, v, q, f)[p] + VP[p] == c) { m = q; e = f; break; }
-            for (int q = 0; q < L; q++) cover(w, drill, 0, q, x, y);
+            for (int q = 0; q < L; q++) cover(w, drill(), 0, q, x, y);
             l = m; d = e; w.pts.push_back({x, y, l});
         }
         std::reverse(w.pts.begin(), w.pts.end());
@@ -342,12 +350,15 @@ template <class B> struct Solver {                           // B: one row of th
         }
         return out;                                            // "one of them belongs to the net"
     }
+    vector<int> denied;                                        // variables that obstacles make false
     const char* run() {
+        for (int v : denied) if (!val[v]) put(2 * v + 1, -1);
         for (auto& t : tr) for (int s = 0; s < 2; s++) for (int l = 0; l < L; l++) {
             const int x = s ? t.ex : t.sx, y = s ? t.ey : t.sy, p = s ? t.el : t.sl;
             if (p >= 0 && p != l) continue;
-            if (std::min({x, y, W - 1 - x, H - 1 - y}) < line.a) return "unsat";
-            Way pad; cover(pad, line, 0, l, x, y);
+            cur = t.net;
+            if (std::min({x, y, W - 1 - x, H - 1 - y}) < line().a) return "unsat";
+            Way pad; cover(pad, line(), 0, l, x, y);
             for (int c : pad.cells) {
                 const int v = var(t.net, c);
                 if (val[v] < 0) return "unsat";
@@ -396,18 +407,23 @@ template <class B> struct Solver {                           // B: one row of th
             rounds = 0;
         }
     }
-    Solver(vector<Trace> t, int n, int W, int H, int L, int M, unsigned seed, double limit, Shape line, Shape drill)
-        : line(line), drill(drill), T(t.size()), K(n - 1), W(W), H(H), L(L), M(L > 1 ? M : 0), A(W * H), C(2 * L * W * H), tr(t), rng(seed), end(now() + limit) {
+    Solver(vector<Trace> t, int n, int W, int H, int L, int M, unsigned seed, double limit, vector<Shape> line, vector<Shape> drill, const vector<Block>& blocks)
+        : lines(line), drills(drill), T(t.size()), K(n - 1), W(W), H(H), L(L), M(L > 1 ? M : 0), A(W * H), C(2 * L * W * H), tr(t), rng(seed), end(now() + limit) {
         for (auto& x : tr) N = std::max(N, x.net + 1);
         full = W == int(8 * sizeof(B)) ? ~B(0) : (B(1) << W) - 1;
         const size_t nv = size_t(C) * N; val.resize(nv); lev.resize(nv); why.resize(nv); seen.resize(nv); watch.resize(2 * nv); act.resize(C); used.resize(nv);
         hist.resize(C); price.resize(C); begin.resize(A); SP.resize(C); VP.resize(A); OP.resize(size_t(2) * L * H); OV.resize(H); nets.resize(C); freeb.assign(N, vector<B>(size_t(2) * L * H, full)); way.resize(T);
         const size_t st = size_t(K + 1) * (this->M + 1) * L; R.resize(st * 8 * H); V.resize(st * H); D.resize(st * 8 * A); Z.resize(st * A);
+        for (auto& o : blocks) for (int l = 0; l < L; l++) if (o.l < 0 || o.l == l)
+            for (int f = 0; f < 2; f++) for (int y = std::max(0, o.y0); y <= std::min(H - 1, o.y1); y++) for (int x = std::max(0, o.x0); x <= std::min(W - 1, o.x1); x++) {
+                const int u = 2 * x + f, v = 2 * y + f, e = std::min(u - 2 * o.x0, 2 * o.x1 - u), g = std::min(v - 2 * o.y0, 2 * o.y1 - v);
+                if (e >= 0 && g >= 0 && e + g >= 2 * o.cut) for (int i = 0; i < N; i++) if (i != o.net) denied.push_back(var(i, f ? centre(l, x, y) : cell(l, x, y)));
+            }
     }
 };
-template <class B> static void solve(const vector<Trace>& tr, int n, int X, int Y, int L, int M, int argc, char** argv, const int* w, double t0) {
+template <class B> static void solve(const vector<Trace>& tr, int n, int X, int Y, int L, int M, int argc, char** argv, const vector<Shape>& line, const vector<Shape>& drill, const vector<Block>& blocks, double t0) {
     const int T = tr.size();
-    Solver<B> s(tr, n, X + 1, Y + 1, L, M, argc > 2 ? atoi(argv[2]) : 1, argc > 1 ? atof(argv[1]) : 60, Shape(w[0], w[1]), Shape(w[2], w[3]));
+    Solver<B> s(tr, n, X + 1, Y + 1, L, M, argc > 2 ? atoi(argv[2]) : 1, argc > 1 ? atof(argv[1]) : 60, line, drill, blocks);
     const char* r = s.run();
     printf("{\"result\": \"%s\", \"t_s\": %.6f, \"conflicts\": %ld, \"decisions\": %ld, \"searches\": %ld", r, now() - t0, s.conflicts, s.decisions, s.searches);
     if (r[0] == 's') {
@@ -424,9 +440,17 @@ int main(int argc, char** argv) {
         if (t.net < 0 || t.net >= T || std::min({t.sx, t.sy, t.ex, t.ey}) < 0 || std::max(t.sx, t.ex) > X || std::max(t.sy, t.ey) > Y || std::max(t.sl, t.el) >= L || (t.sx == t.ex && t.sy == t.ey)) { fprintf(stderr, "bad trace\n"); return 2; }
     }
     int w[4] = {0, 0, 0, 0}; for (int k = 0; k < 4; k++) if (argc > 3 + k) w[k] = atoi(argv[3 + k]); else if (k > 1) w[k] = w[k - 2];
-    for (int k = 0; k < 4; k += 2) if (w[k] < 0 || w[k] > 20 || w[k + 1] < w[k] || w[k + 1] > 2 * w[k]) { fprintf(stderr, "bad width\n"); return 2; }
+    auto good = [](const int* w) { for (int k = 0; k < 4; k += 2) if (w[k] < 0 || w[k] > 20 || w[k + 1] < w[k] || w[k + 1] > 2 * w[k]) return false; return true; };
+    bool ok = good(w); vector<Shape> line(T, Shape(w[0], w[1])), drill(T, Shape(w[2], w[3])); vector<Block> blocks;
+    for (char kind; ok && scanf(" %c", &kind) == 1;) {
+        int net, q[4]; Block o;
+        if (kind == 'w') { ok = scanf("%d %d %d %d %d", &net, q, q + 1, q + 2, q + 3) == 5 && net >= 0 && net < T && good(q); if (ok) { line[net] = Shape(q[0], q[1]); drill[net] = Shape(q[2], q[3]); } }
+        else if (kind == 'o') { ok = scanf("%d %d %d %d %d %d %d", &o.net, &o.l, &o.x0, &o.y0, &o.x1, &o.y1, &o.cut) == 7 && o.net < T && o.l < L && o.x0 <= o.x1 && o.y0 <= o.y1 && o.cut >= 0; blocks.push_back(o); }
+        else ok = false;
+    }
+    if (!ok) { fprintf(stderr, "bad width or obstacle\n"); return 2; }
     const double t0 = now();
-    if (X < 64) solve<uint64_t>(tr, n, X, Y, L, M, argc, argv, w, t0); else solve<unsigned __int128>(tr, n, X, Y, L, M, argc, argv, w, t0);
+    if (X < 64) solve<uint64_t>(tr, n, X, Y, L, M, argc, argv, line, drill, blocks, t0); else solve<unsigned __int128>(tr, n, X, Y, L, M, argc, argv, line, drill, blocks, t0);
     printf("}\n");
     return 0;
 }

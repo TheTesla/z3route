@@ -15,7 +15,7 @@ int main(int argc, char** argv) {
     if (argc < 3 || scanf("%d %d %d %d %d %d", &T, &n, &X, &Y, &L, &M) != 6 || L != 1 || n > 6 || X > 63) return 2;
     vector<Trace> tr(T);
     for (auto& t : tr) if (scanf("%d %d %d %d %d %d %d", &t.net, &t.sx, &t.sy, &t.sl, &t.ex, &t.ey, &t.el) != 7) return 2;
-    Solver<uint64_t> s(tr, n, X + 1, Y + 1, 1, 0, 1, 60, Shape(0, 0), Shape(0, 0));
+    Solver<uint64_t> s(tr, n, X + 1, Y + 1, 1, 0, 1, 60, vector<Shape>(T, Shape(0, 0)), vector<Shape>(T, Shape(0, 0)), {});
     s.end = 0;                                               // only reserve the pads
     if (std::string(s.run()) == "unsat") { puts("{\"proof\": true, \"ratio\": null}"); return 0; }
     s.undo(0);

@@ -5,6 +5,7 @@
   --rules FILE   list of {"boards": glob, ...}; the first matching entry counts:
                  "unrouted": true   open connections are allowed
                  "schematic": true  a schematic of the same name must exist
+                 "silk": true       overlapping lettering is allowed (also --silk; freshly placed boards)
                  "erc", "drc": N    number of accepted ERC messages / DRC errors (with "reason")
   --junit FILE, --summary FILE      reports (JUnit XML, Markdown)
 
@@ -26,7 +27,7 @@ import kicad_drc
 def judge(rule, r):
     """List of problems of one report."""
     bad = []
-    n = sum(r["errors"].values())
+    n = sum(v for k, v in r["errors"].items() if not (rule.get("silk") and k.startswith("silk_")))
     if n > rule.get("drc", 0):
         bad.append(f"{n} DRC errors {dict(r['errors'])}: " + "; ".join(r["samples"]))
     if r["unconnected"] and not rule.get("unrouted"):
@@ -56,11 +57,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("boards", nargs="*")
     ap.add_argument("--rules", default=os.path.join(ROOT, "ci", "boards.json"))
+    ap.add_argument("--silk", action="store_true", help="for boards named here: lettering may overlap")
     ap.add_argument("--junit")
     ap.add_argument("--summary")
     a = ap.parse_args()
     if a.boards:
-        jobs = {os.path.abspath(b): {} for b in a.boards}
+        jobs = {os.path.abspath(b): {"silk": True} if a.silk else {} for b in a.boards}
     else:
         with open(a.rules, encoding="utf-8") as f:
             jobs = collect(json.load(f))

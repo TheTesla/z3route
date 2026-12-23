@@ -5146,3 +5146,33 @@ Rechnen 0,24 ms, ganzer Aufruf 1,25 ms, ein Programm, das nur die Aufgabe einlie
 Selbst ohne jede Rechenzeit bliebe also höchstens Faktor 1,7 je Aufruf. **Faktor 100 ist auf
 leichten Boards als Programmaufruf nicht möglich**; die reine Rechenzeit müsste auf 2-3 us sinken.
 Übernommen: Löser statisch gebunden, ganzer Aufruf 2,9-3,7 -> 1,2-1,8 ms (2 Wiederholungen).
+
+
+## V198 — Automatisches Platzieren (2026-12-23)
+
+`kicad_place.py` + `board_place.cpp`, im Plugin im Reiter „Platzieren". Simulated Annealing (SAT war in
+V178 schlechter): gewichtete Spannbäume, Umrisse ohne Überlappung, Umriss der Platine auch nicht
+rechteckig, Vierteldrehungen. Stecker, Bohrungen, Gesperrtes und über den Rand Ragendes bleiben.
+
+Danach verlegt vom selben Router, KiCad-DRC, Länge und Vias, starke Fremdlast, je ein Lauf
+(`bench_place.py`, `placement.json`):
+
+| Board | Platzierung des Entwicklers | verbessert | von vorn |
+|---|---|---|---|
+| ecc83-pp | 131 mm, 0 | 85 mm, 0 | 86 mm, 0 |
+| ecc83-pp_v2 | 134 mm, 0 | 96 mm, 0 | 95 mm, 0 |
+| sonde_xilinx | 412 mm, 8 | 380 mm, 7 | 342 mm, 4 |
+| complex_hierarchy | 839 mm, 1 | 420 mm, 0 | 296 mm, 0 |
+| pic_programmer | 1288 mm, 1 | 781 mm, 2 | 715 mm, 1 |
+| interf_u | 4194 mm, 82 | unvollständig | unvollständig |
+| kit-dev-coldfire-xilinx_5213 | 6791 mm, 313 (V194) | keine Lösung | unvollständig |
+
+Auf den fünf vollständigen Boards 37 % (verbessert) und 45 % (von vorn) kürzer, 0 Kupferfehler,
+0 offen; Beschriftungen überlappen. Kürzer heißt nicht besser: Der Entwickler kennt Bedienung,
+Wärme, Störungen und Lesbarkeit (`complex_hierarchy` hat zwei gleiche, absichtlich parallele Kanäle).
+
+**Negativ:** Auf den zwei dichtesten Boards ließ sich das Ergebnis nicht vollständig verlegen, auf
+`interf_u` auch nicht mit 1 mm Zusatzabstand. Die Leitungsdichte fehlt in der Zielfunktion (O218).
+**Unterwegs behoben:** Rundungsfehler der fortgeschriebenen Überlappung (von vorn fand nie etwas);
+große Teile zuerst; Router überschritt beim Verbinden von Flächen das Zeitlimit beliebig
+(über 30 min), jetzt höchstens etwa das Vierfache, Rest als offen gemeldet.

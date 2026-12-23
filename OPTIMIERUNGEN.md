@@ -1017,12 +1017,15 @@ gerade · `[ ]` offen
 - [x] **O208 — Gewichtete Länge minimieren** (V186; Gewicht je Netz für Strom/Frequenz,
   Via-Strafe, Höchstlänge; erste Lösung, dann laufend besser, untere Schranke).
 - [x] **O209 — KiCad-Plugin:** Verlegen, Gewichte, Darstellungen (V187). Offen:
-  Platzieren, Rechenkern als statisches Programm.
+  Test im geöffneten Editor.
 - [x] **O210 — Wegsuche und Preisverhandlung des exakten Lösers (V182) für KiCad-
   Boards** mit Lagen, Vias und Netzklassen (V189): SRS-Board vollständig.
 - [x] **O211 — Exakter Löser noch einmal Faktor 100 (V190):** erreicht auf schweren Boards
   (Summe 142x, Median 612x ab 1 s), auf leichten nicht (Median 1,1x).
 - [x] **O212 — ColdFire-Board (279 Netze, 4 Lagen):** vollständig, KiCad 0 Fehler (V194).
+- [x] **O219 — Automatisches Platzieren im Plugin** (V198).
+- [ ] **O218 — Leitungsdichte beim Platzieren** (dichte Boards danach nicht vollständig verlegbar);
+  Beschriftungen mitbewegen.
 - [~] **O217 — Unlösbarkeitsbeweise schneller:** Faktor 3-4 auf schweren Boards (V196); Wettlauf
   von Startwerten, Probing, gemerkte Wände bringen nichts. Offen: `dense986` (107 s).
 - [x] **O216 — Pin-/Gattertausch im Plugin:** V195; Tausch während des Verlegens statt vorher offen.

@@ -8,6 +8,8 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import kicad_check
 SRC = os.path.join(HERE, "..", "examples", "kicad", "airbag", "airbag")
 SEG = re.compile(r"^\t\(segment\n\t\t\(start ([\d.]+) ([\d.]+)\)\n\t\t\(end ([\d.]+) ([\d.]+)\)\n.*?^\t\)\n", re.M | re.S)
 
@@ -57,6 +59,15 @@ class Check(unittest.TestCase):
         code, text = self.run_on(lambda t: t[:len(t) // 2])
         self.assertEqual(code, 1)
         self.assertIn("check failed", text)
+
+
+class SilkTest(unittest.TestCase):
+    def test_only_lettering_is_excused(self):
+        r = {"errors": {"silk_overlap": 3, "silk_over_copper": 1}, "samples": [], "unconnected": 0, "parity": None, "erc": None}
+        self.assertTrue(kicad_check.judge({}, r))
+        self.assertFalse(kicad_check.judge({"silk": True}, r))
+        r["errors"]["clearance"] = 1
+        self.assertTrue(kicad_check.judge({"silk": True}, r))
 
 
 if __name__ == "__main__":

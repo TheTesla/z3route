@@ -174,6 +174,23 @@ def add_track(board, net, layer, a, b, w, mid=None):
     board.Add(t)
 
 
+def selected_parts(board):
+    return [f.m_Uuid.AsString() for f in board.GetFootprints() if f.IsSelected()]
+
+
+def apply_place(board, res):
+    """Move the parts [[id, reference, x, y, angle]] and remove the tracks of their nets."""
+    if not res["parts"]:
+        return
+    delete_zones(board)
+    delete(board, [t for t in board.GetTracks() if t.GetNetname() in set(res["nets"])])
+    parts = {f.m_Uuid.AsString(): f for f in board.GetFootprints()}
+    for uid, _, x, y, angle in res["parts"]:
+        parts[uid].SetPosition(vec((x, y)))
+        parts[uid].SetOrientationDegrees(angle)
+    finish(board)
+
+
 def apply_route(board, res, nets=None):
     """Replace the tracks of `nets` (None: keep all existing ones)."""
     delete_zones(board)

@@ -72,6 +72,34 @@ class Dialog(wx.Dialog):
         box.Add(b, 0, wx.ALL, 8)
         p.SetSizer(box)
         book.AddPage(p, "Netzgewichte")
+        # --- placement
+        p = wx.Panel(book)
+        g = wx.FlexGridSizer(cols=2, vgap=6, hgap=10)
+        g.AddGrowableCol(1)
+        self.chosen = bio.selected_parts(board)
+
+        def row(label, w):
+            g.Add(wx.StaticText(p, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
+            g.Add(w, 1, wx.EXPAND)
+            return w
+        self.p_what = row("Bauteile", wx.Choice(p, choices=["Alle außer Steckern, Bohrungen und Gesperrten", f"Nur die Auswahl ({len(self.chosen)})"]))
+        self.p_what.SetSelection(1 if self.chosen else 0)
+        self.p_fresh = row("Beginnen", wx.Choice(p, choices=["mit der jetzigen Platzierung (verbessern)", "von vorn"]))
+        self.p_fresh.SetSelection(0)
+        self.p_seconds = row("Rechenzeit (s)", wx.SpinCtrl(p, min=2, max=3600, initial=int(opt.get("place_seconds", 20))))
+        self.p_gap = row("Zusätzlicher Abstand (mm)", wx.TextCtrl(p, value=str(opt.get("place_gap", 0.25))))
+        self.p_turn = row("Drehen", wx.CheckBox(p, label="in 90°-Schritten erlaubt"))
+        self.p_turn.SetValue(bool(opt.get("place_turn", True)))
+        box = wx.BoxSizer(wx.VERTICAL)
+        box.Add(g, 0, wx.EXPAND | wx.ALL, 10)
+        self.b_place = wx.Button(p, label="Platzieren")
+        self.b_place.Bind(wx.EVT_BUTTON, self.on_place)
+        box.Add(self.b_place, 0, wx.LEFT | wx.BOTTOM, 10)
+        box.Add(wx.StaticText(p, label="Ziel sind kurze Netze nach den Netzgewichten, ohne überlappende Bauteilumrisse.\n"
+                              "Leiterbahnen an bewegten Bauteilen werden entfernt, danach neu verlegen.\n"
+                              "Wärme, Störungen, Bedienung und Montage kennt das Plugin nicht: Solche Bauteile vorher sperren (Taste L)."), 0, wx.ALL, 10)
+        p.SetSizer(box)
+        book.AddPage(p, "Platzieren")
         # --- exchange of gates and pins
         p = wx.Panel(book)
         box = wx.BoxSizer(wx.VERTICAL)
@@ -156,7 +184,8 @@ class Dialog(wx.Dialog):
         return {"via_mm": max(0, number(self.via.GetValue(), 3)), "grid": number(self.grid.GetValue(), 0.25) or 0.25, "classes": col(self.cg, self.classes, 1),
                 "nets": col(self.ng, nets, 3), "max_mm": col(self.ng, nets, 4), "swap": self.swaps(), "swap_gain": max(0, number(self.gain.GetValue(), 10)),
                 "dialog": {"style": STYLES[self.style.GetSelection()][1], "layers": self.checked(), "seconds": self.seconds.GetValue(),
-                           "optimize": self.optimize.GetValue(), "jobs": self.jobs.GetValue()}}
+                           "optimize": self.optimize.GetValue(), "jobs": self.jobs.GetValue(), "place_seconds": self.p_seconds.GetValue(),
+                           "place_gap": max(0, number(self.p_gap.GetValue(), 0.25)), "place_turn": self.p_turn.GetValue()}}
 
     def checked(self):
         return [n for k, n in enumerate(self.names) if self.layers.IsChecked(k)]
@@ -170,6 +199,7 @@ class Dialog(wx.Dialog):
 
     def busy(self, on):
         self.b_go.Enable(not on)
+        self.b_place.Enable(not on)
         self.b_save.Enable(not on)
         self.b_stop.Enable(on and self.stage == "route")
         self.b_close.SetLabel("Abbrechen" if on else "Schließen")
@@ -186,6 +216,24 @@ class Dialog(wx.Dialog):
         self.redo = {0: None, 1: [], 2: self.selected, 3: None}[what]
         try:
             self.next_style() if what == 3 else self.start_route()
+        except Exception:
+            self.failed()
+
+    def on_place(self, _):
+        only = self.p_what.GetSelection() == 1
+        if only and not self.chosen:
+            return self.say("Es ist kein Bauteil ausgewählt.")
+        self.on_save(None)
+        d = (cfg := self.settings())["dialog"]
+        try:
+            job = Job()
+            if not job.can_place():
+                job.close()
+                return self.say("Zum Platzieren fehlt der übersetzte Rechenkern: g++ installieren, dann install.py noch einmal ausführen.")
+            self.stage, self.job = "place", job
+            bio.write_copy(self.board, job.board)
+            self.listen(job.place(cfg, self.chosen if only else None, self.p_fresh.GetSelection() == 1, d["place_seconds"], d["place_gap"], d["place_turn"], d["jobs"]))
+            self.say(f"Platzieren läuft, {d['place_seconds']} s …")
         except Exception:
             self.failed()
 
@@ -236,7 +284,15 @@ class Dialog(wx.Dialog):
         if job is not self.job:
             return
         try:
-            if self.stage == "route":
+            if self.stage == "place":
+                r = job.result(".json") if os.path.exists(job.out + ".json") else {"result": "error", "message": f"Rechenkern endete mit {code}"}
+                if r["result"] != "ok":
+                    return self.end("Keine Platzierung gefunden: " + r["message"])
+                bio.apply_place(self.board, r)
+                self.what.SetSelection(0)
+                self.end(f"{r['moved']} Bauteile bewegt, geschätzte gewichtete Länge {r['estimate_before']:.0f} -> {r['estimate_after']:.0f}. "
+                         "Bitte ansehen, dann im Reiter Verlegen auf Start. Beschriftungen können übereinander liegen." if r["moved"] else "Nichts Besseres gefunden, alles bleibt.")
+            elif self.stage == "route":
                 r = job.result(".json")
                 if "tracks" not in r or r["result"] == "error":
                     return self.end("Keine Lösung gefunden: " + "; ".join(r.get("problems", [])[:3]))

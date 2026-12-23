@@ -1,0 +1,146 @@
+// Placement of parts by simulated annealing: short weighted nets, no overlap of
+// courtyards, everything on the board.  Input and output: see kicad_place.py.
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <random>
+#include <vector>
+using std::vector;
+struct Rect { double a, b, c, d; bool none() const { return a > c; } };       // x0 y0 x1 y1, relative to the anchor
+struct Pad { double x, y; int net; };
+struct Part { int movable, kind; double x, y; int r = 0; Rect side[2]; vector<Pad> pads; double x0, y0; bool moved() const { return r || x != x0 || y != y0; } };
+struct Pin { int part, pad; };
+static void turn(int r, double x, double y, double& u, double& v) {            // quarter turns counter-clockwise, y points down
+    switch (r & 3) { case 0: u = x; v = y; break; case 1: u = y; v = -x; break; case 2: u = -x; v = -y; break; default: u = -y; v = x; }
+}
+static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+
+struct Placer {
+    double gap, grid; int turns; vector<Part> p; vector<vector<Pin>> net; vector<double> weight, price; vector<vector<int>> nets_of; vector<double> ex; Rect box{1e9, 1e9, -1e9, -1e9};
+    std::mt19937_64 rng; vector<double> area; double ghost = 0;      // parts smaller than ghost hardly count yet: big ones find their place first
+    double solid(int i, int j) const { return std::min(area[i], area[j]) < ghost ? 0.05 : 1; }
+    double uni() { return std::uniform_real_distribution<double>(0, 1)(rng); }
+    Rect at(int i, int s) const {
+        const Part& q = p[i]; if (q.side[s].none()) return q.side[s];
+        double a, b, c, d; turn(q.r, q.side[s].a, q.side[s].b, a, b); turn(q.r, q.side[s].c, q.side[s].d, c, d);
+        return {q.x + std::min(a, c), q.y + std::min(b, d), q.x + std::max(a, c), q.y + std::max(b, d)};
+    }
+    double overlap(int i, int j) const {                     // pairs that were never moved are the designer's business
+        if (!p[i].moved() && !p[j].moved()) return 0;
+        double o = 0;
+        for (int s = 0; s < 2; s++) {
+            const Rect a = at(i, s), b = at(j, s); if (a.none() || b.none()) continue;
+            const double u = std::min(a.c, b.c) - std::max(a.a, b.a) + gap, v = std::min(a.d, b.d) - std::max(a.b, b.b) + gap;
+            if (u > 1e-7 && v > 1e-7) o += std::min(u, v) + 0.3;
+        }
+        return o * solid(i, j);
+    }
+    bool inside(double x, double y) const { bool in = false; for (size_t k = 0; k < ex.size(); k += 4) if ((ex[k + 1] > y) != (ex[k + 3] > y) && x < (ex[k + 2] - ex[k]) * (y - ex[k + 1]) / (ex[k + 3] - ex[k + 1]) + ex[k]) in = !in; return in; }
+    double outside(int i) const {
+        if (!p[i].movable) return 0;
+        double o = 0;
+        for (int s = 0; s < 2; s++) {
+            Rect a = at(i, s); if (a.none()) continue;
+            const double far = std::max(0., box.a - a.a) + std::max(0., box.b - a.b) + std::max(0., a.c - box.c) + std::max(0., a.d - box.d);
+            if (far > 0) { if (p[i].moved() || a.a > box.c || a.c < box.a || a.b > box.d || a.d < box.b) o += far + 0.3; continue; }
+            if (!p[i].moved()) continue;
+            bool bad = !inside((a.a + a.c) / 2, (a.b + a.d) / 2);
+            for (size_t k = 0; k < ex.size() && !bad; k += 4) {               // an outline segment through the rectangle?
+                double t0 = 0, t1 = 1; const double dx = ex[k + 2] - ex[k], dy = ex[k + 3] - ex[k + 1];
+                const double P[4] = {-dx, dx, -dy, dy}, Q[4] = {ex[k] - a.a, a.c - ex[k], ex[k + 1] - a.b, a.d - ex[k + 1]};
+                bool hit = true;
+                for (int m = 0; m < 4 && hit; m++) { if (P[m] == 0) hit = Q[m] > 1e-7; else { const double t = Q[m] / P[m]; if (P[m] < 0) t0 = std::max(t0, t); else t1 = std::min(t1, t); } }
+                bad = hit && t0 < t1 - 1e-9;
+            }
+            if (bad) o += 2;
+        }
+        return o;
+    }
+    double length(int n) const {                             // spanning tree, octilinear; box for big nets
+        const auto& v = net[n]; const int m = v.size(); if (m < 2) return 0;
+        static thread_local double x[4096], y[4096], d[4096];
+        for (int k = 0; k < m; k++) { const Part& q = p[v[k].part]; double a, b; turn(q.r, q.pads[v[k].pad].x, q.pads[v[k].pad].y, a, b); x[k] = q.x + a; y[k] = q.y + b; }
+        if (m > 24) { const auto a = std::minmax_element(x, x + m), b = std::minmax_element(y, y + m); return (*a.second - *a.first + *b.second - *b.first) * std::sqrt(m) / 2; }
+        for (int k = 1; k < m; k++) d[k] = 1e18;
+        double sum = 0; int c = 0, left = m;
+        while (--left) {
+            const double cx = x[c], cy = y[c]; x[c] = x[left]; y[c] = y[left]; d[c] = d[left];
+            int b = 0;
+            for (int k = 0; k < left; k++) { const double u = std::fabs(x[k] - cx), w = std::fabs(y[k] - cy); d[k] = std::min(d[k], std::max(u, w) + 0.41421356 * std::min(u, w)); if (d[k] < d[b]) b = k; }
+            sum += d[b]; c = b;
+        }
+        return sum;
+    }
+    double clash_of(int i, int skip = -1) const { double o = outside(i); for (int j = 0; j < (int)p.size(); j++) if (j != i && j != skip) o += overlap(i, j); return o; }
+    double total() { double s = 0; for (size_t n = 0; n < net.size(); n++) s += price[n] = weight[n] * length(n); return s; }
+    double bad() const { double o = 0; for (int i = 0; i < (int)p.size(); i++) { o += outside(i); for (int j = 0; j < i; j++) o += overlap(i, j); } return o; }
+
+    void run(double seconds, bool fresh) {
+        vector<int> mv; for (int i = 0; i < (int)p.size(); i++) if (p[i].movable) mv.push_back(i);
+        for (const Part& q : p) { double a = 0; for (const Rect& r : q.side) if (!r.none()) a = std::max(a, (r.c - r.a + gap) * (r.d - r.b + gap)); area.push_back(q.movable ? a : 1e18); }
+        vector<double> sizes; for (int i : mv) sizes.push_back(area[i]); std::sort(sizes.begin(), sizes.end());
+        const double span = std::max(box.c - box.a, box.d - box.b); auto snap = [&](double v) { return std::round(v / grid) * grid; };
+        double len = total(), over = bad(), best = over < 1e-9 ? len : 1e18; auto keep = p; const double first = len, first_bad = over; bool any = best < 1e17;
+        if (fresh) { for (int i : mv) { p[i].x = snap(box.a + uni() * (box.c - box.a)); p[i].y = snap(box.b + uni() * (box.d - box.b)); if (turns) p[i].r = rng() % 4; } len = total(); over = bad(); }
+        double w = 0; for (int i : mv) for (int n : nets_of[i]) w += weight[n]; w = mv.empty() ? 1 : std::max(1., w / mv.size());
+        const double t0 = now(), hot = (fresh ? 0.12 * span : 0.01 * span) * w, cold = 0.02 * w; long step = 0; double T = hot, press = 0, this_reach = span; vector<int> hit; vector<double> old;
+        while (!mv.empty()) {
+            if (!(step++ & 255)) {
+                const double f = (now() - t0) / seconds; if (f >= 1) break;
+                if (!(step - 1 & 16383)) { over = bad(); len = total(); }        // no rounding errors piling up
+                T = hot * std::pow(cold / hot, std::min(1., f / 0.92)); if (f > 0.92) T = 1e-9;
+                press = w * (fresh ? 1.5 * std::pow(100., f) : 40); if (fresh && f < 0.92) { const double g = f < 0.5 ? sizes[size_t((1 - f / 0.5) * (sizes.size() - 1))] : 0; if (g != ghost) { ghost = g; over = bad(); } }  this_reach = std::max(4 * grid, span * (fresh ? 1 : 0.25) * std::pow(0.01, f));
+            }
+            int i = mv[rng() % mv.size()]; if (over > 1e-6 && uni() < 0.3) for (int k = 0; k < 8 && clash_of(i) <= 0; k++) i = mv[rng() % mv.size()];
+            int j = -1; const Part a = p[i]; Part b = a; const double u = uni();
+            double x = a.x, y = a.y, reach = this_reach; int r = a.r;
+            const double stuck = clash_of(i); if (stuck > 0 && uni() < 0.5) reach = span * std::pow(0.02, uni());        // colliding parts may still jump far
+            if (u < 0.12 && mv.size() > 1) { j = mv[rng() % mv.size()]; if (j == i || (p[j].kind != a.kind && uni() < 0.5)) continue; }
+            else if (u < 0.25 && turns) r = (r + 1 + rng() % 3) & 3;
+            else if (u < 0.4 && !nets_of[i].empty()) {       // next to a pad of one of its nets
+                const auto& v = net[nets_of[i][rng() % nets_of[i].size()]]; const Pin q = v[rng() % v.size()]; if (q.part == i) continue;
+                double c, d; turn(p[q.part].r, p[q.part].pads[q.pad].x, p[q.part].pads[q.pad].y, c, d); x = snap(p[q.part].x + c + (uni() - .5) * reach); y = snap(p[q.part].y + d + (uni() - .5) * reach);
+            } else { x = snap(x + (uni() - .5) * reach); y = snap(y + (uni() - .5) * reach); if (u > 0.9 && turns) r = rng() & 3; }
+            double o0, o1;
+            if (j >= 0) { b = p[j]; o0 = stuck + clash_of(j, i); p[i].x = b.x; p[i].y = b.y; if (b.kind == a.kind) { p[i].r = b.r; p[j].r = a.r; } p[j].x = a.x; p[j].y = a.y; o1 = clash_of(i) + clash_of(j, i); }
+            else { if (x == a.x && y == a.y && r == a.r) continue; o0 = stuck; p[i].x = x; p[i].y = y; p[i].r = r; o1 = clash_of(i); }
+            double d = press * (o1 - o0); hit.clear(); old.clear();
+            const double limit = T > 1e-6 ? -T * std::log(uni() + 1e-300) : 0;
+            for (int k : {i, j}) if (k >= 0) for (int n : nets_of[k]) if (std::find(hit.begin(), hit.end(), n) == hit.end()) { hit.push_back(n); old.push_back(price[n]); price[n] = weight[n] * length(n); d += price[n] - old.back(); }
+            const bool ok = d < 0 || d <= limit;
+            if (!ok) { p[i] = a; if (j >= 0) p[j] = b; for (size_t k = 0; k < hit.size(); k++) price[hit[k]] = old[k]; continue; }
+            for (size_t k = 0; k < hit.size(); k++) len += price[hit[k]] - old[k];
+            over += o1 - o0;
+            if (!ghost && over < 1e-6 && len < best - 1e-6 && (T < 0.3 * hot || !fresh)) { best = len; keep = p; any = true; }
+        }
+        p = keep;
+        printf("%d %.4f %.4f %.4f %ld\n", any, first, first_bad, any ? total() : 0., step);
+        for (auto& q : p) printf("%.6f %.6f %d\n", q.x, q.y, q.r);
+    }
+};
+int main() {
+    Placer P; double seconds; int fresh, ne, n, m; unsigned long seed;
+    if (scanf("%lf %lf %lf %d %d %lu", &P.gap, &P.grid, &seconds, &P.turns, &fresh, &seed) != 6 || scanf("%d", &ne) != 1) return 2;
+    P.rng.seed(seed); P.ex.resize(4 * ne);
+    for (auto& v : P.ex) if (scanf("%lf", &v) != 1) return 2;
+    for (int k = 0; k < 2 * ne; k++) { P.box.a = std::min(P.box.a, P.ex[2 * k]); P.box.c = std::max(P.box.c, P.ex[2 * k]); P.box.b = std::min(P.box.b, P.ex[2 * k + 1]); P.box.d = std::max(P.box.d, P.ex[2 * k + 1]); }
+    if (scanf("%d %d", &n, &m) != 2) return 2;
+    P.weight.resize(m); P.price.resize(m); P.net.resize(m); P.p.resize(n); P.nets_of.resize(n);
+    for (auto& v : P.weight) if (scanf("%lf", &v) != 1) return 2;
+    for (int i = 0; i < n; i++) {
+        Part& q = P.p[i]; int k; if (scanf("%d %d %lf %lf", &q.movable, &q.kind, &q.x, &q.y) != 4) return 2;
+        q.x0 = q.x; q.y0 = q.y;
+        for (auto& r : q.side) if (scanf("%lf %lf %lf %lf", &r.a, &r.b, &r.c, &r.d) != 4) return 2;
+        if (scanf("%d", &k) != 1) return 2;
+        q.pads.resize(k);
+        for (int j = 0; j < k; j++) {
+            Pad& d = q.pads[j]; if (scanf("%lf %lf %d", &d.x, &d.y, &d.net) != 3 || d.net >= m) return 2;
+            if (d.net >= 0) { P.net[d.net].push_back({i, j}); auto& v = P.nets_of[i]; if (std::find(v.begin(), v.end(), d.net) == v.end()) v.push_back(d.net); }
+        }
+    }
+    int extra; if (scanf("%d", &extra) != 1) return 2;       // pairs of pads to keep together
+    while (extra--) { int a, b, c, d; double w; if (scanf("%d %d %d %d %lf", &a, &b, &c, &d, &w) != 5) return 2; const int k = P.net.size(); P.net.push_back({{a, b}, {c, d}}); P.weight.push_back(w); P.price.push_back(0); P.nets_of[a].push_back(k); P.nets_of[c].push_back(k); }
+    for (const auto& v : P.net) if (v.size() > 4096) return 2;
+    P.run(seconds, fresh);
+}

@@ -105,4 +105,38 @@ assert units(now) == units(good) and now != crossed
 assert {k: v for k, v in now.items() if k[0] != "U2"} == {k: v for k, v in good.items() if k[0] != "U2"}
 pcbnew.SaveBoard(os.path.join(work, "swap.kicad_pcb"), b, True)
 print("swap", r["swap"])
+
+# placement: the same board, one part locked
+b.FindFootprintByReference("U1").SetLocked(True)
+state = lambda: {f.GetReference(): (f.GetPosition().x, f.GetPosition().y, f.GetOrientationDegrees()) for f in b.GetFootprints()}
+old = state()
+job = Job()
+assert job.can_place()
+bio.write_copy(b, job.board)
+drain(job, job.place(cfg, None, False, 5, 0.25, True, 2))
+r = job.result(".json")
+job.close()
+assert r["result"] == "ok" and r["estimate_after"] < r["estimate_before"], r
+bio.apply_place(b, r)
+new = state()
+moved = {k for k in old if old[k] != new[k]}
+assert moved == {p[1] for p in r["parts"]} and "U1" not in moved and "J1" not in moved and "P3" not in moved, moved
+job = Job()                                                  # the open board and the engine's file agree: nothing left to gain in no time
+bio.write_copy(b, job.board, [])
+drain(job, job.route(cfg, ["F.Cu", "B.Cu"], 120, 3, 4, True, []))
+r2 = job.result(".json")
+assert r2["result"] == "sat" and r2["verify_ok"], r2
+bio.apply_route(b, r2, [])
+job.close()
+b.FindFootprintByReference("U1").SetLocked(False)
+pcbnew.SaveBoard(os.path.join(work, "place.kicad_pcb"), b, True)
+shutil.copy(SRC + ".kicad_pro", os.path.join(work, "place.kicad_pro"))
+one = [b.FindFootprintByReference("R1").m_Uuid.AsString()]     # only the selection
+job = Job()
+bio.write_copy(b, job.board)
+drain(job, job.place(cfg, one, True, 2, 0.25, True, 2))
+r = job.result(".json")
+job.close()
+assert r["result"] == "ok" and {p[0] for p in r["parts"]} <= set(one), r
+print("place", {k: r2[k] for k in ("track_mm", "vias")}, len(moved), "parts")
 print("PLUGIN TEST OK")

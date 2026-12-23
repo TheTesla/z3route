@@ -42,6 +42,20 @@ class Job:
                 "--weights", os.path.join(self.dir, "weights.json"), "--progress", "--stop", self.stop_file]
         return self.start("kicad_route.py", args + (["--use-planes"] if use_planes else []) + (["--nets", ",".join(nets)] if nets else []))
 
+    def can_place(self):
+        return any(os.path.exists(os.path.join(HERE, "engine", "board_place" + e)) for e in ("", ".exe"))
+
+    def place(self, cfg, uuids, fresh, seconds, gap, turn, jobs):
+        """uuids: footprints to move, None = all that may move"""
+        with open(os.path.join(self.dir, "weights.json"), "w", encoding="utf-8") as f:
+            json.dump(cfg, f)
+        args = ["--weights", os.path.join(self.dir, "weights.json"), "--seconds", str(seconds), "--gap", str(gap), "--jobs", str(jobs)]
+        if uuids is not None:
+            with open(os.path.join(self.dir, "uuids"), "w") as f:
+                f.write("\n".join(uuids))
+            args += ["--uuids", os.path.join(self.dir, "uuids"), "--connectors"]          # chosen by hand: connectors, too
+        return self.start("kicad_place.py", args + (["--fresh"] if fresh else []) + ([] if turn else ["--no-turn"]))
+
     def style(self, name):
         return self.start("kicad_variants.py", ["--only", name])
 

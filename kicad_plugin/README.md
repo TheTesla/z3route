@@ -41,7 +41,7 @@ Ergebnis da ist, und **Strg+Z** nimmt es zurück.
 | Aufgabe | offene Verbindungen, alles neu, nur die Netze der Auswahl neu, nur Darstellung ändern |
 | Darstellung | Leiterbahnen, Bögen, Isolation, Polygone, beides auch mit Bögen |
 | Signallagen | wo Leiterbahnen liegen dürfen; Flächenlagen sind anfangs aus |
-| Höchstens suchen | Zeit bis zur ersten vollständigen Lösung |
+| Höchstens suchen | Zeit bis zur ersten vollständigen Lösung; müssen zerschnittene Flächen verbunden werden, bis zum Vierfachen |
 | Danach Länge verkürzen | Zeit für die Optimierung; **Jetzt übernehmen** beendet sie früher |
 | Raster, Strafe je Via | Raster in mm; ein Via zählt wie so viele mm Leiterbahn |
 
@@ -57,6 +57,25 @@ Strafe, keine Garantie. **Vorschlag** füllt die Tabelle:
   außer Flächen; nach dem Eintragen die Platine aus dem Schaltplan aktualisieren
 
 Gespeichert wird in `<Projekt>.z3route.json` neben dem Projekt.
+
+**Platzieren**
+
+Verschiebt und dreht Bauteile so, dass die Netze (nach den Netzgewichten) kurz werden.
+
+| Einstellung | Bedeutung |
+|---|---|
+| Bauteile | alle außer Steckern, Bohrungen, gesperrten und über den Rand ragenden; oder nur die Auswahl |
+| Beginnen | jetzige Platzierung verbessern oder von vorn |
+| Zusätzlicher Abstand | Luft zwischen den Bauteilumrissen für Leiterbahnen |
+
+* Seiten werden nicht gewechselt, Umrisse überlappen nicht, alles bleibt auf der Platine.
+* Stützkondensatoren (beide Netze sind Flächen) bleiben bei einem Versorgungspin.
+* Leiterbahnen an bewegten Bauteilen werden entfernt, danach neu **verlegen**.
+* Wärme, Störungen, Bedienung und Montage kennt das Plugin nicht. Solche Teile vorher
+  sperren (Taste L). Beschriftungen können danach übereinander liegen.
+* Die Dichte der Leitungen wird nicht beachtet: Auf vollen zweilagigen Platinen kann das
+  Verlegen danach unvollständig bleiben. Dann von Hand platzieren oder nur eine Auswahl nehmen.
+* Braucht den übersetzten Rechenkern (`g++` beim Installieren).
 
 **Tausch** (Gatter und Pins)
 
@@ -88,7 +107,6 @@ kürzer werden. Getauscht wird nur, was du freigibst, im Reiter **Tausch** oder 
 * Die Suche ist hier nicht vollständig: „offen" heißt nicht „unmöglich". Die
   angezeigte untere Schranke ist grob; der Abstand dazu ist kein Beweis für Luft.
 * Nach jedem Lauf den DRC von KiCad starten.
-* Automatisches Platzieren fehlt noch.
 
 ## Testen
 

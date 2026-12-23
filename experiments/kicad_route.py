@@ -906,6 +906,8 @@ def main(engine="sat"):
     if a.engine == "negotiate":
         import board_engine
         a.cut = set()
+        t_end = time.perf_counter() + 4 * a.timeout + a.optimize      # for everything together, however often planes are repaired
+        late = lambda: time.perf_counter() > t_end or (a.stop and os.path.exists(a.stop))
         hit, dt = board_engine.route(a.pcb, a)
         while hit and not hit["missing"]:                    # planes cut into pieces by the tracks: connect these nets by tracks
             left = {b.partition(":")[0] for b in check(board, hit["items"], a.thin)[0] if b.endswith(" pieces")} & {n for n, _ in board.planes} - a.cut
@@ -913,6 +915,8 @@ def main(engine="sat"):
                 break
             whole = hit
             for _ in range(6):                               # join the islands by a few tracks; signals may move for this
+                if late():
+                    break
                 if a.verbose:
                     print(f"{time.strftime("%X")} islands: {[b for b in check(board, hit["items"], a.thin)[0]][:6]}", file=sys.stderr)
                 a.repair, a.extra = left, hit["items"]
@@ -932,6 +936,8 @@ def main(engine="sat"):
             if not left:
                 break
             hit = whole
+            if late():                                       # honest: the check below reports the pieces as open
+                break
             left = {b.partition(":")[0] for b in check(board, hit["items"], a.thin)[0] if b.endswith(" pieces")} & {n for n, _ in board.planes}
             a.cut |= left
             print("plane cut, routed with tracks:", *sorted(left), file=sys.stderr)
@@ -952,6 +958,8 @@ def main(engine="sat"):
         bad, best = check(board, new, getattr(a, "thin", None))
         nv = sum(i.kind == "via" for i in new)
         open_nets = [b for b in bad if b.endswith(" pieces")]
+        pieces = {b.partition(":")[0] for b in open_nets} & {n for n, _ in board.planes}
+        hit["missing"] = sorted({*hit["missing"], *pieces})  # planes that could not be joined in time
         partial = bool(hit["missing"]) and len(bad) == len(open_nets)
         cost = Cost(board, a.cfg)
         hit.update(cost=round(hit["cost"], 2), cost_bound=round(cost.bound({i.net for i in new}), 2))

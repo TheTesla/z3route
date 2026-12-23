@@ -5234,3 +5234,35 @@ Zwei Lagen: alles gelöst, ohne einen Konflikt, die Verhandlung reicht. **Schwac
 Boards bleiben meist offen; Unlösbarkeit wurde auf diesen Größen nie bewiesen. Dort fehlen die
 Wegtabellen und die Weitsicht aus `exact_route.cpp`. Für einlagige Zwei-Pin-Boards bleibt dieser
 deshalb erste Wahl. Noch ohne Breite/Abstand, nicht im Plugin.
+
+
+## V201 — Breite und Abstand im Lagen-Löser (2026-12-23)
+
+`exact_layers.cpp` kennt jetzt Achtecke um Bahnen und Pads (a, b wie V193) und ein eigenes um Vias
+auf jeder Lage. „Zelle gehört Netz" heißt dann „Fläche von Netz i deckt Zelle"; offen für die
+Mittellinie ist, wo das ganze Achteck frei ist (Bitzeilen erodiert). Klausellernen unverändert.
+
+**Prüfung:** 293 Zufallsboards (1-2 Lagen, Verzweigungen, Vias auch größer als Bahnen) gegen eine
+Aufzählung aller Wege mit echten Flächen (shapely): 0 Widersprüche (204 lösbar, 89 unlösbar).
+24 Boards gegen `exact_route.cpp` mit Breite: alle gleich. Adress- und UB-Prüfung sauber.
+Die erste Fassung des Tests war zu schwach (fast nur unlösbare Fälle, Pads berührten sich).
+
+60×60, Bahn 4, Via 6 breit, n=6, je 8 Boards, 5 s, Fremdlast (`bench_layers.py --width`);
+lösbar / unlösbar / offen, 2 Vias je Zug bei zwei Lagen, Lösungen mit shapely nachgeprüft:
+
+| Netze | Pins | Lagen | Ergebnis | Median |
+|---|---|---|---|---|
+| 6 | 2 | 1 | 3 / 1 / 4 | 2735 ms |
+| 6 | 2 | 2 | 8 / 0 / 0 | 27 ms |
+| 10 | 2 | 1 | 0 / 8 / 0 | 194 ms |
+| 10 | 2 | 2 | 7 / 1 / 0 | 137 ms |
+| 14 | 2 | 1 | 0 / 8 / 0 | 6 ms |
+| 14 | 2 | 2 | 1 / 1 / 6 | 5011 ms |
+| 6 | 3 | 1 | 0 / 6 / 2 | 753 ms |
+| 6 | 3 | 2 | 6 / 1 / 1 | 156 ms |
+| 8 | 3 | 1 | 0 / 8 / 0 | 6 ms |
+| 8 | 3 | 2 | 1 / 1 / 6 | 5023 ms |
+
+Volle Boards werden als unlösbar **bewiesen**, oft in Millisekunden (Pad eingemauert). **Offen
+bleiben** die volleren zweilagigen (12 von 16) bei nur 20-44 Konflikten in 5 s: Dort kostet die
+Verhandlung die Zeit, nicht das Lernen. Ohne Breite sind dieselben Boards gelöst wie in V200.

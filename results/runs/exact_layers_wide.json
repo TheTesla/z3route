@@ -1,0 +1,147 @@
+{
+ "n": 6,
+ "width": [
+  2,
+  3,
+  3,
+  4
+ ],
+ "timeout_s": 5.0,
+ "load": [
+  13.669921875,
+  14.4541015625,
+  13.98388671875
+ ],
+ "runs": [
+  {
+   "size": 60,
+   "nets": 6,
+   "pins": 2,
+   "layers": 1,
+   "vias_per_trace": 0,
+   "sat": 3,
+   "unsat": 1,
+   "unknown": 4,
+   "median_s": 2.735,
+   "max_s": 5.003,
+   "conflicts": 2202
+  },
+  {
+   "size": 60,
+   "nets": 6,
+   "pins": 2,
+   "layers": 2,
+   "vias_per_trace": 2,
+   "sat": 8,
+   "unsat": 0,
+   "unknown": 0,
+   "median_s": 0.027,
+   "max_s": 0.088,
+   "conflicts": 0
+  },
+  {
+   "size": 60,
+   "nets": 10,
+   "pins": 2,
+   "layers": 1,
+   "vias_per_trace": 0,
+   "sat": 0,
+   "unsat": 8,
+   "unknown": 0,
+   "median_s": 0.194,
+   "max_s": 3.333,
+   "conflicts": 339
+  },
+  {
+   "size": 60,
+   "nets": 10,
+   "pins": 2,
+   "layers": 2,
+   "vias_per_trace": 2,
+   "sat": 7,
+   "unsat": 1,
+   "unknown": 0,
+   "median_s": 0.137,
+   "max_s": 0.348,
+   "conflicts": 0
+  },
+  {
+   "size": 60,
+   "nets": 14,
+   "pins": 2,
+   "layers": 1,
+   "vias_per_trace": 0,
+   "sat": 0,
+   "unsat": 8,
+   "unknown": 0,
+   "median_s": 0.006,
+   "max_s": 0.007,
+   "conflicts": 0
+  },
+  {
+   "size": 60,
+   "nets": 14,
+   "pins": 2,
+   "layers": 2,
+   "vias_per_trace": 2,
+   "sat": 1,
+   "unsat": 1,
+   "unknown": 6,
+   "median_s": 5.011,
+   "max_s": 5.06,
+   "conflicts": 44
+  },
+  {
+   "size": 60,
+   "nets": 6,
+   "pins": 3,
+   "layers": 1,
+   "vias_per_trace": 0,
+   "sat": 0,
+   "unsat": 6,
+   "unknown": 2,
+   "median_s": 0.753,
+   "max_s": 5.004,
+   "conflicts": 614
+  },
+  {
+   "size": 60,
+   "nets": 6,
+   "pins": 3,
+   "layers": 2,
+   "vias_per_trace": 2,
+   "sat": 6,
+   "unsat": 1,
+   "unknown": 1,
+   "median_s": 0.156,
+   "max_s": 5.006,
+   "conflicts": 7
+  },
+  {
+   "size": 60,
+   "nets": 8,
+   "pins": 3,
+   "layers": 1,
+   "vias_per_trace": 0,
+   "sat": 0,
+   "unsat": 8,
+   "unknown": 0,
+   "median_s": 0.006,
+   "max_s": 0.007,
+   "conflicts": 0
+  },
+  {
+   "size": 60,
+   "nets": 8,
+   "pins": 3,
+   "layers": 2,
+   "vias_per_trace": 2,
+   "sat": 1,
+   "unsat": 1,
+   "unknown": 6,
+   "median_s": 5.023,
+   "max_s": 5.038,
+   "conflicts": 20
+  }
+ ]
+}

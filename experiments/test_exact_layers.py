@@ -7,16 +7,19 @@ import subprocess
 import sys
 import unittest
 
+from shapely.geometry import MultiPoint, box
+from shapely.ops import unary_union
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_exact
 
 DIR = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
 
 
-def solve(traces, n, X, Y, L, M, limit=60, seed=1):
-    """traces: (net, sx, sy, sl, ex, ey, el)"""
+def solve(traces, n, X, Y, L, M, limit=60, seed=1, width=()):
+    """traces: (net, sx, sy, sl, ex, ey, el); width: a, b of tracks and a, b of vias"""
     text = f"{len(traces)} {n} {X} {Y} {L} {M}\n" + "".join(" ".join(map(str, t)) + "\n" for t in traces)
-    return json.loads(subprocess.run([run_exact.binary("exact_layers.cpp"), str(limit), str(seed)], input=text, capture_output=True, text=True, check=True).stdout)
+    return json.loads(subprocess.run([run_exact.binary("exact_layers.cpp"), str(limit), str(seed), *map(str, width)], input=text, capture_output=True, text=True, check=True).stdout)
 
 
 def cells_of(p, n, X, Y, L, M):
@@ -97,6 +100,86 @@ def possible(traces, *board):
     return go(0, [])
 
 
+def octagon(x, y, a, b):
+    return [(x + i * u, y + j * v) for u, v in ((a, b - a), (b - a, a)) for i in (1, -1) for j in (1, -1)]
+
+
+def areas(p, t, L, width):
+    """Covered area per layer, from convex hulls (shapely), pads included."""
+    a, b, va, vb = width
+    out = [[] for _ in range(L)]
+    for u, v in zip(p, p[1:]):
+        if u[2] == v[2]:
+            out[u[2]].append(MultiPoint(octagon(*u[:2], a, b) + octagon(*v[:2], a, b)).convex_hull)
+        else:
+            for o in out:
+                o.append(MultiPoint(octagon(*u[:2], va, vb)).convex_hull)
+    for x, y, l in pads(t, L):
+        out[l].append(MultiPoint(octagon(x // 2, y // 2, a, b)).convex_hull)
+    return [unary_union(o) for o in out]
+
+
+def apart(A, B):
+    return not any(u.intersects(v) for u, v in zip(A, B))
+
+
+def lines(t, n, X, Y, L, M, width):
+    """Every path of a trace as a polyline whose area stays on the board."""
+    a, va, out = width[0], width[2], []
+
+    def go(p, turn, segs, vias):
+        for d in range(8) if turn is None else ((turn + 1) % 8, (turn - 1) % 8):
+            x, y, l = p[-1]
+            while True:
+                x, y = x + DIR[d][0], y + DIR[d][1]
+                if not (a <= x <= X - a and a <= y <= Y - a):
+                    break
+                q = p + [(x, y, l)]
+                if (x, y) == t[4:6] and t[6] in (-1, l):
+                    out.append(q)
+                if segs + 1 < n - 1:
+                    go(q, d, segs + 1, vias)
+                    if vias < M and va <= x <= X - va and va <= y <= Y - va:
+                        for m in set(range(L)) - {l}:
+                            go(q + [(x, y, m)], None, segs + 1, vias + 1)
+    if all(a <= t[k] <= X - a and a <= t[k + 1] <= Y - a for k in (1, 4)):
+        for l in range(L):
+            if t[3] in (-1, l):
+                go([(t[1], t[2], l)], None, 0, 0)
+    return out
+
+
+def possible_wide(traces, n, X, Y, L, M, width):
+    """Tries all combinations of paths by their areas."""
+    lists = []
+    for t in traces:
+        bars = [[box(-9, -9, -8, -8)] * L] + [[MultiPoint(octagon(x // 2, y // 2, *width[:2])).convex_hull if l == k else box(-9, -9, -8, -8) for k in range(L)]
+                                             for o in traces if o[0] != t[0] for x, y, l in pads(o, L)]
+        seen = {}
+        for p in lines(t, n, X, Y, L, M, width):
+            g = areas(p, t, L, width)
+            if all(apart(g, b) for b in bars):
+                seen.setdefault(tuple(s.normalize().wkb for s in g), g)
+        lists.append((t[0], sorted(seen.values(), key=lambda g: sum(s.area for s in g))))
+    lists.sort(key=lambda x: len(x[1]))
+
+    def go(k, used):
+        return k == len(lists) or any(all(i == lists[k][0] or apart(g, u) for i, u in used) and go(k + 1, used + [(lists[k][0], g)]) for g in lists[k][1])
+    return go(0, [])
+
+
+def check_wide(traces, paths, n, X, Y, L, M, width):
+    done = []
+    for t, p in zip(traces, paths):
+        p = [tuple(q) for q in p]
+        assert p[0][:2] == t[1:3] and t[3] in (-1, p[0][2]) and p[-1][:2] == t[4:6] and t[6] in (-1, p[-1][2]), "wrong ends"
+        cells_of(p, n, X, Y, L, M)                           # bends, vias, number of segments
+        g = areas(p, t, L, width)
+        assert all(s.is_empty or box(0, 0, X, Y).covers(s) for s in g), "outside"
+        assert all(i == t[0] or apart(g, u) for i, u in done), "two nets touch"
+        done.append((t[0], g))
+
+
 def random_case(rng, L):
     X, Y, n = rng.randint(2, 3), rng.randint(2, 4), rng.randint(3, 4)
     M = rng.randint(0, 1) if L > 1 else 0
@@ -128,6 +211,57 @@ class Layers(unittest.TestCase):
             seen[key] = seen.get(key, 0) + 1
         print(seen)
         self.assertEqual(len(seen), 8, seen)                 # every combination occurs
+
+    def test_width_against_enumeration(self):
+        seen = {}
+        for seed in range(int(os.environ.get("WIDE", 200))):
+            rng = random.Random(seed)
+            L = rng.choice((1, 2, 2))
+            a, b = rng.choice(((1, 1), (1, 2), (2, 3)))
+            width = (a, b, *rng.choice(((a, b), (a + 1, a + 1), (a + 1, a + 2))))
+            X, Y = rng.randint(6, 8) + a, rng.randint(6, 8) + a
+            n, M = (3, 1) if L > 1 else (4, 0)
+            traces, taken = [], []
+            for net in range(rng.choice((2, 2, 3))):
+                p = []
+                for _ in range(rng.choice((2, 2, 3))):
+                    for _ in range(50):                      # pads of different nets apart, or nearly every case is trivially unsolvable
+                        x, y = rng.randint(a, X - a), rng.randint(a, Y - a)
+                        if all(max(abs(x - u), abs(y - v)) > (2 * a if m != net else 0) for u, v, m in taken):
+                            taken.append((x, y, net))
+                            p.append((x, y, rng.randint(-1, L - 1)))
+                            break
+                number = len({t[0] for t in traces})
+                traces += [(number, *p[0], *q) for q in p[1:]]
+            if len({t[0] for t in traces}) < 2:
+                continue
+            r, want = solve(traces, n, X, Y, L, M, seed=seed, width=width), possible_wide(traces, n, X, Y, L, M, width)
+            self.assertEqual(r["result"], "sat" if want else "unsat", (seed, traces, n, X, Y, L, M, width))
+            if want:
+                check_wide(traces, r["paths"], n, X, Y, L, M, width)
+            seen[r["result"], L] = seen.get((r["result"], L), 0) + 1
+        print("width", seen)
+        self.assertEqual(len(seen), 4, seen)
+
+    def test_width_against_exact_route(self):
+        """One layer, larger boards: same answers as the older solver; layouts checked by areas."""
+        import run_wide
+        count = {}
+        for seed in range(int(os.environ.get("BOARDS", 12)) * 2):
+            rng = random.Random(seed)
+            a, b = rng.choice(((1, 2), (2, 3), (3, 4)))
+            X, T = 30, rng.randint(2, 5)
+            p = [(rng.randint(a, X - a), rng.randint(a, X - a)) for _ in range(2 * T)]
+            if len(set(p)) < 2 * T:
+                continue
+            old = run_wide.solve(list(zip(p[:T], p[T:])), 5, X, X, a, b, 10, seed)["result"]
+            traces = [(i, *p[i], 0, *p[T + i], 0) for i in range(T)]
+            new = solve(traces, 5, X, X, 1, 0, 10, seed, (a, b))
+            if new["result"] == "sat":
+                check_wide(traces, new["paths"], 5, X, X, 1, 0, (a, b, a, b))
+            count[old, new["result"]] = count.get((old, new["result"]), 0) + 1
+            self.assertNotEqual({old, new["result"]}, {"sat", "unsat"}, seed)
+        print("width, exact_route", count)
 
     def test_against_exact_route(self):
         """One layer, two pins: the same answers as the solver for the original formula."""

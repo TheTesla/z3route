@@ -27,6 +27,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <random>
+#include <string>
 #include <vector>
 using std::vector;
 static const int DX[8] = {0, 1, 1, 1, 0, -1, -1, -1}, DY[8] = {1, 1, 0, -1, -1, -1, 0, 1};
@@ -427,4 +428,5 @@ int main(int argc, char** argv) {
     const double t0 = now();
     if (X < 64) solve<uint64_t>(tr, n, X, Y, L, M, argc, argv, w, t0); else solve<unsigned __int128>(tr, n, X, Y, L, M, argc, argv, w, t0);
     printf("}\n");
+    return 0;
 }

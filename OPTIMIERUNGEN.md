@@ -1033,7 +1033,7 @@ gerade · `[ ]` offen
   verlangsamt die Suche aber stark.
 - [x] **O220 — Exakt mit Lagen, Vias, Verzweigungen:** eigener Kern `exact_layers.cpp` (V200).
 - [~] **O221 — Dort:** Breite und Abstand fertig (V201); Tempo erhöht (V202), hilft wenig;
-  offen: Engpässe über mehrere Netze (Schnitte zählen),
+  Engpässe zählen beweist nichts (V203); offen: Kreuzungsfreiheit ausnutzen (Reihenfolge um Pads),
   Breite je Netz und Hindernisse, dann als exakte Prüfung ins Plugin.
 - [~] **O213 — Exakter Löser:** Breite und Abstand fertig (V193); Lagen, Verzweigungen: O220; offen:
   Beweisdateien für `unsat` (unabhängig prüfbar).

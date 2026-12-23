@@ -5292,3 +5292,18 @@ stehen oben), lösbar / unlösbar / offen:
 176. **Mehr Durchsatz allein reicht nicht**; gelernte Klauseln sind schon kurz (rund 19 Literale).
 Der nächste Hebel wäre Schlussfolgern über mehrere Netze (Engpässe zählen), nicht Tempo.
 Geprüft: 3000 + 293 Zufallsboards gegen die Aufzählungen, 0 Widersprüche; Adress- und UB-Prüfung.
+
+
+## V203 — Engpässe zählen entscheidet die offenen Boards nicht (2026-12-23)
+
+**Vermutung aus V202 widerlegt** (für einlagige Boards ohne Breite). Probe `probe_prices`: Zellen
+bekommen Preise; kosten die billigsten Wege aller Netze zusammen mehr als alle Zellen, ist das Board
+unlösbar. Das beste Verhältnis über alle Preise ist die Schranke der linearen Relaxierung und
+umfasst alle Schnitte, die Kapazität zählen. Näherung mit 800 Runden multiplikativer Gewichte.
+
+Gegenprobe (zwei Netze, Lücke von einer Zelle): bewiesen. 40 Boards aus `bench_layers`, davon
+32 offen nach 3 s: **0 Beweise**, Verhältnis im Median 0.30, bei 28 unter 0,6; nötig
+wäre über 1. An Platz fehlt es dort nicht. Wahrscheinlicher Grund für die Schwierigkeit: Wege dürfen
+sich auf einer Lage nicht kreuzen, und in der Relaxierung kreuzen sich halbe Wege ungestraft.
+Nicht eingebaut. Ob diese Boards überhaupt unlösbar sind, ist offen. Erste Fassung der Probe war
+falsch (Pads mitgezählt, Verhältnis klebte bei 1).

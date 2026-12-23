@@ -1,0 +1,364 @@
+{
+ "runs": [
+  {
+   "size": 16,
+   "nets": 10,
+   "pins": 2,
+   "seed": 0,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.471
+  },
+  {
+   "size": 16,
+   "nets": 10,
+   "pins": 2,
+   "seed": 1,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.483
+  },
+  {
+   "size": 16,
+   "nets": 10,
+   "pins": 2,
+   "seed": 2,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.479
+  },
+  {
+   "size": 16,
+   "nets": 10,
+   "pins": 2,
+   "seed": 3,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.473
+  },
+  {
+   "size": 16,
+   "nets": 10,
+   "pins": 2,
+   "seed": 4,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.487
+  },
+  {
+   "size": 16,
+   "nets": 10,
+   "pins": 2,
+   "seed": 5,
+   "result": "sat",
+   "proof": false,
+   "ratio": 1.0
+  },
+  {
+   "size": 16,
+   "nets": 10,
+   "pins": 2,
+   "seed": 6,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 1.0
+  },
+  {
+   "size": 16,
+   "nets": 10,
+   "pins": 2,
+   "seed": 7,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.529
+  },
+  {
+   "size": 30,
+   "nets": 12,
+   "pins": 2,
+   "seed": 0,
+   "result": "sat",
+   "proof": false,
+   "ratio": 0.314
+  },
+  {
+   "size": 30,
+   "nets": 12,
+   "pins": 2,
+   "seed": 1,
+   "result": "sat",
+   "proof": false,
+   "ratio": 0.311
+  },
+  {
+   "size": 30,
+   "nets": 12,
+   "pins": 2,
+   "seed": 2,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.302
+  },
+  {
+   "size": 30,
+   "nets": 12,
+   "pins": 2,
+   "seed": 3,
+   "result": "sat",
+   "proof": false,
+   "ratio": 0.391
+  },
+  {
+   "size": 30,
+   "nets": 12,
+   "pins": 2,
+   "seed": 4,
+   "result": "sat",
+   "proof": false,
+   "ratio": 1.0
+  },
+  {
+   "size": 30,
+   "nets": 12,
+   "pins": 2,
+   "seed": 5,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.314
+  },
+  {
+   "size": 30,
+   "nets": 12,
+   "pins": 2,
+   "seed": 6,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.295
+  },
+  {
+   "size": 30,
+   "nets": 12,
+   "pins": 2,
+   "seed": 7,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.34
+  },
+  {
+   "size": 30,
+   "nets": 6,
+   "pins": 3,
+   "seed": 0,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.263
+  },
+  {
+   "size": 30,
+   "nets": 6,
+   "pins": 3,
+   "seed": 1,
+   "result": "sat",
+   "proof": false,
+   "ratio": 0.203
+  },
+  {
+   "size": 30,
+   "nets": 6,
+   "pins": 3,
+   "seed": 2,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.216
+  },
+  {
+   "size": 30,
+   "nets": 6,
+   "pins": 3,
+   "seed": 3,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.235
+  },
+  {
+   "size": 30,
+   "nets": 6,
+   "pins": 3,
+   "seed": 4,
+   "result": "sat",
+   "proof": false,
+   "ratio": 0.331
+  },
+  {
+   "size": 30,
+   "nets": 6,
+   "pins": 3,
+   "seed": 5,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.254
+  },
+  {
+   "size": 30,
+   "nets": 6,
+   "pins": 3,
+   "seed": 6,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.224
+  },
+  {
+   "size": 30,
+   "nets": 6,
+   "pins": 3,
+   "seed": 7,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.246
+  },
+  {
+   "size": 30,
+   "nets": 8,
+   "pins": 3,
+   "seed": 0,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.274
+  },
+  {
+   "size": 30,
+   "nets": 8,
+   "pins": 3,
+   "seed": 1,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.265
+  },
+  {
+   "size": 30,
+   "nets": 8,
+   "pins": 3,
+   "seed": 2,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.221
+  },
+  {
+   "size": 30,
+   "nets": 8,
+   "pins": 3,
+   "seed": 3,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 1.0
+  },
+  {
+   "size": 30,
+   "nets": 8,
+   "pins": 3,
+   "seed": 4,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.313
+  },
+  {
+   "size": 30,
+   "nets": 8,
+   "pins": 3,
+   "seed": 5,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.282
+  },
+  {
+   "size": 30,
+   "nets": 8,
+   "pins": 3,
+   "seed": 6,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.263
+  },
+  {
+   "size": 30,
+   "nets": 8,
+   "pins": 3,
+   "seed": 7,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.302
+  },
+  {
+   "size": 50,
+   "nets": 16,
+   "pins": 2,
+   "seed": 0,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 1.0
+  },
+  {
+   "size": 50,
+   "nets": 16,
+   "pins": 2,
+   "seed": 1,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.284
+  },
+  {
+   "size": 50,
+   "nets": 16,
+   "pins": 2,
+   "seed": 2,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.233
+  },
+  {
+   "size": 50,
+   "nets": 16,
+   "pins": 2,
+   "seed": 3,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.3
+  },
+  {
+   "size": 50,
+   "nets": 16,
+   "pins": 2,
+   "seed": 4,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.22
+  },
+  {
+   "size": 50,
+   "nets": 16,
+   "pins": 2,
+   "seed": 5,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 0.257
+  },
+  {
+   "size": 50,
+   "nets": 16,
+   "pins": 2,
+   "seed": 6,
+   "result": "unknown",
+   "proof": false,
+   "ratio": 1.0
+  },
+  {
+   "size": 50,
+   "nets": 16,
+   "pins": 2,
+   "seed": 7,
+   "result": "sat",
+   "proof": false,
+   "ratio": 0.221
+  }
+ ]
+}

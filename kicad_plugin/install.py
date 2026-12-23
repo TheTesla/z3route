@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ENGINE = ["kicad_route.py", "board_engine.py", "kicad_io.py", "kicad_variants.py", "run_custom_cnf.py", "cnf_encoder.py"]
+ENGINE = ["kicad_route.py", "board_engine.py", "kicad_io.py", "kicad_variants.py", "kicad_swap.py", "run_custom_cnf.py", "cnf_encoder.py"]
 PACKAGES = ["bitwuzla", "shapely", "scipy", "numpy"]
 APP = "org.kicad.KiCad"
 

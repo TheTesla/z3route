@@ -72,7 +72,29 @@ class Dialog(wx.Dialog):
         box.Add(b, 0, wx.ALL, 8)
         p.SetSizer(box)
         book.AddPage(p, "Netzgewichte")
-        self.fill(cfg)
+        # --- exchange of gates and pins
+        p = wx.Panel(book)
+        box = wx.BoxSizer(wx.VERTICAL)
+        box.Add(wx.StaticText(p, label="Hier eintragen, was gleichwertig ist und vor dem Verlegen getauscht werden darf:\n"
+                              "Gatter = die Einheiten des Bauteils;  10,11,12 = die Netze dieser Pads;  mehreres mit ; trennen.\n"
+                              "Leer = nichts tauschen. Ob ein Tausch erlaubt ist (Programm, Datenblatt), prüft niemand außer dir.\n"
+                              "Wirkt nur auf Netze ohne Leiterbahnen. Danach: Werkzeuge > Schaltplan aus Platine aktualisieren."), 0, wx.ALL, 8)
+        self.parts = bio.swap_table(board)
+        known = {r for r, _, _ in self.parts}
+        self.parts += [(r, 0, "") for r in sorted(cfg.get("swap") or {}) if r not in known]
+        self.sg = self.table(p, ["Bauteil", "Gatter", "Tausch erlaubt"], [(r, str(k or "")) for r, k, _ in self.parts] + [("", "")] * 5)
+        for i in range(len(self.parts), len(self.parts) + 5):
+            self.sg.SetReadOnly(i, 0, False)                 # other parts, e.g. a controller with free pins
+        self.sg.SetColSize(2, 330)
+        box.Add(self.sg, 1, wx.EXPAND | wx.ALL, 8)
+        line = wx.BoxSizer(wx.HORIZONTAL)
+        self.gain = wx.TextCtrl(p, value=str(cfg.get("swap_gain", 10)))
+        line.Add(wx.StaticText(p, label="Nur tauschen, wenn die betroffenen Netze geschätzt mindestens so viel kürzer werden (%):"), 0, wx.ALIGN_CENTER_VERTICAL | wx.RIGHT, 6)
+        line.Add(self.gain, 0)
+        box.Add(line, 0, wx.ALL, 8)
+        p.SetSizer(box)
+        book.AddPage(p, "Tausch")
+        self.fill({**cfg, "swap": {**{r: s for r, _, s in self.parts if s}, **(cfg.get("swap") or {})}})
         top.Add(book, 1, wx.EXPAND | wx.ALL, 8)
         self.log = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY, size=(-1, 110))
         top.Add(self.log, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
@@ -117,13 +139,22 @@ class Dialog(wx.Dialog):
             if "max_mm" in cfg:
                 self.ng.SetCellValue(i, 4, s(cfg["max_mm"].get(r[0])))
 
+        if "swap" in cfg:
+            for i, r in enumerate(self.parts):
+                self.sg.SetCellValue(i, 2, cfg["swap"].get(r[0], ""))
+
+    def swaps(self):
+        self.sg.SaveEditControlValue()
+        cell = lambda i, k: self.sg.GetCellValue(i, k).strip()
+        return {cell(i, 0): cell(i, 2) for i in range(self.sg.GetNumberRows()) if cell(i, 0) and cell(i, 2)}
+
     def settings(self):
         self.cg.SaveEditControlValue()
         self.ng.SaveEditControlValue()
         col = lambda g, names, k: {n: v for i, n in enumerate(names) if (v := number(g.GetCellValue(i, k))) is not None and v > 0}
         nets = [r[0] for r in self.rows]
         return {"via_mm": max(0, number(self.via.GetValue(), 3)), "grid": number(self.grid.GetValue(), 0.25) or 0.25, "classes": col(self.cg, self.classes, 1),
-                "nets": col(self.ng, nets, 3), "max_mm": col(self.ng, nets, 4),
+                "nets": col(self.ng, nets, 3), "max_mm": col(self.ng, nets, 4), "swap": self.swaps(), "swap_gain": max(0, number(self.gain.GetValue(), 10)),
                 "dialog": {"style": STYLES[self.style.GetSelection()][1], "layers": self.checked(), "seconds": self.seconds.GetValue(),
                            "optimize": self.optimize.GetValue(), "jobs": self.jobs.GetValue()}}
 
@@ -196,6 +227,8 @@ class Dialog(wx.Dialog):
             self.say(f"{float(w[1]):.0f} s: noch {w[2]} Netze offen")
         elif w[:1] == ["progress"]:
             self.say(f"{float(w[1]):.0f} s: gewichtete Länge {float(w[2]):.0f} ({100 * (1 - float(w[2]) / max(float(w[3]), 1e-9)):.1f} % kürzer als die erste Lösung)")
+        elif w[:1] == ["swap"]:
+            self.say(f"Tausch: {w[1]} Pads bekommen ein anderes Netz, geschätzte Länge {w[2]} -> {w[3]}" if w[1] != "0" else "Tausch: kein ausreichender Gewinn, alles bleibt")
         elif text.startswith(("warning", "Traceback", "ValueError")) or "Error" in text:
             self.say(text)
 
@@ -208,6 +241,8 @@ class Dialog(wx.Dialog):
                 if "tracks" not in r or r["result"] == "error":
                     return self.end("Keine Lösung gefunden: " + "; ".join(r.get("problems", [])[:3]))
                 bio.apply_route(self.board, r, self.redo)
+                if (r.get("swap") or {}).get("pads"):
+                    self.say("Getauscht: " + ", ".join(f"{a}.{b} = {n or 'frei'}" for a, b, n in r["swap"]["pads"]) + ". Bitte den Schaltplan aus der Platine aktualisieren.")
                 self.say(f"{r['vias']} Vias, {r['track_mm']} mm. Gewichtete Länge {r['cost']}, untere Schranke {r['cost_bound']}.")
                 if r["result"] != "sat":
                     return self.end("Unvollständig, offen: " + ", ".join(sorted({n.partition('|')[0] for n in r["missing"]})[:12]))

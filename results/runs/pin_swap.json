@@ -1,0 +1,202 @@
+{
+ "pins": 39,
+ "load": [
+  16.25634765625,
+  14.9013671875,
+  14.90673828125
+ ],
+ "runs": [
+  {
+   "start": "original",
+   "seed": 1,
+   "swap": false,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 12.374,
+   "track_mm": 4227.6,
+   "vias": 68,
+   "cost": 4431.55,
+   "changed": 0,
+   "estimate": [
+    null,
+    null
+   ]
+  },
+  {
+   "start": "original",
+   "seed": 1,
+   "swap": true,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 11.111,
+   "track_mm": 4148.0,
+   "vias": 82,
+   "cost": 4394.03,
+   "changed": 0,
+   "estimate": [
+    3810.64,
+    3810.64
+   ]
+  },
+  {
+   "start": "original",
+   "seed": 2,
+   "swap": false,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 17.487,
+   "track_mm": 4202.2,
+   "vias": 78,
+   "cost": 4436.2,
+   "changed": 0,
+   "estimate": [
+    null,
+    null
+   ]
+  },
+  {
+   "start": "original",
+   "seed": 2,
+   "swap": true,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 18.057,
+   "track_mm": 4202.2,
+   "vias": 78,
+   "cost": 4436.2,
+   "changed": 0,
+   "estimate": [
+    3810.64,
+    3810.64
+   ]
+  },
+  {
+   "start": "original",
+   "seed": 3,
+   "swap": false,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 15.384,
+   "track_mm": 4211.7,
+   "vias": 64,
+   "cost": 4403.65,
+   "changed": 0,
+   "estimate": [
+    null,
+    null
+   ]
+  },
+  {
+   "start": "original",
+   "seed": 3,
+   "swap": true,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 14.744,
+   "track_mm": 4211.7,
+   "vias": 64,
+   "cost": 4403.65,
+   "changed": 0,
+   "estimate": [
+    3810.64,
+    3810.64
+   ]
+  },
+  {
+   "start": "random",
+   "seed": 1,
+   "swap": false,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 35.301,
+   "track_mm": 5148.8,
+   "vias": 145,
+   "cost": 5583.82,
+   "changed": 0,
+   "estimate": [
+    null,
+    null
+   ]
+  },
+  {
+   "start": "random",
+   "seed": 1,
+   "swap": true,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 22.86,
+   "track_mm": 4230.4,
+   "vias": 72,
+   "cost": 4446.38,
+   "changed": 38,
+   "estimate": [
+    4211.8,
+    3782.95
+   ]
+  },
+  {
+   "start": "random",
+   "seed": 2,
+   "swap": false,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 33.671,
+   "track_mm": 5318.6,
+   "vias": 138,
+   "cost": 5732.6,
+   "changed": 0,
+   "estimate": [
+    null,
+    null
+   ]
+  },
+  {
+   "start": "random",
+   "seed": 2,
+   "swap": true,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 15.179,
+   "track_mm": 4228.0,
+   "vias": 79,
+   "cost": 4464.97,
+   "changed": 36,
+   "estimate": [
+    4210.97,
+    3782.95
+   ]
+  },
+  {
+   "start": "random",
+   "seed": 3,
+   "swap": false,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 80.808,
+   "track_mm": 5864.7,
+   "vias": 150,
+   "cost": 6314.7,
+   "changed": 0,
+   "estimate": [
+    null,
+    null
+   ]
+  },
+  {
+   "start": "random",
+   "seed": 3,
+   "swap": true,
+   "result": "sat",
+   "verify_ok": true,
+   "t_first_s": 13.677,
+   "track_mm": 4301.8,
+   "vias": 91,
+   "cost": 4574.84,
+   "changed": 38,
+   "estimate": [
+    4403.25,
+    3782.95
+   ]
+  }
+ ]
+}

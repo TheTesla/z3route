@@ -70,4 +70,39 @@ for style in ("iso", "arc-iso", "poly", "arc-poly", "arc"):
     shutil.copy(SRC + ".kicad_pro", os.path.join(work, style + ".kicad_pro"))
     print(style, len(b.Zones()), "zones", len(b.GetTracks()), "tracks", flush=True)
 d.Destroy()
+
+# exchange of gates: cross two gates of a real board, the plugin has to find a better arrangement
+SRC = os.path.join(os.path.dirname(SRC), "oshw", "pic_programmer")
+for ext in (".kicad_pcb", ".kicad_pro"):
+    shutil.copy(SRC + ext, os.path.join(work, "swap" + ext))
+b = pcbnew.LoadBoard(os.path.join(work, "swap.kicad_pcb"))
+pads = lambda: {(f.GetReference(), p.GetNumber()): p.GetNetname() for f in b.GetFootprints() for p in f.Pads()}
+good = pads()
+bio.apply_swap(b, [["U2", x, good["U2", y]] for x, y in zip("2 1 3 12 13 11".split(), "12 13 11 2 1 3".split())])
+crossed = pads()
+assert crossed != good
+d = dialog.Dialog(None, b)
+row = [r[0] for r in d.parts].index("U2")
+assert d.parts[row][1] == 4, d.parts
+d.sg.SetCellValue(row, 2, "Gatter")
+d.gain.SetValue("0")                                         # the gates matter little on this board
+d.on_save(None)
+cfg = bio.load_settings(b)
+d.Destroy()
+d = dialog.Dialog(None, b)                                   # settings survive
+assert cfg["swap"] == {"U2": "Gatter"} == d.swaps(), (cfg, d.swaps())
+d.Destroy()
+job = Job()
+bio.write_copy(b, job.board, [])
+drain(job, job.route(cfg, ["F.Cu", "B.Cu"], 60, 3, 4, True, []))
+r = job.result(".json")
+assert r["result"] == "sat" and r["verify_ok"] and r["swap"]["estimate_after"] < r["swap"]["estimate_before"], r
+bio.apply_route(b, r, [])
+job.close()
+now = pads()
+units = lambda n: sorted(tuple(n["U2", p] for p in u.split()) for u in ("2 1 3", "5 4 6", "9 10 8", "12 13 11"))
+assert units(now) == units(good) and now != crossed
+assert {k: v for k, v in now.items() if k[0] != "U2"} == {k: v for k, v in good.items() if k[0] != "U2"}
+pcbnew.SaveBoard(os.path.join(work, "swap.kicad_pcb"), b, True)
+print("swap", r["swap"])
 print("PLUGIN TEST OK")

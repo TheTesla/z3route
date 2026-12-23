@@ -58,6 +58,28 @@ Strafe, keine Garantie. **Vorschlag** füllt die Tabelle:
 
 Gespeichert wird in `<Projekt>.z3route.json` neben dem Projekt.
 
+**Tausch** (Gatter und Pins)
+
+Vor dem Verlegen dürfen gleichwertige Gatter und Pins die Netze tauschen, damit die Wege
+kürzer werden. Getauscht wird nur, was du freigibst, im Reiter **Tausch** oder im Bauteilfeld
+`Route_Tausch`:
+
+| Eintrag | Bedeutung |
+|---|---|
+| `Gatter` | die Einheiten des Bauteils (z. B. vier Gatter eines 74xx, zwei OPVs) dürfen Plätze tauschen |
+| `10,11,12` | die Netze dieser Pads sind frei tauschbar (z. B. freie Pins eines FPGA oder µC) |
+| `Gatter; 10,11; 4,5` | mehreres zusammen |
+
+* Ob Pins wirklich gleichwertig sind, prüft weder das Plugin noch KiCad. Bei Controllern und
+  FPGAs muss auch das Programm zur neuen Belegung passen.
+* Pads, an deren Netz schon Leiterbahnen liegen, bleiben, wie sie sind. Am besten mit
+  „Alles neu verlegen" benutzen.
+* Danach **Werkzeuge > Schaltplan aus Platine aktualisieren** (Haken bei „Netznamen"). KiCad 10
+  erkennt dort Gatter- und Pintausche. Vorher meldet der DRC Unterschiede zum Schaltplan.
+  Dieser Schritt ist laut KiCad-Handbuch so vorgesehen, von uns aber noch nicht durchgespielt.
+* Entschieden wird nach einer Schätzung (Luftlinien); unter 10 % Gewinn bleibt alles, wie es ist.
+* Gatter kennt KiCad ab Version 10, und nur wenn die Platine aus dem Schaltplan aktualisiert wurde.
+
 ## Regeln und Grenzen
 
 * Breite, Abstand und Via-Maße kommen aus den Netzklassen der **gespeicherten**
@@ -66,7 +88,7 @@ Gespeichert wird in `<Projekt>.z3route.json` neben dem Projekt.
 * Die Suche ist hier nicht vollständig: „offen" heißt nicht „unmöglich". Die
   angezeigte untere Schranke ist grob; der Abstand dazu ist kein Beweis für Luft.
 * Nach jedem Lauf den DRC von KiCad starten.
-* Automatisches Platzieren und Pin-/Gattertausch fehlen noch.
+* Automatisches Platzieren fehlt noch.
 
 ## Testen
 

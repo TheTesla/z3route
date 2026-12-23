@@ -17,7 +17,9 @@ Weighted length (--optimize SECONDS, --weights FILE): once complete, nets are
 rerouted to lower  sum of weight * (track length + via_mm per via).  A net may
 push lighter ones aside if the sum still falls.  FILE (JSON): {"via_mm": 3,
 "classes": {"Power": 5}, "nets": {"XTAL*": 10}, "max_mm": {"XTAL1": 8},
-"layers": {"In1.Cu": 2}} (price per layer, board_engine.py only); a net
+"layers": {"In1.Cu": 2}} (price per layer, board_engine.py only); "swap":
+{"U1": "Gatter; 10,11,12"} allows exchanges, see kicad_swap.py,
+"swap_gain": 10 is the least gain in percent; a net
 pattern beats its class, default 1; exceeding max_mm costs 100 per mm.  A
 heuristic: the printed lower bound shows how much could be left at most.
 """
@@ -873,6 +875,7 @@ def main(engine="sat"):
     ap.add_argument("--timeout", type=float, default=55)
     ap.add_argument("--nets", help="only these nets (comma separated, wildcards allowed)")
     ap.add_argument("--weights", help="JSON file, see above; default: <board>.z3route.json if present")
+    ap.add_argument("--no-swap", action="store_true", help="ignore the exchanges allowed in the weights file")
     ap.add_argument("--optimize", type=float, default=0, help="seconds to shorten the weighted length after the first complete routing")
     ap.add_argument("--engine", choices=["sat", "negotiate"], default=engine, help="negotiate: board_route.cpp, much faster, no proofs")
     ap.add_argument("--verbose", action="store_true", help="messages of the negotiating engine")
@@ -886,7 +889,18 @@ def main(engine="sat"):
         ap.error("--out would overwrite the input board")
     src = a.weights or os.path.splitext(a.pcb)[0] + ".z3route.json"
     a.cfg = json.load(open(src, encoding="utf-8")) if a.weights or os.path.exists(src) else {}
-    board = kio.load(a.pcb)
+    board, asked, swapped = kio.load(a.pcb), a.pcb, None
+    if a.cfg.get("swap") and not a.no_swap:                  # exchange equivalent gates and pins first, then route that board
+        import tempfile
+        import kicad_swap
+        notes, tmp = [], tempfile.TemporaryDirectory()       # removed at exit
+        a.pcb = os.path.join(tmp.name, os.path.basename(asked))
+        swapped = kicad_swap.swap_file(asked, a.pcb, a.cfg["swap"], Cost(board, a.cfg).weight, notes, a.seed,
+                                       {i.net for i in board.items if a.nets and not any(fnmatch.fnmatchcase(i.net, p) for p in a.nets.split(","))},
+                                       float(a.cfg.get("swap_gain", 100 * kicad_swap.LEAST)) / 100)
+        board = kio.load(a.pcb)
+        board.warnings += notes
+        print(f"swap {len(swapped['pads'])} {swapped['estimate_before']} {swapped['estimate_after']}", flush=True)
     for w in sorted(set(board.warnings)):
         print("warning:", w, file=sys.stderr)
     if a.engine == "negotiate":
@@ -927,6 +941,8 @@ def main(engine="sat"):
         hit, dt = route(a.pcb, a)
     res = {"board": os.path.basename(a.pcb), "mode": "kicad_route", "engine": a.engine, "jobs": a.jobs, "seed_arg": a.seed, "grid_mm": a.grid,
            "result": "unknown", "verify_ok": None, "t_total_s": round(dt, 3), "warnings": sorted(set(board.warnings))}
+    if swapped:
+        res["swap"] = swapped
     if getattr(a, "cut", None):
         res["planes_cut"] = sorted(a.cut)
     if getattr(a, "thin", None):
@@ -948,7 +964,7 @@ def main(engine="sat"):
         if not bad or partial:
             with open(a.out + ".kicad_pcb", "w", encoding="utf-8") as f:
                 f.write(kio.add_routes(board, res["tracks"], res["via_list"]))
-            src = os.path.splitext(a.pcb)[0] + ".kicad_pro"
+            src = os.path.splitext(asked)[0] + ".kicad_pro"
             if os.path.exists(src):
                 with open(src) as f, open(a.out + ".kicad_pro", "w") as g:
                     g.write(f.read())

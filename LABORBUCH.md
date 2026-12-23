@@ -5081,3 +5081,30 @@ in 200 s keine Lösung. Bleibt als Einstellung, Voreinstellung 1.
 **Messung:** Freerouting-Zeiten vom früheren Lauf mit weniger Last (unter Fremdlast
 lieferte es zwei weitere Boards nicht mehr), unsere unter Last ~15 auf 16 Threads.
 ColdFire mit 15 min für Freerouting (unter Last): laut Protokoll bestenfalls 6 offen, zuletzt 14.
+
+
+## V195 — Gatter- und Pintausch vor dem Verlegen (2026-12-23)
+
+`kicad_swap.py`, im Plugin im Reiter „Tausch". Freigabe nur ausdrücklich je Bauteil; Abstieg über
+Zweiertausche mit Neustarts, Ziel: gewichtete Spannbäume über die Pads. Gegen alle 24
+Anordnungen auf 12 Zufallsboards immer das Optimum der Schätzung (`test_kicad_swap.py`).
+
+**Pins:** `interf_u`, XC4003, 39 Pins mit reiner Ein-/Ausgabe, zufällige Anfangsbelegung,
+4 Prozesse, 20 s Verkürzung, unter Fremdlast (`bench_swap.py`, `pin_swap.json`):
+
+| Startwert | ohne Tausch | mit Tausch |
+|---|---|---|
+| 1 | 5149 mm, 145 Vias | 4230 mm, 72 Vias |
+| 2 | 5319 mm, 138 Vias | 4228 mm, 79 Vias |
+| 3 | 5865 mm, 150 Vias | 4302 mm, 91 Vias |
+
+Zusammen 22 % kürzer, 433 -> 242 Vias. Die Belegung des Entwicklers ist schon
+gut (geschätzt 0,7 % Reserve): Schwelle greift, nichts wird getauscht.
+
+**Gatter (negativ):** `pic_programmer`, 74LS125, alle 24 Anordnungen verlegt: Schätzung nur
+1 % Spanne, Rangkorrelation mit der verlegten Länge 0,12 (p = 0,57). Kleine
+geschätzte Gewinne sagen nichts, daher Mindestgewinn 10 % der betroffenen Netze (einstellbar).
+Ein Lauf auf `interf_u` mit 5 % Schwelle hatte sogar ein längeres Ergebnis (ein Startwert).
+
+**Offen:** Das Zurückschreiben in den Schaltplan (KiCad 10, „Schaltplan aus Platine
+aktualisieren") geht nur in der Oberfläche und ist nicht getestet.

@@ -6,6 +6,7 @@ import re
 import pcbnew
 
 FIELD = "Route_Gewicht"
+SWAP_FIELD = "Route_Tausch"
 FAST = re.compile(r"(XTAL|OSC|CLK|CLOCK|SCK|SCLK|(^|[/_])SW\d*$|USB|_[PN]$|CAN\d*[HL]$)", re.I)
 MM = pcbnew.ToMM
 
@@ -79,6 +80,42 @@ def suggestion(board):
     return {"classes": classes, "nets": nets}
 
 
+def unit_counts(path):
+    """{reference: units} from the saved file; KiCad 10.0 does not hand them to Python."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return {}
+    out = {}
+    for m in re.finditer(r"^\t\(footprint .*?^\t\)$", text, re.S | re.M):
+        ref = re.search(r'\(property "Reference" "([^"]*)"', m.group(0))
+        if ref:
+            out[ref.group(1)] = len(re.findall(r"^\t{3}\(unit$", m.group(0), re.M))
+    return out
+
+
+def swap_table(board):
+    """[(reference, units, text of the part field)] of parts with several units or the swap field."""
+    out, count = [], unit_counts(board.GetFileName())
+    for f in board.GetFootprints():
+        text = f.GetFieldText(SWAP_FIELD).strip() if f.HasField(SWAP_FIELD) else ""
+        units = count.get(f.GetReference(), 0)
+        if units > 1 or text:
+            out.append((f.GetReference(), units, text))
+    return sorted(out)
+
+
+def apply_swap(board, pads):
+    """Give the pads [[reference, number, net]] their new nets."""
+    new = {(r, p): n for r, p, n in pads}
+    for f in board.GetFootprints():
+        for p in f.Pads():
+            n = new.get((f.GetReference(), p.GetNumber()))
+            if n is not None:
+                p.SetNet(board.FindNet(n)) if n else p.SetNetCode(0)
+
+
 def selected_nets(board):
     out = {t.GetNetname() for t in board.GetTracks() if t.IsSelected()} | {p.GetNetname() for p in board.GetPads() if p.IsSelected()}
     for f in board.GetFootprints():
@@ -142,6 +179,7 @@ def apply_route(board, res, nets=None):
     delete_zones(board)
     if nets is not None:
         delete(board, [t for t in board.GetTracks() if not nets or t.GetNetname() in nets])
+    apply_swap(board, (res.get("swap") or {}).get("pads", []))
     for net, layer, a, b, w in res["tracks"]:
         add_track(board, net, layer, a, b, w)
     for net, p, size, drill in res["via_list"]:

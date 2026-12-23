@@ -32,6 +32,7 @@ jobs:
       - run: python experiments/test_exact_route.py
       - run: python experiments/test_regions.py
       - run: python experiments/test_wide.py
+      - run: python experiments/test_kicad_swap.py
       - run: python experiments/test_kicad.py
       - run: python experiments/test_kicad_variants.py
 

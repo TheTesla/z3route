@@ -5005,3 +5005,33 @@ Kern: SRS-Eingabe 2,6 -> 1,65 s bei gleichem Ergebnis (Belegung je Netz gemerkt,
 nur Streifen statt Rechteck, Daten je Punkt zusammen).
 
 **CI:** `.github/workflows/kicad.yml`, siehe `ci/README.md`. **Paper:** `paper/paper.pdf`.
+
+
+## V192 — Isolation: eigener exakter Löser, zwei Verfahren (2026-12-23)
+
+`region_route.cpp`, `run_regions.py`. Gleiche Frage wie V173 (disjunkte Flächenwege),
+jetzt auch Netze mit mehr als zwei Pads (O196). Verfahren im Wechsel, gleiche Zeitanteile:
+
+1. Klausellernen über „Platz gehört Netz"; Zwangsstellen (Artikulationspunkte) werden
+   sofort reserviert, Grund ist jeweils ein minimaler Schnitt.
+2. Ohne Abstand, zwei Pads je Netz: Schnittlinie wandert über die Quadrate, alle
+   verschiedenen Durchgangsmuster werden aufgezählt. Gut für Engstellen-Beweise.
+
+Zufallsboards 2000-2049 (3-6 Netze), 4 gleichzeitig, Limit 20 s, `isolation_fresh.json`:
+
+| | entschieden alt / neu | Summe alt / neu | Median Faktor | kleinster |
+|---|---|---:|---:|---:|
+| Aufteilung | 47 / 50 | 168 s / 1,14 s (147x) | 1600 | 42 |
+| mit Abstand | 50 / 50 | 57 s / 0,26 s (219x) | 3334 | 23 |
+
+„Alt" = `isolation_paths.py` mit Bitwuzla, ein Lauf je Board. Bekannte Fälle: rev6
+5,67 s -> 3,2 ms, rev8 unbekannt -> 3,3 ms, shuffle4_45 (UNSAT) 5,0 s -> 66 ms,
+wide4 mit Abstand nur 4,63 s -> 0,54 s. Offen: Board 53 mit Abstand (17x17), beide
+Löser. Auf Boards 2000-2199 vor der Randregel 1 von 400 Fällen offen (20 s).
+
+**Prüfung:** `test_regions.py` gegen altes SAT-Modell, Label-Modell (mehrere Pads) und
+beide Verfahren gegeneinander; dazu 600 Boards, 0 Widersprüche.
+**Fehler unterwegs:** Zwangsstelle ohne Annahme als Widerspruch behandelt (Absturz).
+Klausellernen allein übersieht Pads, die sich am Rand abwechseln -> Jordan-Test ergänzt.
+**Negativ:** Entscheidungen entlang des Weges, lange Neustart-Abstände, schnelleres
+Vergessen (0,8) und Neuaufbau aller Wege je Neustart: gemischt bis schlechter.

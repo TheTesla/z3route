@@ -30,6 +30,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y cadical g++
       - run: pip install -r ci/requirements.txt
       - run: python experiments/test_exact_route.py
+      - run: python experiments/test_regions.py
       - run: python experiments/test_kicad.py
       - run: python experiments/test_kicad_variants.py
 

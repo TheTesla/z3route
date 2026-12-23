@@ -42,6 +42,8 @@ Highlights: `../HIGHLIGHTS.md`.
 
 * `exact_route.cpp`, `run_exact.py` — eigener exakter Löser für das Original-
   modell (SAT und UNSAT), `--hybrid` zusätzlich mit reduzierter CNF
+* `region_route.cpp`, `run_regions.py`, `bench_regions.py`, `test_regions.py` — exakter
+  Löser für Isolation, auch mehrere Pads je Netz
 * `cnf_prep.cpp`, `run_prep.py`, `bench_prep.py` — geometrischer CNF-Präprozessor
 * `exact_boards.py`, `bench_original.py` — Testboards und Referenzzeiten des Originals
 * `test_exact_route.py` — Tests, auch gegen z3

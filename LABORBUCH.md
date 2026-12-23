@@ -5355,3 +5355,37 @@ StickHub scheitern am Raster oder an der Zeit.
 
 **Fehler unterwegs:** Schräge Abstände einer Sperre wurden auf null gekappt, der unabhängige Check
 fand 0,17 statt 0,4 mm. Behoben; Umrechnung jetzt mit 6000 Zufallsformen gegen exakte Geometrie geprüft.
+
+
+## V206 — Größere echte Boards: Fenster, Spannbaum, zwei Vias (2026-12-23)
+
+1. **Preissuche im Fenster** um die Verbindung, wächst je Runde, notfalls ganze Platine. Beweise
+   laufen weiter nur über die vollständige Bitzeilen-Suche. 2-6-mal schneller (`complex_hierarchy`
+   25 -> 4 s).
+2. **Spannbaum statt Stern:** Verbindungen von Pin zu nächstem Pin. `complex_hierarchy` 4 -> 0,8 s,
+   `pic_programmer` erstmals gelöst, Längen 24-38 % kürzer. „Unlösbar" gilt für diesen Baum.
+3. **Verhandeln, solange die Zahl umkämpfter Zellen sinkt**, statt fest 40 Runden.
+4. **Zwei Vias je Verbindung:** mit einem blieb `multichannel_mixer` bei rund 410 umkämpften Zellen
+   stehen, mit zweien geht er auf. Das Modell war zu eng, nicht der Löser zu langsam.
+   Achtfaches Preisgedächtnis: kein erkennbarer Nutzen, verworfen.
+
+Höchstens 7 Segmente, 2 Vias, 300 s, starke Fremdlast (30-70), ein Lauf (`exact_oshw.json`, SVGs in
+`examples/kicad/oshw/exakt`); überschreibt die Datei aus V205:
+
+| Board | Lagen | Raster mm | Verbindungen | Ergebnis | Zeit |
+|---|---|---|---|---|---|
+| ecc83-pp | 1 | 0.5 | 20 | offen | 300.0 s |
+| ecc83-pp | 2 | 0.635 | 20 | vollständig, 259 mm, 1 Vias | 0.1 s |
+| ecc83-pp | 2 | 0.25 | 20 | vollständig, 260 mm, 0 Vias | 0.4 s |
+| ecc83-pp_v2 | 1 | 0.635 | 20 | offen | 300.0 s |
+| ecc83-pp_v2 | 2 | 0.635 | 20 | vollständig, 294 mm, 3 Vias | 0.1 s |
+| sonde_xilinx | 2 | 0.635 | 66 | vollständig, 981 mm, 15 Vias | 7.0 s |
+| sonde_xilinx | 2 | 0.3175 | 66 | vollständig, 728 mm, 9 Vias | 5.2 s |
+| complex_hierarchy | 2 | 0.635 | 112 | vollständig, 1432 mm, 11 Vias | 1.1 s |
+| pic_programmer | 2 | 0.3175 | 125 | vollständig, 2041 mm, 13 Vias | 8.7 s |
+| multichannel_mixer | 2 | 0.3175 | 200 | vollständig, 2478 mm, 51 Vias | 34.7 s |
+| interf_u | 2 | 0.3175 | 200 | offen | 310.1 s |
+
+KiCad: alle 0 Kupferfehler, 0 offen (`silk_overlap` vom Original). Alle Lösungen entstanden durch
+Verhandlung ohne einen Konflikt: Das Klausellernen trägt hier nichts bei, es zählt nur für Beweise.
+**Offen:** beide einlagigen Fälle trotz bis zu 70 000 Konflikten, `interf_u`.

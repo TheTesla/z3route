@@ -12,9 +12,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicad_drc
 import kicad_exact as ke
 
-CASES = [("ecc83-pp", ["B.Cu"], 0.5, 0), ("ecc83-pp", ["F.Cu", "B.Cu"], 0.635, 1), ("ecc83-pp", ["F.Cu", "B.Cu"], 0.25, 1), ("ecc83-pp_v2", ["B.Cu"], 0.635, 0),
-         ("ecc83-pp_v2", ["F.Cu", "B.Cu"], 0.635, 1), ("sonde_xilinx", ["F.Cu", "B.Cu"], 0.635, 1), ("sonde_xilinx", ["F.Cu", "B.Cu"], 0.3175, 1),
-         ("complex_hierarchy", ["F.Cu", "B.Cu"], 0.635, 1), ("pic_programmer", ["F.Cu", "B.Cu"], 0.3175, 1), ("multichannel_mixer", ["F.Cu", "B.Cu"], 0.3175, 1)]
+CASES = [("ecc83-pp", ["B.Cu"], 0.5, 0), ("ecc83-pp", ["F.Cu", "B.Cu"], 0.635, 2), ("ecc83-pp", ["F.Cu", "B.Cu"], 0.25, 2), ("ecc83-pp_v2", ["B.Cu"], 0.635, 0),
+         ("ecc83-pp_v2", ["F.Cu", "B.Cu"], 0.635, 2), ("sonde_xilinx", ["F.Cu", "B.Cu"], 0.635, 2), ("sonde_xilinx", ["F.Cu", "B.Cu"], 0.3175, 2),
+         ("complex_hierarchy", ["F.Cu", "B.Cu"], 0.635, 2), ("pic_programmer", ["F.Cu", "B.Cu"], 0.3175, 2), ("multichannel_mixer", ["F.Cu", "B.Cu"], 0.3175, 2), ("interf_u", ["F.Cu", "B.Cu"], 0.3175, 2)]
 
 
 def main():

@@ -1,18 +1,18 @@
 {
- "timeout_s": 40.0,
+ "timeout_s": 300.0,
  "load": [
-  36.27392578125,
-  38.1298828125,
-  24.48681640625
+  30.71826171875,
+  30.2568359375,
+  39.49169921875
  ],
  "runs": [
   {
    "board": "ecc83-pp",
    "result": "unknown",
-   "t_s": 40.004,
-   "conflicts": 1972,
-   "decisions": 7762,
-   "searches": 226654,
+   "t_s": 300.0,
+   "conflicts": 17614,
+   "decisions": 43487,
+   "searches": 1629625,
    "rounds": 1,
    "grid_mm": 0.5,
    "segments": 7,
@@ -26,14 +26,14 @@
   {
    "board": "ecc83-pp",
    "result": "sat",
-   "t_s": 0.127,
+   "t_s": 0.057,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
-   "vias_per_connection": 1,
+   "vias_per_connection": 2,
    "layers": [
     "F.Cu",
     "B.Cu"
@@ -42,8 +42,8 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 347.1,
-   "vias": 0,
+   "track_mm": 258.7,
+   "vias": 1,
    "kicad": {
     "errors": {},
     "open": 0
@@ -52,14 +52,14 @@
   {
    "board": "ecc83-pp",
    "result": "sat",
-   "t_s": 1.415,
+   "t_s": 0.415,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
    "rounds": 1,
    "grid_mm": 0.25,
    "segments": 7,
-   "vias_per_connection": 1,
+   "vias_per_connection": 2,
    "layers": [
     "F.Cu",
     "B.Cu"
@@ -68,7 +68,7 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 348.5,
+   "track_mm": 260.3,
    "vias": 0,
    "kicad": {
     "errors": {},
@@ -78,10 +78,10 @@
   {
    "board": "ecc83-pp_v2",
    "result": "unknown",
-   "t_s": 40.002,
-   "conflicts": 1930,
-   "decisions": 8661,
-   "searches": 248209,
+   "t_s": 300.0,
+   "conflicts": 71819,
+   "decisions": 104600,
+   "searches": 2400538,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
@@ -95,14 +95,14 @@
   {
    "board": "ecc83-pp_v2",
    "result": "sat",
-   "t_s": 0.211,
+   "t_s": 0.054,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
-   "vias_per_connection": 1,
+   "vias_per_connection": 2,
    "layers": [
     "F.Cu",
     "B.Cu"
@@ -111,7 +111,7 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 402.5,
+   "track_mm": 294.5,
    "vias": 3,
    "kicad": {
     "errors": {},
@@ -121,14 +121,14 @@
   {
    "board": "sonde_xilinx",
    "result": "sat",
-   "t_s": 2.174,
+   "t_s": 6.995,
    "conflicts": 0,
-   "decisions": 4,
-   "searches": 98,
-   "rounds": 1,
+   "decisions": 8,
+   "searches": 107,
+   "rounds": 2,
    "grid_mm": 0.635,
    "segments": 7,
-   "vias_per_connection": 1,
+   "vias_per_connection": 2,
    "layers": [
     "F.Cu",
     "B.Cu"
@@ -137,8 +137,8 @@
    "connections": 66,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 1338.9,
-   "vias": 11,
+   "track_mm": 980.6,
+   "vias": 15,
    "kicad": {
     "errors": {},
     "open": 0
@@ -147,14 +147,14 @@
   {
    "board": "sonde_xilinx",
    "result": "sat",
-   "t_s": 7.504,
+   "t_s": 5.166,
    "conflicts": 0,
-   "decisions": 0,
-   "searches": 66,
+   "decisions": 7,
+   "searches": 94,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
-   "vias_per_connection": 1,
+   "vias_per_connection": 2,
    "layers": [
     "F.Cu",
     "B.Cu"
@@ -163,8 +163,8 @@
    "connections": 66,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 1315.4,
-   "vias": 5,
+   "track_mm": 727.8,
+   "vias": 9,
    "kicad": {
     "errors": {},
     "open": 0
@@ -173,14 +173,14 @@
   {
    "board": "complex_hierarchy",
    "result": "sat",
-   "t_s": 24.863,
+   "t_s": 1.136,
    "conflicts": 0,
    "decisions": 0,
    "searches": 112,
-   "rounds": 2,
+   "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
-   "vias_per_connection": 1,
+   "vias_per_connection": 2,
    "layers": [
     "F.Cu",
     "B.Cu"
@@ -189,8 +189,8 @@
    "connections": 112,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 2258.7,
-   "vias": 20,
+   "track_mm": 1432.4,
+   "vias": 11,
    "kicad": {
     "errors": {
      "silk_overlap": 1
@@ -200,38 +200,72 @@
   },
   {
    "board": "pic_programmer",
-   "result": "unknown",
-   "t_s": 43.548,
+   "result": "sat",
+   "t_s": 8.696,
    "conflicts": 0,
-   "decisions": 1,
+   "decisions": 0,
    "searches": 125,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
-   "vias_per_connection": 1,
+   "vias_per_connection": 2,
    "layers": [
     "F.Cu",
     "B.Cu"
    ],
    "nets": 34,
-   "connections": 125
+   "connections": 125,
+   "verify_ok": true,
+   "problems": [],
+   "track_mm": 2040.6,
+   "vias": 13,
+   "kicad": {
+    "errors": {},
+    "open": 0
+   }
   },
   {
    "board": "multichannel_mixer",
+   "result": "sat",
+   "t_s": 34.741,
+   "conflicts": 0,
+   "decisions": 0,
+   "searches": 200,
+   "rounds": 1,
+   "grid_mm": 0.3175,
+   "segments": 7,
+   "vias_per_connection": 2,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 79,
+   "connections": 200,
+   "verify_ok": true,
+   "problems": [],
+   "track_mm": 2477.8,
+   "vias": 51,
+   "kicad": {
+    "errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "interf_u",
    "result": "unknown",
-   "t_s": 43.321,
+   "t_s": 310.14,
    "conflicts": 0,
    "decisions": 1,
    "searches": 200,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
-   "vias_per_connection": 1,
+   "vias_per_connection": 2,
    "layers": [
     "F.Cu",
     "B.Cu"
    ],
-   "nets": 79,
+   "nets": 110,
    "connections": 200
   }
  ]

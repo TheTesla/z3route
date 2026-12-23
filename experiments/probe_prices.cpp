@@ -29,7 +29,7 @@ int main(int argc, char** argv) {
             long dear = -1; Way keep;
             for (int t = 0; t < T; t++) if (tr[t].net == i) {
                 for (int c = 0; c < s.C; c++) s.price[c] = s.val[s.var(i, c)] < 0 ? s.INF : y[c];
-                Way q; if (!s.cheapest(tr[t], q)) { puts("{\"proof\": true, \"ratio\": null}"); return 0; }
+                Way q; s.w = X + 1; s.h = Y + 1; if (!s.cheapest(tr[t], q)) { puts("{\"proof\": true, \"ratio\": null}"); return 0; }
                 std::sort(q.cells.begin(), q.cells.end()); q.cells.erase(std::unique(q.cells.begin(), q.cells.end()), q.cells.end());
                 long c = 0; for (int z : q.cells) c += y[z];
                 if (c > dear) { dear = c; keep = q; }

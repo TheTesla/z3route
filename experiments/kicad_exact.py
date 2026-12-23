@@ -3,8 +3,8 @@
   python experiments/kicad_exact.py board.kicad_pcb --layers B.Cu --grid 0.5 --segments 8 --out out
 
 "unsat" is a proof for this model only: 45-degree tracks on the given grid, at
-most --segments per connection, --vias per connection, every connection from the
-first pin of its net, distances rounded up to the grid.  "sat" is checked by the
+most --segments and --vias per connection, connections from pin to pin along the
+shortest spanning tree of each net (they may share copper), distances rounded up to the grid.  "sat" is checked by the
 independent design rule check of kicad_route.py.  Needs a grid point in every pad.
 """
 import argparse
@@ -69,7 +69,7 @@ def common(values, g):
     return max(sorted(c), key=c.get)
 
 
-def model(board, layers, g, segments, vias, use_planes):
+def model(board, layers, g, segments, vias, use_planes, star=False):
     """Text for exact_layers.cpp and what is needed to translate the answer."""
     pads = {}
     for i in board.items:
@@ -142,8 +142,21 @@ def model(board, layers, g, segments, vias, use_planes):
                 raise NotPossible(f"no grid point in pad {i.name} of {n} where a track keeps the distances; try another grid")
             u, v = min(near, key=lambda q: math.dist(back(*q), i.centre))
             spots.append((u, v, layers.index(on[0]) if len(on) < len(layers) else -2, area))
-        root = min(spots, key=lambda s: max(max(abs(s[0] - q[0]), abs(s[1] - q[1])) for q in spots))
-        lines += [(k, *root[:3], *q[:3]) for q in spots if q is not root and not (q[:2] == root[:2] or (q[3].intersects(root[3]) and q[2] == root[2]))]
+        def far(p, q):                                       # length with 45-degree bends; 0 where the pads overlap anyway
+            u, v = abs(p[0] - q[0]), abs(p[1] - q[1])
+            joined = p[:2] == q[:2] or (q[3].intersects(p[3]) and q[2] == p[2])
+            return 0 if joined else max(u, v) + 0.4142 * min(u, v)
+        if star:
+            root = min(spots, key=lambda s: max(max(abs(s[0] - q[0]), abs(s[1] - q[1])) for q in spots))
+            links = [(root, q) for q in spots if q is not root]
+        else:                                                # shortest spanning tree over the pins
+            inside, outside, links = spots[:1], spots[1:], []
+            while outside:
+                p, q = min(((p, q) for p in inside for q in outside), key=lambda e: far(*e))
+                links.append((p, q))
+                inside.append(q)
+                outside.remove(q)
+        lines += [(k, *p[:3], *q[:3]) for p, q in links if far(p, q)]
     text = [f"{len(lines)} {segments + 1} {W} {H} {len(layers)} {vias}"] + [" ".join(map(str, t)) for t in lines]
     # exact_layers.cpp numbers nets by trace; every net here has a trace unless its pads overlap
     if {t[0] for t in lines} != set(range(len(names))):
@@ -172,10 +185,10 @@ def items_of(names, lines, paths, back, rule, layers, copper):
     return out
 
 
-def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1, exe=None):
+def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1, exe=None, star=False):
     import run_exact
     board = kio.load(path)
-    text, names, lines, put, back, rule = model(board, layers, g, segments, vias, use_planes)
+    text, names, lines, put, back, rule = model(board, layers, g, segments, vias, use_planes, star)
     t_end, spent = time.perf_counter() + limit, 0.0
     for again in range(20):
         r = json.loads(subprocess.run([exe or run_exact.binary("exact_layers.cpp"), str(max(0.1, t_end - time.perf_counter())), str(seed)], input=text, capture_output=True, text=True, check=True).stdout)
@@ -210,7 +223,8 @@ def main():
     ap.add_argument("--layers", default="F.Cu,B.Cu")
     ap.add_argument("--grid", type=float, default=0.5)
     ap.add_argument("--segments", type=int, default=7)
-    ap.add_argument("--vias", type=int, default=1)
+    ap.add_argument("--vias", type=int, default=2)
+    ap.add_argument("--star", action="store_true", help="connect every pin with the first one instead of along the shortest spanning tree")
     ap.add_argument("--use-planes", action="store_true")
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--seed", type=int, default=1)
@@ -218,7 +232,7 @@ def main():
     a = ap.parse_args()
     layers = a.layers.split(",")
     try:
-        r = solve(a.pcb, layers, a.grid, a.segments, a.vias if len(layers) > 1 else 0, a.use_planes, a.timeout, a.seed)
+        r = solve(a.pcb, layers, a.grid, a.segments, a.vias if len(layers) > 1 else 0, a.use_planes, a.timeout, a.seed, star=a.star)
     except NotPossible as e:
         r = {"result": "not applicable", "message": str(e)}
     text = r.pop("text", None)

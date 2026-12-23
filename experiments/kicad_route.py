@@ -16,7 +16,8 @@ Incomplete search: "unknown" is not UNSAT.
 Weighted length (--optimize SECONDS, --weights FILE): once complete, nets are
 rerouted to lower  sum of weight * (track length + via_mm per via).  A net may
 push lighter ones aside if the sum still falls.  FILE (JSON): {"via_mm": 3,
-"classes": {"Power": 5}, "nets": {"XTAL*": 10}, "max_mm": {"XTAL1": 8}}; a net
+"classes": {"Power": 5}, "nets": {"XTAL*": 10}, "max_mm": {"XTAL1": 8},
+"layers": {"In1.Cu": 2}} (price per layer, board_engine.py only); a net
 pattern beats its class, default 1; exceeding max_mm costs 100 per mm.  A
 heuristic: the printed lower bound shows how much could be left at most.
 """
@@ -34,6 +35,8 @@ from itertools import combinations
 
 import bitwuzla
 from bitwuzla import Kind
+import numpy as np
+import shapely
 from shapely import STRtree, set_precision
 from shapely.geometry import LineString, MultiPoint, Point, Polygon
 from shapely.ops import polygonize, unary_union
@@ -48,8 +51,13 @@ SEP = "|"
 
 
 def shape(it):
-    h = MultiPoint(it.pts).convex_hull
-    return h.buffer(it.r, 32) if it.r else h
+    """True copper shape; kept at the item, as it is needed many times."""
+    key = (it.r, *map(tuple, it.pts))
+    old = it.__dict__.get("_shape")
+    if old is None or old[0] != key:
+        h = MultiPoint(it.pts).convex_hull
+        old = it.__dict__["_shape"] = key, h.buffer(it.r, 32) if it.r else h
+    return old[1]
 
 
 def iv_points(ps):
@@ -445,8 +453,37 @@ def on_plane(it, planes):
     return any(l in it.layers for l in planes)
 
 
+NECK = 0.02                                                  # mm, see fills
+
+
+def relief(z, i):
+    """Is this pad of the zone's own net connected by bridges (True), solid (False) or not at all (None)?"""
+    mode = {0: "no", 1: "thermal", 2: "yes", 3: "thru"}.get(i.connect, z.pads)
+    return None if mode == "no" else mode == "thermal" or (mode == "thru" and i.drill > 0)
+
+
+def bridges(z, i, s):
+    """The four bridges of a thermal relief: [(end point behind the ring, copper)]."""
+    c, box = s.centroid, s.minimum_rotated_rectangle
+    round_pad = len(i.pts) == 1
+    p, q = box.exterior.coords[:2]
+    ang = math.pi / 4 if round_pad else math.atan2(q[1] - p[1], q[0] - p[0])
+    ring, out = s.buffer(z.gap).exterior, []
+    for k in range(4):
+        ux, uy = math.cos(ang + k * math.pi / 2), math.sin(ang + k * math.pi / 2)
+        hit = LineString([(c.x, c.y), (c.x + 1e3 * ux, c.y + 1e3 * uy)]).intersection(ring)
+        t = Point(c.x, c.y).distance(hit) + z.width / 2 + 0.05
+        end = Point(c.x + t * ux, c.y + t * uy)
+        out.append((end, LineString([(c.x, c.y), (end.x, end.y)]).buffer(z.bridge / 2, cap_style="flat")))
+    return out
+
+
 def fills(board, items, net):
-    """[(layer, polygon)]: copper islands of the zones of a net between the given items."""
+    """[(layer, polygon)]: copper islands of the zones of a net between the given items.
+
+    Own pads with a thermal relief are cut out and joined again by those of
+    their four bridges that reach an island.  KiCad fills with its own rounding.  Necks up to NECK wider than the minimum
+    count as open here: better one track too many than a missing connection."""
     out, area = [], max(polygonize(unary_union([LineString(e) for e in board.edges])), key=lambda p: p.area, default=None)
     if area is None:
         return out
@@ -461,17 +498,35 @@ def fills(board, items, net):
         if z.net != net or len(z.pts) < 3:
             continue
         for l in z.layers:
-            cut = []
+            cut, whole, far = [], [], []
             for i, s in zip(items, shp):
                 if l in i.layers and (i.net != net or not net):
                     c = 0 if i.kind == "keepout" else max(z.clearance, own, i.clr, board.rules.of(i.net)["clearance"] if i.net else 0, mins["hole"] if i.kind == "hole" else 0)
-                    cut.append(s.buffer(c) if c else s)
+                    whole.append(s)
+                    far.append(c)
+            wide = shapely.buffer(np.array(whole, object), np.array(far, float), quad_segs=16) if whole else np.array([], object)
+            others = STRtree(wide)
+            ends = []
+            for i, s in zip(items, shp):
+                if i.kind == "pad" and i.net == net and net and l in i.layers and relief(z, i) is not False:
+                    cut.append(s.buffer(z.clearance if relief(z, i) is None else z.gap))
+                    if relief(z, i):
+                        ends += [(i, s, e, b) for e, b in bridges(z, i, s)]
             for y in board.zones:                            # zones of other nets with higher priority
                 if y.net != net and l in y.layers and y.priority > z.priority and len(y.pts) > 2:
                     cut.append(Polygon(y.pts).buffer(0).buffer(max(z.clearance, y.clearance, own)))
-            c = set_precision(Polygon(z.pts).buffer(0).intersection(inside).difference(unary_union(cut)), 1e-5)
-            c = set_precision(c.buffer(-z.width / 2), 1e-5).buffer(z.width / 2)   # too narrow necks are not filled
-            out += [(l, g) for g in getattr(c, "geoms", [c]) if g.geom_type == "Polygon" and g.area > 1e-6]
+            c = set_precision(Polygon(z.pts).buffer(0).intersection(inside).difference(unary_union([*wide, *cut])), 1e-5)
+            w = (z.width + NECK) / 2
+            c = set_precision(c.buffer(-w), 1e-5).buffer(w)   # too narrow necks are not filled
+            isl = [g for g in getattr(c, "geoms", [c]) if g.geom_type == "Polygon" and g.area > 1e-6]
+            more, tree = {}, STRtree(isl) if isl else None
+            for i, s, end, b in ends:
+                for k in tree.query(end, predicate="within").tolist() if tree else ():
+                    b = b.difference(unary_union(wide[others.query(b, predicate="intersects")]))     # no bridge through the clearance of others
+                    b = b.buffer(-w).buffer(w * 1.01)
+                    b = [x for x in getattr(b, "geoms", [b]) if x.intersects(isl[k]) and x.intersects(s)]
+                    more.setdefault(k, []).extend(b)
+            out += [(l, unary_union([g, *more[k]]) if more.get(k) else g) for k, g in enumerate(isl)]
     return out
 
 
@@ -843,13 +898,18 @@ def main(engine="sat"):
             if not left:
                 break
             whole = hit
-            for _ in range(4):                               # keep everything, join the islands by a few tracks
+            for _ in range(6):                               # join the islands by a few tracks; signals may move for this
+                if a.verbose:
+                    print(f"{time.strftime("%X")} islands: {[b for b in check(board, hit["items"], a.thin)[0]][:6]}", file=sys.stderr)
                 a.repair, a.extra = left, hit["items"]
                 more, t = board_engine.route(a.pcb, a)
                 dt += t
                 if not more or more["missing"]:
-                    break
-                hit = {**hit, "items": hit["items"] + more["items"], "cost": hit["cost"] + more["cost"]}
+                    a.seed += 100                            # another order of the nets
+                    continue
+                of_plane = {n for n, _ in board.planes}
+                hit = {**hit, "items": [i for i in hit["items"] if i.net in of_plane] + more["items"]}
+                hit["cost"] = sum(Cost(board, a.cfg).net(n, [i for i in hit["items"] if i.net == n]) for n in {i.net for i in hit["items"]})
                 print("plane islands joined:", *sorted(left), file=sys.stderr)
                 left = {b.partition(":")[0] for b in check(board, hit["items"], a.thin)[0] if b.endswith(" pieces")}
                 if not left:

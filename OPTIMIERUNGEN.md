@@ -1022,7 +1022,9 @@ gerade · `[ ]` offen
   Boards** mit Lagen, Vias und Netzklassen (V189): SRS-Board vollständig.
 - [x] **O211 — Exakter Löser noch einmal Faktor 100 (V190):** erreicht auf schweren Boards
   (Summe 142x, Median 612x ab 1 s), auf leichten nicht (Median 1,1x).
-- [ ] **O212 — ColdFire-Board (279 Netze, 4 Lagen):** ein Signal und Teile zweier Flächen offen.
+- [x] **O212 — ColdFire-Board (279 Netze, 4 Lagen):** vollständig, KiCad 0 Fehler (V194).
+- [ ] **O215 — Versorgungsflächen schonen:** Preis je Lage (`layers` in der Gewichtsdatei) ist da,
+  verlangsamt die Suche aber stark.
 - [~] **O213 — Exakter Löser:** Breite und Abstand fertig (V193); offen: Lagen, Verzweigungen,
   Beweisdateien für `unsat` (unabhängig prüfbar).
 - [ ] **O214 — Suche im Board-Kern:** mehr als 90 % der Zeit auf großen Boards; bessere Schranke.

@@ -62,6 +62,7 @@ class Item:
     drill: float = 0.0
     centre: tuple = None
     smd: bool = False
+    connect: int = -1        # zone_connect of a pad: 0 none, 1 thermal, 2 solid, 3 thermal if drilled, -1 as the zone says
 
 
 @dataclass
@@ -90,6 +91,9 @@ class Zone:
     clearance: float
     width: float             # minimum width of the copper
     priority: int
+    pads: str = "yes"        # own pads: yes = solid, thermal, thru = thermal for drilled pads, no
+    gap: float = 0.5         # thermal relief: ring around the pad and width of the bridges
+    bridge: float = 0.5
 
 
 @dataclass
@@ -236,7 +240,7 @@ def pad_item(p, at, ref, copper, net):
     if kind == "np_thru_hole":
         return Item("hole", "", frozenset(copper), [c], max(dv) / 2, f"{ref}.{number}", drill=max(dv), centre=c)
     return Item("pad", net, layers, pts, r, f"{ref}.{number}", (nums(p, "clearance") or [0])[0],
-                max(dv) if dv else 0.0, here((0, 0)), kind == "smd")
+                max(dv) if dv else 0.0, here((0, 0)), kind == "smd", int((nums(p, "zone_connect") or [-1])[0]))
 
 
 def load(path):
@@ -313,8 +317,10 @@ def load(path):
         ps = [tuple(float(v) for v in xy[1:3]) for xy in kids(kid(kid(z, "polygon"), "pts"), "xy")]
         area = abs(sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(ps, ps[1:] + ps[:1]))) / 2
         if net_of(z) and not kid(z, "keepout"):
-            cp = kid(z, "connect_pads") or []
-            zones.append(Zone(net_of(z), frozenset(ls), ps, (nums(cp, "clearance") or [0])[0], (nums(z, "min_thickness") or [0.25])[0], int((nums(z, "priority") or [0])[0])))
+            cp, fill = kid(z, "connect_pads") or [], kid(z, "fill") or []
+            zones.append(Zone(net_of(z), frozenset(ls), ps, (nums(cp, "clearance") or [0])[0], (nums(z, "min_thickness") or [0.25])[0], int((nums(z, "priority") or [0])[0]),
+                              {"yes": "yes", "no": "no", "thru_hole_only": "thru"}.get(str(cp[1]) if len(cp) > 1 else "", "thermal"),
+                              (nums(fill, "thermal_gap") or [0.5])[0], (nums(fill, "thermal_bridge_width") or [0.5])[0]))
         if kid(z, "keepout"):
             rule = {str(r[0]): str(r[1]) for r in kid(z, "keepout")[1:] if isinstance(r, list) and len(r) > 1}
             if rule.get("tracks") == rule.get("vias") == "allowed":

@@ -9,9 +9,11 @@
 //
 // stdin (written by board_engine.py):
 //   g nx ny L K hole_hole seconds optimize seed
+//   L x: price of a mm on this layer (>= 1)
 //   K x: half_width clearance via_radius drill_radius
 //   nitems, items: net layers fixed_clearance clr r drill cx cy smd n x y ...   (grid origin = 0, mm)
 //   nnets, nets: class weight via_cost plane ncomp {nidx idx...}
+//   nroutes, routes to start from: net nseg nvia {layer x y x y} {x y}   (may be moved)
 // stdout: lines "U net..." (out of reach even if others may be crossed), "T net layer x y x y", "V net x y", "P seconds cost open", "E"
 #include <algorithm>
 #include <chrono>
@@ -194,7 +196,7 @@ struct Router {
                     const size_t ix = edge(k, l, e, x, y);
                     if (es[ix] != FREE && es[ix] != n0(n) + 1) continue;
                     const int use = eu[ix]; if (use && press >= lim) continue;
-                    relax((l * N + id(u, v)) * 9 + e, c + (e & 1 ? 1.41421356 : 1) * unit + (d < 8 && e != d ? turn : 0) + (use ? press * use * g : 0) + hist[size_t(l) * N + id(u, v)] * hprice * g, s);
+                    relax((l * N + id(u, v)) * 9 + e, c + (e & 1 ? 1.41421356 : 1) * unit * price[l] + (d < 8 && e != d ? turn : 0) + (use ? press * use * g : 0) + hist[size_t(l) * N + id(u, v)] * hprice * g, s);
                 }
                 const size_t vi = size_t(k) * N + p;
                 if (back >= 0 && back / 9 / N == l && !hold[p] && (vs[vi] == FREE || vs[vi] == n0(n) + 1) && !(vu[vi] && press >= lim)) for (int m = 0; m < L; m++) if (m != l)
@@ -223,9 +225,11 @@ struct Router {
         std::sort(r.via.begin(), r.via.end()); r.via.erase(std::unique(r.via.begin(), r.via.end()), r.via.end());
         return ok;
     }
+    vector<double> price;                                    // per layer
+    vector<char> given;                                      // nets with a route to start from
     vector<int> real; int n0(int n) const { return real[n]; }
     double hprice = 0;
-    double length(int n) const { double s = 0; for (auto& e : route[n].seg) { const int a = std::abs(e.x1 - e.x0), b = std::abs(e.y1 - e.y0); s += (std::max(a, b) + 0.41421356 * std::min(a, b)) * g; } return nets[n].weight * (s + nets[n].via * route[n].via.size()); }
+    double length(int n) const { double s = 0; for (auto& e : route[n].seg) { const int a = std::abs(e.x1 - e.x0), b = std::abs(e.y1 - e.y0); s += (std::max(a, b) + 0.41421356 * std::min(a, b)) * g * price[e.l]; } return nets[n].weight * (s + nets[n].via * route[n].via.size()); }
     double total() const { double s = 0; for (size_t n = 0; n < nets.size(); n++) s += length(n); return s; }
     void print(double t0, const vector<Route>& r, const vector<int>& open, double cost) {
         for (size_t n = 0; n < nets.size(); n++) { for (auto& s : r[n].seg) printf("T %zu %d %d %d %d %d\n", n, s.l, s.x0, s.y0, s.x1, s.y1); for (auto [x, y] : r[n].via) printf("V %zu %d %d\n", n, x, y); }
@@ -236,15 +240,18 @@ struct Router {
         const double t0 = now(); const int M = nets.size(); double press = 1, best = 1e18; vector<int> order(M), fails(M);
         for (int i = 0; i < M; i++) order[i] = i;
         std::sort(order.begin(), order.end(), [&](int a, int b) { return nets[a].plane != nets[b].plane ? nets[a].plane > nets[b].plane : nets[a].weight > nets[b].weight; });
-        for (int n : order) { fails[n] = !path(n, press, 1e9); mark(n, 1); }
-        size_t least = M + 1; vector<Route> keep;
+        for (int n : order) { if (given[n]) fails[n] = 0; else fails[n] = !path(n, press, 1e9); mark(n, 1); }
+        size_t fewest = M + 1; int since = 0;
         for (int round = 0; now() - t0 < seconds; round++) {
             vector<int> bad; for (int n = 0; n < M; n++) if (shared(n, true)) bad.push_back(n);
             size_t open = 0; for (int f : fails) open += f;
             if (!round && open) { printf("U"); for (int n = 0; n < M; n++) if (fails[n]) printf(" %d", n); puts(""); fflush(stdout); }     // out of reach even with all others passable: grid too coarse, or impossible
             if (bad.empty()) break;
             if (round % 10 == 0) fprintf(stderr, "round %d: %zu in conflict, %zu unreachable, %.1f s\n", round, bad.size(), open, now() - t0);
-            press = std::min(press * 1.3, 200.); hprice = 0.5;
+            press = std::min(press * 1.3, 200.);
+            // the same few nets push each other to and fro: let the past count more
+            if (bad.size() < fewest) { fewest = bad.size(); since = round; }
+            hprice = 0.5 * std::pow(1.25, std::clamp(round - since - 5, 0, 20));
             std::shuffle(bad.begin(), bad.end(), rng);
             for (int n : bad) { if (!shared(n, false)) continue; mark(n, -1); fails[n] = !path(n, press, 1e9); mark(n, 1); }
         }
@@ -287,7 +294,8 @@ struct Router {
 int main() {
     Router R; double seconds, optimize; int seed, n;
     if (scanf("%lf %d %d %d %d %lf %lf %lf %d", &R.g, &R.nx, &R.ny, &R.L, &R.K, &R.hh, &seconds, &optimize, &seed) != 9) return 2;
-    R.rng.seed(seed); R.cls.resize(R.K);
+    R.rng.seed(seed); R.cls.resize(R.K); R.price.resize(R.L);
+    for (double& p : R.price) if (scanf("%lf", &p) != 1) return 2;
     for (auto& c : R.cls) if (scanf("%lf %lf %lf %lf", &c.w, &c.clr, &c.via, &c.drill) != 4) return 2;
     if (scanf("%d", &n) != 1) return 2;
     R.items.resize(n);
@@ -295,5 +303,13 @@ int main() {
     if (scanf("%d", &n) != 1) return 2;
     R.nets.resize(n); R.real.resize(n);
     for (int j = 0; j < n; j++) { auto& t = R.nets[j]; int c; if (scanf("%d %d %lf %lf %d %d", &R.real[j], &t.cls, &t.weight, &t.via, &t.plane, &c) != 6) return 2; t.comp.resize(c); for (auto& v : t.comp) { int m; if (scanf("%d", &m) != 1) return 2; v.resize(m); for (int& i : v) if (scanf("%d", &i) != 1) return 2; } }
-    R.setup(); R.run(seconds, optimize);
+    R.setup(); R.given.assign(R.nets.size(), 0);
+    if (scanf("%d", &n) != 1) return 2;
+    while (n--) {
+        int j, s, v; if (scanf("%d %d %d", &j, &s, &v) != 3) return 2;
+        R.given[j] = 1; auto& r = R.route[j]; r.seg.resize(s); r.via.resize(v);
+        for (auto& e : r.seg) if (scanf("%d %d %d %d %d", &e.l, &e.x0, &e.y0, &e.x1, &e.y1) != 5) return 2;
+        for (auto& [x, y] : r.via) if (scanf("%d %d", &x, &y) != 2) return 2;
+    }
+    R.run(seconds, optimize);
 }

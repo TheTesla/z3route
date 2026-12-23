@@ -2,6 +2,12 @@
  "freerouting": "fr.jar",
  "limit_s": 300,
  "jobs": 4,
+ "cpus": 16,
+ "load": [
+  12.60302734375,
+  12.82666015625,
+  14.3896484375
+ ],
  "runs": [
   {
    "board": "ecc83-pp",
@@ -25,9 +31,9 @@
     "open": 0
    },
    "ours": {
-    "wall_s": 11.0,
+    "wall_s": 10.8,
     "result": "sat",
-    "first_s": 0.082,
+    "first_s": 0.067,
     "mm": 131.0,
     "vias": 0,
     "own_check": true,
@@ -60,9 +66,9 @@
     "open": 0
    },
    "ours": {
-    "wall_s": 10.8,
+    "wall_s": 11.2,
     "result": "sat",
-    "first_s": 0.082,
+    "first_s": 0.059,
     "mm": 133.6,
     "vias": 0,
     "own_check": true,
@@ -98,9 +104,9 @@
     "open": 1
    },
    "ours": {
-    "wall_s": 23.1,
+    "wall_s": 26.7,
     "result": "sat",
-    "first_s": 0.413,
+    "first_s": 0.386,
     "mm": 412.4,
     "vias": 8,
     "own_check": true,
@@ -140,9 +146,9 @@
     "open": 86
    },
    "ours": {
-    "wall_s": 11.7,
+    "wall_s": 15.4,
     "result": "sat",
-    "first_s": 0.285,
+    "first_s": 0.558,
     "mm": 839.4,
     "vias": 1,
     "own_check": true,
@@ -180,9 +186,9 @@
     "open": 1
    },
    "ours": {
-    "wall_s": 11.7,
+    "wall_s": 19.2,
     "result": "sat",
-    "first_s": 0.404,
+    "first_s": 0.665,
     "mm": 1288.5,
     "vias": 1,
     "own_check": true,
@@ -219,17 +225,17 @@
     "open": 3
    },
    "ours": {
-    "wall_s": 136.8,
+    "wall_s": 94.9,
     "result": "sat",
-    "first_s": 77.871,
-    "mm": 4584.4,
-    "vias": 92,
+    "first_s": 14.077,
+    "mm": 4315.0,
+    "vias": 74,
     "own_check": true,
     "grid_mm": 0.25,
-    "narrow": 1,
+    "narrow": 0,
     "copper_errors": {},
     "other_errors": {
-     "starved_thermal": 2
+     "starved_thermal": 4
     },
     "open": 0
    }
@@ -262,18 +268,16 @@
     "open": 0
    },
    "ours": {
-    "wall_s": 51.7,
+    "wall_s": 70.0,
     "result": "sat",
-    "first_s": 1.162,
-    "mm": 1984.4,
-    "vias": 44,
+    "first_s": 1.286,
+    "mm": 1752.7,
+    "vias": 32,
     "own_check": true,
     "grid_mm": 0.25,
     "narrow": 0,
     "copper_errors": {},
-    "other_errors": {
-     "starved_thermal": 1
-    },
+    "other_errors": {},
     "open": 0
    }
   },
@@ -304,11 +308,11 @@
     "open": 0
    },
    "ours": {
-    "wall_s": 69.3,
+    "wall_s": 97.3,
     "result": "sat",
-    "first_s": 12.728,
-    "mm": 500.8,
-    "vias": 57,
+    "first_s": 3.58,
+    "mm": 425.4,
+    "vias": 51,
     "own_check": true,
     "grid_mm": 0.1,
     "narrow": 0,
@@ -336,18 +340,19 @@
     "result": false
    },
    "ours": {
-    "wall_s": 179.7,
-    "result": "partial",
-    "first_s": null,
-    "mm": 6621.1,
-    "vias": 315,
-    "own_check": false,
+    "wall_s": 442.1,
+    "result": "sat",
+    "first_s": 154.168,
+    "mm": 6791.3,
+    "vias": 313,
+    "own_check": true,
     "grid_mm": 0.25,
     "narrow": 20,
     "copper_errors": {},
     "other_errors": {},
-    "open": 31
+    "open": 0
    }
   }
- ]
+ ],
+ "note": "Freerouting: earlier run on a less loaded machine (its better times); this work: final code, other jobs were using about half of the 16 threads"
 }

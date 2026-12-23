@@ -97,7 +97,7 @@ def main():
         layers = "F.Cu,B.Cu" if layers == 2 else "F.Cu,In1.Cu,In2.Cu,B.Cu"
         t0 = time.time()
         subprocess.run([sys.executable, HERE + "/board_engine.py", d + "/ungeroutet.kicad_pcb", "--use-planes", "--layers", layers, "--grid", "0.1" if n in a.fine else "0.25",
-                        "--jobs", str(a.jobs), "--timeout", str(a.limit // 3), "--optimize", "10", "--out", d + "/neu"], stdin=subprocess.DEVNULL, capture_output=True)
+                        "--jobs", str(a.jobs), "--timeout", str(a.limit * 4 // 5), "--optimize", "10", "--out", d + "/neu"], stdin=subprocess.DEVNULL, capture_output=True)
         with open(d + "/neu.json") as f:
             r = json.load(f)
         row["ours"] = {"wall_s": round(time.time() - t0, 1), "result": r["result"]}
@@ -106,7 +106,7 @@ def main():
         rows.append(row)
         print(json.dumps(row), flush=True)
         with open(a.out, "w") as f:
-            json.dump({"freerouting": os.path.basename(a.jar), "limit_s": a.limit, "jobs": a.jobs, "runs": rows}, f, indent=1)
+            json.dump({"freerouting": os.path.basename(a.jar), "limit_s": a.limit, "jobs": a.jobs, "cpus": os.cpu_count(), "load": os.getloadavg(), "runs": rows}, f, indent=1)
 
 
 if __name__ == "__main__":

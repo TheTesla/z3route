@@ -53,11 +53,14 @@ def problem(board, a, seed):
             continue
         mine = [i for i in board.items if i.net == n and i.kind in ("pad", "track", "via")]
         if getattr(a, "repair", None):                       # only join the pieces of this net's cut planes
-            if n not in a.repair:
+            if n not in a.repair and n not in board.moving:
                 continue
-            if n not in board.pieces:
-                board.pieces[n] = kr.components(mine, (), kr.fills(board, board.items, n))
-            ls, comps = [], board.pieces[n]
+            if n not in a.repair:
+                ls, comps = [], kr.components(mine, ())
+            else:
+                if n not in board.pieces:
+                    board.pieces[n] = kr.components(mine, (), kr.fills(board, board.items + sum(board.moving.values(), []), n))
+                ls, comps = [], board.pieces[n]
         else:
             ls = [l for x, l in board.planes if x == n and n not in getattr(a, "cut", ())]
             comps = kr.components(mine, ls)
@@ -71,8 +74,16 @@ def problem(board, a, seed):
             nets.append(f"{num[n]} {classes.index(thin.get(eng[-1], rule(n)))} {cost.weight(n):g} {cost.via:g} {int(bool(ls))} {len(g)} " +
                         " ".join(f"{len(c)} " + " ".join(str(index[id(i)]) for i in c) for c in g))
     head = [f"{a.grid} {r.n[0] + 2} {r.n[1] + 2} {len(layers)} {len(classes)} {m['hole_hole']} {a.timeout} {a.optimize} {seed}"]
+    price = a.cfg.get("layers") or {}                        # price of a mm per layer, e.g. {"In1.Cu": 2} to keep a plane whole
+    head += [" ".join(f"{max(1.0, float(price.get(l, 1))):g}" for l in layers)]
     head += [f"{w / 2} {c} {v / 2} {d / 2}" for w, c, v, d in classes]
-    return "\n".join(head + [str(len(out))] + out + [str(len(nets))] + nets) + "\n", r, eng
+    start, at = [], lambda p: "%d %d" % tuple(round((p[k] - r.o[k]) / a.grid) for k in (0, 1))
+    for k, n in enumerate(eng):                              # routes of an earlier run, free to move
+        its = board.moving.get(n) if n not in (getattr(a, "repair", None) or ()) else None
+        if its:
+            t, v = [i for i in its if i.kind == "track"], [i for i in its if i.kind == "via"]
+            start.append(" ".join([f"{k} {len(t)} {len(v)}"] + [f"{layers.index(next(iter(i.layers)))} {at(i.pts[0])} {at(i.pts[1])}" for i in t] + [at(i.centre) for i in v]))
+    return "\n".join(head + [str(len(out))] + out + [str(len(nets))] + nets + [str(len(start))] + start) + "\n", r, eng
 
 
 def route(path, a):
@@ -114,8 +125,12 @@ def route(path, a):
 
 def board_of(path, a):
     board = kio.load(path)
-    board.items += getattr(a, "extra", [])                   # tracks kept from an earlier run
-    board.pieces = {}
+    planes, board.pieces, board.moving = {n for n, _ in board.planes}, {}, {}
+    for i in getattr(a, "extra", []):                        # an earlier run: vias to planes stay, other nets may move
+        if i.net in planes:
+            board.items.append(i)
+        else:
+            board.moving.setdefault(i.net, []).append(i)
     return board
 
 

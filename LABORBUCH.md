@@ -5057,3 +5057,27 @@ Netze und Inseln weiterhin nur mit `polyroute.py`.
 
 Belastung (150 dichte Boards, 4-7 Netze, bis 7 Segmente, A=2, B=3, 5 s): 147 entschieden,
 Median 2 ms, 3 offen. Offen ist also noch die Geschwindigkeit bei engen Boards mit Breite.
+
+
+## V194 — ColdFire-Board vollständig; Wärmestopps (2026-12-23)
+
+`kit-dev-coldfire-xilinx_5213`: 279 Netze, 4 Lagen, KiCad 0 Fehler, 0 offen, 442 s unter
+Fremdlast. Damit sind alle neun Boards aus V191 vollständig (`real_boards.json` neu).
+
+**Ursache des Scheiterns:** Beim Verbinden zerschnittener Flächen waren alle Signale fest.
+Jetzt beginnt die Verhandlung mit den vorhandenen Bahnen und darf sie verschieben; bei
+Misserfolg neuer Startwert statt Neuanfang. Pendeln weniger Netze: der
+Erinnerungspreis wächst, wenn die Zahl der Konflikte nicht mehr sinkt.
+
+**Eigene Prüfung war falsch, KiCad fand es:** GND galt als verbunden, obwohl der
+Wärmestopp um ein eigenes Pad eine Engstelle trennte. `fills()` bildet nun Wärmestopps und
+Stege nach, Engstellen bis 0,02 mm über der Mindestbreite gelten als getrennt. Gegen KiCads
+gespeicherte Füllungen auf neun Originalboards und dem Airbag-Board: gleiche Zahl
+verbundener Teile je Netz. Berechnung rund dreimal so schnell.
+
+**Negativ:** Preis 3 für Leiterbahnen auf inneren Flächenlagen: Suche etwa halb so schnell,
+in 200 s keine Lösung. Bleibt als Einstellung, Voreinstellung 1.
+**Einschränkung:** Die Innenlagen sind stärker zerschnitten als im Original.
+**Messung:** Freerouting-Zeiten vom früheren Lauf mit weniger Last (unter Fremdlast
+lieferte es zwei weitere Boards nicht mehr), unsere unter Last ~15 auf 16 Threads.
+ColdFire mit 15 min für Freerouting (unter Last): laut Protokoll bestenfalls 6 offen, zuletzt 14.

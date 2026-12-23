@@ -108,6 +108,24 @@ class EngineSpecialCases(unittest.TestCase):
         self.assertEqual((r["result"], r["verify_ok"]), ("sat", True), r["problems"])
         self.assertIn("plane islands joined: GND", err)
 
+    def test_thermal_relief_cuts_a_narrow_neck(self):
+        """The ring around an own pad may be what separates a plane."""
+        sys.path.insert(0, HERE)
+        import kicad_io as kio
+        import kicad_route as kr
+        wall = "".join(f'(segment (start 10 {a}) (end 10 {b}) (width 0.2) (layer "B.Cu") (net 2))\n' for a, b in ((0.5, 6), (8, 13.5)))
+        pads = self.pad("C1", 4, 7, 3, "GND", "1 1", "B.Cu") + self.pad("C2", 16, 7, 3, "GND", "1 1", "B.Cu") + self.pad("C3", 10, 7, 3, "GND", "0.6 0.6", "B.Cu")
+        pieces = {}
+        for mode in ("yes", ""):
+            zone = f'(zone (net 3) (net_name "GND") (layer "B.Cu") (connect_pads {mode} (clearance 0.2)) (min_thickness 0.2) (fill yes (thermal_gap 0.5) (thermal_bridge_width 0.3)) (polygon (pts (xy 0 0) (xy 20 0) (xy 20 14) (xy 0 14))))'
+            with tempfile.TemporaryDirectory() as t:
+                with open(t + "/b.kicad_pcb", "w") as f:
+                    f.write(self.HEAD + pads + wall + zone + ")")
+                b = kio.load(t + "/b.kicad_pcb")
+            pieces[mode] = (len(kr.fills(b, b.items, "GND")), len(kr.components([i for i in b.items if i.net == "GND"], (), kr.fills(b, b.items, "GND"))))
+        # solid: one island through the gap; relief: two islands, joined by the bridges of C3
+        self.assertEqual(pieces, {"yes": (1, 1), "": (2, 1)})
+
 
 class Engine(unittest.TestCase):
     def route(self, board, *args):

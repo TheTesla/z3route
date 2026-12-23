@@ -18,9 +18,10 @@ DIR = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
 
 def solve(traces, n, X, Y, L, M, limit=60, seed=1, width=(), widths=None, blocks=()):
     """traces: (net, sx, sy, sl, ex, ey, el); width: a, b of tracks and a, b of vias;
-    widths: {net: the same for one net}; blocks: (net, layer, x0, y0, x1, y1, cut)"""
+    widths: {net: the same for one net}; blocks: (net, layer, x0, y0, x1, y1, cut), optionally
+    with the kind o, d or v as an eighth value"""
     text = f"{len(traces)} {n} {X} {Y} {L} {M}\n" + "".join(" ".join(map(str, t)) + "\n" for t in traces)
-    text += "".join("w %d %d %d %d %d\n" % (i, *w) for i, w in (widths or {}).items()) + "".join("o %d %d %d %d %d %d %d\n" % o for o in blocks)
+    text += "".join("w %d %d %d %d %d\n" % (i, *w) for i, w in (widths or {}).items()) + "".join("%s %d %d %d %d %d %d %d\n" % (o[7] if len(o) > 7 else "o", *o[:7]) for o in blocks)
     return json.loads(subprocess.run([run_exact.binary("exact_layers.cpp"), str(limit), str(seed), *map(str, width)], input=text, capture_output=True, text=True, check=True).stdout)
 
 
@@ -46,13 +47,13 @@ def cells_of(p, n, X, Y, L, M):
 
 
 def pads(t, L):
-    return {(2 * t[k], 2 * t[k + 1], l) for k in (1, 4) for l in range(L) if t[k + 2] in (-1, l)}
+    return {(2 * t[k], 2 * t[k + 1], l) for k in (1, 4) for l in range(L) if t[k + 2] in (-1, l)}                # -2 reserves nothing
 
 
 def check(traces, paths, n, X, Y, L, M):
     owner = {}
     for t, p in zip(traces, paths):
-        assert tuple(p[0][:2]) == t[1:3] and t[3] in (-1, p[0][2]) and tuple(p[-1][:2]) == t[4:6] and t[6] in (-1, p[-1][2]), "wrong ends"
+        assert tuple(p[0][:2]) == t[1:3] and t[3] in (-2, -1, p[0][2]) and tuple(p[-1][:2]) == t[4:6] and t[6] in (-2, -1, p[-1][2]), "wrong ends"
         for c in cells_of([tuple(q) for q in p], n, X, Y, L, M) | pads(t, L):
             assert owner.setdefault(c, t[0]) == t[0], "two nets touch"
 
@@ -70,7 +71,7 @@ def all_paths(t, n, X, Y, L, M):
                     break
                 new |= {(px + qx, py + qy, l), (2 * qx, 2 * qy, l)}
                 px, py = qx, qy
-                if (px, py) == t[4:6] and t[6] in (-1, l):
+                if (px, py) == t[4:6] and t[6] in (-2, -1, l):
                     out.add(frozenset(new | pads(t, L)))
                 if segs + 1 < n - 1:
                     go(px, py, l, d, segs + 1, vias, new)
@@ -79,7 +80,7 @@ def all_paths(t, n, X, Y, L, M):
                             if m != l:
                                 go(px, py, m, None, segs + 1, vias + 1, new | {(2 * px, 2 * py, k) for k in range(L)})
     for l in range(L):
-        if t[3] in (-1, l):
+        if t[3] in (-2, -1, l):
             go(t[1], t[2], l, None, 0, 0, {(2 * t[1], 2 * t[2], l)})
     small = []                                               # a superset of another path is never needed
     for c in sorted(out, key=len):
@@ -137,7 +138,7 @@ def lines(t, n, X, Y, L, M, width):
                 if not (a <= x <= X - a and a <= y <= Y - a):
                     break
                 q = p + [(x, y, l)]
-                if (x, y) == t[4:6] and t[6] in (-1, l):
+                if (x, y) == t[4:6] and t[6] in (-2, -1, l):
                     out.append(q)
                 if segs + 1 < n - 1:
                     go(q, d, segs + 1, vias)
@@ -146,16 +147,25 @@ def lines(t, n, X, Y, L, M, width):
                             go(q + [(x, y, m)], None, segs + 1, vias + 1)
     if all(a <= t[k] <= X - a and a <= t[k + 1] <= Y - a for k in (1, 4)):
         for l in range(L):
-            if t[3] in (-1, l):
+            if t[3] in (-2, -1, l):
                 go([(t[1], t[2], l)], None, 0, 0)
     return out
 
 
 def block_areas(o, L):
-    _, l, x0, y0, x1, y1, c = o
+    _, l, x0, y0, x1, y1, c = o[:7]
     c = min(c, (x1 - x0) / 2, (y1 - y0) / 2)                 # the tests only use cuts that leave a full octagon
     g = MultiPoint([(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]).convex_hull
     return [g if l in (-1, k) else box(-9, -9, -8, -8) for k in range(L)]
+
+
+def stops(o, net):
+    return (o[0] == net) == (o[7:] == ("d",)) and o[7:] != ("v",)
+
+
+def via_banned(p, net, blocks, L):
+    from shapely.geometry import Point
+    return any(o[7:] == ("v",) and o[0] == net and any(g.intersects(Point(u[:2])) for g in block_areas(o, L)) for o in blocks for u, v in zip(p, p[1:]) if u[2] != v[2])
 
 
 def possible_wide(traces, n, X, Y, L, M, width, widths=None, blocks=()):
@@ -164,11 +174,13 @@ def possible_wide(traces, n, X, Y, L, M, width, widths=None, blocks=()):
     default, widths = width, widths or {}
     for t in traces:
         width = widths.get(t[0], default)
-        bars = [block_areas(o, L) for o in blocks if o[0] != t[0]] + [[MultiPoint(octagon(x // 2, y // 2, *widths.get(o[0], default)[:2])).convex_hull if l == k else box(-9, -9, -8, -8) for k in range(L)]
+        bars = [block_areas(o, L) for o in blocks if stops(o, t[0])] + [[MultiPoint(octagon(x // 2, y // 2, *widths.get(o[0], default)[:2])).convex_hull if l == k else box(-9, -9, -8, -8) for k in range(L)]
                                              for o in traces if o[0] != t[0] for x, y, l in pads(o, L)]
         seen = {}
         for p in lines(t, n, X, Y, L, M, width):
             g = areas(p, t, L, width)
+            if via_banned(p, t[0], blocks, L):
+                continue
             if all(apart(g, b) for b in bars):
                 seen.setdefault(tuple(s.normalize().wkb for s in g), g)
         lists.append((t[0], sorted(seen.values(), key=lambda g: sum(s.area for s in g))))
@@ -184,12 +196,12 @@ def check_wide(traces, paths, n, X, Y, L, M, width, widths=None, blocks=()):
     for t, p in zip(traces, paths):
         width = (widths or {}).get(t[0], default)
         p = [tuple(q) for q in p]
-        assert p[0][:2] == t[1:3] and t[3] in (-1, p[0][2]) and p[-1][:2] == t[4:6] and t[6] in (-1, p[-1][2]), "wrong ends"
+        assert p[0][:2] == t[1:3] and t[3] in (-2, -1, p[0][2]) and p[-1][:2] == t[4:6] and t[6] in (-2, -1, p[-1][2]), "wrong ends"
         cells_of(p, n, X, Y, L, M)                           # bends, vias, number of segments
         g = areas(p, t, L, width)
         assert all(s.is_empty or box(0, 0, X, Y).covers(s) for s in g), "outside"
         assert all(i == t[0] or apart(g, u) for i, u in done), "two nets touch"
-        assert all(o[0] == t[0] or apart(g, block_areas(o, L)) for o in blocks), "obstacle touched"
+        assert all(not stops(o, t[0]) or apart(g, block_areas(o, L)) for o in blocks) and not via_banned(p, t[0], blocks, L), "obstacle touched"
         done.append((t[0], g))
 
 
@@ -275,12 +287,13 @@ class Layers(unittest.TestCase):
                     if rng.random() < 0.05 or all(max(abs(x - u), abs(y - v)) > (a + c if m != net else 0) for u, v, c, m in taken):
                         if (x, y) not in [q[:2] for q in p]:
                             taken.append((x, y, a, net))
-                            p.append((x, y, rng.randint(-1, L - 1)))
+                            p.append((x, y, rng.randint(-2, L - 1)))
                 traces += [(net, *p[0], *q) for q in p[1:]]
             blocks = []
             for _ in range(rng.randint(1, 4)):
                 x, y, w, h = rng.randint(-1, X), rng.randint(-1, Y), rng.randint(0, 5), rng.randint(0, 3)
-                blocks.append((rng.randint(-1, max(widths)), rng.randint(-1, L - 1), x, y, x + w, y + h, rng.randint(0, min(w, h) // 2)))
+                kind = rng.choice("odv")
+                blocks.append((rng.randint(-1 if kind == "o" else 0, max(widths)), -1 if kind == "v" else rng.randint(-1, L - 1), x, y, x + w, y + h, rng.randint(0, min(w, h) // 2), kind))
             case = traces, n, X, Y, L, M
             r, want = solve(*case, seed=seed, widths=widths, blocks=blocks), possible_wide(*case, None, widths, blocks)
             self.assertEqual(r["result"], "sat" if want else "unsat", (seed, case, widths, blocks))

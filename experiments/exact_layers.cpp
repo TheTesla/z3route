@@ -20,10 +20,12 @@
 //
 // arguments: time limit, seed, then optionally a, b of tracks and a, b of vias.
 // stdin: T n xmax ymax L M, then T lines "net sx sy sl ex ey el"; layer -1 = pad
-// through all layers.  Then any number of
+// through all layers, -2 = the same, but reserving nothing (its copper is given by obstacles).  Then any number of
 //   "w net a b va vb"             own widths of a net
 //   "o net l x0 y0 x1 y1 cut"     obstacle: closed rectangle with cut corners on
 //                                 layer l (-1: all), only this net may touch it (-1: none)
+//   "d net l x0 y0 x1 y1 cut"     the same, but closed only to this net
+//   "v net -1 x0 y0 x1 y1 cut"    this net must not place the middle of a via here
 // stdout: one JSON line.
 #include <algorithm>
 #include <chrono>
@@ -36,11 +38,32 @@
 using std::vector;
 static const int DX[8] = {0, 1, 1, 1, 0, -1, -1, -1}, DY[8] = {1, 1, 0, -1, -1, -1, 0, 1};
 static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+template <int N> struct Wide {                                  // N * 64 bits, as much of an integer as the rows need
+    uint64_t w[N];
+    Wide(uint64_t v = 0) : w{v} {}
+    explicit operator bool() const { uint64_t r = 0; for (uint64_t x : w) r |= x; return r; }
+    Wide operator~() const { Wide r; for (int i = 0; i < N; i++) r.w[i] = ~w[i]; return r; }
+    Wide& operator|=(const Wide& o) { for (int i = 0; i < N; i++) w[i] |= o.w[i]; return *this; }
+    Wide& operator&=(const Wide& o) { for (int i = 0; i < N; i++) w[i] &= o.w[i]; return *this; }
+    Wide& operator^=(const Wide& o) { for (int i = 0; i < N; i++) w[i] ^= o.w[i]; return *this; }
+    friend Wide operator|(Wide a, const Wide& b) { return a |= b; }
+    friend Wide operator&(Wide a, const Wide& b) { return a &= b; }
+    Wide operator<<(int n) const {
+        Wide r; const int q = n >> 6, k = n & 63;
+        for (int i = N; i-- > q;) r.w[i] = w[i - q] << k | (k && i > q ? w[i - q - 1] >> (64 - k) : 0);
+        return r;
+    }
+    Wide operator>>(int n) const {
+        Wide r; const int q = n >> 6, k = n & 63;
+        for (int i = 0; i + q < N; i++) r.w[i] = w[i + q] >> k | (k && i + q + 1 < N ? w[i + q + 1] << (64 - k) : 0);
+        return r;
+    }
+};
 template <class B> static inline B sh(B b, int dx) { return dx > 0 ? b << 1 : dx < 0 ? b >> 1 : b; }
 
 struct Trace { int net, sx, sy, sl, ex, ey, el; };
 struct Node { int x, y, l; };
-struct Block { int net, l, x0, y0, x1, y1, cut; };              // closed rectangle with cut corners; net -1: nobody may touch it
+struct Block { int net, l, x0, y0, x1, y1, cut; char kind; };              // closed rectangle with cut corners; net -1: nobody may touch it
 struct Way { vector<int> cells; vector<Node> pts; };           // corner points; a via repeats the point on the new layer
 
 struct Shape {                                                 // offsets to the covered cells, from a point [0] or a centre [1], to points [0] or centres [1]
@@ -63,7 +86,8 @@ template <class B> struct Solver {                           // B: one row of th
     int centre(int l, int x, int y) const { return l * 2 * A + A + y * W + x; }
     // --- clause learning -------------------------------------------------
     vector<int8_t> val; vector<int> lev, why, trail, lim; size_t head = 0;
-    vector<vector<int>> cls; vector<vector<int>> watch;        // literal 2v = a true, 2v+1 = a false
+    vector<vector<int>> cls; vector<int> spot; vector<vector<int>> lists{1};   // literal 2v = a true, 2v+1 = a false; lists[spot[literal]]: clauses watching it
+    void look(int lit, int id) { int& k = spot[lit]; if (!k) { k = lists.size(); lists.emplace_back(); } lists[k].push_back(id); }
     vector<double> act; double inc = 1; vector<char> seen;
     int var(int net, int c) const { return c * N + net; }
     bool isfalse(int lit) const { return val[lit >> 1] && (val[lit >> 1] > 0) == (lit & 1); }
@@ -89,18 +113,19 @@ template <class B> struct Solver {                           // B: one row of th
                     if (!val[w]) put(2 * w + 1, -2 - i);
                 }
             }
-            auto& ws = watch[lit ^ 1]; size_t keep = 0;
+            const int at = spot[lit ^ 1]; if (!at) continue;
+            vector<int> ws; ws.swap(lists[at]); size_t keep = 0;      // taken out, as look() may move the lists
             for (size_t k = 0; k < ws.size(); k++) {
                 auto& c = cls[ws[k]]; const int id = ws[k];
                 if (c[0] == (lit ^ 1)) std::swap(c[0], c[1]);
                 if (istrue(c[0])) { ws[keep++] = id; continue; }
                 size_t q = 2; while (q < c.size() && isfalse(c[q])) q++;
-                if (q < c.size()) { std::swap(c[1], c[q]); watch[c[1]].push_back(id); continue; }
+                if (q < c.size()) { std::swap(c[1], c[q]); look(c[1], id); continue; }
                 ws[keep++] = id;
-                if (isfalse(c[0])) { bad = c; for (k++; k < ws.size(); k++) ws[keep++] = ws[k]; ws.resize(keep); return false; }
+                if (isfalse(c[0])) { bad = c; for (k++; k < ws.size(); k++) ws[keep++] = ws[k]; ws.resize(keep); ws.swap(lists[at]); return false; }
                 put(c[0], id);
             }
-            ws.resize(keep);
+            ws.resize(keep); ws.swap(lists[at]);
         }
         return true;
     }
@@ -128,7 +153,7 @@ template <class B> struct Solver {                           // B: one row of th
         int back = 0; for (size_t q = 1; q < out.size(); q++) if (lev[out[q] >> 1] > back) { back = lev[out[q] >> 1]; std::swap(out[1], out[q]); }
         undo(back);
         if (out.size() == 1) put(out[0], -1);
-        else { cls.push_back(out); const int id = cls.size() - 1; watch[out[0]].push_back(id); watch[out[1]].push_back(id); put(out[0], id); }
+        else { cls.push_back(out); const int id = cls.size() - 1; look(out[0], id); look(out[1], id); put(out[0], id); }
         return true;
     }
     // --- reachability on bit rows: R[k][v][l][d] = points reached by the k-th segment ---
@@ -136,9 +161,10 @@ template <class B> struct Solver {                           // B: one row of th
     B* row(int k, int v, int l, int d) { return &R[size_t((((k * (M + 1) + v) * L + l) * 8 + d)) * H]; }
     B* vrow(int k, int v, int l) { return &V[size_t((k * (M + 1) + v) * L + l) * H]; }
     bool enter(int k, int v, int l, int d, int x, int y, const Trace& t) {      // may a segment k in direction d begin here?
-        if (k == 1) return !v && x == t.sx && y == t.sy && (t.sl < 0 || t.sl == l);
-        return (row(k - 1, v, l, (d + 1) & 7)[y] | row(k - 1, v, l, (d + 7) & 7)[y] | (v ? vrow(k - 1, v - 1, l)[y] : B(0))) >> x & 1;
+        if (k == 1) return !v && x == t.sx && y == t.sy && (t.sl < 0 || t.sl == l) && bool(OP[2 * l * H + y] >> x & 1);
+        return bool((row(k - 1, v, l, (d + 1) & 7)[y] | row(k - 1, v, l, (d + 7) & 7)[y] | (v ? vrow(k - 1, v - 1, l)[y] : B(0))) >> x & 1);
     }
+    vector<vector<B>> novia;                                   // per net: points where it must not have a via
     vector<B> OP, OV;                                          // where the centre line (as fr) and a via may be
     B erode(const Shape& s, int f, const B* fr, int y) {        // positions in row y whose octagon is free
         B r = full;
@@ -152,7 +178,7 @@ template <class B> struct Solver {                           // B: one row of th
         int y0 = 0, y1 = H, l0 = 0, l1 = L;
         if (c >= 0) { const int y = c / W % H, far = std::max(line().a, drill().a) + 1; l0 = c / (2 * A); l1 = l0 + 1; y0 = std::max(0, y - far); y1 = std::min(H, y + far + 1); }
         const B in = full >> 2 * line().a << line().a, iv = full >> 2 * drill().a << drill().a;
-        for (int y = y0; y < y1; y++) OV[y] = y >= drill().a && y < H - drill().a ? iv : 0;
+        for (int y = y0; y < y1; y++) OV[y] = y >= drill().a && y < H - drill().a ? iv & ~novia[cur][y] : 0;
         if (M && c >= 0) for (int l = 0; l < L; l++) if (l != l0) for (int y = y0; y < y1; y++) if (OV[y]) OV[y] &= erode(drill(), 0, fr + 2 * l * H, y);
         for (int l = l0; l < l1; l++) for (int y = y0; y < y1; y++) {
             const B* q = fr + 2 * l * H;
@@ -173,7 +199,7 @@ template <class B> struct Solver {                           // B: one row of th
                     B* F = row(k, v, l, d); const int dx = DX[d], dy = DY[d];
                     const B *b0 = k > 1 ? row(k - 1, v, l, (d + 1) & 7) : nullptr, *b1 = k > 1 ? row(k - 1, v, l, (d + 7) & 7) : nullptr, *b2 = k > 1 && v ? vrow(k - 1, v - 1, l) : nullptr;
                     auto begin = [&](int y) -> B {
-                        if (k == 1) return !v && y == t.sy && (t.sl < 0 || t.sl == l) ? B(1) << t.sx : B(0);
+                        if (k == 1) return !v && y == t.sy && (t.sl < 0 || t.sl == l) ? (B(1) << t.sx) & P[y] : B(0);
                         return b0[y] | b1[y] | (b2 ? b2[y] : B(0));
                     };
                     if (!dy) for (int y = 0; y < H; y++) {
@@ -229,7 +255,7 @@ template <class B> struct Solver {                           // B: one row of th
     int* cost(int k, int v, int l, int d) { return &D[size_t(((k * (M + 1) + v) * L + l) * 8 + d) * A]; }
     int* land(int k, int v, int l) { return &Z[size_t((k * (M + 1) + v) * L + l) * A]; }      // cheapest arrival by via on layer l
     int first(int k, int v, int l, int d, int x, int y, const Trace& t) {
-        if (k == 1) return !v && x == t.sx && y == t.sy && (t.sl < 0 || t.sl == l) ? 0 : INF;
+        if (k == 1) return !v && x == t.sx && y == t.sy && (t.sl < 0 || t.sl == l) && SP[cell(l, x, y)] < INF ? 0 : INF;
         const int p = y * W + x;
         return std::min({cost(k - 1, v, l, (d + 1) & 7)[p], cost(k - 1, v, l, (d + 7) & 7)[p], v ? land(k - 1, v - 1, l)[p] : INF});
     }
@@ -247,6 +273,7 @@ template <class B> struct Solver {                           // B: one row of th
         cur = t.net;
         std::fill(SP.begin(), SP.end(), 0); std::fill(VP.begin(), VP.end(), 0);
         for (int l = 0; l < L; l++) { for (int f = 0; f < 2; f++) add(&SP[size_t(2 * l + f) * A], line(), f, l); if (M) add(VP.data(), drill(), 0, l); }
+        for (int y = 0; y < H; y++) if (novia[cur][y]) for (int x = 0; x < W; x++) if (novia[cur][y] >> x & 1) VP[y * W + x] = INF;
         int best = INF; Hit h{};
         for (int k = 1; k <= K; k++) for (int v = 0; v <= M; v++) {
             for (int l = 0; l < L; l++) for (int d = 0; d < 8; d++) {
@@ -254,7 +281,7 @@ template <class B> struct Solver {                           // B: one row of th
                 // the last segment must head for the target on its layer, the one before must still be able to turn there
                 if (v >= k || (k == K && t.el >= 0 && t.el != l)) { std::fill(F, F + A, INF); continue; }
                 int* from = begin.data();                        // cheapest start of the segment at every point
-                if (k == 1) { std::fill(from, from + A, INF); if (t.sl < 0 || t.sl == l) from[t.sy * W + t.sx] = 0; }
+                if (k == 1) { std::fill(from, from + A, INF); if ((t.sl < 0 || t.sl == l) && SP[cell(l, t.sx, t.sy)] < INF) from[t.sy * W + t.sx] = 0; }
                 else {
                     const int *a = cost(k - 1, v, l, (d + 1) & 7), *b = cost(k - 1, v, l, (d + 7) & 7);
                     for (int p = 0; p < A; p++) from[p] = std::min(a[p], b[p]);
@@ -355,7 +382,7 @@ template <class B> struct Solver {                           // B: one row of th
         for (int v : denied) if (!val[v]) put(2 * v + 1, -1);
         for (auto& t : tr) for (int s = 0; s < 2; s++) for (int l = 0; l < L; l++) {
             const int x = s ? t.ex : t.sx, y = s ? t.ey : t.sy, p = s ? t.el : t.sl;
-            if (p >= 0 && p != l) continue;
+            if (p == -2 || (p >= 0 && p != l)) continue;
             cur = t.net;
             if (std::min({x, y, W - 1 - x, H - 1 - y}) < line().a) return "unsat";
             Way pad; cover(pad, line(), 0, l, x, y);
@@ -410,14 +437,18 @@ template <class B> struct Solver {                           // B: one row of th
     Solver(vector<Trace> t, int n, int W, int H, int L, int M, unsigned seed, double limit, vector<Shape> line, vector<Shape> drill, const vector<Block>& blocks)
         : lines(line), drills(drill), T(t.size()), K(n - 1), W(W), H(H), L(L), M(L > 1 ? M : 0), A(W * H), C(2 * L * W * H), tr(t), rng(seed), end(now() + limit) {
         for (auto& x : tr) N = std::max(N, x.net + 1);
-        full = W == int(8 * sizeof(B)) ? ~B(0) : (B(1) << W) - 1;
-        const size_t nv = size_t(C) * N; val.resize(nv); lev.resize(nv); why.resize(nv); seen.resize(nv); watch.resize(2 * nv); act.resize(C); used.resize(nv);
+        full = ~B(0) >> int(8 * sizeof(B) - W);
+        const size_t nv = size_t(C) * N; val.resize(nv); lev.resize(nv); why.resize(nv); seen.resize(nv); spot.resize(2 * nv); act.resize(C); used.resize(nv);
         hist.resize(C); price.resize(C); begin.resize(A); SP.resize(C); VP.resize(A); OP.resize(size_t(2) * L * H); OV.resize(H); nets.resize(C); freeb.assign(N, vector<B>(size_t(2) * L * H, full)); way.resize(T);
         const size_t st = size_t(K + 1) * (this->M + 1) * L; R.resize(st * 8 * H); V.resize(st * H); D.resize(st * 8 * A); Z.resize(st * A);
+        novia.assign(T, vector<B>(H, 0));
         for (auto& o : blocks) for (int l = 0; l < L; l++) if (o.l < 0 || o.l == l)
             for (int f = 0; f < 2; f++) for (int y = std::max(0, o.y0); y <= std::min(H - 1, o.y1); y++) for (int x = std::max(0, o.x0); x <= std::min(W - 1, o.x1); x++) {
                 const int u = 2 * x + f, v = 2 * y + f, e = std::min(u - 2 * o.x0, 2 * o.x1 - u), g = std::min(v - 2 * o.y0, 2 * o.y1 - v);
-                if (e >= 0 && g >= 0 && e + g >= 2 * o.cut) for (int i = 0; i < N; i++) if (i != o.net) denied.push_back(var(i, f ? centre(l, x, y) : cell(l, x, y)));
+                if (e >= 0 && g >= 0 && e + g >= 2 * o.cut) {
+                    if (o.kind == 'v') { if (!f) novia[o.net][y] |= B(1) << x; }
+                    else for (int i = 0; i < N; i++) if ((i != o.net) == (o.kind == 'o')) denied.push_back(var(i, f ? centre(l, x, y) : cell(l, x, y)));
+                }
             }
     }
 };
@@ -433,7 +464,7 @@ template <class B> static void solve(const vector<Trace>& tr, int n, int X, int 
     }
 }
 int main(int argc, char** argv) {
-    int T, n, X, Y, L, M; if (scanf("%d %d %d %d %d %d", &T, &n, &X, &Y, &L, &M) != 6 || T < 1 || n < 2 || X < 0 || X > 127 || Y < 0 || L < 1 || L > 8 || M < 0) { fprintf(stderr, "bad input\n"); return 2; }
+    int T, n, X, Y, L, M; if (scanf("%d %d %d %d %d %d", &T, &n, &X, &Y, &L, &M) != 6 || T < 1 || n < 2 || X < 0 || X > 511 || Y < 0 || L < 1 || L > 8 || M < 0) { fprintf(stderr, "bad input\n"); return 2; }
     vector<Trace> tr(T);
     for (auto& t : tr) {
         if (scanf("%d %d %d %d %d %d %d", &t.net, &t.sx, &t.sy, &t.sl, &t.ex, &t.ey, &t.el) != 7) { fprintf(stderr, "bad input\n"); return 2; }
@@ -445,12 +476,13 @@ int main(int argc, char** argv) {
     for (char kind; ok && scanf(" %c", &kind) == 1;) {
         int net, q[4]; Block o;
         if (kind == 'w') { ok = scanf("%d %d %d %d %d", &net, q, q + 1, q + 2, q + 3) == 5 && net >= 0 && net < T && good(q); if (ok) { line[net] = Shape(q[0], q[1]); drill[net] = Shape(q[2], q[3]); } }
-        else if (kind == 'o') { ok = scanf("%d %d %d %d %d %d %d", &o.net, &o.l, &o.x0, &o.y0, &o.x1, &o.y1, &o.cut) == 7 && o.net < T && o.l < L && o.x0 <= o.x1 && o.y0 <= o.y1 && o.cut >= 0; blocks.push_back(o); }
+        else if (kind == 'o' || kind == 'd' || kind == 'v') { o.kind = kind; ok = scanf("%d %d %d %d %d %d %d", &o.net, &o.l, &o.x0, &o.y0, &o.x1, &o.y1, &o.cut) == 7 && o.net < T && (kind == 'o' || o.net >= 0) && o.l < L && o.x0 <= o.x1 && o.y0 <= o.y1 && o.cut >= 0; blocks.push_back(o); }
         else ok = false;
     }
     if (!ok) { fprintf(stderr, "bad width or obstacle\n"); return 2; }
     const double t0 = now();
-    if (X < 64) solve<uint64_t>(tr, n, X, Y, L, M, argc, argv, line, drill, blocks, t0); else solve<unsigned __int128>(tr, n, X, Y, L, M, argc, argv, line, drill, blocks, t0);
+    auto go = X < 64 ? solve<uint64_t> : X < 128 ? solve<unsigned __int128> : X < 256 ? solve<Wide<4>> : solve<Wide<8>>;
+    go(tr, n, X, Y, L, M, argc, argv, line, drill, blocks, t0);
     printf("}\n");
     return 0;
 }

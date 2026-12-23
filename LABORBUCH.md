@@ -5322,3 +5322,36 @@ UB-Prüfung mit 150 Fällen sauber. Tempo ohne Hindernisse auf drei Gruppen: 103
 
 **Offen:** Anbindung an KiCad-Platinen (Pads liegen neben dem Raster, Flächen, Rundung nach außen);
 „unlösbar" gälte dann nur für Raster und Segmentzahl, nicht für die Platine an sich.
+
+
+## V205 — Exakter Löser auf echten KiCad-Platinen (2026-12-23)
+
+`kicad_exact.py` übersetzt eine Platine für `exact_layers.cpp`: Raster an den Pads ausgerichtet,
+Achteck je Netz aus Breite und Abstand, jedes fremde Kupfer als Sperre je Netz (nach außen
+gerundet), keine Vias in eigenen Pads. Alle Netze als Bahnen, auch GND, ohne Flächen zu nutzen.
+`unsat` gilt nur für Raster, Segmentzahl, Stern vom ersten Pin und Rundung, und zählt nach einer
+nachträglichen Via-Sperre gar nicht. Kern dafür: bis 512 Spalten, Sperren für ein Netz (`d`),
+Via-Verbote (`v`), durchkontaktierte Pads brauchen nur eine freie Lage (-2), weniger Speicher.
+
+Höchstens 7 Segmente, 1 Via je Verbindung, 40 s, Fremdlast, ein Lauf (`exact_oshw.json`):
+
+| Board | Lagen | Raster mm | Verbindungen | Ergebnis | Zeit |
+|---|---|---|---|---|---|
+| ecc83-pp | 1 | 0.5 | 20 | offen | 40.0 s |
+| ecc83-pp | 2 | 0.635 | 20 | vollständig, 347 mm, 0 Vias | 0.1 s |
+| ecc83-pp | 2 | 0.25 | 20 | vollständig, 348 mm, 0 Vias | 1.4 s |
+| ecc83-pp_v2 | 1 | 0.635 | 20 | offen | 40.0 s |
+| ecc83-pp_v2 | 2 | 0.635 | 20 | vollständig, 402 mm, 3 Vias | 0.2 s |
+| sonde_xilinx | 2 | 0.635 | 66 | vollständig, 1339 mm, 11 Vias | 2.2 s |
+| sonde_xilinx | 2 | 0.3175 | 66 | vollständig, 1315 mm, 5 Vias | 7.5 s |
+| complex_hierarchy | 2 | 0.635 | 112 | vollständig, 2259 mm, 20 Vias | 24.9 s |
+| pic_programmer | 2 | 0.3175 | 125 | offen | 43.5 s |
+| multichannel_mixer | 2 | 0.3175 | 200 | offen | 43.3 s |
+
+KiCad: alle Lösungen 0 Kupferfehler, 0 offen (ein `silk_overlap` stammt vom Original). Nicht
+längenoptimiert, deutlich länger als der Board-Kern (V194). **Nicht gelöst:** einlagig (dort liegt
+es am Löser oder am Modell, ungeklärt), `pic_programmer`, `multichannel_mixer`; `interf_u` und
+StickHub scheitern am Raster oder an der Zeit.
+
+**Fehler unterwegs:** Schräge Abstände einer Sperre wurden auf null gekappt, der unabhängige Check
+fand 0,17 statt 0,4 mm. Behoben; Umrechnung jetzt mit 6000 Zufallsformen gegen exakte Geometrie geprüft.

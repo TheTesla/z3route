@@ -1,0 +1,238 @@
+{
+ "timeout_s": 40.0,
+ "load": [
+  36.27392578125,
+  38.1298828125,
+  24.48681640625
+ ],
+ "runs": [
+  {
+   "board": "ecc83-pp",
+   "result": "unknown",
+   "t_s": 40.004,
+   "conflicts": 1972,
+   "decisions": 7762,
+   "searches": 226654,
+   "rounds": 1,
+   "grid_mm": 0.5,
+   "segments": 7,
+   "vias_per_connection": 0,
+   "layers": [
+    "B.Cu"
+   ],
+   "nets": 9,
+   "connections": 20
+  },
+  {
+   "board": "ecc83-pp",
+   "result": "sat",
+   "t_s": 0.127,
+   "conflicts": 0,
+   "decisions": 0,
+   "searches": 20,
+   "rounds": 1,
+   "grid_mm": 0.635,
+   "segments": 7,
+   "vias_per_connection": 1,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 9,
+   "connections": 20,
+   "verify_ok": true,
+   "problems": [],
+   "track_mm": 347.1,
+   "vias": 0,
+   "kicad": {
+    "errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "ecc83-pp",
+   "result": "sat",
+   "t_s": 1.415,
+   "conflicts": 0,
+   "decisions": 0,
+   "searches": 20,
+   "rounds": 1,
+   "grid_mm": 0.25,
+   "segments": 7,
+   "vias_per_connection": 1,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 9,
+   "connections": 20,
+   "verify_ok": true,
+   "problems": [],
+   "track_mm": 348.5,
+   "vias": 0,
+   "kicad": {
+    "errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "ecc83-pp_v2",
+   "result": "unknown",
+   "t_s": 40.002,
+   "conflicts": 1930,
+   "decisions": 8661,
+   "searches": 248209,
+   "rounds": 1,
+   "grid_mm": 0.635,
+   "segments": 7,
+   "vias_per_connection": 0,
+   "layers": [
+    "B.Cu"
+   ],
+   "nets": 9,
+   "connections": 20
+  },
+  {
+   "board": "ecc83-pp_v2",
+   "result": "sat",
+   "t_s": 0.211,
+   "conflicts": 0,
+   "decisions": 0,
+   "searches": 20,
+   "rounds": 1,
+   "grid_mm": 0.635,
+   "segments": 7,
+   "vias_per_connection": 1,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 9,
+   "connections": 20,
+   "verify_ok": true,
+   "problems": [],
+   "track_mm": 402.5,
+   "vias": 3,
+   "kicad": {
+    "errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "sonde_xilinx",
+   "result": "sat",
+   "t_s": 2.174,
+   "conflicts": 0,
+   "decisions": 4,
+   "searches": 98,
+   "rounds": 1,
+   "grid_mm": 0.635,
+   "segments": 7,
+   "vias_per_connection": 1,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 26,
+   "connections": 66,
+   "verify_ok": true,
+   "problems": [],
+   "track_mm": 1338.9,
+   "vias": 11,
+   "kicad": {
+    "errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "sonde_xilinx",
+   "result": "sat",
+   "t_s": 7.504,
+   "conflicts": 0,
+   "decisions": 0,
+   "searches": 66,
+   "rounds": 1,
+   "grid_mm": 0.3175,
+   "segments": 7,
+   "vias_per_connection": 1,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 26,
+   "connections": 66,
+   "verify_ok": true,
+   "problems": [],
+   "track_mm": 1315.4,
+   "vias": 5,
+   "kicad": {
+    "errors": {},
+    "open": 0
+   }
+  },
+  {
+   "board": "complex_hierarchy",
+   "result": "sat",
+   "t_s": 24.863,
+   "conflicts": 0,
+   "decisions": 0,
+   "searches": 112,
+   "rounds": 2,
+   "grid_mm": 0.635,
+   "segments": 7,
+   "vias_per_connection": 1,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 50,
+   "connections": 112,
+   "verify_ok": true,
+   "problems": [],
+   "track_mm": 2258.7,
+   "vias": 20,
+   "kicad": {
+    "errors": {
+     "silk_overlap": 1
+    },
+    "open": 0
+   }
+  },
+  {
+   "board": "pic_programmer",
+   "result": "unknown",
+   "t_s": 43.548,
+   "conflicts": 0,
+   "decisions": 1,
+   "searches": 125,
+   "rounds": 1,
+   "grid_mm": 0.3175,
+   "segments": 7,
+   "vias_per_connection": 1,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 34,
+   "connections": 125
+  },
+  {
+   "board": "multichannel_mixer",
+   "result": "unknown",
+   "t_s": 43.321,
+   "conflicts": 0,
+   "decisions": 1,
+   "searches": 200,
+   "rounds": 1,
+   "grid_mm": 0.3175,
+   "segments": 7,
+   "vias_per_connection": 1,
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "nets": 79,
+   "connections": 200
+  }
+ ]
+}

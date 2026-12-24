@@ -28,6 +28,13 @@
 //   "v net -1 x0 y0 x1 y1 cut"    this net must not place the middle of a via here
 // A layout is shortened afterwards, one connection at a time (LAYERS_RAW set: not).
 // With LAYERS_QUICK set it gives up ("unknown") when negotiation no longer gets better.
+// With LAYERS_PROOF=file set, "unsat" comes with a proof for check_proof.py, one step per line; literal 2v: cell c belongs
+// to net i, 2v+1: it does not, v = c * nets + i.  Steps p and c are numbered from 1.
+//   p t literals      without one of these cells trace t has no path
+//   c literals : ids  learned clause and the steps it follows from, in the order in which they force something
+//   u literal id      forced for good by step id
+//   e id              step id is violated for good (0: two owners of a cell), the end
+//   x t u             the pieces with these traces take turns on the edge of a one-layer board, the end
 // stdout: one JSON line.
 #include <algorithm>
 #include <chrono>
@@ -96,6 +103,7 @@ template <class B> struct Solver {                           // B: one row of th
     vector<vector<int>> cls; vector<int> spot; vector<vector<int>> lists{1};   // literal 2v = a true, 2v+1 = a false; lists[spot[literal]]: clauses watching it
     void look(int lit, int id) { int& k = spot[lit]; if (!k) { k = lists.size(); lists.emplace_back(); } lists[k].push_back(id); }
     vector<double> act; double inc = 1; vector<char> seen;
+    FILE* log = nullptr; vector<int> step; int steps = 0, cause = 0;      // proof: number of the step per clause, steps so far, step behind the conflict
     int var(int net, int c) const { return c * N + net; }
     bool isfalse(int lit) const { return val[lit >> 1] && (val[lit >> 1] > 0) == (lit & 1); }
     bool istrue(int lit) const { return val[lit >> 1] && (val[lit >> 1] > 0) != (lit & 1); }
@@ -103,7 +111,7 @@ template <class B> struct Solver {                           // B: one row of th
     vector<vector<B>> freeb;                                   // per net: rows of cells not denied
     vector<vector<int>> sure;                                  // per net: cells known to belong to it
     void bit(int v, bool on) { int c = v / N; B m = B(1) << (c % W); B& r = freeb[v % N][c / W]; r = on ? r | m : r & ~m; }
-    void put(int lit, int reason) { int v = lit >> 1; val[v] = lit & 1 ? -1 : 1; lev[v] = level(); why[v] = reason; trail.push_back(lit); if (lit & 1) bit(v, false); else sure[v % N].push_back(v / N); }
+    void put(int lit, int reason) { if (log && reason >= 0 && !level()) fprintf(log, "u %d %d\n", lit, step[reason]); int v = lit >> 1; val[v] = lit & 1 ? -1 : 1; lev[v] = level(); why[v] = reason; trail.push_back(lit); if (lit & 1) bit(v, false); else sure[v % N].push_back(v / N); }
     void undo(int l) {
         if (level() <= l) return;
         for (size_t k = trail.size(); k-- > size_t(lim[l]);) { if (trail[k] & 1) bit(trail[k] >> 1, true); else sure[(trail[k] >> 1) % N].pop_back(); val[trail[k] >> 1] = 0; }
@@ -117,7 +125,7 @@ template <class B> struct Solver {                           // B: one row of th
                 const int c = v / N, i = v % N;
                 for (int j = 0; j < N; j++) if (j != i) {
                     const int w = var(j, c);
-                    if (val[w] > 0) { bad = {2 * v + 1, 2 * w + 1}; return false; }
+                    if (val[w] > 0) { bad = {2 * v + 1, 2 * w + 1}; cause = 0; return false; }
                     if (!val[w]) put(2 * w + 1, -2 - i);
                 }
             }
@@ -130,7 +138,7 @@ template <class B> struct Solver {                           // B: one row of th
                 size_t q = 2; while (q < c.size() && isfalse(c[q])) q++;
                 if (q < c.size()) { std::swap(c[1], c[q]); look(c[1], id); continue; }
                 ws[keep++] = id;
-                if (isfalse(c[0])) { bad = c; for (k++; k < ws.size(); k++) ws[keep++] = ws[k]; ws.resize(keep); ws.swap(lists[at]); return false; }
+                if (isfalse(c[0])) { bad = c; if (log) cause = step[id]; for (k++; k < ws.size(); k++) ws[keep++] = ws[k]; ws.resize(keep); ws.swap(lists[at]); return false; }
                 put(c[0], id);
             }
             ws.resize(keep); ws.swap(lists[at]);
@@ -140,7 +148,8 @@ template <class B> struct Solver {                           // B: one row of th
     bool learn(vector<int> bad) {                              // false: no solution
         conflicts++;
         int top = 0; for (int l : bad) top = std::max(top, lev[l >> 1]);
-        if (!top) return false;
+        if (!top) { if (log) fprintf(log, "e %d\n", cause); return false; }
+        vector<int> chain; if (log && cause) chain.push_back(cause);
         undo(top);
         vector<int> out{0}, clear; int open = 0; size_t k = trail.size(); int p = -1;
         for (;;) {
@@ -154,14 +163,19 @@ template <class B> struct Solver {                           // B: one row of th
             while (!seen[trail[--k] >> 1]) {}
             p = trail[k]; const int v = p >> 1;
             if (--open == 0) { out[0] = p ^ 1; break; }
-            if (why[v] >= 0) bad = cls[why[v]]; else bad = {2 * var(-2 - why[v], v / N) + 1};
+            if (why[v] >= 0) { bad = cls[why[v]]; if (log) chain.push_back(step[why[v]]); } else bad = {2 * var(-2 - why[v], v / N) + 1};
         }
         for (int v : clear) seen[v] = 0;
         inc *= 1.05;
         int back = 0; for (size_t q = 1; q < out.size(); q++) if (lev[out[q] >> 1] > back) { back = lev[out[q] >> 1]; std::swap(out[1], out[q]); }
         undo(back);
+        if (log) {
+            fputc('c', log); for (int q : out) fprintf(log, " %d", q);
+            fputs(" :", log); for (size_t q = chain.size(); q-- > 0;) fprintf(log, " %d", chain[q]);
+            fputc('\n', log); steps++;
+        }
         if (out.size() == 1) put(out[0], -1);
-        else { cls.push_back(out); const int id = cls.size() - 1; look(out[0], id); look(out[1], id); put(out[0], id); }
+        else { cls.push_back(out); if (log) step.push_back(steps); const int id = cls.size() - 1; look(out[0], id); look(out[1], id); put(out[0], id); }
         return true;
     }
     // --- reachability on bit rows: R[k][v][l][d] = points reached by the k-th segment ---
@@ -528,6 +542,11 @@ template <class B> struct Solver {                           // B: one row of th
         if (ok) way[t] = back(tr[t]);
         count(t, 1); return ok;
     }
+    void nopath(int t, const vector<int>& lits) {
+        if (!log) return;
+        fprintf(log, "p %d", t); for (int q : lits) fprintf(log, " %d", q);
+        fputc('\n', log); cause = ++steps;
+    }
     vector<int> explain(int t) {                               // minimal set of denied cells that leaves no path
         const int net = tr[t].net;
         vector<B> fr(size_t(2) * L * H, full); vector<int> S;
@@ -544,6 +563,7 @@ template <class B> struct Solver {                           // B: one row of th
             flip(S[k]);
             if (reach(tr[t], fr.data(), S[k])) { flip(S[k]); open(fr.data(), S[k]); out.push_back(2 * var(net, S[k])); }
         }
+        nopath(t, out);
         return out;                                            // "one of them belongs to the net"
     }
     // One layer: copper that touches the edge of the board cannot be passed on the outside.  Two nets whose pieces take
@@ -564,7 +584,7 @@ template <class B> struct Solver {                           // B: one row of th
         std::sort(who.begin(), who.end()); who.erase(std::unique(who.begin(), who.end()), who.end());
         for (int a : who) for (int b : who) if (tr[a].net < tr[b].net) {
             int turns = 0, last = -1; for (auto& q : rim) if (q.second == a || q.second == b) { turns += q.second != last; last = q.second; }
-            if (turns >= 4) return true;
+            if (turns >= 4) { if (log) fprintf(log, "x %d %d\n", a, b); return true; }
         }
         return false;
     }
@@ -585,7 +605,7 @@ template <class B> struct Solver {                           // B: one row of th
             }
         }
         for (int t = 0; t < T; t++) {
-            if (!reach(tr[t], freeb[tr[t].net].data())) return "unsat";
+            if (!reach(tr[t], freeb[tr[t].net].data())) { nopath(t, {}); if (log) fprintf(log, "e %d\n", cause); return "unsat"; }
             way[t] = back(tr[t]); count(t, 1);
         }
         vector<int> bad, order(T); int rounds = 40; long next = 100, step = 100;
@@ -670,7 +690,10 @@ template <class B> struct Solver {                           // B: one row of th
 template <class B> static void solve(const vector<Trace>& tr, int n, int X, int Y, int L, int M, int argc, char** argv, const vector<Shape>& line, const vector<Shape>& drill, const vector<Block>& blocks, double t0) {
     const int T = tr.size();
     Solver<B> s(tr, n, X + 1, Y + 1, L, M, argc > 2 ? atoi(argv[2]) : 1, argc > 1 ? atof(argv[1]) : 60, line, drill, blocks);
+    if (const char* f = getenv("LAYERS_PROOF"); f && !(s.log = fopen(f, "w"))) { perror(f); exit(2); }
     const char* r = s.run(); const double found = now() - t0;
+    if (s.log && fclose(s.log)) { perror("proof"); exit(2); }
+    s.log = nullptr;
     if (r[0] == 's' && !getenv("LAYERS_RAW")) s.polish(std::min(s.end, now() + std::max(2., found / 2)));
     printf("{\"result\": \"%s\", \"t_s\": %.6f, \"conflicts\": %ld, \"decisions\": %ld, \"searches\": %ld", r, found, s.conflicts, s.decisions, s.searches);
     if (r[0] == 's') {

@@ -1049,3 +1049,5 @@ gerade · `[ ]` offen
   Billigster Weg mit Schranke rückwärts statt voller Tabelle (V216): interf_u 284 -> 53 s je Lösung.
   Suche mit Budget, sonst Tabelle (V217): interf_u 38 s, kein Rückschritt mehr auf einer Lage.
   Normaler Router (V218): abgeschnittene Anschlüsse gemerkt, Radix-Heap: interf_u 1,5 bis 1,7-mal, ColdFire etwa 2,8-mal so schnell, sonst bitgleich.
+- [x] **O224 — Beweisdateien für `unsat` (aus O213):** Löser schreibt je Schritt die Herkunft auf, `check_proof.py` rechnet
+  ohne gemeinsamen Code nach (V219). Prüfen dauerte 0,01 bis 0,3 s bei 0,2 bis 4,5 s Lösezeit; Schreiben nicht messbar teurer.

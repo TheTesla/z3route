@@ -5662,3 +5662,20 @@ Zeit der Verhandlung, alt bzw. nur 1. -> alles:
 
 Verworfen: bei Gleichstand der zuletzt abgelegte Zustand. Schneller auf interf_u (im Mittel 15,7 statt 20,7 s), aber im ganzen Ablauf
 (8 Platinen, 3 Startwerte) pic_programmer 1318 statt 1291 mm und 2-4 statt 1 Via, StickHub und mixer 1 bis 3 % länger.
+
+
+## V219 — Beweisdateien für „unlösbar" (2026-12-25)
+
+`LAYERS_PROOF=datei exact_layers ...` schreibt je Schritt auf, woraus er folgt; `check_proof.py` rechnet nur aus Aufgabe und
+Datei nach (reines Python, kein gemeinsamer Code, eigene Wegsuche auf Bitmengen). Schritte: „ohne diese Zellen kein Weg",
+gelernte Klausel mit ihren Gründen in Reihenfolge, für immer Erzwungenes, Widerspruch, abwechselnde Netze am Rand.
+Schritte, auf denen das Ende nicht aufbaut, werden übersprungen. Für KiCad: `kicad_exact.py --proof --out X`.
+
+Angenommen: 253 von 253 unlösbaren kleinen Boards (400 Fälle), 18 von 18 mit Breite auf 60 x 60.
+Größter Fall: 760 Konflikte, 4,5 s gelöst, 0,28 s geprüft. Abgelehnt (`test_check_proof.py`, CI): abgeschnittene Beweise, entfernte
+Zellen, verschobene Hindernisse oder Pads, angehängtes „Ende" bei lösbaren Boards.
+interf_u auf 0,5 und 0,635 mm: bestätigt in 4,6 und 5,4 s (dort genügt eine Verbindung allein).
+Kosten des Schreibens: gleiche Startwerte laufen verschieden, weil der Löser nach der Uhr wechselt (V214); je Konflikt 1,6 bis 3,2 ms ohne,
+2,0 bis 3,6 ms mit, kein klarer Unterschied (4 Boards, je 3 Läufe, Last 5 bis 15).
+
+Grenze: bewiesen ist die Aussage über das Modell (Raster, Segment- und Viazahl, Spannbaum), nicht über die Platine an sich.

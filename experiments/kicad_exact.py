@@ -197,13 +197,13 @@ def program():
     return run_exact.binary("exact_layers.cpp")
 
 
-def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1, exe=None, star=False, quick=False):
+def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1, exe=None, star=False, quick=False, proof=None):
     board = kio.load(path)
     text, names, lines, put, back, rule = model(board, layers, g, segments, vias, use_planes, star)
     t_end, spent = time.perf_counter() + limit, 0.0
     for again in range(20):
         r = json.loads(subprocess.run([exe or program(), str(max(0.1, t_end - time.perf_counter())), str(seed)], input=text, capture_output=True, text=True, check=True,
-                                      env={**os.environ, **({"LAYERS_QUICK": "1"} if quick else {})}).stdout)
+                                      env={**os.environ, **({"LAYERS_QUICK": "1"} if quick else {}), **({"LAYERS_PROOF": proof + ".proof"} if proof else {})}).stdout)
         spent += r["t_s"]
         near = []
         if r["result"] == "sat":
@@ -217,6 +217,12 @@ def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1,
             text += "v %d -1 %d %d %d %d 0\n" % (names.index(i.net), *[round(x / g), round(y / g)] * 2)
     if near or (again and r["result"] == "unsat"):
         r["result"] = "unknown"                              # after such a ban "unsat" proves nothing
+    if proof and r["result"] == "unsat":
+        with open(proof + ".model", "w") as f:
+            f.write(text)
+        r["proof"] = proof + ".proof"
+    elif proof and os.path.exists(proof + ".proof"):
+        os.remove(proof + ".proof")
     r.update(t_s=round(spent, 3), rounds=again + 1, grid_mm=g, segments=segments, vias_per_connection=vias, layers=layers, nets=len(names), connections=len(lines))
     if r["result"] == "unsat" and not r["conflicts"]:
         r["note"] = "one connection alone, or two neighbouring pads, find no room: too few segments, or rounding on this grid"
@@ -231,10 +237,10 @@ def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1,
     return r
 
 
-def attempt(out, k, g, segments, vias, quick, seed, limit, pcb, layers, use_planes, star):
+def attempt(out, k, g, segments, vias, quick, seed, limit, pcb, layers, use_planes, star, proof):
     threading.Thread(target=lambda: (multiprocessing.parent_process().join(), os._exit(1)), daemon=True).start()       # cancelled with the caller
     try:
-        r = solve(pcb, layers, g, segments, vias, use_planes, limit, seed, star=star, quick=quick)
+        r = solve(pcb, layers, g, segments, vias, use_planes, limit, seed, star=star, quick=quick, proof=f"{proof}_{g:g}" if proof and not quick else None)
         if r["result"] == "sat" and not r["verify_ok"]:
             r["result"] = "unknown"                          # rejected by the design rule check
     except NotPossible as e:
@@ -301,12 +307,15 @@ def main():
     ap.add_argument("--jobs", type=int, default=max(1, min(5, (os.cpu_count() or 2) // 2)), help="grids at the same time, up to about 1 GB each")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out")
+    ap.add_argument("--proof", action="store_true", help="for every grid that is unsat write OUT_GRID.model and .proof, for check_proof.py")
     a = ap.parse_args()
+    if a.proof and not a.out:
+        ap.error("--proof needs --out")
     layers = a.layers.split(",")
     grids = [float(g) for g in a.grid.split(",")]
-    done = race(grids, a.segments, a.vias if len(layers) > 1 else 0, a.jobs, a.timeout, a.seed, (a.pcb, layers, a.use_planes, a.star))
+    done = race(grids, a.segments, a.vias if len(layers) > 1 else 0, a.jobs, a.timeout, a.seed, (a.pcb, layers, a.use_planes, a.star, a.out if a.proof else None))
     r = next((x for x in done if x["result"] == "sat"), next((x for x in reversed(done) if x["result"] != "stopped"), done[-1]))
-    r["tried"] = [{k: x[k] for k in ("grid_mm", "result", "note", "message", "t_s", "problems") if x.get(k)} for x in done]
+    r["tried"] = [{k: x[k] for k in ("grid_mm", "result", "note", "proof", "message", "t_s", "problems") if x.get(k)} for x in done]
     text = r.pop("text", None)
     if a.out:
         with open(a.out + ".json", "w") as f:

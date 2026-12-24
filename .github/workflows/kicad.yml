@@ -35,6 +35,7 @@ jobs:
       - run: python experiments/test_kicad_swap.py
       - run: python experiments/test_kicad_place.py
       - run: python experiments/test_exact_layers.py
+      - run: python experiments/test_check_proof.py
       - run: python experiments/test_kicad_exact.py
       - run: python experiments/test_kicad.py
       - run: python experiments/test_kicad_variants.py

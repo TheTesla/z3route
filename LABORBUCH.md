@@ -5643,3 +5643,22 @@ Zeit je Lösung (Summe aller Läufe / gelöste), ohne Kürzen, alt = Tabelle:
 | complex_hierarchy (8) | 0,5 s | 0,3 s | 0,3 s |
 
 Lehre: nach V216 vor dem Push nur zweilagige Platinen über mehrere Startwerte verglichen; einlagige gehören dazu.
+
+
+## V218 — Normaler Router: abgeschnittene Anschlüsse merken, Radix-Heap (2026-12-24)
+
+Profil der Verhandlung (Raster 0,25 mm, Startwert 1): ColdFire 147 s, davon 56 s in 30 vergeblichen Suchen mit Richtung im Zustand.
+20 Netze haben dort Anschlüsse, die festes Kupfer auf diesem Raster abschneidet; das wurde immer neu herausgefunden.
+Eine Schranke rückwärts wie in V216 lohnt hier nicht: die Suche hat meist nur einen Zustand je Punkt, ist also selbst so klein wie die Schranke.
+
+1. `enclosed`: scheitert eine Suche, wird einmal je Netz geflutet (nur feste Hindernisse), abgeschnittene Teile entfallen danach.
+2. Radix-Heap über die Bits der float-Preise, bei Gleichstand kleinster Zustand zuerst, wie vorher.
+3. Schätzung je Punkt gemerkt: kaum Wirkung.
+
+Ergebnis des Kerns bitgleich auf sieben Platinen mit je 3 Startwerten (nur ColdFire weicht wegen 1. ab: 7458 statt 7487, weiter 20 offen).
+Zeit der Verhandlung, alt bzw. nur 1. -> alles:
+- interf_u, Startwerte 1-3: 17,5; 27,1; 39,2 -> 11,8; 18,5; 23,2 s.
+- ColdFire, Startwert 1: 131 s alt, 68 s nur mit 1. Startwerte 1 und 2 gleichzeitig: 90,5; 199,7 s nur mit 1. -> 46,4; 103,2 s mit 2.
+
+Verworfen: bei Gleichstand der zuletzt abgelegte Zustand. Schneller auf interf_u (im Mittel 15,7 statt 20,7 s), aber im ganzen Ablauf
+(8 Platinen, 3 Startwerte) pic_programmer 1318 statt 1291 mm und 2-4 statt 1 Via, StickHub und mixer 1 bis 3 % länger.

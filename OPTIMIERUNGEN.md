@@ -1048,3 +1048,4 @@ gerade · `[ ]` offen
   Abwechselnde Netze am Rand auf einer Lage vorab als unlösbar erkannt (V215): 1193 von 3000 Randplatinen sofort statt offen.
   Billigster Weg mit Schranke rückwärts statt voller Tabelle (V216): interf_u 284 -> 53 s je Lösung.
   Suche mit Budget, sonst Tabelle (V217): interf_u 38 s, kein Rückschritt mehr auf einer Lage.
+  Normaler Router (V218): abgeschnittene Anschlüsse gemerkt, Radix-Heap: interf_u 1,5 bis 1,7-mal, ColdFire etwa 2,8-mal so schnell, sonst bitgleich.

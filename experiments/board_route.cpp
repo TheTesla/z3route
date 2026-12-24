@@ -23,6 +23,7 @@
 #include <cstring>
 #include <queue>
 #include <random>
+#include <map>
 #include <vector>
 using std::vector;
 static const int DX[8] = {0, 1, 1, 1, 0, -1, -1, -1}, DY[8] = {1, 1, 0, -1, -1, -1, 0, 1};
@@ -73,6 +74,24 @@ struct Router {
     vector<uint16_t> es, vs, eu, vu; vector<float> hist; vector<Route> route;
     vector<vector<uint32_t>> me, mv; vector<uint32_t> se, sv; uint32_t mt = 0;    // places taken by each net; stamps against counting twice
     struct Node { float g; uint32_t stamp; int from, self; };      // self: state, -1 - state once it is final
+    struct Queue {                                           // smallest key first, then smallest state; a key below the last one taken counts as that one
+        vector<std::pair<unsigned, int>> b[33]; unsigned last = 0; size_t n = 0;                   // positive floats sort like their bits
+        static int of(unsigned x) { return x ? 32 - __builtin_clz(x) : 0; }
+        void clear() { for (auto& v : b) v.clear(); last = 0; n = 0; }
+        bool empty() const { return !n; }
+        void push(float key, int s) { unsigned u; std::memcpy(&u, &key, 4); u = std::max(u, last); put({u, s}); n++; }
+        void put(std::pair<unsigned, int> e) { auto& v = b[of(e.first ^ last)]; v.push_back(e); if (&v == b) std::push_heap(v.begin(), v.end(), std::greater<>()); }
+        int pop() {
+            if (b[0].empty()) {
+                int i = 1; while (b[i].empty()) i++;
+                last = std::min_element(b[i].begin(), b[i].end())->first;
+                for (auto& e : b[i]) put(e);
+                b[i].clear();
+            }
+            std::pop_heap(b[0].begin(), b[0].end(), std::greater<>()); const int s = b[0].back().second; b[0].pop_back(); n--; return s;
+        }
+    } q;
+    struct Guess { double h; uint32_t stamp; }; vector<Guess> guess;             // per point: distance to the nearest open piece
     vector<Node> node; uint32_t tick = 0;
     size_t eidx(int k, int l, int d, int p) const { return ((size_t(k) * L + l) * N + p) * 4 + d; }     // the edges of a point side by side
     int id(int x, int y) const { return y * nx + x; }
@@ -102,7 +121,7 @@ struct Router {
     void setup() {
         N = nx * ny; es.assign(size_t(K) * L * 4 * N, 0); eu = es; vs.assign(size_t(K) * N, 0); vu = vs; hist.assign(size_t(L) * N, 0);
         node.assign(size_t(L) * N * 9, Node{0, 0, -1, 0});
-        route.resize(nets.size()); me.resize(nets.size()); mv.resize(nets.size()); se.assign(es.size(), 0); sv.assign(vs.size(), 0);
+        guess.assign(N, Guess{0, 0}); cut.resize(nets.size()); route.resize(nets.size()); me.resize(nets.size()); mv.resize(nets.size()); se.assign(es.size(), 0); sv.assign(vs.size(), 0);
         for (auto& it : items) for (int k = 0; k < K; k++) {
             const double c = it.fixedclr ? it.clr : std::max(it.clr, cls[k].clr);
             for (int l = 0; l < L; l++) if (it.lay >> l & 1) near(it.s, c + cls[k].w, true, [&](int p, int d) { block(es[eidx(k, l, d, p)], it.net); });
@@ -146,13 +165,46 @@ struct Router {
     }
     // First with one state per point (the direction of its cheapest way, 9 times
     // less memory), then, if a piece is out of reach, with one per direction.
-    bool path(int n, double press, double lim) { return search<true>(n, press, lim) || search<false>(n, press, lim); }
+    bool path(int n, double press, double lim) {
+        bool ok = search<true>(n, press, lim);
+        if (!ok) {
+            if (cut[n].empty()) enclosed(n);
+            bool all = true; for (int c : left) all &= cut[n][c];
+            ok = all || search<false>(n, press, lim);
+        }
+        for (char c : cut[n]) ok &= !c;
+        return ok;
+    }
+    // Pieces that fixed copper and the board edge cut off for good (whatever the other routes do) are found once and left out from then on.
+    vector<vector<char>> cut; vector<int> left;              // per net and piece; pieces the last search did not reach
+    void enclosed(int n) {
+        const Net& t = nets[n]; const int k = t.cls; cut[n].assign(t.comp.size(), 0);
+        vector<vector<int>> at(t.comp.size()); vector<int> owner(size_t(L) * N, -1), stack; vector<char> seen(size_t(L) * N, 0), met(t.comp.size(), 0);
+        std::multimap<int, int> more;                        // points on several pieces
+        for (size_t c = 0; c < t.comp.size(); c++) for (int l = 0; l < L; l++) for (auto [p, m] : touch(t.comp[c], l)) { const int q = l * N + p; at[c].push_back(q); if (owner[q] < 0) owner[q] = c; else more.insert({q, c}); }
+        auto visit = [&](int q) { if (!seen[q]) { seen[q] = 1; stack.push_back(q); } };
+        auto meet = [&](int c) { if (!met[c]) { met[c] = 1; for (int q : at[c]) visit(q); } };
+        auto flood = [&](bool via) {                         // true: got to a place for a via
+            while (!stack.empty()) {
+                const int q = stack.back(), p = q % N, l = q / N, x = p % nx, y = p / nx; stack.pop_back();
+                const bool open = vs[size_t(k) * N + p] == FREE || vs[size_t(k) * N + p] == n0(n) + 1;
+                if (via && open) return true;
+                if (!via && owner[q] >= 0) { meet(owner[q]); for (auto [a, b] = more.equal_range(q); a != b; ++a) meet(a->second); }
+                if (open) for (int m = 0; m < L; m++) visit(m * N + p);
+                for (int e = 0; e < 8; e++) { const int u = x + DX[e], v = y + DY[e]; if (u < 0 || v < 0 || u >= nx || v >= ny) continue; const auto b = es[edge(k, l, e, x, y)]; if (b == FREE || b == n0(n) + 1) visit(l * N + id(u, v)); }
+            }
+            return false;
+        };
+        if (!t.plane) { meet(0); flood(false); for (size_t c = 0; c < met.size(); c++) cut[n][c] = !met[c]; return; }
+        for (size_t c = 0; c < at.size(); c++) { std::fill(seen.begin(), seen.end(), 0); stack.clear(); for (int q : at[c]) visit(q); cut[n][c] = !flood(true); }
+    }
     // Connect all pieces of the net; false if some piece cannot be reached at all.
     template <bool few> bool search(int n, double press, double lim) {
         auto key = [](int s) { return few ? s / 9 : s; };
         Net& t = nets[n]; Route& r = route[n]; r = Route(); const int k = t.cls;
         const double unit = g * t.weight, viac = t.via * t.weight, turn = 0.15 * unit;
-        vector<int> todo; for (size_t c = 0; c < t.comp.size(); c++) todo.push_back(c);
+        vector<int> todo; for (size_t c = 0; c < t.comp.size(); c++) if (cut[n].empty() || !cut[n][c]) todo.push_back(c); else r.pieces++;
+        left.clear();
         vector<std::pair<int, int>> tree; bool ok = true;
         if (!t.plane) { for (int l = 0; l < L; l++) for (auto q : touch(t.comp[0], l)) tree.push_back(q); todo.erase(todo.begin()); }
         static vector<int8_t> goal; goal.assign(size_t(L) * N, -1);
@@ -168,22 +220,23 @@ struct Router {
             }
             auto h = [&](int x, int y) {
                 if (t.plane) return 0.;
+                Guess& u = guess[id(x, y)]; if (u.stamp == tick) return u.h;
                 double m = 1e9;                              // the nearest open piece
                 for (const Box& b : box) { const int dx = std::max({0, b.x0 - x, x - b.x1}), dy = std::max({0, b.y0 - y, y - b.y1}); m = std::min(m, std::max(dx, dy) + 0.41421356 * std::min(dx, dy)); }
-                return m * unit;
+                u = {m * unit, tick}; return u.h;
             };
             tick++;
-            using Q = std::pair<float, int>; std::priority_queue<Q, vector<Q>, std::greater<Q>> q;
+            q.clear();
             auto relax = [&](int s, double c, int f) {
                 Node& o = node[key(s)];
                 if (o.stamp == tick && (o.self < 0 || c >= o.g - 1e-6)) return;
                 o = {float(c), tick, f, s};
-                const int p = s / 9 % N; q.push({float(c + h(p % nx, p / nx)), s});
+                const int p = s / 9 % N; q.push(float(c + h(p % nx, p / nx)), s);
             };
             for (auto [p, l] : src) relax((l * N + p) * 9 + 8, 0, -1);
             int end = -1, found = -1;
             while (!q.empty()) {
-                const auto [f, s] = q.top(); q.pop();
+                const int s = q.pop();
                 Node& o = node[key(s)];
                 if (o.self != s) continue;
                 o.self = -1 - s;
@@ -202,7 +255,7 @@ struct Router {
                 if (back >= 0 && back / 9 / N == l && !hold[p] && (vs[vi] == FREE || vs[vi] == n0(n) + 1) && !(vu[vi] && press >= lim)) for (int m = 0; m < L; m++) if (m != l)
                     relax((m * N + p) * 9 + 8, c + viac + vu[vi] * press * 4 * g, s);
             }
-            if (end < 0) { ok = false; r.pieces++; if (t.plane) { todo.pop_back(); continue; } return false; }
+            if (end < 0) { ok = false; r.pieces++; if (t.plane) { left.push_back(todo.back()); todo.pop_back(); continue; } left = todo; return false; }
             r.cost += node[key(end)].g;
             // back along the parents: straight runs become one segment
             vector<int> st; for (int s = end; s >= 0; s = node[key(s)].from) st.push_back(s);

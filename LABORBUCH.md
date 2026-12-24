@@ -5620,3 +5620,26 @@ Zeit je Lösung, alt -> neu ohne die Zeilenpreise, 8 Startwerte, ohne Kürzen, g
 
 Alle gelöst. Der Gewinn wächst mit Segment- und Viazahl. A* von V209 war langsamer, weil es über alle Zustände lief und nur eine geometrische
 Schranke hatte. Bei sehr kleinen Fenstern ist die Vorbereitung teurer als die Tabelle (ecc83-pp 0,04 -> 0,07 s je Lauf in der Suche).
+
+
+## V217 — Schranke oder Tabelle, je Verbindung (2026-12-24)
+
+Der Benchmark nach V216 zeigte einen Rückschritt: ecc83-pp_v2 auf einer Lage 2,1 -> 6,4 s, über 16 Startwerte 3,0 -> 8,5 s.
+Sind sehr viele Zustände fast gleich teuer, bleiben 280 000 je Aufruf übrig, und die glatte Tabelle ist schneller.
+Gemessene Kosten, auf sieben Modellen fast gleich: Tabelle 1,4 ns je Zelle, rückwärts 270 ns je Punkt, vorwärts 80 ns je Zustand.
+Jetzt hat die Suche aus V216 höchstens das Budget der Tabelle; reicht es nicht, rechnet die Tabelle, und diese Verbindung
+nimmt sie danach 1, 3, 7 Mal direkt. Gezählt wird Arbeit, nicht Zeit: gleicher Startwert, gleiches Ergebnis.
+
+Zeit je Lösung (Summe aller Läufe / gelöste), ohne Kürzen, alt = Tabelle:
+
+| Aufgabe (Startwerte) | alt | V216 | V217 |
+|---|---|---|---|
+| interf_u, 12 Segmente, 4 Vias (8) | 284 s | 53 s (vor Zeilenpreisen) | 37,9 s |
+| interf_u, 8 Segmente, 2 Vias (8) | 355 s, 7 gelöst | 200 s Grenze: 3 gelöst | 109 s, 8 gelöst |
+| ecc83-pp_v2, 1 Lage (16) | 3,0 s | 8,5 s | 2,9 s |
+| multichannel_mixer (8) | 9,4 s | 7,4 s | 6,4 s |
+| pic_programmer (8) | 3,6 s | 2,9 s | 2,6 s |
+| sonde_xilinx 0,3175 mm (8) | 0,7 s | 0,3 s | 0,4 s |
+| complex_hierarchy (8) | 0,5 s | 0,3 s | 0,3 s |
+
+Lehre: nach V216 vor dem Push nur zweilagige Platinen über mehrere Startwerte verglichen; einlagige gehören dazu.

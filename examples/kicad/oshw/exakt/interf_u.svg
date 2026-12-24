@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 810" font-family="sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="20" y="28" font-size="20" font-weight="bold">interf_u: exakter Löser</text>
-<text x="20" y="52" font-size="15" fill="#444">200 Verbindungen, 23,9 s, 4648 mm, 54 Vias</text>
+<text x="20" y="52" font-size="15" fill="#444">200 Verbindungen, 22,9 s, 4648 mm, 54 Vias</text>
 <line x1="20.0" y1="70.0" x2="789.0" y2="70.0" stroke="#333" stroke-width="2"/>
 <line x1="20.0" y1="729.2" x2="20.0" y2="70.0" stroke="#333" stroke-width="2"/>
 <line x1="96.1" y1="729.2" x2="20.0" y2="729.2" stroke="#333" stroke-width="2"/>

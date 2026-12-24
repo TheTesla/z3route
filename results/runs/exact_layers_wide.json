@@ -8,9 +8,9 @@
  ],
  "timeout_s": 5.0,
  "load": [
-  51.9853515625,
-  41.30078125,
-  27.6669921875
+  5.66015625,
+  4.66845703125,
+  4.59228515625
  ],
  "runs": [
   {
@@ -22,9 +22,9 @@
    "sat": 3,
    "unsat": 1,
    "unknown": 4,
-   "median_s": 2.607,
+   "median_s": 2.572,
    "max_s": 5.001,
-   "conflicts": 9773
+   "conflicts": 11285
   },
   {
    "size": 60,
@@ -35,8 +35,8 @@
    "sat": 8,
    "unsat": 0,
    "unknown": 0,
-   "median_s": 0.038,
-   "max_s": 0.104,
+   "median_s": 0.016,
+   "max_s": 0.021,
    "conflicts": 0
   },
   {
@@ -48,9 +48,9 @@
    "sat": 0,
    "unsat": 8,
    "unknown": 0,
-   "median_s": 0.132,
-   "max_s": 0.708,
-   "conflicts": 240
+   "median_s": 0.115,
+   "max_s": 2.027,
+   "conflicts": 769
   },
   {
    "size": 60,
@@ -61,8 +61,8 @@
    "sat": 7,
    "unsat": 1,
    "unknown": 0,
-   "median_s": 0.13,
-   "max_s": 0.383,
+   "median_s": 0.046,
+   "max_s": 0.115,
    "conflicts": 0
   },
   {
@@ -74,8 +74,8 @@
    "sat": 0,
    "unsat": 8,
    "unknown": 0,
-   "median_s": 0.01,
-   "max_s": 0.021,
+   "median_s": 0.004,
+   "max_s": 0.006,
    "conflicts": 0
   },
   {
@@ -88,8 +88,8 @@
    "unsat": 1,
    "unknown": 6,
    "median_s": 5.001,
-   "max_s": 5.027,
-   "conflicts": 816
+   "max_s": 5.004,
+   "conflicts": 1433
   },
   {
    "size": 60,
@@ -100,9 +100,9 @@
    "sat": 0,
    "unsat": 7,
    "unknown": 1,
-   "median_s": 0.429,
-   "max_s": 5.001,
-   "conflicts": 2581
+   "median_s": 0.301,
+   "max_s": 5.0,
+   "conflicts": 3711
   },
   {
    "size": 60,
@@ -113,8 +113,8 @@
    "sat": 7,
    "unsat": 1,
    "unknown": 0,
-   "median_s": 0.155,
-   "max_s": 0.864,
+   "median_s": 0.057,
+   "max_s": 0.246,
    "conflicts": 0
   },
   {
@@ -126,8 +126,8 @@
    "sat": 0,
    "unsat": 8,
    "unknown": 0,
-   "median_s": 0.007,
-   "max_s": 0.007,
+   "median_s": 0.004,
+   "max_s": 0.006,
    "conflicts": 0
   },
   {
@@ -136,12 +136,12 @@
    "pins": 3,
    "layers": 2,
    "vias_per_trace": 2,
-   "sat": 3,
+   "sat": 5,
    "unsat": 1,
-   "unknown": 4,
-   "median_s": 4.443,
-   "max_s": 5.006,
-   "conflicts": 1128
+   "unknown": 2,
+   "median_s": 0.31,
+   "max_s": 5.013,
+   "conflicts": 515
   }
  ]
 }

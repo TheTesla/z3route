@@ -441,9 +441,17 @@ template <class B> struct Solver {                           // B: one row of th
             if (!reach(tr[t], freeb[tr[t].net].data())) return "unsat";
             way[t] = back(tr[t]); count(t, 1);
         }
-        vector<int> bad; int rounds = 40; long next = 100, step = 100;
+        vector<int> bad, order(T); int rounds = 40; long next = 100, step = 100;
+        for (int t = 0; t < T; t++) order[t] = t;
+        // Negotiation from scratch and the complete search take turns, each as long as the other so far.  What was learned stays.
+        double talk = 0, mark = now(); bool talking = true;
         for (;;) {
             if (now() > end) return "unknown";
+            if (!talking && now() - mark > talk) {
+                undo(0); talking = true; mark = now(); rounds = 40;
+                std::fill(hist.begin(), hist.end(), 0); feud.clear(); std::shuffle(order.begin(), order.end(), rng);
+                for (int t = 0; t < T; t++) if (reach(tr[t], freeb[tr[t].net].data())) { const Way w = back(tr[t]); count(t, -1); way[t] = w; count(t, 1); }
+            }
             bool ok = propagate(bad);
             if (ok) for (int t = 0; t < T && ok; t++) {
                 bool cut = false; for (int c : way[t].cells) if (val[var(tr[t].net, c)] < 0) { cut = true; break; }
@@ -477,6 +485,7 @@ template <class B> struct Solver {                           // B: one row of th
                 }
                 if ((r >= rounds && r - last >= rounds / 2) || now() > end) {
                     if (quick) return "unknown";
+                    if (talking) { talking = false; talk += now() - mark; mark = now(); }
                     vector<int> who; for (int i = 0; i < N; i++) if (used[pick * N + i]) who.push_back(i);
                     lim.push_back(trail.size()); decisions++; put(2 * var(who[rng() % who.size()], pick), -1); break;
                 }
@@ -488,7 +497,7 @@ template <class B> struct Solver {                           // B: one row of th
                     std::sort(meet.begin(), meet.end()); meet.erase(std::unique(meet.begin(), meet.end()), meet.end());
                     for (auto [a, b] : meet) feud[size_t(a) * N + b] += STEP;
                 }
-                for (int t = 0; t < T; t++) if (hot[t]) reroute(t, 4 + 4 * r, r);
+                for (int t : order) if (hot[t]) reroute(t, 4 + 4 * r, r);
             }
             rounds = 0;
         }

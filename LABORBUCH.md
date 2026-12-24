@@ -5554,3 +5554,27 @@ Im ganzen Ablauf (4 Startwerte parallel, der schnellste zählt, 5 s Kürzen, je 
 
 Fünf leichtere Platinen: kein nennenswerter Unterschied. Der Board-Kern hat schon ein Mittel gegen Stillstand (Vergangenheit zählt
 nach fünf Runden ohne Fortschritt immer mehr). Nicht übernommen. Lehre: am ganzen Ablauf messen, nicht nur am Kern.
+
+
+## V214 — Frische Verhandlung und vollständige Suche im Wechsel (2026-12-24)
+
+Frage: Sind die offenen dichten Platinen mit einer Lage unlösbar oder nur schwer? Viele kurze Neustarts von außen
+(`LAYERS_QUICK`, 8/13/24 Segmente reihum, 60 s) lösten 20 von 25 offenen, meist unter 2 s: Der Löser saß in einem
+schlechten Anfang fest. Jetzt wechselt er selbst: bleibt die Verhandlung stecken, sucht er vollständig, aber höchstens
+so lange, wie bisher verhandelt wurde; dann Verhandlung von vorn in zufälliger Reihenfolge. Gelernte Klauseln bleiben,
+der erste Durchgang ist unverändert.
+
+Je 40 Platinen (`bench_layers.case`, 1 Lage, Startwerte 0-7, 25 s, 8 gleichzeitig), gelöst:
+
+| Segmente höchstens | vorher | jetzt |
+|---|---|---|
+| 24 | 23 | 31 |
+| 13 | 24 | 29 |
+| 5 | 9 | 11 |
+
+Preis: Beweise der Unlösbarkeit werden langsamer, 39 Fälle mit Konflikten zusammen 50,3 -> 70,2 s (Median 0,37 -> 0,38 s),
+je einer offen. `bench_layers.py` (176 Platinen, 5 s): nichts verloren, vier mehr gelöst (50/16/2 eine Lage 1 -> 3,
+60/8/3 breit zwei Lagen 3 -> 5). Diese gespeicherten Vergleichswerte stammen von einem älteren Stand bei Last um 40
+(jetzt um 5), deshalb sind die Zeiten darin nicht vergleichbar und die vier nicht sicher dem Wechsel zuzuschreiben.
+
+Offen: 50 x 50 mit 12 Netzen zu 3 Pins (meist), und die meisten dichten bei höchstens 5 Segmenten; ob lösbar, ist unbekannt.

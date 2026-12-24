@@ -5537,3 +5537,20 @@ Suchzeit (mindestens 2 s). Gleiche Startwerte, ohne -> mit, Kupferlänge ohne Do
 | multichannel_mixer | 2478, 2474 -> 2391, 2387 | 51, 54 -> 50, 51 | 5 s |
 
 Das ist ein örtliches Optimum, keine kürzeste Lösung.
+
+
+## V213 — Aufpreis je Netzpaar im Board-Kern: verworfen (2026-12-24)
+
+Dieselbe Idee wie V211 in `board_route.cpp` (normaler Router des Plugins). Einzelne Startwerte sahen gut aus:
+Verhandlung auf interf_u im Mittel 17,0 statt 27,4 s (8 Startwerte), ColdFire 175 statt 228 s (5).
+
+Im ganzen Ablauf (4 Startwerte parallel, der schnellste zählt, 5 s Kürzen, je 2 Läufe) bleibt davon nichts:
+
+| Platine | erste Lösung ohne | mit | Länge mm ohne | mit | Vias ohne | mit |
+|---|---|---|---|---|---|---|
+| interf_u | 8,6; 12,7 s | 10,5; 13,8 s | 4271; 4211 | 4849; 4678 | 69; 62 | 130; 113 |
+| ColdFire | 75; 73 s | 74; 101 s | 6791; 6841 | 6806; 6739 | 313; 301 | 316; 307 |
+| StickHub | 2,6; 3,3 s | 2,5; 2,2 s | 414; 401 | 495; 405 | 56; 52 | 60; 50 |
+
+Fünf leichtere Platinen: kein nennenswerter Unterschied. Der Board-Kern hat schon ein Mittel gegen Stillstand (Vergangenheit zählt
+nach fünf Runden ohne Fortschritt immer mehr). Nicht übernommen. Lehre: am ganzen Ablauf messen, nicht nur am Kern.

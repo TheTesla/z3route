@@ -256,8 +256,9 @@ template <class B> struct Solver {                           // B: one row of th
     }
     // --- cheapest path for given cell prices, over (segments, vias, layer, direction, point) ---
     vector<int> D, Z, price, SP, VP;
-    static constexpr int INF = 1 << 28, FREE = 2; int bill = 0; const bool quick = getenv("LAYERS_QUICK");                                      // FREE: least price of a cell, bill: of the path found
-          // SP: price of the octagon around a cell, VP: of a via
+    static constexpr int INF = 1 << 28, FREE = 2, STEP = 400;     // FREE: least price of a cell, STEP: by which the price between two nets that keep crossing rises
+    int bill = 0; const bool quick = getenv("LAYERS_QUICK");      // bill: price of the path found
+    // SP: price of the octagon around a cell, VP: of a via
     int ox = 0, oy = 0, w = 0, h = 0, a = 0;                   // window of the search: corner, size, points; coordinates below count from the corner
     int in(int l, int f, int x, int y) const { return (2 * l + f) * a + y * w + x; }
     int* cost(int k, int v, int l, int d) { return &D[size_t(((k * (M + 1) + v) * L + l) * 8 + d) * a]; }
@@ -353,7 +354,7 @@ template <class B> struct Solver {                           // B: one row of th
         return true;
     }
     // --- together --------------------------------------------------------
-    vector<Way> way; vector<int> used, hist, nets;                   // used[c*N+i]: traces of net i through c
+    vector<Way> way; vector<int> used, hist, nets, feud;             // feud[a*N+b]: extra price between two nets; used[c*N+i]: traces of net i through c
     void count(int t, int s) { std::sort(way[t].cells.begin(), way[t].cells.end()); way[t].cells.erase(std::unique(way[t].cells.begin(), way[t].cells.end()), way[t].cells.end());
                                for (int c : way[t].cells) { int& u = used[c * N + tr[t].net]; nets[c] -= u > 0; u += s; nets[c] += u > 0; } }
     int others(int c, int net) const { return nets[c] - (used[c * N + net] > 0); }
@@ -373,6 +374,8 @@ template <class B> struct Solver {                           // B: one row of th
                 const int c = f * A + y * W + x, v = val[var(net, c)];                          // the last term: random bits, the same in every window
                 price[c] = v < 0 ? INF : v > 0 ? FREE : FREE + int(((unsigned(c) ^ salt) * 2654435769u) >> 31) + hist[c] + press * others(c, net);
             }
+            // nets this one keeps crossing cost extra wherever they are, or the crossing only moves along them
+            if (!feud.empty()) for (int o = 0; o < T; o++) if (const int extra = feud[size_t(net) * N + tr[o].net]) for (int c : way[o].cells) if (price[c] < INF) price[c] = std::min(INF, price[c] + extra);
             ox = x0; oy = y0; w = x1 - x0 + 1; h = y1 - y0 + 1;
             ok = cheapest(q, best);
             if (w == W && h == H) break;
@@ -469,6 +472,13 @@ template <class B> struct Solver {                           // B: one row of th
                     lim.push_back(trail.size()); decisions++; put(2 * var(who[rng() % who.size()], pick), -1); break;
                 }
                 for (int t = 0; t < T; t++) for (int c : way[t].cells) if (others(c, tr[t].net)) hist[c]++;
+                if (r - last >= 3) {                           // stuck: the pairs of nets that still meet
+                    if (feud.empty()) feud.assign(size_t(N) * N, 0);
+                    vector<std::pair<int, int>> meet;
+                    for (int c = 0; c < C; c++) if (nets[c] > 1) { vector<int> who; for (int i = 0; i < N; i++) if (used[c * N + i]) who.push_back(i); for (int a : who) for (int b : who) if (a != b) meet.push_back({a, b}); }
+                    std::sort(meet.begin(), meet.end()); meet.erase(std::unique(meet.begin(), meet.end()), meet.end());
+                    for (auto [a, b] : meet) feud[size_t(a) * N + b] += STEP;
+                }
                 for (int t = 0; t < T; t++) if (hot[t]) reroute(t, 4 + 4 * r, r);
             }
             rounds = 0;

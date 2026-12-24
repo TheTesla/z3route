@@ -16,7 +16,7 @@ BOTH = ["F.Cu", "B.Cu"]
 # board, layers, grid, vias and segments per connection
 CASES = [("ecc83-pp", ["B.Cu"], 0.3175, 0, 7), ("ecc83-pp", BOTH, 0.635, 2, 7), ("ecc83-pp", BOTH, 0.25, 2, 7), ("ecc83-pp_v2", ["B.Cu"], 0.15875, 0, 7),
          ("ecc83-pp_v2", BOTH, 0.635, 2, 7), ("sonde_xilinx", BOTH, 0.635, 2, 7), ("sonde_xilinx", BOTH, 0.3175, 2, 7), ("complex_hierarchy", BOTH, 0.635, 2, 7),
-         ("pic_programmer", BOTH, 0.3175, 2, 7), ("multichannel_mixer", BOTH, 0.3175, 2, 7), ("interf_u", BOTH, 0.254, 4, 12)]
+         ("pic_programmer", BOTH, 0.3175, 2, 7), ("multichannel_mixer", BOTH, 0.3175, 2, 7), ("interf_u", BOTH, 0.254, 2, 8), ("interf_u", BOTH, 0.254, 4, 12)]
 
 
 def main():

@@ -5495,3 +5495,27 @@ einlagig 3,8 s; sonde_xilinx 3,2 s; complex_hierarchy 3,6 s; pic_programmer 8,7 
 Die Streuung bleibt groß, 843 s liegt knapp unter der Grenze. Startwert 3 und 6 endeten beide mit derselben
 Lösung (Startwert 9), sind also nicht unabhängig. 0,5; 0,635 und 0,25 mm sind bei `interf_u` sofort „unsat":
 Einzelne Verbindungen finden dort durch das Aufrunden keinen Platz.
+
+
+## V211 — Aufpreis je Netzpaar: die Verhandlung bleibt kaum noch stecken (2026-12-24)
+
+Beobachtung aus V209: Übrig bleiben einzelne Kreuzungen zweier Netze. Der Preis je Zelle verschiebt die
+Kreuzung nur auf unbelastete Zellen. Neu: Geht die Zahl umstrittener Zellen drei Runden nicht zurück, steigt für
+jedes Netzpaar, das sich noch trifft, ein Aufpreis (400) für alle Zellen des jeweils anderen Netzes. Eins der beiden
+weicht dann über andere Netze aus. Das betrifft nur die Verhandlung; Lernen und Beweise sind unverändert.
+
+Gleiche Startwerte, Abbruch bei Stillstand, 5 Läufe gleichzeitig, Rechenzeit aller Versuche je gefundener Lösung:
+
+| Aufgabe | ohne | Aufpreis 30 | 100 | 400 |
+|---|---|---|---|---|
+| multichannel_mixer, 0,3175 mm | 2/10, 80 s | 6/10, 24 s | 10/10, 13 s | 10/10, 13 s |
+| interf_u, 0,254 mm, 12 Segmente, 4 Vias | 1/8, 1875 s | – | 7/8, 213 s | 8/8, 174 s |
+| interf_u, 0,254 mm, 8 Segmente, 2 Vias | 0/6 | – | 5/6, 185 s | 5/6, 181 s |
+
+Nur Voreinstellungen, Gesamtzeit, drei Startwerte: alle 21 Läufe gelöst, KiCad 0 offen, keine Fehler an Leiterbahnen
+(`starved_thermal`: interf_u je 3, Mixer einmal 1). ecc83-pp einlagig 0,9 s; ecc83-pp_v2 einlagig 4 bis 11 s;
+sonde_xilinx 1,8 s; complex_hierarchy 3,4 s; pic_programmer 7 s; Mixer 18 bis 32 s; **interf_u 113, 141, 229 s**
+(V210: 179 bis 843 s, andere Startwerte).
+
+Künstliche Platinen (`bench_layers.py`, je 5 s): vier zusätzliche Lösungen, keine verloren; dichte einlagige bleiben
+offen. Nebenwirkung: Wege können länger werden, ecc83-pp einlagig 428 statt 300 mm (ein Startwert).

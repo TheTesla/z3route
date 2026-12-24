@@ -477,12 +477,14 @@ def main():
         render(out, b, layers, f"{a.title or os.path.basename(a.out)}: {TITLE[name]}", f"{info}. Aus dem SAT-Routing abgeleitet in {st['t_s']:.1f} s, geprüft.".replace(".", ",", 0), shapes, border)
 
     t0 = time.perf_counter()
-    straight, arcs, items = arc_tracks(b, layers, tracks)
+    # tracks inside a plane's layer can get arcs; for the other styles they stay tracks
+    every = layers + [Layer(b, n, area) for n in b.copper if n in planes and n in used]
+    straight, arcs, items = arc_tracks(b, every, tracks)
     import kicad_route as kr
     vias = [i for i in b.items if i.kind == "via"]
     rest = kio.Board(b.text, b.copper, b.nets, [i for i in b.items if i.kind not in ("track", "via")], b.edges, b.planes, b.rules, b.warnings, b.zones)
     bad, best = kr.check(rest, items + vias)
-    shp = {L.name: [(n, g) for n in {i.net for i in items if L.name in i.layers} for g in polygons(unary_union([shape(i) for i in items if i.net == n and L.name in i.layers]))] for L in layers}
+    shp = {L.name: [(n, g) for n in {i.net for i in items if L.name in i.layers} for g in polygons(unary_union([shape(i) for i in items if i.net == n and L.name in i.layers]))] for L in every}
     done("arc", t0, bad, {"arcs": len(arcs), "min_clearance_mm": round(best, 3)}, shp, tracks=straight, arcs=arcs)
 
     t0 = time.perf_counter()

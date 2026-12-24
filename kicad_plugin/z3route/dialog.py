@@ -91,7 +91,7 @@ class Dialog(wx.Dialog):
             g.Add(wx.StaticText(p, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
             g.Add(w, 1, wx.EXPAND)
             return w
-        self.p_what = row("Bauteile", wx.Choice(p, choices=["Alle außer Steckern, Bohrungen und Gesperrten", f"Nur die Auswahl ({len(self.chosen)})", "Nur kleine Teile (bis 3 Pads), ICs bleiben"]))
+        self.p_what = row("Bauteile", wx.Choice(p, choices=["Alle außer Steckern, Tastern, Bohrungen, Gesperrten", f"Nur die Auswahl ({len(self.chosen)})", "Nur kleine Teile (bis 3 Pads), ICs bleiben"]))
         self.p_what.SetSelection(1 if self.chosen else 0)
         self.p_fresh = row("Beginnen", wx.Choice(p, choices=["mit der jetzigen Platzierung (verbessern)", "von vorn"]))
         self.p_fresh.SetSelection(0)
@@ -106,7 +106,7 @@ class Dialog(wx.Dialog):
         box.Add(self.b_place, 0, wx.LEFT | wx.BOTTOM, 10)
         box.Add(wx.StaticText(p, label="Ziel sind kurze Netze nach den Netzgewichten, ohne überlappende Bauteilumrisse.\n"
                               "Leiterbahnen an bewegten Bauteilen werden entfernt, danach neu verlegen.\n"
-                              "Wärme, Störungen, Bedienung und Montage kennt das Plugin nicht: Solche Bauteile vorher sperren (Taste L)."), 0, wx.ALL, 10)
+                              "Wärme, Störungen, Bedienung und Montage kennt das Plugin nicht.\nSolche Bauteile vorher sperren (Taste L). Stecker werden an Namen erkannt, bitte prüfen."), 0, wx.ALL, 10)
         p.SetSizer(box)
         book.AddPage(p, "Platzieren")
         # --- exact answer

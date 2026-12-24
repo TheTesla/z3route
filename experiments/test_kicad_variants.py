@@ -47,6 +47,14 @@ class Variants(unittest.TestCase):
             for n in ("iso", "arc"):                         # written files load and keep all pads
                 self.assertEqual(sum(i.kind == "pad" for i in kio.load(f"{t}/v_{n}.kicad_pcb").items), sum(i.kind == "pad" for i in kio.load(f"{EX}/airbag/airbag.kicad_pcb").items))
 
+    def test_tracks_on_a_plane_layer(self):
+        """ecc83-pp has tracks inside the ground plane of the back layer; they stay what they are."""
+        for name in ("arc", "iso"):
+            with tempfile.TemporaryDirectory() as t:
+                r = subprocess.run([sys.executable, HERE + "/kicad_variants.py", f"{EX}/oshw/ecc83-pp_v2.kicad_pcb", "--only", name, "--out", t + "/v"], capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertTrue(json.loads(r.stdout.splitlines()[-1].split(" ", 1)[1])["verify_ok"])
+
 
 class Weights(unittest.TestCase):
     def test_cost(self):

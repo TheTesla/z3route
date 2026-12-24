@@ -154,8 +154,10 @@ def cut(text, uuids):
 
 
 def delete(board, items):
+    """In the editor the undo list still needs the items: Delete() would crash it. In a script nobody else holds them."""
+    drop = board.Remove if pcbnew.IsActionRunning() else board.Delete
     for i in items:
-        board.Delete(i)
+        drop(i)
 
 
 def delete_zones(board):

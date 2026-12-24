@@ -71,3 +71,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash ci/plugin_test.sh
+
+  editor:
+    name: Plugin operated in the board editor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: kicad/kicad:10.0.8
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ci/gui_test.sh "$GITHUB_WORKSPACE/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor-screenshots
+          path: shots
+          if-no-files-found: ignore

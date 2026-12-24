@@ -104,6 +104,15 @@ class Place(unittest.TestCase):
             with self.assertRaises(ValueError):
                 kp.solve(t + "/a.kicad_pcb", patterns=["X*"], seconds=0.1, jobs=1)
 
+    def test_connectors_and_switches_stay(self):
+        stays = lambda kind, ref: bool(kp.STAY.search(kind) or kp.STAY_REF.fullmatch(ref))
+        for kind, ref in (("Footprints:Altech_AK300_1x02_P5.00mm", "X9"), ("easyeda2kicad:CONN-SMD_8P-P1.25", "PM2"), ("a:JST_SH_SM04B", "A1"), ("a:Plain_Hole_3mm", "Z1"),
+                          ("Button_Switch_SMD:SW_Push", "B1"), ("Potentiometer_SMD:Potentiometer_X", "RV1"), ("own:thing", "J3"), ("own:thing", "P12"), ("own:thing", "SW1")):
+            self.assertTrue(stays(kind, ref), kind)
+        for kind, ref in (("Resistor_SMD:R_0603_1608Metric", "R1"), ("Package_SO:SOIC-8", "U1"), ("Capacitor_THT:CP_Radial_D8.0mm", "C1"), ("Crystal:Crystal_HC49-U", "Y1"),
+                          ("Package_TO_SOT_SMD:SOT-23", "Q2"), ("Diode_SMD:D_SMA", "D1"), ("Inductor_SMD:L_0805", "L1"), ("own:thing", "PS1")):
+            self.assertFalse(stays(kind, ref), kind)
+
     def test_screw_holes_count_as_pads(self):
         """A regulator with three pins and a screw hole is no small part."""
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "examples", "kicad", "oshw", "pic_programmer.kicad_pcb")

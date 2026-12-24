@@ -29,7 +29,10 @@ import threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicad_io as kio
 
-STAY = re.compile(r"(^|:)(connector|conn_|mountinghole|pinheader|pinsocket|fiducial)|^connector", re.I)       # chosen for the case or the cable
+# chosen for the case, the cable or the hand: by footprint name, or by the usual reference
+STAY = re.compile(r"conn(ector)?([_:-]|\d|$)|mounting|_hole|pin_?header|pin_?socket|fiducial|terminal_?block|altech|phoenix|wago|molex|jst|d-?sub|jack|usb|rj-?\d\d|ffc|fpc|hdr|idc|"
+                  r"receptacle|tag-connect|barrel|sma_|bnc|button|switch|sw[_-]|key[_-]|potentiometer|led_panel", re.I)
+STAY_REF = re.compile(r"(J|P|CN|CON|CONN|H|MH|SW|BTN)\d+", re.I)
 TIE = 2.0                                                    # weight of a decoupling capacitor's tie to its pin
 
 
@@ -119,7 +122,7 @@ def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, 
     chosen = [k for k, p in enumerate(parts) if not p["locked"] and (p["uuid"] in uuids if uuids is not None else any(fnmatch.fnmatchcase(p["ref"], q) for q in patterns))]
     e = box([p for s in board.edges for p in s])
     over = lambda p: any(r and (r[0] < e[0] < r[2] or r[1] < e[1] < r[3] or r[0] < e[2] < r[2] or r[1] < e[3] < r[3]) for r in p["side"])
-    chosen = [k for k in chosen if not over(parts[k]) and (connectors or not STAY.search(parts[k]["kind"]))]      # across the outline: meant to be there
+    chosen = [k for k in chosen if not over(parts[k]) and (connectors or not (STAY.search(parts[k]["kind"]) or STAY_REF.fullmatch(parts[k]["ref"])))]      # across the outline: meant to be there
     if most_pads:                                            # only small parts
         chosen = [k for k in chosen if parts[k]["holes"] <= most_pads]
     if not chosen:

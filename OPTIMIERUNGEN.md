@@ -1038,3 +1038,5 @@ gerade · `[ ]` offen
 - [~] **O213 — Exakter Löser:** Breite und Abstand fertig (V193); Lagen, Verzweigungen: O220; offen:
   Beweisdateien für `unsat` (unabhängig prüfbar).
 - [ ] **O214 — Suche im Board-Kern:** mehr als 90 % der Zeit auf großen Boards; bessere Schranke.
+- [x] **O222 — Plugin im Editor bedienen (V208):** Absturz beim Ersetzen von Leiterbahnen, Darstellungen auf
+  Flächenlagen und Steckererkennung behoben; Bedientest in der CI.

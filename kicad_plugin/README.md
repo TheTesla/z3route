@@ -1,7 +1,11 @@
 # z3route als KiCad-Plugin
 
 Autorouter mit Netzgewichten und wählbarer Darstellung, direkt im Platineneditor.
-Getestet mit KiCad 10.0.8 (Flatpak, Linux). Windows und macOS sind nicht getestet.
+Getestet mit KiCad 10.0.8 (Linux), auch bedient im Platineneditor (`ci/gui_test.sh`). Windows und
+macOS sind nicht getestet.
+
+**Vor dem 24.12.2026 installiert? Bitte neu installieren:** Die alte Fassung ließ KiCad abstürzen, wenn
+sie vorhandene Leiterbahnen ersetzte.
 
 ## Installieren
 
@@ -64,7 +68,7 @@ Verschiebt und dreht Bauteile so, dass die Netze (nach den Netzgewichten) kurz w
 
 | Einstellung | Bedeutung |
 |---|---|
-| Bauteile | alle außer Steckern, Bohrungen, gesperrten und über den Rand ragenden; nur die Auswahl; oder nur kleine Teile bis 3 Pads (Schraublöcher zählen mit) |
+| Bauteile | alle außer Steckern, Tastern, Bohrungen (an Gehäusename oder Kennung wie J1, P1, SW1 erkannt), gesperrten und über den Rand ragenden; nur die Auswahl; oder nur kleine Teile bis 3 Pads (Schraublöcher zählen mit) |
 | Beginnen | jetzige Platzierung verbessern oder von vorn |
 | Zusätzlicher Abstand | Luft zwischen den Bauteilumrissen für Leiterbahnen |
 

@@ -5401,3 +5401,30 @@ nur nach grüner Regelprüfung ins Board. Der Rechenkern endet mit dem aufrufend
 Test im KiCad-10-Container (ohne Oberfläche): `ecc83-pp` verlegt, 259 mm, 1 Via, KiCad-DRC sauber;
 mit einem Segment auf einer Lage richtig als unmöglich gemeldet. Der Dialog selbst wurde nicht
 von Hand bedient.
+
+
+## V208 — Plugin im echten Platineneditor bedient: drei Fehler (2026-12-24)
+
+Bisher lief der Plugin-Test ohne Editor. Jetzt läuft KiCad 10.0.8 im Container auf einem virtuellen
+Bildschirm, bedient mit Maus und Tastatur (`xdotool`), Board `ecc83-pp`. Gefunden:
+
+1. **Absturz des Editors** beim Schließen des Dialogs, sobald vorhandene Leiterbahnen ersetzt wurden.
+   Ursache: `board.Delete()` zerstört Objekte, auf die KiCads Rückgängig-Liste noch zeigt. Jetzt
+   im Editor `board.Remove()`; in Skripten bleibt `Delete()`, dort stürzt umgekehrt `Remove()` ab. Betraf alle Aufgaben, die Leiterbahnen löschen. Der Test ohne Editor konnte es
+   nicht sehen, weil es dort keine Rückgängig-Liste gibt. Die Zusage „Strg+Z nimmt es zurück" war
+   damit für diese Fälle falsch.
+2. **Isolation, Polygone und Bögen** brachen mit `KeyError` ab, wenn auf einer Flächenlage auch
+   Leiterbahnen liegen. Jetzt bleiben diese Bahnen dort Leiterbahnen (Bögen gehen).
+3. **Steckverbinder wurden verschoben**, wenn ihr Gehäusename nicht „Connector" o. ä. enthält (P1–P4
+   im Beispiel). Jetzt zählen mehr Namen und die Kennung (J1, P1, SW1 ...). Es bleibt Raten nach Namen.
+   Die Messwerte aus V199 stammen von der alten Regel und sind nicht neu gemessen.
+
+Dazu ein abgeschnittener Hinweis im Reiter „Platzieren".
+
+Danach im Editor geprüft: Exakt, Platzieren, Isolation nach dem Platzieren, Pintausch; jeweils
+Schließen, Strg+Z, Speichern. Nach Strg+Z sind Leiterbahnen und Positionen (beim Tausch die Pad-Netze)
+gleich dem Original. KiCad-DRC der Isolation: 0 Kupferfehler, 0 offen, 4 Beschriftungsfehler
+(Texte liegen nach dem Platzieren übereinander).
+
+Neu in der CI: `ci/gui_test.sh` bedient den Editor bei jedem Push und legt Bildschirmfotos ab.
+Nicht geprüft: Windows, macOS, Netzgewichte-Reiter im Editor, Schaltplan aus der Platine aktualisieren.

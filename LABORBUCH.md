@@ -5428,3 +5428,44 @@ gleich dem Original. KiCad-DRC der Isolation: 0 Kupferfehler, 0 offen, 4 Beschri
 
 Neu in der CI: `ci/gui_test.sh` bedient den Editor bei jedem Push und legt Bildschirmfotos ab.
 Nicht geprüft: Windows, macOS, Netzgewichte-Reiter im Editor, Schaltplan aus der Platine aktualisieren.
+
+
+## V209 — Exakter Löser: alle offenen echten Platinen gelöst (2026-12-24)
+
+Die drei offenen Fälle aus V206 lagen nicht am Löser, sondern an meinen Vorgaben:
+
+* **Einlagig:** gesucht wurde nur auf 0,5 und 0,635 mm. Das Aufrunden der Abstände (0,86 mm Bahn,
+  0,51 mm Abstand) ließ zwischen den Röhrenpins keinen Platz. Auf 0,3175 bzw. 0,159 mm sofort lösbar.
+  Auf 0,2; 0,25; 0,254; 0,3175 und 0,4 mm bleibt `ecc83-pp_v2` offen (240 s bzw. 150 s): Das Raster muss passen.
+* **`interf_u`:** erst Fehldeutung „nur langsam". Im Langlauf blieb die Verhandlung konstant stehen
+  (47 bis 92 Zellen, trotz steigender Preise). Bei 0,254 mm waren es drei einzelne Kreuzungen: zwei Netze ohne Ausweg.
+  Mit 3 oder 4 statt 2 Vias und 12 statt 7 bis 8 Segmenten lösen alle vier Versuche (181 bis 293 s).
+  0,254 mm ist hier günstiger als 0,3175: Bahnmitten 0,76 statt 0,95 mm auseinander (nötig 0,65).
+
+| Platine | Lagen | Raster | Zeit | Länge | Vias |
+|---|---|---|---|---|---|
+| ecc83-pp | 1 | 0,3175 | 0,2 s | 300 mm | 0 |
+| ecc83-pp_v2 | 1 | 0,15875 | 1,6 s | 350 mm | 0 |
+| sonde_xilinx | 2 | 0,3175 | 1,0 s | 724 mm | 5 |
+| complex_hierarchy | 2 | 0,635 | 0,8 s | 1443 mm | 7 |
+| pic_programmer | 2 | 0,3175 | 4,0 s | 2032 mm | 16 |
+| multichannel_mixer | 2 | 0,3175 | 15,5 s | 2484 mm | 51 |
+| interf_u | 2 | 0,254 | 171 s | 5024 mm | 93 |
+
+Alle elf Fälle (`results/runs/exact_oshw.json`): Regelprüfung grün, KiCad 0 offen. KiCad-Fehler: keine
+an Leiterbahnen; `interf_u` hat 6-mal `starved_thermal` (zu wenige Stege Pad–Fläche; Original des Herstellers: 2),
+die Pads sind zusätzlich über Bahnen angeschlossen. `interf_u` ist damit länger als das Routing des
+Board-Kerns (4315 mm): Der exakte Löser optimiert die Länge nicht.
+
+**Tempo.** Versucht und gemessen:
+
+* A* statt voller Preistabelle: richtig (jede Suche gegen die Tabelle geprüft, 400 Zufallsfälle und echte
+  Platinen), aber langsamer, `pic_programmer` 64 statt 4,7 s. Verworfen.
+* Tabellen einer Stufe auf Threads: gleiche Ergebnisse, höchstens 15 % schneller bei 8 Threads. Verworfen.
+* Fenster nur so groß, wie ein billigerer Weg überhaupt ausweichen kann: behalten.
+* Nebenschleifen vektorisiert und zusammengefasst: behalten, identische Ergebnisse. Beides zusammen
+  10 bis 25 % je Lauf (Mixer 19,7 -> 15,1 s; ein Startwert).
+* **Raster gleichzeitig statt nacheinander:** Die erste Lösung beendet die anderen. `ecc83-pp_v2` einlagig mit
+  den Vorgaben: 5,6 s insgesamt; vorher wäre auf jedem groben Raster der Zeitanteil abgelaufen.
+
+Ein Faktor 100 ist das nicht. Alle Lösungen entstehen weiter durch Verhandlung, ohne Konflikte.

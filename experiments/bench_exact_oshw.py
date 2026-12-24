@@ -12,9 +12,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kicad_drc
 import kicad_exact as ke
 
-CASES = [("ecc83-pp", ["B.Cu"], 0.5, 0), ("ecc83-pp", ["F.Cu", "B.Cu"], 0.635, 2), ("ecc83-pp", ["F.Cu", "B.Cu"], 0.25, 2), ("ecc83-pp_v2", ["B.Cu"], 0.635, 0),
-         ("ecc83-pp_v2", ["F.Cu", "B.Cu"], 0.635, 2), ("sonde_xilinx", ["F.Cu", "B.Cu"], 0.635, 2), ("sonde_xilinx", ["F.Cu", "B.Cu"], 0.3175, 2),
-         ("complex_hierarchy", ["F.Cu", "B.Cu"], 0.635, 2), ("pic_programmer", ["F.Cu", "B.Cu"], 0.3175, 2), ("multichannel_mixer", ["F.Cu", "B.Cu"], 0.3175, 2), ("interf_u", ["F.Cu", "B.Cu"], 0.3175, 2)]
+BOTH = ["F.Cu", "B.Cu"]
+# board, layers, grid, vias and segments per connection
+CASES = [("ecc83-pp", ["B.Cu"], 0.3175, 0, 7), ("ecc83-pp", BOTH, 0.635, 2, 7), ("ecc83-pp", BOTH, 0.25, 2, 7), ("ecc83-pp_v2", ["B.Cu"], 0.15875, 0, 7),
+         ("ecc83-pp_v2", BOTH, 0.635, 2, 7), ("sonde_xilinx", BOTH, 0.635, 2, 7), ("sonde_xilinx", BOTH, 0.3175, 2, 7), ("complex_hierarchy", BOTH, 0.635, 2, 7),
+         ("pic_programmer", BOTH, 0.3175, 2, 7), ("multichannel_mixer", BOTH, 0.3175, 2, 7), ("interf_u", BOTH, 0.254, 4, 12)]
 
 
 def main():
@@ -26,9 +28,9 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
     rows = []
-    for name, layers, g, vias in CASES:
+    for name, layers, g, vias, segments in CASES:
         src = os.path.join(a.folder, name, "ungeroutet")
-        r = ke.solve(src + ".kicad_pcb", layers, g, 7, vias, limit=a.timeout)
+        r = ke.solve(src + ".kicad_pcb", layers, g, segments, vias, limit=a.timeout)
         text = r.pop("text", None)
         r.pop("tracks", None), r.pop("via_list", None)
         if text:

@@ -1,6 +1,6 @@
 """Exact answer for a small KiCad board: layout or proof that none exists.
 
-  python experiments/kicad_exact.py board.kicad_pcb --layers B.Cu --grid 0.5 --segments 8 --out out
+  python experiments/kicad_exact.py board.kicad_pcb --layers B.Cu --grid 0.3175,0.15875 --segments 8 --out out
 
 "unsat" is a proof for this model only: 45-degree tracks on the given grid, at
 most --segments and --vias per connection, connections from pin to pin along the
@@ -10,9 +10,12 @@ independent design rule check of kicad_route.py.  Needs a grid point in every pa
 import argparse
 import json
 import math
+import multiprocessing
 import os
+import queue
 import subprocess
 import sys
+import threading
 import time
 from collections import Counter
 
@@ -227,34 +230,64 @@ def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1,
     return r
 
 
+def attempt(out, k, g, limit, pcb, layers, segments, vias, use_planes, seed, star):
+    threading.Thread(target=lambda: (multiprocessing.parent_process().join(), os._exit(1)), daemon=True).start()       # cancelled with the caller
+    try:
+        r = solve(pcb, layers, g, segments, vias, use_planes, limit, seed, star=star)
+        if r["result"] == "sat" and not r["verify_ok"]:
+            r["result"] = "unknown"                          # rejected by the design rule check
+    except NotPossible as e:
+        r = {"result": "not applicable", "message": str(e)}
+    except Exception as e:                                   # one grid must not take the others down
+        r = {"result": "failed", "message": f"{type(e).__name__}: {e}"}
+    out.put((k, {"grid_mm": g, **r}))
+
+
+def race(grids, jobs, timeout, rest):
+    """Results in the order of the grids.  Several grids at once; the first layout stops the others."""
+    program()                                                # compiled once, before they all need it
+    ctx = multiprocessing.get_context("spawn")
+    out, wait, run, done, t_end = ctx.Queue(), list(enumerate(grids)), {}, {}, time.perf_counter() + timeout
+    jobs = max(1, min(jobs, len(grids)))
+    while (wait or run) and not any(r["result"] == "sat" for r in done.values()):
+        while wait and len(run) < jobs:
+            k, g = wait.pop(0)
+            turns = math.ceil((len(wait) + 1) / jobs)            # those still waiting need time, too
+            run[k] = ctx.Process(target=attempt, args=(out, k, g, max(1, (t_end - time.perf_counter()) / turns), *rest), daemon=True)
+            run[k].start()
+        try:
+            k, r = out.get(timeout=1)
+        except queue.Empty:
+            for k in [k for k, p in run.items() if p.exitcode]:      # killed, for example for want of memory
+                done[k] = {"grid_mm": grids[k], "result": "failed", "message": f"exit code {run.pop(k).exitcode}"}
+            continue
+        done[k] = r
+        run.pop(k, None)
+        print("grid", r["grid_mm"], r["result"], flush=True)
+    for p in run.values():
+        p.terminate()                                        # the solver ends with its parent
+    return [done.get(k, {"grid_mm": g, "result": "stopped"}) for k, g in enumerate(grids)]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pcb")
     ap.add_argument("--layers", default="F.Cu,B.Cu")
-    ap.add_argument("--grid", default="0.635,0.3175,0.5,0.25", help="one or more, tried in this order until one has a layout")
+    ap.add_argument("--grid", default="0.635,0.3175,0.15875,0.5,0.25", help="one or more, the first layout found wins")
     ap.add_argument("--segments", type=int, default=7)
     ap.add_argument("--vias", type=int, default=2)
     ap.add_argument("--star", action="store_true", help="connect every pin with the first one instead of along the shortest spanning tree")
     ap.add_argument("--use-planes", action="store_true")
     ap.add_argument("--timeout", type=float, default=60)
+    ap.add_argument("--jobs", type=int, default=max(1, min(5, (os.cpu_count() or 2) // 2)), help="grids at the same time, up to about 1 GB each")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out")
     a = ap.parse_args()
     layers = a.layers.split(",")
-    grids, tried, t_end = [float(g) for g in a.grid.split(",")], [], time.perf_counter() + a.timeout
-    for k, g in enumerate(grids):
-        left = max(1, t_end - time.perf_counter())
-        try:
-            r = solve(a.pcb, layers, g, a.segments, a.vias if len(layers) > 1 else 0, a.use_planes, left / (len(grids) - k), a.seed, star=a.star)
-            if r["result"] == "sat" and not r["verify_ok"]:
-                r["result"] = "unknown"                      # rejected by the design rule check
-        except NotPossible as e:
-            r = {"result": "not applicable", "grid_mm": g, "message": str(e)}
-        tried.append({k: r[k] for k in ("grid_mm", "result", "note", "message", "t_s", "problems") if r.get(k)})
-        print("grid", g, r["result"], flush=True)
-        if r["result"] == "sat":
-            break
-    r["tried"] = tried
+    grids = [float(g) for g in a.grid.split(",")]
+    done = race(grids, a.jobs, a.timeout, (a.pcb, layers, a.segments, a.vias if len(layers) > 1 else 0, a.use_planes, a.seed, a.star))
+    r = next((x for x in done if x["result"] == "sat"), next((x for x in reversed(done) if x["result"] != "stopped"), done[-1]))
+    r["tried"] = [{k: x[k] for k in ("grid_mm", "result", "note", "message", "t_s", "problems") if x.get(k)} for x in done]
     text = r.pop("text", None)
     if a.out:
         with open(a.out + ".json", "w") as f:

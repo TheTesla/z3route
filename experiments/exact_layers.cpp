@@ -254,8 +254,9 @@ template <class B> struct Solver {                           // B: one row of th
         return w;
     }
     // --- cheapest path for given cell prices, over (segments, vias, layer, direction, point) ---
-    vector<int> D, Z, price, begin, SP, VP;
-    static constexpr int INF = 1 << 28;        // SP: price of the octagon around a cell, VP: of a via
+    vector<int> D, Z, price, SP, VP;
+    static constexpr int INF = 1 << 28, FREE = 2; int bill = 0;                                     // FREE: least price of a cell, bill: of the path found
+          // SP: price of the octagon around a cell, VP: of a via
     int ox = 0, oy = 0, w = 0, h = 0, a = 0;                   // window of the search: corner, size, points; coordinates below count from the corner
     int in(int l, int f, int x, int y) const { return (2 * l + f) * a + y * w + x; }
     int* cost(int k, int v, int l, int d) { return &D[size_t(((k * (M + 1) + v) * L + l) * 8 + d) * a]; }
@@ -286,43 +287,49 @@ template <class B> struct Solver {                           // B: one row of th
                 int* F = cost(k, v, l, d); const int dx = DX[d], dy = DY[d];
                 // the last segment must head for the target on its layer, the one before must still be able to turn there
                 if (v >= k || (k == K && t.el >= 0 && t.el != l)) { std::fill(F, F + a, INF); continue; }
-                int* from = begin.data();                        // cheapest start of the segment at every point
-                if (k == 1) { std::fill(from, from + a, INF); if ((t.sl < 0 || t.sl == l) && SP[in(l, 0, t.sx, t.sy)] < INF) from[t.sy * w + t.sx] = 0; }
-                else {
-                    const int *u = cost(k - 1, v, l, (d + 1) & 7), *b = cost(k - 1, v, l, (d + 7) & 7);
-                    for (int p = 0; p < a; p++) from[p] = std::min(u[p], b[p]);
-                    if (v) { const int* z = land(k - 1, v - 1, l); for (int p = 0; p < a; p++) from[p] = std::min(from[p], z[p]); }
-                }
+                // a segment starts after a bend from u or b, or after a via, z; row by row together with the steps themselves
+                const int n = w, rows = h, *u = k > 1 ? cost(k - 1, v, l, (d + 1) & 7) : nullptr, *b = k > 1 ? cost(k - 1, v, l, (d + 7) & 7) : nullptr, *z = k > 1 && v ? land(k - 1, v - 1, l) : nullptr;
+                const bool here = k == 1 && (t.sl < 0 || t.sl == l) && SP[in(l, 0, t.sx, t.sy)] < INF;
                 const int *pp = &SP[in(l, 0, 0, 0)], *pc = pp + a;
-                const int lo = std::max(0, dx), hi = w + std::min(0, dx);         // columns with a predecessor
-                for (int j = 0; j < h; j++) {
-                    const int y = dy >= 0 ? j : h - 1 - j, o = y - dy;
-                    int* f = F + y * w;
-                    if (o < 0 || o >= h) { std::fill(f, f + w, INF); continue; }
-                    if (dx) f[dx > 0 ? 0 : w - 1] = INF;
-                    const int *g = F + o * w - dx, *s = from + o * w - dx, *p = pp + y * w, *c = pc + std::min(y, o) * w - (dx > 0);
-                    if (!dy) { if (dx > 0) for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + std::min(f[x - 1], s[x])); else for (int x = hi; x-- > lo;) f[x] = std::min(INF, p[x] + std::min(f[x + 1], s[x])); }
-                    else if (!dx) {
-#pragma GCC ivdep
-                        for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + std::min(g[x], s[x]));
-                    } else {
-#pragma GCC ivdep
-                        for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + c[x] + std::min(g[x], s[x]));
+                const int lo = std::max(0, dx), hi = n + std::min(0, dx);         // columns with a predecessor
+                int from[512 + 2];
+                for (int j = 0; j < rows; j++) {
+                    const int y = dy >= 0 ? j : rows - 1 - j, o = y - dy;
+                    int* __restrict f = F + y * n;
+                    if (o < 0 || o >= rows) { std::fill(f, f + n, INF); continue; }
+                    int* __restrict s = from + 1;                                 // cheapest start at the points of row o
+                    if (k == 1) { std::fill(s, s + n, INF); if (here && o == t.sy) s[t.sx] = 0; }
+                    else {
+                        const int *uo = u + o * n, *bo = b + o * n;
+                        if (z) { const int* zo = z + o * n; for (int x = 0; x < n; x++) s[x] = std::min(std::min(uo[x], bo[x]), zo[x]); }
+                        else for (int x = 0; x < n; x++) s[x] = std::min(uo[x], bo[x]);
                     }
+                    if (dx) f[dx > 0 ? 0 : n - 1] = INF;
+                    s -= dx;
+                    const int *p = pp + y * n, *c = pc + std::min(y, o) * n - (dx > 0);
+                    if (!dy) { if (dx > 0) for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + std::min(f[x - 1], s[x])); else for (int x = hi; x-- > lo;) f[x] = std::min(INF, p[x] + std::min(f[x + 1], s[x])); continue; }
+                    const int* __restrict g = F + o * n - dx;
+                    if (!dx) for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + std::min(g[x], s[x]));
+                    else for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + c[x] + std::min(g[x], s[x]));
                 }
-                if ((t.el < 0 || t.el == l) && F[t.ey * w + t.ex] < best) { best = F[t.ey * w + t.ex]; found = {k, v, l, d}; }
             }
+            for (int l = 0; l < L; l++) if (t.el < 0 || t.el == l) for (int d = 0; d < 8; d++) { const int c = cost(k, v, l, d)[t.ey * w + t.ex]; if (c < best) { best = c; found = {k, v, l, d}; } }
             if (v < M && k < K) {                              // cheapest arrival per layer, then change to every other layer
+                const int n = w; int got[512];
                 for (int l = 0; l < L; l++) std::fill(land(k, v, l), land(k, v, l) + a, INF);
-                if (v < k) for (int m = 0; m < L; m++) {
-                    int* b = begin.data(); const int* c = cost(k, v, m, 0); std::copy(c, c + a, b);
-                    for (int d = 1; d < 8; d++) { c = cost(k, v, m, d); for (int p = 0; p < a; p++) b[p] = std::min(b[p], c[p]); }
-                    for (int p = 0; p < a; p++) b[p] = std::min(INF, b[p] + VP[p]);
-                    for (int l = 0; l < L; l++) if (l != m) { int* z = land(k, v, l); for (int p = 0; p < a; p++) z[p] = std::min(z[p], b[p]); }
+                if (v < k) for (int m = 0; m < L; m++) for (int y = 0; y < h; y++) {
+                    const int* c[8]; for (int d = 0; d < 8; d++) c[d] = cost(k, v, m, d) + y * n;
+                    const int* vp = &VP[y * n];
+                    for (int x = 0; x < n; x++) {
+                        const int q = std::min(std::min(std::min(c[0][x], c[1][x]), std::min(c[2][x], c[3][x])), std::min(std::min(c[4][x], c[5][x]), std::min(c[6][x], c[7][x])));
+                        got[x] = std::min(INF, q + vp[x]);
+                    }
+                    for (int l = 0; l < L; l++) if (l != m) { int* __restrict e = land(k, v, l) + y * n; for (int x = 0; x < n; x++) e[x] = std::min(e[x], got[x]); }
                 }
             }
         }
         if (best >= INF) return false;
+        bill = best;
         path = {}; auto [k, v, l, d] = found; int x = t.ex, y = t.ey;
         path.pts.push_back({x + ox, y + oy, l}); cover(path, line(), 0, l, x + ox, y + oy);
         for (;;) {
@@ -349,20 +356,29 @@ template <class B> struct Solver {                           // B: one row of th
     void count(int t, int s) { std::sort(way[t].cells.begin(), way[t].cells.end()); way[t].cells.erase(std::unique(way[t].cells.begin(), way[t].cells.end()), way[t].cells.end());
                                for (int c : way[t].cells) { int& u = used[c * N + tr[t].net]; nets[c] -= u > 0; u += s; nets[c] += u > 0; } }
     int others(int c, int net) const { return nets[c] - (used[c * N + net] > 0); }
-    bool reroute(int t, int press, int round) {                // round: the window around the pads grows with it
+    // Round: the window around the pads may grow with it, but only as far as a cheaper path could reach: one that
+    // leaves the pads' rectangle by p steps costs at least the free price of its longer way.
+    bool reroute(int t, int press, int round) {
         const int net = tr[t].net; const Trace& q = tr[t]; count(t, -1);
         Way best; bool ok = false;
-        for (double wide = 1 + 0.25 * round; !ok; wide *= 4) {
-            const int far = std::max(lines[net].a, drills[net].a) + 1, len = std::max(abs(q.sx - q.ex), abs(q.sy - q.ey)), pad = int(wide * (6 + 3 * far + len / 4));
-            const int x0 = std::max(0, std::min(q.sx, q.ex) - pad), x1 = std::min(W - 1, std::max(q.sx, q.ex) + pad), y0 = std::max(0, std::min(q.sy, q.ey) - pad), y1 = std::min(H - 1, std::max(q.sy, q.ey) + pad);
-            unsigned noise = rng() | 1;                          // cheap random bits
+        const int far = std::max(lines[net].a, drills[net].a) + 1, dx = abs(q.sx - q.ex), dy = abs(q.sy - q.ey), pad = 6 + 3 * far + std::max(dx, dy) / 4;
+        const Shape& s = lines[net]; const int straight = FREE * int(s.to[0][0].size() + s.to[0][1].size()), slant = FREE * int(s.to[1][0].size() + s.to[1][1].size());
+        const unsigned salt = rng(); auto reach_of = [&](int d, int e, int most) {              // steps beyond the pads that can pay off
+            int p = 0; while (p < most && std::max(d + 2 * p, e) * straight + std::min(d + 2 * p, e) * slant < bill) p++; return p; };
+        int px = pad, py = pad; const int limit = int((1 + 0.25 * round) * pad);
+        for (;;) {
+            const int x0 = std::max(0, std::min(q.sx, q.ex) - px), x1 = std::min(W - 1, std::max(q.sx, q.ex) + px), y0 = std::max(0, std::min(q.sy, q.ey) - py), y1 = std::min(H - 1, std::max(q.sy, q.ey) + py);
             for (int f = 0; f < 2 * L; f++) for (int y = std::max(0, y0 - far); y <= std::min(H - 1, y1 + far); y++) for (int x = std::max(0, x0 - far); x <= std::min(W - 1, x1 + far); x++) {
-                const int c = f * A + y * W + x, s = val[var(net, c)]; noise = noise * 1664525u + 1013904223u;
-                price[c] = s < 0 ? INF : s > 0 ? 1 : 2 + (noise >> 31) + hist[c] + press * others(c, net);
+                const int c = f * A + y * W + x, v = val[var(net, c)];                          // the last term: random bits, the same in every window
+                price[c] = v < 0 ? INF : v > 0 ? FREE : FREE + int(((unsigned(c) ^ salt) * 2654435769u) >> 31) + hist[c] + press * others(c, net);
             }
             ox = x0; oy = y0; w = x1 - x0 + 1; h = y1 - y0 + 1;
             ok = cheapest(q, best);
             if (w == W && h == H) break;
+            if (!ok) { px *= 4; py *= 4; continue; }
+            const int nx = reach_of(dx, dy, limit), ny = reach_of(dy, dx, limit);
+            if (nx <= px && ny <= py) break;
+            px = std::max(px, nx); py = std::max(py, ny);
         }
         if (ok) way[t] = best;
         count(t, 1); return ok;
@@ -461,7 +477,7 @@ template <class B> struct Solver {                           // B: one row of th
         for (auto& x : tr) N = std::max(N, x.net + 1);
         full = ~B(0) >> int(8 * sizeof(B) - W);
         const size_t nv = size_t(C) * N; val.resize(nv); lev.resize(nv); why.resize(nv); seen.resize(nv); spot.resize(2 * nv); act.resize(C); used.resize(nv);
-        hist.resize(C); price.resize(C); begin.resize(A); SP.resize(C); VP.resize(A); OP.resize(size_t(2) * L * H); OV.resize(H); nets.resize(C); freeb.assign(N, vector<B>(size_t(2) * L * H, full)); way.resize(T);
+        hist.resize(C); price.resize(C); SP.resize(C); VP.resize(A); OP.resize(size_t(2) * L * H); OV.resize(H); nets.resize(C); freeb.assign(N, vector<B>(size_t(2) * L * H, full)); way.resize(T);
         const size_t st = size_t(K + 1) * (this->M + 1) * L; R.resize(st * 8 * H); V.resize(st * H); D.resize(st * 8 * A); Z.resize(st * A);
         novia.assign(T, vector<B>(H, 0));
         for (auto& o : blocks) for (int l = 0; l < L; l++) if (o.l < 0 || o.l == l)

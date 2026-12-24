@@ -1,5 +1,7 @@
 """Does the translation to the grid keep every distance?  Checked with exact geometry."""
 import math
+import json
+import subprocess
 import os
 import random
 import shutil
@@ -87,6 +89,26 @@ class Exact(unittest.TestCase):
                     f.write(r["text"])
                 with self.assertRaises(ke.NotPossible):      # a routed board is refused, not misread
                     ke.solve(t + "/b.kicad_pcb", ["F.Cu", "B.Cu"], g, 7, 1)
+
+    def test_race_of_grids(self):
+        """One layer: the coarse grid is hopeless, the fine one is quick and must not wait for it."""
+        here = os.path.dirname(os.path.abspath(__file__))
+        src = os.path.join(here, "..", "examples", "kicad", "oshw", "ecc83-pp_v2")
+        with tempfile.TemporaryDirectory() as t:
+            shutil.copy(src + ".kicad_pro", t + "/b.kicad_pro")
+            with open(src + ".kicad_pcb", encoding="utf-8") as f, open(t + "/b.kicad_pcb", "w", encoding="utf-8") as g:
+                g.write(strip(f.read()))
+            def run(*args):
+                subprocess.run([sys.executable, os.path.join(here, "kicad_exact.py"), t + "/b.kicad_pcb", "--layers", "B.Cu", "--out", t + "/o", *args], check=True, capture_output=True, timeout=400)
+                with open(t + "/o.json") as f:
+                    return json.load(f)
+            r = run("--grid", "0.635,0.15875", "--timeout", "300", "--jobs", "2")
+            self.assertEqual((r["result"], r["grid_mm"], r["verify_ok"]), ("sat", 0.15875, True))
+            self.assertEqual([x["result"] for x in r["tried"]], ["stopped", "sat"])
+            for jobs in "12":                                # all answers in the order of the grids, however many at once
+                r = run("--grid", "0.635,0.05,0.5", "--segments", "1", "--timeout", "60", "--jobs", jobs)
+                self.assertEqual([(x["grid_mm"], x["result"]) for x in r["tried"]][1], (0.05, "not applicable"))
+                self.assertEqual(r["tried"][0]["result"], "unsat")
 
 
 if __name__ == "__main__":

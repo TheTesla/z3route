@@ -1041,4 +1041,5 @@ gerade · `[ ]` offen
 - [x] **O222 — Plugin im Editor bedienen (V208):** Absturz beim Ersetzen von Leiterbahnen, Darstellungen auf
   Flächenlagen und Steckererkennung behoben; Bedientest in der CI.
 - [x] **O223 — Offene echte Platinen und Tempo (V209):** Raster gleichzeitig, mehr Vias und Segmente, engere Fenster;
-  A* und Threads verworfen. Offen: Vias und Segmente selbst erhöhen, wenn die Verhandlung an einzelnen Kreuzungen stehen bleibt.
+  A* und Threads verworfen. Vias, Segmente und Startwerte wählt der Löser selbst (V210).
+  Offen: Verhandlung, die seltener an einzelnen Kreuzungen stehen bleibt.

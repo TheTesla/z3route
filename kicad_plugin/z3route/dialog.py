@@ -118,9 +118,9 @@ class Dialog(wx.Dialog):
             g.Add(wx.StaticText(p, label=label), 0, wx.ALIGN_CENTER_VERTICAL)
             g.Add(w, 1, wx.EXPAND)
             return w
-        self.e_grids = row("Raster (mm), gleichzeitig", wx.TextCtrl(p, value=str(opt.get("exact_grids", "0.635; 0.3175; 0.15875; 0.5; 0.25"))))
-        self.e_segments = row("Segmente je Verbindung", wx.SpinCtrl(p, min=1, max=12, initial=int(opt.get("exact_segments", 7))))
-        self.e_vias = row("Vias je Verbindung", wx.SpinCtrl(p, min=0, max=4, initial=int(opt.get("exact_vias", 2))))
+        self.e_grids = row("Raster (mm), gleichzeitig", wx.TextCtrl(p, value=str(opt.get("exact_grids", "0.635; 0.3175; 0.254; 0.15875; 0.5; 0.25"))))
+        self.e_segments = row("Segmente je Verbindung, höchstens", wx.SpinCtrl(p, min=1, max=12, initial=int(opt.get("exact_segments", 12))))
+        self.e_vias = row("Vias je Verbindung, höchstens", wx.SpinCtrl(p, min=0, max=4, initial=int(opt.get("exact_vias", 4))))
         self.e_seconds = row("Höchstens rechnen (s)", wx.SpinCtrl(p, min=5, max=7200, initial=int(opt.get("exact_seconds", 120))))
         box = wx.BoxSizer(wx.VERTICAL)
         box.Add(g, 0, wx.EXPAND | wx.ALL, 10)

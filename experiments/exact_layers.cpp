@@ -26,6 +26,7 @@
 //                                 layer l (-1: all), only this net may touch it (-1: none)
 //   "d net l x0 y0 x1 y1 cut"     the same, but closed only to this net
 //   "v net -1 x0 y0 x1 y1 cut"    this net must not place the middle of a via here
+// With LAYERS_QUICK set it gives up ("unknown") when negotiation no longer gets better.
 // stdout: one JSON line.
 #include <algorithm>
 #include <chrono>
@@ -255,7 +256,7 @@ template <class B> struct Solver {                           // B: one row of th
     }
     // --- cheapest path for given cell prices, over (segments, vias, layer, direction, point) ---
     vector<int> D, Z, price, SP, VP;
-    static constexpr int INF = 1 << 28, FREE = 2; int bill = 0;                                     // FREE: least price of a cell, bill: of the path found
+    static constexpr int INF = 1 << 28, FREE = 2; int bill = 0; const bool quick = getenv("LAYERS_QUICK");                                      // FREE: least price of a cell, bill: of the path found
           // SP: price of the octagon around a cell, VP: of a via
     int ox = 0, oy = 0, w = 0, h = 0, a = 0;                   // window of the search: corner, size, points; coordinates below count from the corner
     int in(int l, int f, int x, int y) const { return (2 * l + f) * a + y * w + x; }
@@ -463,6 +464,7 @@ template <class B> struct Solver {                           // B: one row of th
                     if (any) continue;
                 }
                 if ((r >= rounds && r - last >= rounds / 2) || now() > end) {
+                    if (quick) return "unknown";
                     vector<int> who; for (int i = 0; i < N; i++) if (used[pick * N + i]) who.push_back(i);
                     lim.push_back(trail.size()); decisions++; put(2 * var(who[rng() % who.size()], pick), -1); break;
                 }

@@ -197,12 +197,13 @@ def program():
     return run_exact.binary("exact_layers.cpp")
 
 
-def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1, exe=None, star=False):
+def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1, exe=None, star=False, quick=False):
     board = kio.load(path)
     text, names, lines, put, back, rule = model(board, layers, g, segments, vias, use_planes, star)
     t_end, spent = time.perf_counter() + limit, 0.0
     for again in range(20):
-        r = json.loads(subprocess.run([exe or program(), str(max(0.1, t_end - time.perf_counter())), str(seed)], input=text, capture_output=True, text=True, check=True).stdout)
+        r = json.loads(subprocess.run([exe or program(), str(max(0.1, t_end - time.perf_counter())), str(seed)], input=text, capture_output=True, text=True, check=True,
+                                      env={**os.environ, **({"LAYERS_QUICK": "1"} if quick else {})}).stdout)
         spent += r["t_s"]
         near = []
         if r["result"] == "sat":
@@ -230,10 +231,10 @@ def solve(path, layers, g, segments, vias=0, use_planes=False, limit=60, seed=1,
     return r
 
 
-def attempt(out, k, g, limit, pcb, layers, segments, vias, use_planes, seed, star):
+def attempt(out, k, g, segments, vias, quick, seed, limit, pcb, layers, use_planes, star):
     threading.Thread(target=lambda: (multiprocessing.parent_process().join(), os._exit(1)), daemon=True).start()       # cancelled with the caller
     try:
-        r = solve(pcb, layers, g, segments, vias, use_planes, limit, seed, star=star)
+        r = solve(pcb, layers, g, segments, vias, use_planes, limit, seed, star=star, quick=quick)
         if r["result"] == "sat" and not r["verify_ok"]:
             r["result"] = "unknown"                          # rejected by the design rule check
     except NotPossible as e:
@@ -243,39 +244,57 @@ def attempt(out, k, g, limit, pcb, layers, segments, vias, use_planes, seed, sta
     out.put((k, {"grid_mm": g, **r}))
 
 
-def race(grids, jobs, timeout, rest):
-    """Results in the order of the grids.  Several grids at once; the first layout stops the others."""
+SMALL = (7, 2)                                                 # segments and vias that are enough for most connections, and quicker
+
+
+def race(grids, segments, vias, jobs, timeout, seed, rest):
+    """Results in the order of the grids.  Several at once; the first layout stops the others.
+
+    Every grid is first tried with few segments and vias, only until negotiation no longer gets better.
+    Such a layout is one for the given limits, too; a proof has to come from the full run.
+    Idle places try the grids still open with other seeds, again only until they are stuck."""
+    low = (min(SMALL[0], segments), min(SMALL[1], vias))
+    tasks = ([(g, *low, True, seed) for g in grids] if low != (segments, vias) else []) + [(g, segments, vias, False, seed) for g in grids]
+    whole = range(len(tasks) - len(grids), len(tasks))       # the full runs; they decide what is open
     program()                                                # compiled once, before they all need it
     ctx = multiprocessing.get_context("spawn")
-    out, wait, run, done, t_end = ctx.Queue(), list(enumerate(grids)), {}, {}, time.perf_counter() + timeout
-    jobs = max(1, min(jobs, len(grids)))
-    while (wait or run) and not any(r["result"] == "sat" for r in done.values()):
+    out, wait, run, done, t_end = ctx.Queue(), list(enumerate(tasks)), {}, {}, time.perf_counter() + timeout
+    jobs = max(1, jobs)
+    while (wait or run) and not any(r["result"] == "sat" for r in done.values()) and any(k not in done for k in whole):
+        live = [k for k in whole if k in run]
+        if not wait and live:
+            for _ in range(jobs - len(run)):                 # the next seed for the open grid tried least so far
+                g = min((tasks[k][0] for k in live), key=lambda g: sum(t[0] == g for t in tasks))
+                tasks.append((g, segments, vias, True, seed + sum(t[0] == g for t in tasks)))
+                wait.append((len(tasks) - 1, tasks[-1]))
         while wait and len(run) < jobs:
-            k, g = wait.pop(0)
+            k, task = wait.pop(0)
             turns = math.ceil((len(wait) + 1) / jobs)            # those still waiting need time, too
-            run[k] = ctx.Process(target=attempt, args=(out, k, g, max(1, (t_end - time.perf_counter()) / turns), *rest), daemon=True)
+            run[k] = ctx.Process(target=attempt, args=(out, k, *task, max(1, (t_end - time.perf_counter()) / turns), *rest), daemon=True)
             run[k].start()
         try:
             k, r = out.get(timeout=1)
         except queue.Empty:
             for k in [k for k, p in run.items() if p.exitcode]:      # killed, for example for want of memory
-                done[k] = {"grid_mm": grids[k], "result": "failed", "message": f"exit code {run.pop(k).exitcode}"}
+                done[k] = {"grid_mm": tasks[k][0], "result": "failed", "message": f"exit code {run.pop(k).exitcode}"}
             continue
         done[k] = r
         run.pop(k, None)
-        print("grid", r["grid_mm"], r["result"], flush=True)
+        print("grid", r["grid_mm"], "segments", tasks[k][1], "vias", tasks[k][2], "seed", tasks[k][4], r["result"], flush=True)
     for p in run.values():
         p.terminate()                                        # the solver ends with its parent
-    return [done.get(k, {"grid_mm": g, "result": "stopped"}) for k, g in enumerate(grids)]
+    full = [done.get(w, {"grid_mm": g, "result": "stopped"}) for w, g in zip(whole, grids)]
+    won = {r["grid_mm"]: r for r in done.values() if r["result"] == "sat"}
+    return [won.get(r["grid_mm"], r) for r in full]
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pcb")
     ap.add_argument("--layers", default="F.Cu,B.Cu")
-    ap.add_argument("--grid", default="0.635,0.3175,0.15875,0.5,0.25", help="one or more, the first layout found wins")
-    ap.add_argument("--segments", type=int, default=7)
-    ap.add_argument("--vias", type=int, default=2)
+    ap.add_argument("--grid", default="0.635,0.3175,0.254,0.15875,0.5,0.25", help="one or more, the first layout found wins")
+    ap.add_argument("--segments", type=int, default=12, help="at most, per connection")
+    ap.add_argument("--vias", type=int, default=4, help="at most, per connection")
     ap.add_argument("--star", action="store_true", help="connect every pin with the first one instead of along the shortest spanning tree")
     ap.add_argument("--use-planes", action="store_true")
     ap.add_argument("--timeout", type=float, default=60)
@@ -285,7 +304,7 @@ def main():
     a = ap.parse_args()
     layers = a.layers.split(",")
     grids = [float(g) for g in a.grid.split(",")]
-    done = race(grids, a.jobs, a.timeout, (a.pcb, layers, a.segments, a.vias if len(layers) > 1 else 0, a.use_planes, a.seed, a.star))
+    done = race(grids, a.segments, a.vias if len(layers) > 1 else 0, a.jobs, a.timeout, a.seed, (a.pcb, layers, a.use_planes, a.star))
     r = next((x for x in done if x["result"] == "sat"), next((x for x in reversed(done) if x["result"] != "stopped"), done[-1]))
     r["tried"] = [{k: x[k] for k in ("grid_mm", "result", "note", "message", "t_s", "problems") if x.get(k)} for x in done]
     text = r.pop("text", None)

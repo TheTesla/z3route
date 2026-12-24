@@ -93,8 +93,9 @@ Verlegt alles neu oder beweist, dass es mit diesen Vorgaben nicht geht.
 | ein Pad oder eine einzelne Verbindung findet schon für sich keinen Weg | mehr Segmente erlauben oder ein anderes Raster versuchen |
 | nicht entschieden | Zeit abgelaufen, keine Aussage |
 
-Findet sich nichts: ein Raster wählen, das zum Pinabstand passt (2,54 mm geteilt durch 8, 10 oder 16),
-dann mehr Vias (3 bis 4) und Segmente (12) je Verbindung erlauben. Die Raster rechnen gleichzeitig, das
+Segmente und Vias sind Obergrenzen, zuerst wird mit weniger probiert. Findet sich nichts: mehr Zeit geben
+(große Platinen brauchen bis zu 15 Minuten) und ein Raster wählen, das zum Pinabstand passt
+(2,54 mm geteilt durch 8, 10 oder 16). Die Raster rechnen gleichzeitig, das
 erste mit Lösung gewinnt; je Raster bis etwa 1 GB Speicher.
 
 * Alle Leiterbahnen werden ersetzt; alle Netze werden Leiterbahnen, auch solche mit Fläche.

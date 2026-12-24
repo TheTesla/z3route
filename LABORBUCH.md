@@ -5469,3 +5469,29 @@ Board-Kerns (4315 mm): Der exakte Löser optimiert die Länge nicht.
   den Vorgaben: 5,6 s insgesamt; vorher wäre auf jedem groben Raster der Zeitanteil abgelaufen.
 
 Ein Faktor 100 ist das nicht. Alle Lösungen entstehen weiter durch Verhandlung, ohne Konflikte.
+
+
+## V210 — Exakter Löser wählt Vias, Segmente und Startwerte selbst (2026-12-24)
+
+Segmente und Vias sind jetzt Obergrenzen (Vorgabe 12 und 4). Je Raster läuft erst ein schneller Versuch mit
+7 und 2, der aufgibt, sobald die Verhandlung stehen bleibt, dann der volle. „Bewiesen unmöglich" kommt nur
+vom vollen. Freie Rechenplätze probieren die noch offenen Raster mit anderen Startwerten.
+
+Nur Voreinstellungen, 5 Plätze, Gesamtzeit einschließlich Einlesen, je ein Lauf: ecc83-pp einlagig 1,1 s; ecc83-pp_v2
+einlagig 3,8 s; sonde_xilinx 3,2 s; complex_hierarchy 3,6 s; pic_programmer 8,7 s; multichannel_mixer 34,7 s
+(im 0,25-mm-Raster; das schnelle auf 0,3175 blieb diesmal stehen).
+
+`interf_u`, Grenze 900 s:
+
+| Startwert | ohne andere Startwerte | mit |
+|---|---|---|
+| 1 | 271 s | nicht gemessen |
+| 2 | 177 s | nicht gemessen |
+| 3 | offen (908 s) | 843 s |
+| 4 | nicht gemessen | 211 s |
+| 5 | nicht gemessen | 179 s |
+| 6 | nicht gemessen | 473 s |
+
+Die Streuung bleibt groß, 843 s liegt knapp unter der Grenze. Startwert 3 und 6 endeten beide mit derselben
+Lösung (Startwert 9), sind also nicht unabhängig. 0,5; 0,635 und 0,25 mm sind bei `interf_u` sofort „unsat":
+Einzelne Verbindungen finden dort durch das Aufrunden keinen Platz.

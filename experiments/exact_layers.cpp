@@ -34,6 +34,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <random>
 #include <string>
 #include <vector>
@@ -100,11 +101,12 @@ template <class B> struct Solver {                           // B: one row of th
     bool istrue(int lit) const { return val[lit >> 1] && (val[lit >> 1] > 0) != (lit & 1); }
     int level() const { return lim.size(); }
     vector<vector<B>> freeb;                                   // per net: rows of cells not denied
+    vector<vector<int>> sure;                                  // per net: cells known to belong to it
     void bit(int v, bool on) { int c = v / N; B m = B(1) << (c % W); B& r = freeb[v % N][c / W]; r = on ? r | m : r & ~m; }
-    void put(int lit, int reason) { int v = lit >> 1; val[v] = lit & 1 ? -1 : 1; lev[v] = level(); why[v] = reason; trail.push_back(lit); if (lit & 1) bit(v, false); }
+    void put(int lit, int reason) { int v = lit >> 1; val[v] = lit & 1 ? -1 : 1; lev[v] = level(); why[v] = reason; trail.push_back(lit); if (lit & 1) bit(v, false); else sure[v % N].push_back(v / N); }
     void undo(int l) {
         if (level() <= l) return;
-        for (size_t k = trail.size(); k-- > size_t(lim[l]);) { if (trail[k] & 1) bit(trail[k] >> 1, true); val[trail[k] >> 1] = 0; }
+        for (size_t k = trail.size(); k-- > size_t(lim[l]);) { if (trail[k] & 1) bit(trail[k] >> 1, true); else sure[(trail[k] >> 1) % N].pop_back(); val[trail[k] >> 1] = 0; }
         trail.resize(lim[l]); lim.resize(l); head = trail.size();
     }
     // reason: >= 0 clause, -1 none, <= -2 "cell belongs to net -2-reason"
@@ -256,19 +258,12 @@ template <class B> struct Solver {                           // B: one row of th
         return w;
     }
     // --- cheapest path for given cell prices, over (segments, vias, layer, direction, point) ---
-    vector<int> D, Z, price, SP, VP;
+    vector<int> price, SP, VP;
     static constexpr int INF = 1 << 28, FREE = 2, STEP = 400;     // FREE: least price of a cell, STEP: by which the price between two nets that keep crossing rises
     int bill = 0; bool final = false; const bool quick = getenv("LAYERS_QUICK");      // bill: price of the path found
     // SP: price of the octagon around a cell, VP: of a via
     int ox = 0, oy = 0, w = 0, h = 0, a = 0;                   // window of the search: corner, size, points; coordinates below count from the corner
     int in(int l, int f, int x, int y) const { return (2 * l + f) * a + y * w + x; }
-    int* cost(int k, int v, int l, int d) { return &D[size_t(((k * (M + 1) + v) * L + l) * 8 + d) * a]; }
-    int* land(int k, int v, int l) { return &Z[size_t((k * (M + 1) + v) * L + l) * a]; }      // cheapest arrival by via on layer l
-    int first(int k, int v, int l, int d, int x, int y, const Trace& t) {
-        if (k == 1) return !v && x == t.sx && y == t.sy && (t.sl < 0 || t.sl == l) && SP[in(l, 0, x, y)] < INF ? 0 : INF;
-        const int p = y * w + x;
-        return std::min({cost(k - 1, v, l, (d + 1) & 7)[p], cost(k - 1, v, l, (d + 7) & 7)[p], v ? land(k - 1, v - 1, l)[p] : INF});
-    }
     void add(int* out, const Shape& s, int f, int l) {         // out += price of the octagon at every position, INF if off the board
         for (int g = 0; g < 2; g++) for (auto [dx, dy] : s.to[f][g]) for (int y = 0; y < h; y++) {
             int* o = out + y * w; const int lo = std::clamp(-dx - ox, 0, w), hi = std::clamp(W - dx - ox, 0, w), gy = y + oy + dy;
@@ -279,77 +274,99 @@ template <class B> struct Solver {                           // B: one row of th
             for (int x = lo; x < hi; x++) o[x] = std::min(INF, o[x] + p[x]);
         }
     }
+    // First backwards from the target the cheapest rest of the way without the rules for bends and vias (rest), then forwards
+    // only the states whose price plus rest stays within a limit.  Nothing found: the limit was too low, raise it.
+    struct Mark { int state, g, parent; };                     // state: ((v * L + l) * 8 + d) * a + point; parent: end of the segment before
+    struct Queue {                                             // smallest key first; no key may be smaller than the last one taken
+        vector<std::pair<int, int>> b[33]; int last = 0; size_t n = 0;
+        static int of(unsigned x) { return x ? 32 - __builtin_clz(x) : 0; }
+        void clear() { for (auto& v : b) v.clear(); last = 0; n = 0; }
+        void push(int key, int q) { b[of(unsigned(key ^ last))].push_back({key, q}); n++; }
+        int least() {                                          // next key, INF if empty
+            if (!n) return INF;
+            if (b[0].empty()) {
+                int i = 1; while (b[i].empty()) i++;
+                last = std::min_element(b[i].begin(), b[i].end())->first;
+                for (auto& e : b[i]) b[of(unsigned(e.first ^ last))].push_back(e);
+                b[i].clear();
+            }
+            return last;
+        }
+        std::pair<int, int> pop() { auto e = b[0].back(); b[0].pop_back(); n--; return e; }     // after least()
+    } queue;
+    static constexpr int SLACK = 16, SHARE = 64;
+    vector<Mark> marks; vector<int> slot, rest;
     bool cheapest(Trace t, Way& path) {                        // cheapest path inside the window
         cur = t.net; a = w * h; t.sx -= ox; t.ex -= ox; t.sy -= oy; t.ey -= oy;
         std::fill_n(SP.begin(), size_t(2) * L * a, 0); std::fill_n(VP.begin(), a, 0);
         for (int l = 0; l < L; l++) { for (int f = 0; f < 2; f++) add(&SP[in(l, f, 0, 0)], line(), f, l); if (M) add(VP.data(), drill(), 0, l); }
         for (int y = 0; y < h; y++) if (novia[cur][y + oy]) for (int x = 0; x < w; x++) if (novia[cur][y + oy] >> (x + ox) & 1) VP[y * w + x] = INF;
-        int best = INF; Hit found{};
-        for (int k = 1; k <= K; k++) for (int v = 0; v <= M; v++) {
-            for (int l = 0; l < L; l++) for (int d = 0; d < 8; d++) {
-                int* F = cost(k, v, l, d); const int dx = DX[d], dy = DY[d];
-                // the last segment must head for the target on its layer, the one before must still be able to turn there
-                if (v >= k || (k == K && t.el >= 0 && t.el != l)) { std::fill(F, F + a, INF); continue; }
-                // a segment starts after a bend from u or b, or after a via, z; row by row together with the steps themselves
-                const int n = w, rows = h, *u = k > 1 ? cost(k - 1, v, l, (d + 1) & 7) : nullptr, *b = k > 1 ? cost(k - 1, v, l, (d + 7) & 7) : nullptr, *z = k > 1 && v ? land(k - 1, v - 1, l) : nullptr;
-                const bool here = k == 1 && (t.sl < 0 || t.sl == l) && SP[in(l, 0, t.sx, t.sy)] < INF;
-                const int *pp = &SP[in(l, 0, 0, 0)], *pc = pp + a;
-                const int lo = std::max(0, dx), hi = n + std::min(0, dx);         // columns with a predecessor
-                int from[512 + 2];
-                for (int j = 0; j < rows; j++) {
-                    const int y = dy >= 0 ? j : rows - 1 - j, o = y - dy;
-                    int* __restrict f = F + y * n;
-                    if (o < 0 || o >= rows) { std::fill(f, f + n, INF); continue; }
-                    int* __restrict s = from + 1;                                 // cheapest start at the points of row o
-                    if (k == 1) { std::fill(s, s + n, INF); if (here && o == t.sy) s[t.sx] = 0; }
-                    else {
-                        const int *uo = u + o * n, *bo = b + o * n;
-                        if (z) { const int* zo = z + o * n; for (int x = 0; x < n; x++) s[x] = std::min(std::min(uo[x], bo[x]), zo[x]); }
-                        else for (int x = 0; x < n; x++) s[x] = std::min(uo[x], bo[x]);
-                    }
-                    if (dx) f[dx > 0 ? 0 : n - 1] = INF;
-                    s -= dx;
-                    const int *p = pp + y * n, *c = pc + std::min(y, o) * n - (dx > 0);
-                    if (!dy) { if (dx > 0) for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + std::min(f[x - 1], s[x])); else for (int x = hi; x-- > lo;) f[x] = std::min(INF, p[x] + std::min(f[x + 1], s[x])); continue; }
-                    const int* __restrict g = F + o * n - dx;
-                    if (!dx) for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + std::min(g[x], s[x]));
-                    else for (int x = lo; x < hi; x++) f[x] = std::min(INF, p[x] + c[x] + std::min(g[x], s[x]));
-                }
-            }
-            for (int l = 0; l < L; l++) if (t.el < 0 || t.el == l) for (int d = 0; d < 8; d++) { const int c = cost(k, v, l, d)[t.ey * w + t.ex]; if (c < best) { best = c; found = {k, v, l, d}; } }
-            if (v < M && k < K) {                              // cheapest arrival per layer, then change to every other layer
-                const int n = w; int got[512];
-                for (int l = 0; l < L; l++) std::fill(land(k, v, l), land(k, v, l) + a, INF);
-                if (v < k) for (int m = 0; m < L; m++) for (int y = 0; y < h; y++) {
-                    const int* c[8]; for (int d = 0; d < 8; d++) c[d] = cost(k, v, m, d) + y * n;
-                    const int* vp = &VP[y * n];
-                    for (int x = 0; x < n; x++) {
-                        const int q = std::min(std::min(std::min(c[0][x], c[1][x]), std::min(c[2][x], c[3][x])), std::min(std::min(c[4][x], c[5][x]), std::min(c[6][x], c[7][x])));
-                        got[x] = std::min(INF, q + vp[x]);
-                    }
-                    for (int l = 0; l < L; l++) if (l != m) { int* __restrict e = land(k, v, l) + y * n; for (int x = 0; x < n; x++) e[x] = std::min(e[x], got[x]); }
-                }
-            }
-        }
-        if (best >= INF) return false;
-        bill = best;
-        path = {}; auto [k, v, l, d] = found; int x = t.ex, y = t.ey;
-        path.pts.push_back({x + ox, y + oy, l}); cover(path, line(), 0, l, x + ox, y + oy);
+        const Shape& o = line(); const int straight = FREE * int(o.to[0][0].size() + o.to[0][1].size()), slant = std::min(straight, FREE * int(o.to[1][0].size() + o.to[1][1].size()));
+        auto least = [&](int x, int y) { x = abs(x - t.sx); y = abs(y - t.sy); return std::max(x, y) * straight + std::min(x, y) * slant; };
+        auto step = [&](int l, int x, int y, int d) { return d & 1 ? SP[in(l, 1, std::min(x, x - DX[d]), std::min(y, y - DY[d]))] : 0; };   // centre passed when arriving at x, y
+        rest.assign(size_t(L) * a, INF); queue.clear();
+        auto reached = [&](int l, int x, int y, int c) { int& o = rest[l * a + y * w + x]; if (c < o) { o = c; queue.push(c + least(x, y), l * a + y * w + x); } };
+        for (int l = 0; l < L; l++) if (t.el < 0 || t.el == l) reached(l, t.ex, t.ey, 0);
+        auto settle = [&] {
+            const auto [key, q] = queue.pop();
+            const int l = q / a, p = q % a, x = p % w, y = p / w, c = rest[q];
+            if (key != c + least(x, y)) return;
+            const int here = c + SP[in(l, 0, x, y)];
+            if (here < INF) for (int d = 0; d < 8; d++) { const int u = x - DX[d], v = y - DY[d]; if (u >= 0 && v >= 0 && u < w && v < h) reached(l, u, v, here + step(l, x, y, d)); }
+            if (M && c + VP[p] < INF) for (int m = 0; m < L; m++) if (m != l) reached(m, x, y, c + VP[p]);
+        };
+        const int start = t.sy * w + t.sx, goal = t.ey * w + t.ex;
+        auto lowest = [&] { int r = INF; for (int l = 0; l < L; l++) if (t.sl < 0 || t.sl == l) r = std::min(r, rest[l * a + start]); return r; };
+        while (queue.least() < lowest()) settle();
+        if (lowest() >= INF) return false;
+        int slack = SLACK + lowest() / SHARE, limit = lowest() + slack, best = INF, found = -1;
         for (;;) {
-            int c = cost(k, v, l, d)[y * w + x] - SP[in(l, 0, x, y)]; const int px = x - DX[d], py = y - DY[d];
-            if (d & 1) { const int q = in(l, 1, std::min(x, px), std::min(y, py)); c -= SP[q]; cover(path, line(), 1, l, std::min(x, px) + ox, std::min(y, py) + oy); }
-            x = px; y = py; cover(path, line(), 0, l, x + ox, y + oy);
-            if (first(k, v, l, d, x, y, t) != c) continue;
-            path.pts.push_back({x + ox, y + oy, l});
-            if (k == 1) break;
-            const int p = y * w + x; int e = -1;
-            for (int q : {(d + 1) & 7, (d + 7) & 7}) if (cost(k - 1, v, l, q)[p] == c) e = q;
-            k--;
-            if (e >= 0) { d = e; continue; }
-            v--;
-            int m = -1; for (int q = 0; q < L && m < 0; q++) if (q != l) for (int f = 0; f < 8; f++) if (cost(k, v, q, f)[p] + VP[p] == c) { m = q; e = f; break; }
-            for (int q = 0; q < L; q++) cover(path, drill(), 0, q, x + ox, y + oy);
-            l = m; d = e; path.pts.push_back({x + ox, y + oy, l});
+            while (queue.least() <= limit) settle();
+            bool beyond = false; marks.clear(); best = INF; found = -1;
+            auto run = [&](int g, int v, int l, int d, int p, int parent, int begin) {       // a segment from p in direction d
+                int x = p % w, y = p / w; const int base = ((v * L + l) * 8 + d) * a, dx = DX[d], dy = DY[d];
+                for (;;) {
+                    x += dx; y += dy; if (x < 0 || y < 0 || x >= w || y >= h) return;
+                    p = y * w + x; g += SP[in(l, 0, x, y)] + step(l, x, y, d); if (g >= INF) return;
+                    const int sum = g + rest[l * a + p]; if (sum > limit) { beyond = true; return; }
+                    int& i = slot[base + p];
+                    if (i < int(marks.size()) && marks[i].state == base + p) {              // reached before, with as many segments or fewer
+                        if (marks[i].g <= g) return;
+                        if (i >= begin) { marks[i].g = g; marks[i].parent = parent; } else { i = marks.size(); marks.push_back({base + p, g, parent}); }
+                    } else { i = marks.size(); marks.push_back({base + p, g, parent}); }
+                    if (p == goal && (t.el < 0 || t.el == l) && g < best) { best = g; found = i; limit = std::min(limit, best - 1); return; }
+                }
+            };
+            const int most = limit;
+            for (int l = 0; l < L; l++) if ((t.sl < 0 || t.sl == l) && SP[in(l, 0, t.sx, t.sy)] < INF) for (int d = 0; d < 8; d++) run(0, 0, l, d, start, -1, 0);
+            for (int k = 2, from = 0; k <= K; k++) {
+                const int to = marks.size(); if (from == to) break;
+                for (int i = from; i < to; i++) {
+                    const auto [state, g, parent] = marks[i]; const int p = state % a, d = state / a % 8, l = state / a / 8 % L, v = state / a / 8 / L;
+                    if (g + rest[l * a + p] > limit) continue;
+                    run(g, v, l, (d + 1) & 7, p, i, to); run(g, v, l, (d + 7) & 7, p, i, to);
+                    const int c = g + VP[p]; if (v == M || c >= INF) continue;
+                    for (int m = 0; m < L; m++) if (m != l) {
+                        if (c + rest[m * a + p] > limit) beyond = true;
+                        else for (int e = 0; e < 8; e++) run(c, v + 1, m, e, p, i, to);
+                    }
+                }
+                from = to;
+            }
+            if (found >= 0) break;
+            if (!beyond || most == INF - 1) return false;                   // nothing was left out: no path
+            slack *= 4; limit = std::min(INF - 1, most + slack);
+        }
+        bill = best; path = {}; int x = t.ex, y = t.ey;
+        for (int i = found; i >= 0; i = marks[i].parent) {
+            const int l = marks[i].state / a / 8 % L, d = marks[i].state / a % 8, up = marks[i].parent, to = up < 0 ? start : marks[up].state % a, m = up < 0 ? l : marks[up].state / a / 8 % L;
+            path.pts.push_back({x + ox, y + oy, l}); cover(path, line(), 0, l, x + ox, y + oy);
+            while (y * w + x != to || (i == found && path.pts.size() == 1 && path.cells.empty())) {
+                if (d & 1) cover(path, line(), 1, l, std::min(x, x - DX[d]) + ox, std::min(y, y - DY[d]) + oy);
+                x -= DX[d]; y -= DY[d]; cover(path, line(), 0, l, x + ox, y + oy);
+            }
+            if (m != l || up < 0) path.pts.push_back({x + ox, y + oy, l});
+            if (m != l) for (int q = 0; q < L; q++) cover(path, drill(), 0, q, x + ox, y + oy);
         }
         std::reverse(path.pts.begin(), path.pts.end());
         return true;
@@ -365,16 +382,27 @@ template <class B> struct Solver {                           // B: one row of th
         const int net = tr[t].net; const Trace& q = tr[t]; count(t, -1);
         Way best; bool ok = false;
         const int far = std::max(lines[net].a, drills[net].a) + 1, dx = abs(q.sx - q.ex), dy = abs(q.sy - q.ey), pad = 6 + 3 * far + std::max(dx, dy) / 4;
-        const Shape& s = lines[net]; const int straight = FREE * int(s.to[0][0].size() + s.to[0][1].size()), slant = FREE * int(s.to[1][0].size() + s.to[1][1].size());
+        const Shape& s = lines[net]; const int straight = FREE * int(s.to[0][0].size() + s.to[0][1].size()), slant = std::min(straight, FREE * int(s.to[1][0].size() + s.to[1][1].size()));
         const unsigned salt = rng(); auto reach_of = [&](int d, int e, int most) {              // steps beyond the pads that can pay off
             int p = 0; while (p < most && std::max(d + 2 * p, e) * straight + std::min(d + 2 * p, e) * slant < bill) p++; return p; };
         int px = pad, py = pad; const int limit = int((1 + 0.25 * round) * pad);
         for (;;) {
             const int x0 = std::max(0, std::min(q.sx, q.ex) - px), x1 = std::min(W - 1, std::max(q.sx, q.ex) + px), y0 = std::max(0, std::min(q.sy, q.ey) - py), y1 = std::min(H - 1, std::max(q.sy, q.ey) + py);
-            for (int f = 0; f < 2 * L; f++) for (int y = std::max(0, y0 - far); y <= std::min(H - 1, y1 + far); y++) for (int x = std::max(0, x0 - far); x <= std::min(W - 1, x1 + far); x++) {
-                const int c = f * A + y * W + x, v = val[var(net, c)];                          // the last term: random bits, the same in every window
-                if (final) { price[c] = v < 0 || others(c, net) ? INF : used[c * N + net] ? FREE : FREE + 1; continue; }
-                price[c] = v < 0 ? INF : v > 0 ? FREE : FREE + int(((unsigned(c) ^ salt) * 2654435769u) >> 31) + hist[c] + press * others(c, net);
+            // row by row as if every net there were another one, then the cells of this net and those denied to it
+            const int xa = std::max(0, x0 - far), xb = std::min(W - 1, x1 + far), ya = std::max(0, y0 - far), yb = std::min(H - 1, y1 + far);
+            auto inside = [&](int c) { const int p = c % A, x = p % W, y = p / W; return x >= xa && x <= xb && y >= ya && y <= yb; };
+            auto noise = [&](int c) { return int(((unsigned(c) ^ salt) * 2654435769u) >> 31); };                     // random bits, the same in every window
+            for (int f = 0; f < 2 * L; f++) for (int y = ya; y <= yb; y++) {
+                const int o = f * A + y * W; int* __restrict to = &price[o]; const int *old = &hist[o], *busy = &nets[o];
+                if (final) for (int x = xa; x <= xb; x++) to[x] = busy[x] ? INF : FREE + 1;
+                else for (int x = xa; x <= xb; x++) to[x] = FREE + noise(o + x) + old[x] + press * busy[x];
+            }
+            for (int m = 0; m < T; m++) if (m != t && tr[m].net == net) for (int c : way[m].cells) if (inside(c)) price[c] = final ? (others(c, net) ? INF : FREE) : FREE + noise(c) + hist[c] + press * others(c, net);
+            if (!final) for (int c : sure[net]) if (inside(c)) price[c] = FREE;
+            for (int f = 0; f < 2 * L; f++) for (int y = ya; y <= yb; y++) {
+                uint64_t open[(sizeof(B) + 7) / 8] = {}; const B& row = freeb[net][size_t(f) * H + y]; std::memcpy(open, &row, sizeof(B));
+                int* to = &price[f * A + y * W];
+                for (int q = xa >> 6; q <= xb >> 6; q++) for (uint64_t z = ~open[q]; z; z &= z - 1) { const int x = q * 64 + __builtin_ctzll(z); if (x >= xa && x <= xb) to[x] = INF; }
             }
             // nets this one keeps crossing cost extra wherever they are, or the crossing only moves along them
             if (!feud.empty()) for (int o = 0; o < T; o++) if (const int extra = feud[size_t(net) * N + tr[o].net]) for (int c : way[o].cells) if (price[c] < INF) price[c] = std::min(INF, price[c] + extra);
@@ -530,8 +558,8 @@ template <class B> struct Solver {                           // B: one row of th
         for (auto& x : tr) N = std::max(N, x.net + 1);
         full = ~B(0) >> int(8 * sizeof(B) - W);
         const size_t nv = size_t(C) * N; val.resize(nv); lev.resize(nv); why.resize(nv); seen.resize(nv); spot.resize(2 * nv); act.resize(C); used.resize(nv);
-        hist.resize(C); price.resize(C); SP.resize(C); VP.resize(A); OP.resize(size_t(2) * L * H); OV.resize(H); nets.resize(C); freeb.assign(N, vector<B>(size_t(2) * L * H, full)); way.resize(T);
-        const size_t st = size_t(K + 1) * (this->M + 1) * L; R.resize(st * 8 * H); V.resize(st * H); D.resize(st * 8 * A); Z.resize(st * A);
+        hist.resize(C); price.resize(C); SP.resize(C); VP.resize(A); OP.resize(size_t(2) * L * H); OV.resize(H); nets.resize(C); freeb.assign(N, vector<B>(size_t(2) * L * H, full)); sure.resize(N); way.resize(T);
+        const size_t st = size_t(K + 1) * (this->M + 1) * L; R.resize(st * 8 * H); V.resize(st * H); slot.resize(size_t(this->M + 1) * L * 8 * A);
         novia.assign(T, vector<B>(H, 0));
         for (auto& o : blocks) for (int l = 0; l < L; l++) if (o.l < 0 || o.l == l)
             for (int f = 0; f < 2; f++) for (int y = std::max(0, o.y0); y <= std::min(H - 1, o.y1); y++) for (int x = std::max(0, o.x0); x <= std::min(W - 1, o.x1); x++) {

@@ -5595,3 +5595,28 @@ Gegenprobe: 3000 kleine Platinen mit vielen Randpads (ein Drittel mit Breite), a
 Bei echten Platinen selten nützlich: dort halten Pads meist Abstand zum Rand.
 
 Offen: 50/12/3 Nr. 2 (auch mit feinem Raster), dazu 30/8/3 Nr. 5 und 50/12/3 Nr. 0 auf dem groben Raster.
+
+
+## V216 — Exakter Löser: billigster Weg mit Schranke statt voller Tabelle (2026-12-24)
+
+Die Preistabelle rechnete je Verbindung alle (Segmente, Vias, Lage, Richtung, Punkt) im Fenster aus. Messung auf interf_u:
+Kennt man den besten Preis, sind nur 0,1 bis 0,2 % der Zellen nützlich. Neu, weiterhin exakt im Fenster:
+1. Rückwärts vom Ziel der billigste Rest ohne Knick-, Segment- und Via-Regel (A* mit Radix-Heap). Er ist nie zu hoch.
+2. Vorwärts Segment für Segment nur Zustände mit Preis + Rest <= Grenze (Start: Rest am Startpunkt + 1/64 + 16).
+3. Nichts gefunden und etwas ausgelassen: Grenze anheben. Nichts ausgelassen: es gibt keinen Weg.
+Dazu Preise zeilenweise statt je Zelle quer durch den Speicher (bitgleiches Ergebnis, 10 bis 15 % schneller).
+
+Prüfung: alte und neue Suche in einem Programm, Abbruch bei verschiedenem Preis: 63 871 Aufrufe auf 600 Zufallsplatinen
+(1-3 Lagen, schmal und breit) und 1866 auf interf_u, kein Unterschied. Ein erster Fehler (Zustand mit weniger Segmenten von einem
+billigeren mit mehr verdrängt) fiel dabei sofort auf.
+
+Zeit je Lösung, alt -> neu ohne die Zeilenpreise, 8 Startwerte, ohne Kürzen, gleiche Zahl gleichzeitiger Läufe:
+
+| Aufgabe | alt | neu |
+|---|---|---|
+| interf_u, 12 Segmente, 4 Vias | 284 s | 53 s |
+| multichannel_mixer, 8 Segmente | 9,8 s | 8,4 s |
+| pic_programmer, 8 Segmente | 2,9 s | 2,1 s |
+
+Alle gelöst. Der Gewinn wächst mit Segment- und Viazahl. A* von V209 war langsamer, weil es über alle Zustände lief und nur eine geometrische
+Schranke hatte. Bei sehr kleinen Fenstern ist die Vorbereitung teurer als die Tabelle (ecc83-pp 0,04 -> 0,07 s je Lauf in der Suche).

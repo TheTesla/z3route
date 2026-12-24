@@ -1046,3 +1046,4 @@ gerade · `[ ]` offen
   Im Board-Kern (`board_route.cpp`) verworfen: längere Wege ohne Zeitgewinn (V213). Wege nach der Lösung einzeln gekürzt (V212).
   Frische Verhandlung und vollständige Suche im Wechsel (V214): dichte einlagige 23 -> 31 von 40 gelöst, Beweise in Summe 40 % langsamer.
   Abwechselnde Netze am Rand auf einer Lage vorab als unlösbar erkannt (V215): 1193 von 3000 Randplatinen sofort statt offen.
+  Billigster Weg mit Schranke rückwärts statt voller Tabelle (V216): interf_u 284 -> 53 s je Lösung.

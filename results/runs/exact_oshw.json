@@ -1,19 +1,19 @@
 {
  "timeout_s": 400.0,
  "load": [
-  3.33642578125,
-  3.71240234375,
-  4.2080078125
+  1.70361328125,
+  3.56982421875,
+  3.85595703125
  ],
  "runs": [
   {
    "board": "ecc83-pp",
    "result": "sat",
-   "t_s": 0.084,
+   "t_s": 0.121,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
-   "polish_s": 0.067,
+   "polish_s": 0.05,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
@@ -35,11 +35,11 @@
   {
    "board": "ecc83-pp",
    "result": "sat",
-   "t_s": 0.021,
+   "t_s": 0.01,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
-   "polish_s": 0.062,
+   "polish_s": 0.012,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
@@ -52,7 +52,7 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 250.6,
+   "track_mm": 251.3,
    "vias": 0,
    "kicad": {
     "errors": {},
@@ -62,11 +62,11 @@
   {
    "board": "ecc83-pp",
    "result": "sat",
-   "t_s": 0.148,
+   "t_s": 0.085,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
-   "polish_s": 0.424,
+   "polish_s": 0.152,
    "rounds": 1,
    "grid_mm": 0.25,
    "segments": 7,
@@ -89,11 +89,11 @@
   {
    "board": "ecc83-pp_v2",
    "result": "sat",
-   "t_s": 2.117,
+   "t_s": 6.386,
    "conflicts": 0,
-   "decisions": 0,
-   "searches": 20,
-   "polish_s": 1.012,
+   "decisions": 3,
+   "searches": 33,
+   "polish_s": 1.08,
    "rounds": 1,
    "grid_mm": 0.15875,
    "segments": 7,
@@ -115,11 +115,11 @@
   {
    "board": "ecc83-pp_v2",
    "result": "sat",
-   "t_s": 0.025,
+   "t_s": 0.011,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
-   "polish_s": 0.078,
+   "polish_s": 0.017,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
@@ -142,11 +142,11 @@
   {
    "board": "sonde_xilinx",
    "result": "sat",
-   "t_s": 0.429,
+   "t_s": 0.153,
    "conflicts": 0,
    "decisions": 0,
    "searches": 66,
-   "polish_s": 0.302,
+   "polish_s": 0.04,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
@@ -159,8 +159,8 @@
    "connections": 66,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 702.7,
-   "vias": 7,
+   "track_mm": 711.8,
+   "vias": 9,
    "kicad": {
     "errors": {},
     "open": 0
@@ -169,11 +169,11 @@
   {
    "board": "sonde_xilinx",
    "result": "sat",
-   "t_s": 0.643,
+   "t_s": 0.298,
    "conflicts": 0,
    "decisions": 0,
    "searches": 66,
-   "polish_s": 1.188,
+   "polish_s": 0.228,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
@@ -186,8 +186,8 @@
    "connections": 66,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 695.2,
-   "vias": 5,
+   "track_mm": 695.6,
+   "vias": 4,
    "kicad": {
     "errors": {},
     "open": 0
@@ -196,11 +196,11 @@
   {
    "board": "complex_hierarchy",
    "result": "sat",
-   "t_s": 0.389,
+   "t_s": 0.236,
    "conflicts": 0,
    "decisions": 0,
    "searches": 112,
-   "polish_s": 0.466,
+   "polish_s": 0.118,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
@@ -213,8 +213,8 @@
    "connections": 112,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 1382.6,
-   "vias": 6,
+   "track_mm": 1383.7,
+   "vias": 4,
    "kicad": {
     "errors": {
      "silk_overlap": 1
@@ -225,11 +225,11 @@
   {
    "board": "pic_programmer",
    "result": "sat",
-   "t_s": 4.013,
+   "t_s": 1.601,
    "conflicts": 0,
    "decisions": 0,
    "searches": 125,
-   "polish_s": 2.008,
+   "polish_s": 2.004,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
@@ -242,7 +242,7 @@
    "connections": 125,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 1962.0,
+   "track_mm": 1960.8,
    "vias": 6,
    "kicad": {
     "errors": {},
@@ -252,11 +252,11 @@
   {
    "board": "multichannel_mixer",
    "result": "sat",
-   "t_s": 8.518,
+   "t_s": 4.817,
    "conflicts": 0,
    "decisions": 0,
    "searches": 200,
-   "polish_s": 4.266,
+   "polish_s": 1.361,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
@@ -269,8 +269,8 @@
    "connections": 200,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 2419.0,
-   "vias": 50,
+   "track_mm": 2444.1,
+   "vias": 49,
    "kicad": {
     "errors": {
      "starved_thermal": 1
@@ -281,11 +281,11 @@
   {
    "board": "interf_u",
    "result": "sat",
-   "t_s": 214.603,
+   "t_s": 167.836,
    "conflicts": 0,
-   "decisions": 164,
-   "searches": 8150,
-   "polish_s": 41.669,
+   "decisions": 0,
+   "searches": 200,
+   "polish_s": 7.658,
    "rounds": 1,
    "grid_mm": 0.254,
    "segments": 8,
@@ -298,11 +298,11 @@
    "connections": 200,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 4792.1,
-   "vias": 81,
+   "track_mm": 4736.3,
+   "vias": 79,
    "kicad": {
     "errors": {
-     "starved_thermal": 1
+     "starved_thermal": 2
     },
     "open": 0
    }
@@ -310,11 +310,11 @@
   {
    "board": "interf_u",
    "result": "sat",
-   "t_s": 86.798,
+   "t_s": 23.901,
    "conflicts": 0,
    "decisions": 0,
    "searches": 200,
-   "polish_s": 43.497,
+   "polish_s": 9.267,
    "rounds": 1,
    "grid_mm": 0.254,
    "segments": 12,
@@ -327,8 +327,8 @@
    "connections": 200,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 4595.9,
-   "vias": 57,
+   "track_mm": 4648.2,
+   "vias": 54,
    "kicad": {
     "errors": {
      "starved_thermal": 4

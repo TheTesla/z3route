@@ -338,6 +338,19 @@ class Layers(unittest.TestCase):
             self.assertNotIn({old["result"], new["result"]}, [{"sat", "unsat"}], name)
         print(count)
 
+    def test_interleaved_on_the_edge(self):
+        """Nets that take turns on the board edge must cross on one layer; two layers, or a pad off the edge, leave a way."""
+        def nets(y):
+            return [(0, 0, 10, 0, 20, 10, 0), (1, 10, 0, 0, 10, y, 0)]
+        assert solve(nets(20), 25, 20, 20, 1, 0, limit=5)["result"] == "unsat"
+        for y, layers in ((18, 1), (20, 2)):
+            r = solve(nets(y), 25, 20, 20, layers, 2, limit=5)
+            assert r["result"] == "sat", (y, layers, r["result"])
+            check(nets(y), r["paths"], 25, 20, 20, layers, 2)
+        # the same net in two unconnected pieces, one on each side: no crossing needed
+        t = [(0, 0, 10, 0, 10, 0, 0), (0, 20, 10, 0, 10, 20, 0), (1, 0, 20, 0, 20, 0, 0)]
+        assert solve(t, 25, 20, 20, 1, 0, limit=5)["result"] == "sat"
+
 
 if __name__ == "__main__":
     unittest.main()

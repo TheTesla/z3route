@@ -422,8 +422,31 @@ template <class B> struct Solver {                           // B: one row of th
         }
         return out;                                            // "one of them belongs to the net"
     }
+    // One layer: copper that touches the edge of the board cannot be passed on the outside.  Two nets whose pieces take
+    // turns there (a b a b) must cross, whatever the number of segments.
+    bool interleaved() {
+        vector<int> group(T); for (int t = 0; t < T; t++) group[t] = t;
+        auto root = [&](int t) { while (group[t] != t) t = group[t]; return t; };
+        auto meet = [&](int x, int y, const Trace& u) { return (x == u.sx && y == u.sy) || (x == u.ex && y == u.ey); };
+        for (int t = 0; t < T; t++) for (int u = 0; u < t; u++) if (tr[t].net == tr[u].net && (meet(tr[t].sx, tr[t].sy, tr[u]) || meet(tr[t].ex, tr[t].ey, tr[u]))) group[root(t)] = root(u);
+        vector<std::pair<int, int>> rim;                       // place along the edge, connected piece
+        for (int t = 0; t < T; t++) for (int s = 0; s < 2; s++) {
+            cur = tr[t].net; const int a = line().a, x = s ? tr[t].ex : tr[t].sx, y = s ? tr[t].ey : tr[t].sy;
+            const int k = y == a ? x : x == W - 1 - a ? W + y : y == H - 1 - a ? 2 * W + H - x : x == a ? 2 * W + 2 * H - y : -1;
+            if (k >= 0) rim.push_back({k, root(t)});
+        }
+        std::sort(rim.begin(), rim.end()); rim.erase(std::unique(rim.begin(), rim.end()), rim.end());
+        vector<int> who; for (auto& q : rim) who.push_back(q.second);
+        std::sort(who.begin(), who.end()); who.erase(std::unique(who.begin(), who.end()), who.end());
+        for (int a : who) for (int b : who) if (tr[a].net < tr[b].net) {
+            int turns = 0, last = -1; for (auto& q : rim) if (q.second == a || q.second == b) { turns += q.second != last; last = q.second; }
+            if (turns >= 4) return true;
+        }
+        return false;
+    }
     vector<int> denied;                                        // variables that obstacles make false
     const char* run() {
+        if (L == 1 && interleaved()) return "unsat";
         for (int v : denied) if (!val[v]) put(2 * v + 1, -1);
         for (auto& t : tr) for (int s = 0; s < 2; s++) for (int l = 0; l < L; l++) {
             const int x = s ? t.ex : t.sx, y = s ? t.ey : t.sy, p = s ? t.el : t.sl;

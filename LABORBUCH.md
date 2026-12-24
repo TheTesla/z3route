@@ -5578,3 +5578,20 @@ je einer offen. `bench_layers.py` (176 Platinen, 5 s): nichts verloren, vier meh
 (jetzt um 5), deshalb sind die Zeiten darin nicht vergleichbar und die vier nicht sicher dem Wechsel zuzuschreiben.
 
 Offen: 50 x 50 mit 12 Netzen zu 3 Pins (meist), und die meisten dichten bei höchstens 5 Segmenten; ob lösbar, ist unbekannt.
+
+
+## V215 — Offene dichte Platinen: zwei sind beweisbar unlösbar (2026-12-24)
+
+Offen waren nach V214 vor allem 50 x 50 mit 12 Netzen zu 3 Pins. Schritte:
+- Bis 60 Segmente, 100 s: 30/12/2 Nr. 5 lösbar (ab 40), fünf Platinen bleiben offen.
+- 7872 kurze Neustarts (500 s, 15 gleichzeitig) auf diesen fünf: keine Lösung.
+- Raster doppelt so fein, gleiche Pads: zwei gehen auf (30/8/3 Nr. 5, 50/12/3 Nr. 0), dort ist auf dem groben Raster also wohl der Platz knapp.
+- 50/12/3 Nr. 1 und 5: Pads auf dem Platinenrand liegen abwechselnd (a b a b). Auf einer Lage müssen sich die Netze dann
+  kreuzen, unabhängig von Segmentzahl und Raster. Der Löser prüft das jetzt vor der Suche (`interleaved`), auch mit Breite:
+  gezählt wird Kupfer, das den Rand berührt, je verbundenes Stück eines Netzes.
+
+Gegenprobe: 3000 kleine Platinen mit vielen Randpads (ein Drittel mit Breite), alter gegen neuen Löser, 5 s:
+1372 beide lösbar, 391 beide unlösbar, 1193 vorher offen und jetzt unlösbar, 44 weiter offen, kein Widerspruch.
+Bei echten Platinen selten nützlich: dort halten Pads meist Abstand zum Rand.
+
+Offen: 50/12/3 Nr. 2 (auch mit feinem Raster), dazu 30/8/3 Nr. 5 und 50/12/3 Nr. 0 auf dem groben Raster.

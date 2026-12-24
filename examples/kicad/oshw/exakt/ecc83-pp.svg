@@ -1,81 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 849 810" font-family="sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="20" y="28" font-size="20" font-weight="bold">ecc83-pp: exakter Loeser</text>
-<text x="20" y="52" font-size="15" fill="#444">20 Verbindungen, 0.4 s, 260 mm, 0 Vias</text>
+<text x="20" y="28" font-size="20" font-weight="bold">ecc83-pp: exakter Löser</text>
+<text x="20" y="52" font-size="15" fill="#444">20 Verbindungen, 0,2 s, 256 mm, 0 Vias</text>
 <line x1="20.0" y1="70.0" x2="20.0" y2="790.0" stroke="#333" stroke-width="2"/>
 <line x1="20.0" y1="790.0" x2="828.8" y2="790.0" stroke="#333" stroke-width="2"/>
 <line x1="828.8" y1="70.0" x2="20.0" y2="70.0" stroke="#333" stroke-width="2"/>
 <line x1="828.8" y1="70.0" x2="828.8" y2="790.0" stroke="#333" stroke-width="2"/>
-<line x1="334.3" y1="138.7" x2="334.3" y2="185.3" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="334.3" y1="185.3" x2="330.4" y2="189.2" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="330.4" y1="189.2" x2="198.4" y2="189.2" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="198.4" y1="189.2" x2="186.7" y2="200.9" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="186.7" y1="200.9" x2="186.7" y2="294.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="186.7" y1="294.1" x2="171.2" y2="309.6" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="334.3" y1="138.7" x2="334.3" y2="154.3" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="334.3" y1="154.3" x2="338.2" y2="158.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="338.2" y1="158.1" x2="443.0" y2="158.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="334.3" y1="138.7" x2="334.3" y2="158.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="334.3" y1="158.1" x2="190.6" y2="301.8" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="190.6" y1="301.8" x2="179.0" y2="301.8" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="179.0" y1="301.8" x2="171.2" y2="309.6" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
 <line x1="171.2" y1="309.6" x2="128.5" y2="309.6" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="443.0" y1="158.1" x2="443.0" y2="181.4" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="443.0" y1="181.4" x2="544.0" y2="282.4" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="544.0" y1="282.4" x2="567.3" y2="282.4" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="567.3" y1="282.4" x2="582.8" y2="297.9" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="582.8" y1="297.9" x2="707.1" y2="297.9" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="707.1" y1="297.9" x2="714.8" y2="305.7" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="714.8" y1="305.7" x2="718.7" y2="305.7" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="474.1" y1="705.7" x2="474.1" y2="499.9" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="474.1" y1="499.9" x2="493.5" y2="480.4" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="493.5" y1="480.4" x2="497.4" y2="480.4" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="497.4" y1="480.4" x2="501.3" y2="476.6" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="501.3" y1="476.6" x2="501.3" y2="395.0" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="501.3" y1="395.0" x2="509.0" y2="387.2" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="509.0" y1="387.2" x2="509.0" y2="360.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="334.3" y1="138.7" x2="353.7" y2="158.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="353.7" y1="158.1" x2="443.0" y2="158.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="128.5" y1="309.6" x2="85.8" y2="352.3" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="85.8" y1="352.3" x2="85.8" y2="457.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="85.8" y1="457.1" x2="128.5" y2="499.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="128.5" y1="499.9" x2="97.4" y2="530.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="97.4" y1="530.9" x2="97.4" y2="612.5" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="718.7" y1="305.7" x2="718.7" y2="585.3" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="718.7" y1="585.3" x2="691.5" y2="612.5" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
-<line x1="691.5" y1="496.0" x2="660.5" y2="464.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
-<line x1="660.5" y1="464.9" x2="540.1" y2="464.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
-<line x1="691.5" y1="496.0" x2="691.5" y2="437.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
-<line x1="691.5" y1="437.7" x2="679.9" y2="426.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
-<line x1="679.9" y1="426.1" x2="679.9" y2="243.6" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
-<line x1="679.9" y1="243.6" x2="683.8" y2="239.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
-<line x1="683.8" y1="239.7" x2="703.2" y2="239.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
-<line x1="703.2" y1="239.7" x2="714.8" y2="228.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
-<line x1="714.8" y1="228.0" x2="718.7" y2="228.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
+<line x1="128.5" y1="309.6" x2="167.3" y2="309.6" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="167.3" y1="309.6" x2="171.2" y2="313.5" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="171.2" y1="313.5" x2="171.2" y2="457.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="171.2" y1="457.1" x2="128.5" y2="499.9" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="128.5" y1="499.9" x2="97.4" y2="530.9" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="97.4" y1="530.9" x2="97.4" y2="612.5" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="443.0" y1="158.1" x2="578.9" y2="294.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="578.9" y1="294.1" x2="707.1" y2="294.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="707.1" y1="294.1" x2="718.7" y2="305.7" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="718.7" y1="305.7" x2="718.7" y2="585.3" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="718.7" y1="585.3" x2="691.5" y2="612.5" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>GND</title></line>
+<line x1="474.1" y1="705.7" x2="474.1" y2="363.9" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
+<line x1="474.1" y1="363.9" x2="478.0" y2="360.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
+<line x1="478.0" y1="360.1" x2="509.0" y2="360.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
+<line x1="509.0" y1="360.1" x2="474.1" y2="360.1" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
+<line x1="474.1" y1="360.1" x2="458.6" y2="344.5" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
+<line x1="458.6" y1="344.5" x2="454.7" y2="344.5" stroke="#2e6fb7" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
+<line x1="691.5" y1="496.0" x2="679.9" y2="484.3" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
+<line x1="679.9" y1="484.3" x2="679.9" y2="468.8" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
+<line x1="679.9" y1="468.8" x2="676.0" y2="464.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
+<line x1="676.0" y1="464.9" x2="540.1" y2="464.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
+<line x1="679.9" y1="484.3" x2="679.9" y2="266.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
+<line x1="679.9" y1="266.9" x2="718.7" y2="228.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P1-PM)</title></line>
 <line x1="268.3" y1="612.5" x2="217.8" y2="612.5" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P2-P1)</title></line>
-<line x1="217.8" y1="612.5" x2="217.8" y2="511.5" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P2-P1)</title></line>
-<line x1="217.8" y1="511.5" x2="128.5" y2="422.2" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P2-P1)</title></line>
-<line x1="334.3" y1="216.4" x2="334.3" y2="294.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
-<line x1="334.3" y1="294.1" x2="400.3" y2="360.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
-<line x1="334.3" y1="216.4" x2="311.0" y2="216.4" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
-<line x1="311.0" y1="216.4" x2="303.2" y2="224.2" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
-<line x1="303.2" y1="224.2" x2="287.7" y2="224.2" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
-<line x1="287.7" y1="224.2" x2="283.8" y2="228.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
-<line x1="283.8" y1="228.0" x2="237.2" y2="228.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
-<line x1="237.2" y1="228.0" x2="233.3" y2="231.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
-<line x1="233.3" y1="231.9" x2="128.5" y2="231.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
+<line x1="217.8" y1="612.5" x2="167.3" y2="562.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P2-P1)</title></line>
+<line x1="167.3" y1="562.0" x2="167.3" y2="461.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P2-P1)</title></line>
+<line x1="167.3" y1="461.0" x2="128.5" y2="422.2" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P2-P1)</title></line>
+<line x1="334.3" y1="216.4" x2="334.3" y2="231.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
+<line x1="334.3" y1="231.9" x2="400.3" y2="297.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
+<line x1="400.3" y1="297.9" x2="400.3" y2="360.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
+<line x1="334.3" y1="216.4" x2="334.3" y2="228.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
+<line x1="334.3" y1="228.0" x2="330.4" y2="231.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
+<line x1="330.4" y1="231.9" x2="128.5" y2="231.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P3-P1)</title></line>
 <line x1="396.4" y1="705.7" x2="400.3" y2="701.8" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-P1)</title></line>
 <line x1="400.3" y1="701.8" x2="400.3" y2="507.6" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-P1)</title></line>
-<line x1="509.0" y1="360.1" x2="493.5" y2="344.5" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="493.5" y1="344.5" x2="454.7" y2="344.5" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(P4-PM)</title></line>
-<line x1="252.8" y1="344.5" x2="314.9" y2="406.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="314.9" y1="406.7" x2="365.4" y2="406.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="365.4" y1="406.7" x2="377.0" y2="418.3" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="377.0" y1="418.3" x2="396.4" y2="418.3" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="396.4" y1="418.3" x2="435.3" y2="457.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="435.3" y1="457.1" x2="485.7" y2="457.1" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="485.7" y1="457.1" x2="489.6" y2="461.0" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="489.6" y1="461.0" x2="489.6" y2="488.2" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="489.6" y1="488.2" x2="509.0" y2="507.6" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
-<line x1="268.3" y1="534.8" x2="268.3" y2="480.4" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-K)</title></line>
-<line x1="268.3" y1="480.4" x2="252.8" y2="464.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-K)</title></line>
+<line x1="252.8" y1="344.5" x2="303.2" y2="344.5" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
+<line x1="303.2" y1="344.5" x2="365.4" y2="406.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
+<line x1="365.4" y1="406.7" x2="466.3" y2="507.6" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
+<line x1="466.3" y1="507.6" x2="509.0" y2="507.6" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-G)</title></line>
+<line x1="268.3" y1="534.8" x2="268.3" y2="468.8" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-K)</title></line>
+<line x1="268.3" y1="468.8" x2="264.4" y2="464.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-K)</title></line>
+<line x1="264.4" y1="464.9" x2="252.8" y2="464.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-K)</title></line>
 <line x1="252.8" y1="464.9" x2="365.4" y2="464.9" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1A-K)</title></line>
-<line x1="563.4" y1="158.1" x2="563.4" y2="402.8" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1B-K)</title></line>
-<line x1="563.4" y1="402.8" x2="559.5" y2="406.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1B-K)</title></line>
-<line x1="559.5" y1="406.7" x2="540.1" y2="406.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1B-K)</title></line>
+<line x1="563.4" y1="158.1" x2="540.1" y2="181.4" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1B-K)</title></line>
+<line x1="540.1" y1="181.4" x2="540.1" y2="406.7" stroke="#c0392b" stroke-opacity="0.75" stroke-width="12.4" stroke-linecap="round"><title>Net-(U1B-K)</title></line>
 <polygon points="320.1,202.4 320.1,233.5 351.1,233.5 351.1,202.4 320.1,202.4" fill="#7a7a7a" stroke="#222" stroke-width="0.7"><title>C1.1 Net-(P3-P1)</title></polygon>
 <circle cx="335.6" cy="217.9" r="7.8" fill="#fff"/>
 <polygon points="351.1,140.3 351.1,139.5 351.1,138.8 351.0,138.0 350.9,137.3 350.7,136.5 350.5,135.8 350.2,135.1 350.0,134.3 349.7,133.6 349.3,133.0 348.9,132.3 348.5,131.7 348.1,131.0 347.6,130.4 347.1,129.9 346.6,129.3 346.0,128.8 345.5,128.3 344.9,127.8 344.2,127.4 343.6,127.0 342.9,126.6 342.3,126.2 341.6,125.9 340.8,125.7 340.1,125.4 339.4,125.2 338.6,125.0 337.9,124.9 337.1,124.8 336.4,124.8 335.6,124.8 334.9,124.8 334.1,124.8 333.3,124.9 332.6,125.0 331.8,125.2 331.1,125.4 330.4,125.7 329.7,125.9 329.0,126.2 328.3,126.6 327.6,127.0 327.0,127.4 326.4,127.8 325.8,128.3 325.2,128.8 324.6,129.3 324.1,129.9 323.6,130.4 323.1,131.0 322.7,131.7 322.3,132.3 321.9,133.0 321.6,133.6 321.3,134.3 321.0,135.1 320.8,135.8 320.5,136.5 320.4,137.3 320.3,138.0 320.2,138.8 320.1,139.5 320.1,140.3 320.1,141.0 320.2,141.8 320.3,142.6 320.4,143.3 320.5,144.1 320.8,144.8 321.0,145.5 321.3,146.2 321.6,146.9 321.9,147.6 322.3,148.3 322.7,148.9 323.1,149.5 323.6,150.1 324.1,150.7 324.6,151.3 325.2,151.8 325.8,152.3 326.4,152.8 327.0,153.2 327.6,153.6 328.3,154.0 329.0,154.3 329.7,154.6 330.4,154.9 331.1,155.1 331.8,155.4 332.6,155.5 333.3,155.6 334.1,155.7 334.9,155.8 335.6,155.8 336.4,155.8 337.1,155.7 337.9,155.6 338.6,155.5 339.4,155.4 340.1,155.1 340.8,154.9 341.6,154.6 342.3,154.3 342.9,154.0 343.6,153.6 344.2,153.2 344.9,152.8 345.5,152.3 346.0,151.8 346.6,151.3 347.1,150.7 347.6,150.1 348.1,149.5 348.5,148.9 348.9,148.3 349.3,147.6 349.7,146.9 350.0,146.2 350.2,145.5 350.5,144.8 350.7,144.1 350.9,143.3 351.0,142.6 351.1,141.8 351.1,141.0 351.1,140.3" fill="#7a7a7a" stroke="#222" stroke-width="0.7"><title>C1.2 GND</title></polygon>

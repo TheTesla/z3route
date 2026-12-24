@@ -1043,4 +1043,4 @@ gerade · `[ ]` offen
 - [x] **O223 — Offene echte Platinen und Tempo (V209):** Raster gleichzeitig, mehr Vias und Segmente, engere Fenster;
   A* und Threads verworfen. Vias, Segmente und Startwerte wählt der Löser selbst (V210).
   Aufpreis je Netzpaar gegen Stillstand an Kreuzungen (V211): interf_u 1/8 -> 8/8 Startwerte.
-  Offen: denselben Aufpreis im Board-Kern (`board_route.cpp`) prüfen; Länge nach der Lösung kürzen.
+  Offen: denselben Aufpreis im Board-Kern (`board_route.cpp`) prüfen. Wege nach der Lösung einzeln gekürzt (V212).

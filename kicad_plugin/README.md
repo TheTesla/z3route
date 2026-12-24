@@ -99,7 +99,7 @@ Segmente und Vias sind Obergrenzen, zuerst wird mit weniger probiert. Findet sic
 erste mit Lösung gewinnt; je Raster bis etwa 1 GB Speicher.
 
 * Alle Leiterbahnen werden ersetzt; alle Netze werden Leiterbahnen, auch solche mit Fläche.
-* Die Länge wird nicht optimiert, Netzgewichte wirken nicht. Zum normalen Verlegen ist der
+* Die Wege werden nach dem Lösen einzeln gekürzt, das Ergebnis ist nicht das kürzestmögliche; Netzgewichte wirken nicht. Zum normalen Verlegen ist der
   Reiter **Verlegen** besser. Braucht `g++` beim Installieren.
 
 **Tausch** (Gatter und Pins)

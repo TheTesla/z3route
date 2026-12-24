@@ -1,18 +1,19 @@
 {
  "timeout_s": 400.0,
  "load": [
-  3.36865234375,
-  3.47998046875,
-  4.84326171875
+  3.251953125,
+  3.27880859375,
+  3.4033203125
  ],
  "runs": [
   {
    "board": "ecc83-pp",
    "result": "sat",
-   "t_s": 0.094,
+   "t_s": 0.088,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
+   "polish_s": 0.071,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
@@ -24,7 +25,7 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 427.5,
+   "track_mm": 342.8,
    "vias": 0,
    "kicad": {
     "errors": {},
@@ -38,6 +39,7 @@
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
+   "polish_s": 0.066,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
@@ -50,8 +52,8 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 258.7,
-   "vias": 1,
+   "track_mm": 250.6,
+   "vias": 0,
    "kicad": {
     "errors": {},
     "open": 0
@@ -60,10 +62,11 @@
   {
    "board": "ecc83-pp",
    "result": "sat",
-   "t_s": 0.15,
+   "t_s": 0.154,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
+   "polish_s": 0.441,
    "rounds": 1,
    "grid_mm": 0.25,
    "segments": 7,
@@ -76,7 +79,7 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 254.5,
+   "track_mm": 255.8,
    "vias": 0,
    "kicad": {
     "errors": {},
@@ -86,10 +89,11 @@
   {
    "board": "ecc83-pp_v2",
    "result": "sat",
-   "t_s": 2.207,
+   "t_s": 2.301,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
+   "polish_s": 1.082,
    "rounds": 1,
    "grid_mm": 0.15875,
    "segments": 7,
@@ -101,7 +105,7 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 369.2,
+   "track_mm": 320.0,
    "vias": 0,
    "kicad": {
     "errors": {},
@@ -111,10 +115,11 @@
   {
    "board": "ecc83-pp_v2",
    "result": "sat",
-   "t_s": 0.026,
+   "t_s": 0.025,
    "conflicts": 0,
    "decisions": 0,
    "searches": 20,
+   "polish_s": 0.077,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
@@ -127,8 +132,8 @@
    "connections": 20,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 292.6,
-   "vias": 2,
+   "track_mm": 283.9,
+   "vias": 0,
    "kicad": {
     "errors": {},
     "open": 0
@@ -137,11 +142,12 @@
   {
    "board": "sonde_xilinx",
    "result": "sat",
-   "t_s": 0.866,
+   "t_s": 0.449,
    "conflicts": 0,
    "decisions": 0,
    "searches": 66,
-   "rounds": 2,
+   "polish_s": 0.335,
+   "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
    "vias_per_connection": 2,
@@ -153,8 +159,8 @@
    "connections": 66,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 760.3,
-   "vias": 13,
+   "track_mm": 702.7,
+   "vias": 7,
    "kicad": {
     "errors": {},
     "open": 0
@@ -163,10 +169,11 @@
   {
    "board": "sonde_xilinx",
    "result": "sat",
-   "t_s": 0.688,
+   "t_s": 0.712,
    "conflicts": 0,
    "decisions": 0,
    "searches": 66,
+   "polish_s": 1.273,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
@@ -179,7 +186,7 @@
    "connections": 66,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 739.7,
+   "track_mm": 695.2,
    "vias": 5,
    "kicad": {
     "errors": {},
@@ -189,10 +196,11 @@
   {
    "board": "complex_hierarchy",
    "result": "sat",
-   "t_s": 0.415,
+   "t_s": 0.411,
    "conflicts": 0,
    "decisions": 0,
    "searches": 112,
+   "polish_s": 0.506,
    "rounds": 1,
    "grid_mm": 0.635,
    "segments": 7,
@@ -205,8 +213,8 @@
    "connections": 112,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 1443.1,
-   "vias": 7,
+   "track_mm": 1382.6,
+   "vias": 6,
    "kicad": {
     "errors": {
      "silk_overlap": 1
@@ -217,10 +225,11 @@
   {
    "board": "pic_programmer",
    "result": "sat",
-   "t_s": 2.443,
+   "t_s": 2.524,
    "conflicts": 0,
    "decisions": 0,
    "searches": 125,
+   "polish_s": 2.001,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
@@ -233,8 +242,8 @@
    "connections": 125,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 2031.9,
-   "vias": 16,
+   "track_mm": 1960.5,
+   "vias": 6,
    "kicad": {
     "errors": {},
     "open": 0
@@ -243,10 +252,11 @@
   {
    "board": "multichannel_mixer",
    "result": "sat",
-   "t_s": 9.295,
+   "t_s": 9.784,
    "conflicts": 0,
    "decisions": 0,
    "searches": 200,
+   "polish_s": 4.897,
    "rounds": 1,
    "grid_mm": 0.3175,
    "segments": 7,
@@ -259,20 +269,22 @@
    "connections": 200,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 2492.6,
-   "vias": 51,
+   "track_mm": 2419.0,
+   "vias": 50,
    "kicad": {
-    "errors": {},
+    "errors": {
+     "starved_thermal": 1
+    },
     "open": 0
    }
   },
   {
    "board": "interf_u",
    "result": "unknown",
-   "t_s": 400.685,
+   "t_s": 400.42,
    "conflicts": 0,
-   "decisions": 489,
-   "searches": 32750,
+   "decisions": 481,
+   "searches": 32023,
    "rounds": 1,
    "grid_mm": 0.254,
    "segments": 8,
@@ -287,10 +299,11 @@
   {
    "board": "interf_u",
    "result": "sat",
-   "t_s": 94.546,
+   "t_s": 97.51,
    "conflicts": 0,
    "decisions": 0,
    "searches": 200,
+   "polish_s": 49.005,
    "rounds": 1,
    "grid_mm": 0.254,
    "segments": 12,
@@ -303,11 +316,11 @@
    "connections": 200,
    "verify_ok": true,
    "problems": [],
-   "track_mm": 4743.0,
-   "vias": 75,
+   "track_mm": 4595.4,
+   "vias": 57,
    "kicad": {
     "errors": {
-     "starved_thermal": 6
+     "starved_thermal": 4
     },
     "open": 0
    }

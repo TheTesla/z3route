@@ -26,6 +26,7 @@
 //                                 layer l (-1: all), only this net may touch it (-1: none)
 //   "d net l x0 y0 x1 y1 cut"     the same, but closed only to this net
 //   "v net -1 x0 y0 x1 y1 cut"    this net must not place the middle of a via here
+// A layout is shortened afterwards, one connection at a time (LAYERS_RAW set: not).
 // With LAYERS_QUICK set it gives up ("unknown") when negotiation no longer gets better.
 // stdout: one JSON line.
 #include <algorithm>
@@ -257,7 +258,7 @@ template <class B> struct Solver {                           // B: one row of th
     // --- cheapest path for given cell prices, over (segments, vias, layer, direction, point) ---
     vector<int> D, Z, price, SP, VP;
     static constexpr int INF = 1 << 28, FREE = 2, STEP = 400;     // FREE: least price of a cell, STEP: by which the price between two nets that keep crossing rises
-    int bill = 0; const bool quick = getenv("LAYERS_QUICK");      // bill: price of the path found
+    int bill = 0; bool final = false; const bool quick = getenv("LAYERS_QUICK");      // bill: price of the path found
     // SP: price of the octagon around a cell, VP: of a via
     int ox = 0, oy = 0, w = 0, h = 0, a = 0;                   // window of the search: corner, size, points; coordinates below count from the corner
     int in(int l, int f, int x, int y) const { return (2 * l + f) * a + y * w + x; }
@@ -372,6 +373,7 @@ template <class B> struct Solver {                           // B: one row of th
             const int x0 = std::max(0, std::min(q.sx, q.ex) - px), x1 = std::min(W - 1, std::max(q.sx, q.ex) + px), y0 = std::max(0, std::min(q.sy, q.ey) - py), y1 = std::min(H - 1, std::max(q.sy, q.ey) + py);
             for (int f = 0; f < 2 * L; f++) for (int y = std::max(0, y0 - far); y <= std::min(H - 1, y1 + far); y++) for (int x = std::max(0, x0 - far); x <= std::min(W - 1, x1 + far); x++) {
                 const int c = f * A + y * W + x, v = val[var(net, c)];                          // the last term: random bits, the same in every window
+                if (final) { price[c] = v < 0 || others(c, net) ? INF : used[c * N + net] ? FREE : FREE + 1; continue; }
                 price[c] = v < 0 ? INF : v > 0 ? FREE : FREE + int(((unsigned(c) ^ salt) * 2654435769u) >> 31) + hist[c] + press * others(c, net);
             }
             // nets this one keeps crossing cost extra wherever they are, or the crossing only moves along them
@@ -386,6 +388,13 @@ template <class B> struct Solver {                           // B: one row of th
         }
         if (ok) way[t] = best;
         count(t, 1); return ok;
+    }
+    void polish(double until) {                                // solved: every connection anew on its cheapest way beside all others, copper of its own net is cheaper
+        final = true; feud.clear(); vector<int> order(T); for (int t = 0; t < T; t++) order[t] = t;
+        for (int pass = 0, idle = 0; pass < 20 && !idle; pass++) {
+            idle = 1; std::shuffle(order.begin(), order.end(), rng);
+            for (int t : order) { if (now() > until) return; const vector<int> old = way[t].cells; reroute(t, 0, 1000); idle &= way[t].cells == old; }
+        }
     }
     bool dodge(int t) {                                        // any path beside the present paths of the other nets; cheap
         const int net = tr[t].net; count(t, -1);
@@ -505,9 +514,11 @@ template <class B> struct Solver {                           // B: one row of th
 template <class B> static void solve(const vector<Trace>& tr, int n, int X, int Y, int L, int M, int argc, char** argv, const vector<Shape>& line, const vector<Shape>& drill, const vector<Block>& blocks, double t0) {
     const int T = tr.size();
     Solver<B> s(tr, n, X + 1, Y + 1, L, M, argc > 2 ? atoi(argv[2]) : 1, argc > 1 ? atof(argv[1]) : 60, line, drill, blocks);
-    const char* r = s.run();
-    printf("{\"result\": \"%s\", \"t_s\": %.6f, \"conflicts\": %ld, \"decisions\": %ld, \"searches\": %ld", r, now() - t0, s.conflicts, s.decisions, s.searches);
+    const char* r = s.run(); const double found = now() - t0;
+    if (r[0] == 's' && !getenv("LAYERS_RAW")) s.polish(std::min(s.end, now() + std::max(2., found / 2)));
+    printf("{\"result\": \"%s\", \"t_s\": %.6f, \"conflicts\": %ld, \"decisions\": %ld, \"searches\": %ld", r, found, s.conflicts, s.decisions, s.searches);
     if (r[0] == 's') {
+        printf(", \"polish_s\": %.3f", now() - t0 - found);
         printf(", \"paths\": [");
         for (int t = 0; t < T; t++) { printf("%s[", t ? ", " : ""); auto& p = s.way[t].pts; for (size_t k = 0; k < p.size(); k++) printf("%s[%d, %d, %d]", k ? ", " : "", p[k].x, p[k].y, p[k].l); printf("]"); }
         printf("]");

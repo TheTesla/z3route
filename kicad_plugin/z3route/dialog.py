@@ -130,7 +130,7 @@ class Dialog(wx.Dialog):
         box.Add(wx.StaticText(p, label="Für kleine Platinen (bis etwa 200 Verbindungen). Lagen: wie im Reiter Verlegen.\n"
                               "Ersetzt alle Leiterbahnen. Alle Netze werden Leiterbahnen, auch die von Flächen.\n"
                               "„Unmöglich“ gilt nur für diese Raster, Segmente und Vias, mit aufgerundeten Abständen\n"
-                              "und Verbindungen von Pin zu nächstem Pin. Die Länge wird nicht optimiert."), 0, wx.ALL, 10)
+                              "und Verbindungen von Pin zu nächstem Pin. Wege werden danach nur einzeln gekürzt."), 0, wx.ALL, 10)
         p.SetSizer(box)
         book.AddPage(p, "Exakt")
         # --- exchange of gates and pins

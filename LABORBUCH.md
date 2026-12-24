@@ -5519,3 +5519,21 @@ sonde_xilinx 1,8 s; complex_hierarchy 3,4 s; pic_programmer 7 s; Mixer 18 bis 32
 
 Künstliche Platinen (`bench_layers.py`, je 5 s): vier zusätzliche Lösungen, keine verloren; dichte einlagige bleiben
 offen. Nebenwirkung: Wege können länger werden, ecc83-pp einlagig 428 statt 300 mm (ein Startwert).
+
+
+## V212 — Exakter Löser kürzt die Wege nach der Lösung (2026-12-24)
+
+Jede Verbindung wird noch einmal auf ihrem billigsten Weg verlegt, alle anderen Netze bleiben fest; schon
+belegte Zellen des eigenen Netzes sind billiger. Wiederholt, bis sich nichts mehr ändert, höchstens die halbe
+Suchzeit (mindestens 2 s). Gleiche Startwerte, ohne -> mit, Kupferlänge ohne Doppelzählung:
+
+| Aufgabe (2 Startwerte) | Kupfer mm | Vias | zusätzlich |
+|---|---|---|---|
+| ecc83-pp, 1 Lage | 394, 399 -> 338, 338 | 0 | 0,1 s |
+| ecc83-pp_v2 | 286, 287 -> 271, 270 | 2, 2 -> 0, 0 | 0,1 s |
+| sonde_xilinx, 0,3175 mm | 737, 719 -> 676, 670 | 5, 5 -> 5, 4 | 1 s |
+| complex_hierarchy | 1442, 1430 -> 1368, 1367 | 7, 9 -> 6, 7 | 0,5 s |
+| pic_programmer | 2024, 2017 -> 1930, 1920 | 16, 15 -> 6, 9 | 2 s |
+| multichannel_mixer | 2478, 2474 -> 2391, 2387 | 51, 54 -> 50, 51 | 5 s |
+
+Das ist ein örtliches Optimum, keine kürzeste Lösung.

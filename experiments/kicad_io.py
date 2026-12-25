@@ -13,6 +13,8 @@ import os
 import re
 from dataclasses import dataclass, field
 
+from shapely.geometry import LineString, MultiPoint, Point
+
 TOKEN = re.compile(r'"((?:[^"\\]|\\.)*)"|([()])|([^\s()"]+)')
 
 
@@ -30,7 +32,7 @@ def parse(text):
             top = stack.pop()
             stack[-1].append(top)
         else:
-            stack[-1].append(Q(re.sub(r"\\(.)", r"\1", s)) if s is not None else atom)
+            stack[-1].append(Q(re.sub(r"\\(.)", lambda c: {"n": "\n", "t": "\t", "r": "\r"}.get(c[1], c[1]), s)) if s is not None else atom)
     if len(stack) != 1 or len(stack[0]) != 1:
         raise ValueError("unbalanced S-expression")
     return stack[0][0]
@@ -201,14 +203,14 @@ def text_box(e, at, text):
     h, w = (nums(font, "size") or [1.27, 1.27])[:2]
     t = (nums(font, "thickness") or [0.15 * h])[0]
     just = {str(v) for v in (kid(eff, "justify") or [])[1:]}
-    lines = text.replace("\\n", "\n").split("\n")
+    lines = text.split("\n")
     W, H = max(map(len, lines)) * 1.1 * w + t, (1.7 * len(lines) - 0.3) * h + t
     x = 0 if "left" in just else -W if "right" in just else -W / 2
     y = 0 if "top" in just else -H if "bottom" in just else -H / 2
     if "mirror" in just:
         x = -W - x
     here = (*place(pos[:2], at), pos[2] if len(pos) > 2 else 0)      # the angle of footprint texts is absolute
-    return [place(q, here) for q in ((x, y), (x + W, y), (x + W, y + H), (x, y + H))]
+    return [place(q, here) for q in ((x - t, y - t), (x + W + t, y - t), (x + W + t, y + H + t), (x - t, y + H + t))]
 
 
 def pad_item(p, at, ref, copper, net):
@@ -238,15 +240,31 @@ def pad_item(p, at, ref, copper, net):
     ls = [str(v) for v in kid(p, "layers")[1:]]
     layers = frozenset(l for l in copper if l in ls or "*.Cu" in ls or ("F&B.Cu" in ls and l in ("F.Cu", "B.Cu")))
     if kind == "np_thru_hole":
-        return Item("hole", "", frozenset(copper), [c], max(dv) / 2, f"{ref}.{number}", drill=max(dv), centre=c)
+        return Item("hole", "", frozenset(copper), [c], max(dv) / 2, f"{ref}.{number}", (nums(p, "clearance") or [0])[0], drill=max(dv), centre=c)
     return Item("pad", net, layers, pts, r, f"{ref}.{number}", (nums(p, "clearance") or [0])[0],
                 max(dv) if dv else 0.0, here((0, 0)), kind == "smd", int((nums(p, "zone_connect") or [-1])[0]))
+
+
+def drill_shape(p, it):
+    """The hole of a pad; long holes lie along the pad."""
+    dv = [float(v) for v in kid(p, "drill")[1:] if not isinstance(v, list) and v != "oval"]
+    pos = nums(p, "at")
+    w, h = dv[0] / 2, dv[-1] / 2
+    r, dx, dy = min(w, h), max(0, w - h), max(0, h - w)
+    off = (nums(kid(p, "drill"), "offset") or [0, 0])[:2]    # the copper is shifted, not the hole
+    ends = [place((sx * dx - off[0], sx * dy - off[1]), (*it.centre, pos[2] if len(pos) > 2 else 0)) for sx in (-1, 1)]
+    return (Point(ends[0]) if dx == dy == 0 else LineString(ends)).buffer(r)
+
+
+def pad_shape(it):
+    return MultiPoint(it.pts).convex_hull.buffer(max(it.r, 1e-6))
 
 
 def load(path):
     with open(path, encoding="utf-8") as f:
         text = f.read()
     t, warn, items, edges, planes = parse(text), [], [], [], []
+    rules = load_rules(path, t, warn)
     copper = [str(l[1]) for l in kid(t, "layers")[1:] if str(l[1]).endswith(".Cu")]
     copper.sort(key=lambda l: (l == "B.Cu", l != "F.Cu", int(re.sub(r"\D", "", l) or 0)))
     nets = {str(n[2]): int(n[1]) for n in kids(t, "net") if len(n) > 2}
@@ -290,8 +308,16 @@ def load(path):
             next((str(p[2]) for p in kids(fp, "fp_text") if p[1] == "reference"), "?")
         for p in kids(fp, "pad"):
             it = pad_item(p, at, ref, copper, net_of(p))
+            it.clr = it.clr or (nums(fp, "clearance") or [0])[0]
             if it.layers:
                 items.append(it)
+            if it.kind == "pad" and it.drill:
+                rest = frozenset(copper) - it.layers
+                if rest:                                     # plated, but not on every layer: KiCad keeps its full shape free there, too
+                    items.append(Item("hole", "", rest, it.pts, it.r, it.name, drill=it.drill, centre=it.centre))
+                # copper of other nets also keeps off the hole; where the ring is thin this is the larger distance
+                hole, ring = drill_shape(p, it), pad_shape(it)
+                it.clr = max(it.clr, rules.minimum["hole"] - (hole.distance(ring.exterior) if ring.contains(hole) else 0))
         for e in fp:
             if isinstance(e, list) and e and (e[0].startswith("fp_") or (e[0] == "property" and kid(e, "at"))):
                 graphic(e, at, ref)
@@ -310,6 +336,15 @@ def load(path):
     if not edges:
         raise ValueError("board has no outline on Edge.Cuts")
     size = (max(xs) - min(xs)) * (max(ys) - min(ys))
+    count = {}
+    for p in (p for e in edges if e[0] != e[1] for p in e):
+        count[p] = count.get(p, 0) + 1
+    loose, same = [p for p, c in count.items() if c % 2], {}
+    for k, p in enumerate(loose):                            # KiCad closes tiny gaps in the outline, too
+        for q in loose[:k]:
+            if q not in same and p not in same and math.dist(p, q) <= 0.01:
+                same[p] = q
+    edges = [(same.get(p, p), same.get(q, q)) for p, q in edges]
     zones = []
     for z in kids(t, "zone"):
         ls = [str(v) for v in (kid(z, "layers") or kid(z, "layer"))[1:]]
@@ -330,7 +365,7 @@ def load(path):
             planes += [(net_of(z), l) for l in ls]
         else:
             warn.append(f"zone of {net_of(z) or 'no net'} is not used as a connection")
-    return Board(text, copper, nets, items, edges, planes, load_rules(path, t, warn), warn, zones)
+    return Board(text, copper, nets, items, edges, planes, rules, warn, zones)
 
 
 def fmt(v):
@@ -341,7 +376,7 @@ def add_routes(board, tracks, vias, arcs=(), zones=()):
     """New file text with tracks [(net, layer, p, q, width)], vias [(net, p, size,
     drill)], arcs [(net, layer, start, mid, end, width)] and copper zones
     [(net, layer, points, clearance)] added."""
-    esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')
+    esc = lambda s: s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
     net = lambda n: f"(net {board.nets[n]})" if board.nets.get(n) is not None else f'(net "{esc(n)}")'
     xy = lambda k, p: f"({k} {fmt(p[0])} {fmt(p[1])})"
     out = [f'  (segment {xy("start", p)} {xy("end", q)} (width {fmt(w)}) (layer "{l}") {net(n)})'

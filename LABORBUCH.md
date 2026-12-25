@@ -5679,3 +5679,28 @@ Kosten des Schreibens: gleiche Startwerte laufen verschieden, weil der Löser na
 2,0 bis 3,6 ms mit, kein klarer Unterschied (4 Boards, je 3 Läufe, Last 5 bis 15).
 
 Grenze: bewiesen ist die Aussage über das Modell (Raster, Segment- und Viazahl, Spannbaum), nicht über die Platine an sich.
+
+## V220 — Echte 4-Lagen-Boards ganz automatisch platziert und verlegt (2026-12-25)
+
+`kicad_auto.py board --out X`: platziert alles außer Steckern, Bohrungen und Gesperrtem neu, verlegt, lässt KiCad 10 prüfen.
+Masselagen bleiben frei von Bahnen, jeder Masse-Anschluss bekommt seinen Via dorthin. Boards: `big_boards.py` (nicht im Repo).
+
+| Board | Teile bewegt | Netze | Vias | Bahn | gesamt | KiCad offen | Kurzschluss/Abstand | sonst neu gegenüber Original |
+|---|---|---|---|---|---|---|---|---|
+| hackrf (4 Lagen) | 413 | 379 | 684 | 5763 mm | 3,3 min | 0 | 0 | 2 starved_thermal, 1 solder_mask_bridge |
+| scalenode (4 Lagen) | 126 | 278 | 409 | 4368 mm | 3,6 min | 0 | 0 | 3 starved_thermal (Original hat dafür 17 Kurzschluss/Abstand) |
+
+Je ein Lauf, Last 2 bis 10 durch fremde Programme. Die Bestückungsseite kommt vom Entwickler, nicht vom Programm.
+
+**Was es brachte.** (1) Zellen mit allem Nötigen nebeneinander, Fächer statt Heap: hackrf 12 Runden 121 -> 69 s bei Fremdlast.
+(2) Nur strittige Stücke abreißen: Runden etwa 4-mal schneller. (3) Preis der Vergangenheit höchstens 1,25^6: vorher stieg er
+auf das 86-fache und zerstörte fast fertige Boards (ulx3s 43 -> 90 strittig). (4) Schlussphase O227, Suche für Verdrängte auf 250000 Schritte
+begrenzt: vorher etwa 3 s je Versuch. (5) `Cost.bound` war kubisch in den Masse-Anschlüssen; das waren die unerklärten 21 Minuten.
+(6) Platz um vielpolige Teile (`--roomy`) und nichts als Stützkondensatoren hinter BGAs: hackrf 12 -> 5 offen (vor der Schlussphase).
+
+**Fehler, die erst KiCad zeigte.** Durchkontaktierte Pads gelten auf allen Lagen mit voller Form, auch wenn die Datei nur eine nennt;
+Zeilenumbruch in Kupfertexten ging beim Lesen verloren; Abstandsbolzen ohne Netz wurden verschoben. Alle behoben, zwei mit Test.
+
+**ulx3s:** mit der Platzierung des Entwicklers 0 offen in 289 s (nur Routerkern, ein Lauf, nicht mit KiCad geprüft), mit eigener 36 bis 47 offen (O228).
+**Offen zum Ziel:** ein echtes 4-Lagen-Board mit 1000 Netzen wurde nicht gefunden und nicht gerechnet. „Exakt" heißt hier vollständig und
+von KiCad geprüft, nicht beweisbar kürzest; „partial" heißt nicht gefunden, nicht unlösbar.

@@ -1051,3 +1051,11 @@ gerade · `[ ]` offen
   Normaler Router (V218): abgeschnittene Anschlüsse gemerkt, Radix-Heap: interf_u 1,5 bis 1,7-mal, ColdFire etwa 2,8-mal so schnell, sonst bitgleich.
 - [x] **O224 — Beweisdateien für `unsat` (aus O213):** Löser schreibt je Schritt die Herkunft auf, `check_proof.py` rechnet
   ohne gemeinsamen Code nach (V219). Prüfen dauerte 0,01 bis 0,3 s bei 0,2 bis 4,5 s Lösezeit; Schreiben nicht messbar teurer.
+- [>] **O225 — Große echte Platinen (Ziel: 4 Lagen, 1000 Netze, platzieren und verlegen unter 1 h):** `big_boards.py`, V220.
+- [~] **O226 — Grobplanung mit Kapazitäten, feine Suche nur im Korridor:** Erwartung (5-mal schneller) nicht erreicht: etwa
+  halb so viele Suchschritte, und dauerhaft bindend schadet der Plan auf vollen Boards (ulx3s 12 statt 1 offen). Geblieben: er führt nur
+  bis zum fünften Konflikt eines Netzes und teilt die Netze auf Threads auf. V220.
+- [x] **O227 — Schlussphase statt langem Verhandeln:** offenes Netz quer legen, Verdrängte streng neu, behalten wenn nicht mehr offen
+  sind; im Wechsel mit neuem Verhandeln. Löst die letzten 1 bis 6 Netze. V220.
+- [>] **O228 — Platzierung mit Rückmeldung vom Router:** ulx3s (BGA mit 381 Anschlüssen, 3 Signallagen) wird automatisch platziert
+  noch nicht fertig (36 bis 47 offen). Erwartung: Dichte des Grobplans in die Bewertung, Ziel 0 offen.

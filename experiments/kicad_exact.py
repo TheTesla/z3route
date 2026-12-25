@@ -102,7 +102,8 @@ def model(board, layers, g, segments, vias, use_planes, star=False):
         raise NotPossible("too many grid points, use a coarser grid")
     put = (lambda p: (p[1] - oy, p[0] - ox)) if turned else (lambda p: (p[0] - ox, p[1] - oy))
     back = (lambda x, y: (ox + y * g, oy + x * g)) if turned else (lambda x, y: (ox + x * g, oy + y * g))
-    small = {n: (*shape_of((r["width"] + top) / 2, g), *shape_of((r["via"] + top) / 2, g)) for n, r in rule.items()}
+    ring = {n: max(r["via"] / 2, r["drill"] / 2 + mins["hole"] - r["clearance"]) for n, r in rule.items()}      # radius of vias, larger where the distance from the hole counts
+    small = {n: (*shape_of((r["width"] + top) / 2, g), *shape_of(ring[n] + top / 2, g)) for n, r in rule.items()}
 
     walls = []
     for p, q in board.edges:
@@ -128,7 +129,7 @@ def model(board, layers, g, segments, vias, use_planes, star=False):
             need = 0 if i.kind == "keepout" else max(r["clearance"], i.clr, board.rules.of(i.net)["clearance"] if i.net else 0, mins["hole"] if i.kind == "hole" else 0)
             for l, name in enumerate(layers):
                 if name in i.layers:
-                    closed("d", l, i.pts, i.r + need + r["width"] / 2 + 1e-6, max(i.r + need + r["via"] / 2, (i.drill + r["drill"]) / 2 + mins["hole_hole"] if i.drill else 0) + 1e-6)
+                    closed("d", l, i.pts, i.r + need + r["width"] / 2 + 1e-6, max(i.r + need + (r["via"] / 2 if i.kind == "keepout" else ring[n]), (i.drill + r["drill"]) / 2 + mins["hole_hole"] if i.drill else 0) + 1e-6)
     lines = []
     for k, n in enumerate(names):
         spots = []

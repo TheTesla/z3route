@@ -63,6 +63,7 @@ def problem(board, a, seed):
                 ls, comps = [], board.pieces[n]
         else:
             ls = [l for x, l in board.planes if x == n and n not in getattr(a, "cut", ())]
+            ls = [l for l in ls if l not in layers] or ls    # tracks cut an area on their layer; only one without tracks is sure to stay whole
             comps = kr.components(mine, ls)
         if ls:
             comps = [c for c in comps if not any(kr.on_plane(i, ls) for i in c)]
@@ -73,7 +74,7 @@ def problem(board, a, seed):
             eng.append(n + (kr.SEP + next(i.name for i in g[0] if i.kind == "pad") if ls else ""))
             nets.append(f"{num[n]} {classes.index(thin.get(eng[-1], rule(n)))} {cost.weight(n):g} {cost.via:g} {int(bool(ls))} {len(g)} " +
                         " ".join(f"{len(c)} " + " ".join(str(index[id(i)]) for i in c) for c in g))
-    head = [f"{a.grid} {r.n[0] + 2} {r.n[1] + 2} {len(layers)} {len(classes)} {m['hole_hole']} {a.timeout} {a.optimize} {seed}"]
+    head = [f"{a.grid} {r.n[0] + 2} {r.n[1] + 2} {len(layers)} {len(classes)} {m['hole_hole']} {m['hole']} {a.timeout} {a.optimize} {seed}"]
     price = a.cfg.get("layers") or {}                        # price of a mm per layer, e.g. {"In1.Cu": 2} to keep a plane whole
     head += [" ".join(f"{max(1.0, float(price.get(l, 1))):g}" for l in layers)]
     head += [f"{w / 2} {c} {v / 2} {d / 2}" for w, c, v, d in classes]
@@ -90,8 +91,8 @@ def route(path, a):
     """Same result as kicad_route.route: ({items, missing, cost, ...}, seconds).
 
     Nets that are out of reach even with all others out of the way are first
-    tried with the narrower tracks and vias of the default class (wide power
-    tracks do not fit between fine pads; a.thin), then on a half as wide grid
+    tried with the narrower tracks and vias of the default class, then with the
+    least the board allows (wide tracks do not fit between fine pads; a.thin), then on a half as wide grid
     (twice at most, as long as it helps); a.grid holds the one used."""
     spent, start, before, halved = 0.0, a.grid, None, 0
     a.thin = getattr(a, "thin", {})
@@ -103,11 +104,13 @@ def route(path, a):
         rules = kio.load(path).rules
         slim = {**rules.classes["Default"]}
         slim = {k: max(slim[k], rules.minimum[k]) for k in ("width", "clearance", "via", "drill")}
+        least = {k: rules.minimum[k] or slim[k] for k in slim}
         new = {}
-        for n in far:
-            r = rules.of(n.partition(kr.SEP)[0])
-            if n not in a.thin and r["width"] > slim["width"]:
-                new[n] = {"width": slim["width"], "clearance": r["clearance"], "via": min(r["via"], slim["via"]), "drill": min(r["drill"], slim["drill"])}
+        for n in far:                                        # first as the default class, then the least the board allows
+            r = a.thin.get(n) or rules.of(n.partition(kr.SEP)[0])
+            to = next((s for s in (slim, least) if s["width"] < r["width"] - 1e-9), None)
+            if to:
+                new[n] = {"width": to["width"], "clearance": r["clearance"], "via": min(r["via"], to["via"]), "drill": min(r["drill"], to["drill"])}
         if new:
             a.thin.update(new)
             continue
@@ -143,6 +146,8 @@ def attempt(path, a, finer):
     def read(k, p, r, eng):
         cur, open_ = [], []
         for line in p.stdout:
+            if not line.endswith("\n"):                      # stopped in the middle of a message
+                break
             w = line.split()
             if w[0] == "T":
                 n, l, x0, y0, x1, y1 = map(int, w[1:])
@@ -171,7 +176,8 @@ def attempt(path, a, finer):
     ts = []
     for k in range(a.jobs):
         text, r, eng = problem(board, a, 1000 * a.seed + k)
-        p = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=None if a.verbose and not k else subprocess.DEVNULL, text=True)
+        p = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=None if a.verbose and not k else subprocess.DEVNULL, text=True,
+                             env={**os.environ, "THREADS": str(max(1, min(6, (os.cpu_count() or 1) // a.jobs)))})
         p.stdin.write(text)
         p.stdin.close()
         procs.append(p)

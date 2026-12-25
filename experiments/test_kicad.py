@@ -75,13 +75,22 @@ class ImportTest(unittest.TestCase):
 
     def test_copper_text_is_an_obstacle(self):
         text = '(gr_text "1=>>" (at 10 5 {}) (layer "F.Cu") (effects (font (size 1 1) (thickness 0.2))))'
-        for ang, size in ((0, (4.6, 1.6)), (90, (1.6, 4.6))):
+        for ang, size in ((0, (5.0, 2.0)), (90, (2.0, 5.0))):
             it = [i for i in load(text.format(ang)).items if i.name == "text"][0]
             for k in (0, 1):
                 v = [p[k] for p in it.pts]
                 self.assertAlmostEqual((min(v) + max(v)) / 2, (10, 5)[k], 6)
                 self.assertAlmostEqual(max(v) - min(v), size[k], 6)
         self.assertFalse([i for i in load(text.format(0).replace("F.Cu", "F.SilkS")).items])
+        two = [i for i in load(text.format(0).replace("1=>>", "1=>>\\nab")).items if i.name == "text"][0]      # line break as in the file
+        v = [[p[k] for p in two.pts] for k in (0, 1)]
+        self.assertAlmostEqual(max(v[0]) - min(v[0]), 5.0, 6)
+        self.assertAlmostEqual(max(v[1]) - min(v[1]), 3.7, 6)
+
+    def test_plated_pad_named_on_one_side_blocks_all_layers(self):
+        p = '(footprint "S" (layer "B.Cu") (at 10 5) (property "Reference" "S1" (at 0 0)) (pad "1" thru_hole circle (at 0 0) (size 4 4) (drill 1) (layers "B.Cu") (net 1 "A")))'
+        at = {l: i for i in load(p).items for l in i.layers}
+        self.assertEqual((at["F.Cu"].r, at["F.Cu"].net, at["B.Cu"].net), (2.0, "", "A"))
 
     def test_rule_area_that_allows_tracks(self):
         z = '(zone (net 0) (net_name "") (layers "F.Cu") (keepout (tracks {0}) (vias {0}) (pads allowed)) (polygon (pts (xy 1 1) (xy 9 1) (xy 9 9))))'

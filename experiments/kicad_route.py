@@ -265,7 +265,7 @@ class Router:
                 vv = []
                 if vias:
                     if not same:
-                        vv.append(self.blocked_by(it, rv + clr))
+                        vv.append(self.blocked_by(it, max(rv + clr, rh + mins["hole"] if it.kind != "keepout" else 0)))
                     elif it.kind == "pad" and it.smd:        # no via in pad
                         vv.append(self.blocked_by(it, rv))
                     if it.drill and it.centre:
@@ -542,6 +542,7 @@ def components(items, planes=(), islands=None):
 
     def find(i):
         while par[i] != i:
+            par[i] = par[par[i]]
             i = par[i]
         return i
     first = None
@@ -583,7 +584,7 @@ def check(board, new, thin=None):
     if area is None:
         bad.append("board outline is not closed")
     cuts = unary_union([LineString(e) for e in board.edges])
-    reach = 1 + max([i.clr for i in items] + [board.rules.of(n)["clearance"] for n in {i.net for i in items}] + list(mins.values()))
+    reach = 0.05 + max([i.clr for i in items] + [board.rules.of(n)["clearance"] for n in {i.net for i in items}] + list(mins.values()))
     near = [[] for _ in items]
     for i, j in STRtree(shp).query(shp, predicate="dwithin", distance=reach).T.tolist():
         if j < i:
@@ -607,6 +608,9 @@ def check(board, new, thin=None):
                 continue
             need = max(ra["clearance"], b.clr, board.rules.of(b.net)["clearance"] if b.net else 0,
                        mins["hole"] if b.kind == "hole" else 0)
+            for v in (a, b):                                 # other copper keeps off the hole of a via, too
+                if v.kind == "via":
+                    need = max(need, mins["hole"] - v.r + v.drill / 2)
             if b.kind == "keepout":
                 need = 0
             d = shp[i].distance(shp[j])
@@ -622,6 +626,21 @@ def check(board, new, thin=None):
         if n > 1:
             bad.append(f"{net}: {n} pieces")
     return bad, best
+
+
+def spanning(shapes):
+    """Length of the shortest tree over the distances of the shapes."""
+    sh, tree = np.array(shapes, dtype=object), 0.0
+    box = shapely.bounds(sh)
+    mid, r = (box[:, :2] + box[:, 2:]) / 2, np.hypot(*(box[:, 2:] - box[:, :2]).T) / 2      # circles around the shapes: cheap lower bound
+    near, out, j = np.full(len(sh), math.inf), np.zeros(len(sh), bool), 0
+    for _ in range(len(sh) - 1):
+        out[j] = True
+        k = np.flatnonzero(~out & (np.hypot(*(mid - mid[j]).T) - r - r[j] < near))
+        near[k] = np.minimum(near[k], shapely.distance(sh[j], sh[k]))
+        j = int(np.argmin(np.where(out, math.inf, near)))
+        tree += float(near[j])
+    return tree
 
 
 class Cost:
@@ -660,12 +679,7 @@ class Cost:
             pre = any(i.net == n and i.kind in ("track", "via") for i in self.b.items)
             if pre or len(ps) < 2:
                 continue
-            sh, seen, left, tree = [shape(i) for i in ps], [0], set(range(1, len(ps))), 0
-            while left:
-                d, j = min((sh[i].distance(sh[j]), j) for i in seen for j in left)
-                tree, seen = tree + d, seen + [j]
-                left.remove(j)
-            out += self.weight(n) * tree / (1 if len(ps) == 2 else 2)
+            out += self.weight(n) * spanning([shape(i) for i in ps]) / (1 if len(ps) == 2 else 2)
         return out
 
 

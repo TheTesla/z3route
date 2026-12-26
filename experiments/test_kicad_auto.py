@@ -8,6 +8,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import board_engine
 import kicad_auto
 import kicad_io as kio
 
@@ -64,6 +65,20 @@ class Auto(unittest.TestCase):
         count = lambda b: sorted((i.name, i.net) for i in b.items if i.kind == "pad")
         self.assertEqual(count(before), count(after))
         self.assertTrue(any(i.kind == "track" for i in after.items))
+
+    def test_open_nets_are_counted(self):
+        """A pad that is shut in by foreign copper: the core has to call its net open to the end, also after the rescue phase."""
+        def box(net, x, y, w, h):
+            return f"{net} 3 0 0 0 0 {x} {y} 0 4 {x - w} {y - h} {x + w} {y - h} {x + w} {y + h} {x - w} {y + h}"
+        items = [box(0, 5, 5, .3, .3), box(0, 15, 5, .3, .3), box(1, 5, 9, .3, .3), box(1, 15, 9, .3, .3),
+                 box(-1, 5, 4, 1.2, .1), box(-1, 5, 6, 1.2, .1), box(-1, 4, 5, .1, 1.2), box(-1, 6, 5, .1, 1.2)]
+        text = "\n".join(["0.1 201 121 2 1 0.25 0.25 20 0 1", "1 1", "0.1 0.15 0.25 0.15", str(len(items)), *items,
+                          "2", "0 0 1 1 0 2 1 0 1 1", "1 0 1 1 0 2 1 2 1 3", "0"]) + "\n"
+        out = subprocess.run([board_engine.program()], input=text, capture_output=True, text=True, timeout=60, env={**os.environ, "THREADS": "2"}).stdout
+        ends = [z.split() for z in out.splitlines() if z[:2] in ("P ", "O ")]
+        last = max(i for i, w in enumerate(ends) if w[0] == "P")
+        assert ends[last][3] == "1" and ends[last - 1] == ["O", "0"], out
+        assert any(z.startswith("T 1 ") for z in out.splitlines()), out
 
 
 if __name__ == "__main__":

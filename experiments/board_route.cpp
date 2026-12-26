@@ -91,7 +91,7 @@ struct Router {
     struct Work {                                            // what one search needs for itself, one per thread
         vector<Node> node, fine; uint32_t tick = 0;          // fine: one state per direction, only made when needed
         vector<Guess> guess;                                 // per point: distance to the nearest open piece
-        vector<int16_t> goal; vector<uint8_t> hold; Queue q; vector<int> left; const uint8_t* fence = nullptr; long most = LONG_MAX;     // most: steps of one search before it gives up
+        vector<int16_t> goal; vector<uint8_t> hold; Queue q; vector<int> left; const uint8_t* fence = nullptr; long most = LONG_MAX; Route* out = nullptr;      // out: where the route goes, if not to route[n]; most: steps of one search before it gives up
     };
     vector<Work> work;
     // All that a step looks at first, side by side: directions closed by fixed copper, directions used by routed nets, price of the past.
@@ -270,12 +270,12 @@ struct Router {
     // less memory), then, if a piece is out of reach, with one per direction.
     std::mutex rare;
     bool path(int n, double press, double lim, int thread = 0, bool keep = false, bool quick = false) {
-        Work& w = work[thread]; if (!keep) route[n] = Route();
-        const Route old = route[n]; w.most = quick ? 250000 : LONG_MAX;
-        if (!corridor.empty() && !corridor[n].empty() && fights[n] < LEAD) { w.fence = corridor[n].data(); const bool ok = search<true>(n, press, lim, w); w.fence = nullptr; if (ok) return true; route[n] = old; }
+        Work& w = work[thread]; Route& mine = w.out ? *w.out : route[n]; if (!keep) mine = Route();
+        const Route old = mine; w.most = quick ? 60000 : LONG_MAX;
+        if (!corridor.empty() && !corridor[n].empty() && fights[n] < LEAD) { w.fence = corridor[n].data(); const bool ok = search<true>(n, press, lim, w); w.fence = nullptr; if (ok) return std::find(cut[n].begin(), cut[n].end(), 1) == cut[n].end(); mine = old; }      // a pad that is shut in stays open
         bool ok = search<true>(n, press, lim, w);
         if (!ok && !quick) {
-            route[n] = Route(); std::lock_guard<std::mutex> one(rare);           // much memory: not several at a time
+            mine = Route(); std::lock_guard<std::mutex> one(rare);           // much memory: not several at a time
             if (cut[n].empty()) enclosed(n);
             bool all = true; for (int c : w.left) all &= cut[n][c];
             if (!all) { std::swap(w.fine, spare); if (w.fine.empty()) w.fine.assign(size_t(L) * N * 9, Node{0, 0, -1, 0}); w.tick = std::max(w.tick, spare_tick); ok = search<false>(n, press, lim, w); spare_tick = w.tick; std::swap(w.fine, spare); } else ok = true;
@@ -336,8 +336,8 @@ struct Router {
         }
     }
     struct Piece { vector<int> comps; vector<std::pair<int, int>> at; };     // pads joined by what is left of the route, and all points on it
-    vector<Piece> pieces(int n) {
-        const Net& t = nets[n]; const Route& r = route[n]; vector<Piece> all;
+    vector<Piece> pieces(int n, const Route& r) {
+        const Net& t = nets[n]; vector<Piece> all;
         for (size_t c = 0; c < t.comp.size(); c++) { all.push_back({{int(c)}, {}}); for (int l = 0; l < L; l++) for (auto q : touch(t.comp[c], l)) all.back().at.push_back(q); }
         if (r.seg.empty() && r.via.empty()) return all;
         for (auto& s : r.seg) { all.push_back({}); const int d = dir(s.x1 - s.x0, s.y1 - s.y0), len = std::max(std::abs(s.x1 - s.x0), std::abs(s.y1 - s.y0)); for (int i = 0; i <= len; i++) all.back().at.push_back({id(s.x0 + i * DX[d], s.y0 + i * DY[d]), s.l}); }
@@ -355,9 +355,9 @@ struct Router {
     template <bool few> bool search(int n, double press, double lim, Work& w) {
         auto& node = few ? w.node : w.fine; auto& tick = w.tick; auto &goal = w.goal; auto& hold = w.hold; auto& q = w.q; auto& left = w.left; auto& guess = w.guess; const uint8_t* fence = w.fence;
         auto key = [](int s) { return few ? s / 9 : s; };
-        Net& t = nets[n]; Route& r = route[n]; const int k = t.cls; if (t.plane) r = Route();
+        Net& t = nets[n]; Route& r = w.out ? *w.out : route[n]; const int k = t.cls; if (t.plane) r = Route();
         const double unit = g * t.weight, viac = t.via * t.weight, turn = 0.15 * unit;
-        vector<Piece> piece; if (!t.plane) piece = pieces(n); else for (size_t c = 0; c < t.comp.size(); c++) { piece.push_back({{int(c)}, {}}); for (int l = 0; l < L; l++) for (auto q : touch(t.comp[c], l)) piece.back().at.push_back(q); }
+        vector<Piece> piece; if (!t.plane) piece = pieces(n, r); else for (size_t c = 0; c < t.comp.size(); c++) { piece.push_back({{int(c)}, {}}); for (int l = 0; l < L; l++) for (auto q : touch(t.comp[c], l)) piece.back().at.push_back(q); }
         vector<int> todo; for (size_t c = 0; c < piece.size(); c++) { bool in = cut[n].empty(); if (!in) for (int q : piece[c].comps) in |= !cut[n][q]; if (in) todo.push_back(c); else r.pieces++; }
         left.clear(); if (todo.empty()) return true;
         vector<std::pair<int, int>> tree; bool ok = true;
@@ -475,22 +475,25 @@ struct Router {
         const int M = nets.size(); vector<int> hopeless; long tries = 0, last = 0; const size_t first = open.size();
         for (Cell& c : cell) c.past = 0;
         hprice = 0.3; long fade = 0;
-        while (!open.empty() && now() < end && tries - last < 600) {
+        for (int o : open) if (cut[o].empty()) enclosed(o);     // not by several threads at once
+        while (!open.empty() && now() < end && tries - last < std::min<long>(600, 100 + 50 * open.size())) {
             if (tries - fade >= 60) { fade = tries; for (Cell& c : cell) c.past /= 2; }      // else every search floods the board
             // up to 8 open nets look for a way on the same board at once (this takes most of the time), then one after the other is tried
-            std::shuffle(open.begin(), open.end(), rng); vector<int> now_open(open.begin(), open.begin() + std::min<size_t>(8, open.size()));
-            vector<Route> was, way; vector<double> press; vector<char> ok(M, 0); vector<int> slot(M, 0);
-            for (int o : now_open) { slot[o] = was.size(); was.push_back(route[o]); press.push_back(1 << rng() % 6); mark(o, -1); }
-            together(now_open, [&](int o, int thread) { ok[o] = path(o, press[slot[o]], 1e9, thread, press[slot[o]] < 20); });
-            for (size_t k = 0; k < now_open.size(); k++) { way.push_back(route[now_open[k]]); route[now_open[k]] = was[k]; mark(now_open[k], 1); }
-            for (size_t k = 0; k < now_open.size() && now() < end; k++) {
-                const int o = now_open[k]; tries++;
-                if (!ok[o]) { hopeless.push_back(o); std::erase(open, o); continue; }
-                vector<std::pair<int, Route>> undo{{o, route[o]}}; mark(o, -1); route[o] = way[k]; mark(o, 1);
+            std::shuffle(open.begin(), open.end(), rng); constexpr int T = 8; const vector<int> nets_now(open.begin(), open.begin() + std::min<size_t>(T, open.size()));
+            struct Try { int o; double press; Route way; bool ok; }; vector<Try> tr; vector<int> all;
+            for (int i = 0; i < T; i++) { const int o = nets_now[i % nets_now.size()]; const double press = 1 << rng() % 6; tr.push_back({o, press, press < 20 ? route[o] : Route(), false}); all.push_back(i); }
+            for (int o : nets_now) mark(o, -1);
+            together(all, [&](int i, int thread) { work[thread].out = &tr[i].way; tr[i].ok = path(tr[i].o, tr[i].press, 1e9, thread, true); work[thread].out = nullptr; });
+            for (int o : nets_now) mark(o, 1);
+            for (int i = 0; i < T && now() < end; i++) {
+                const int o = tr[i].o; if (std::find(open.begin(), open.end(), o) == open.end()) continue;       // completed on the way
+                tries++;
+                if (!tr[i].ok) { hopeless.push_back(o); std::erase(open, o); continue; }
+                vector<std::pair<int, Route>> undo{{o, route[o]}}; mark(o, -1); route[o] = tr[i].way; mark(o, 1);
                 shared(o, true); vector<int> hit, lost;
                 for (int m = 0; m < M; m++) if (m != o && shared(m, false)) hit.push_back(m);
-                if (hit.size() > 12) lost = hit;             // too many to be worth it
-                else {
+                const bool many = hit.size() > 12;           // too many to be worth it
+                if (!many) {
                     std::shuffle(hit.begin(), hit.end(), rng); vector<char> keep(M, 0);
                     for (int m : hit) { undo.push_back({m, route[m]}); keep[m] = !nets[m].plane && nets[m].comp.size() > 2; if (keep[m]) trim(m); }
                     for (int m : hit) mark(m, -1);
@@ -502,10 +505,15 @@ struct Router {
                         mark(m, 1);
                     }
                 }
-                if (lost.size() <= 1) {
-                    std::erase(open, o); open.insert(open.end(), lost.begin(), lost.end());
-                    if (lost.empty()) last = tries, fprintf(stderr, "rescue: %zu open after %ld tries, %.1f s\n", open.size(), tries, now() - t0);
-                } else for (size_t i = undo.size(); i-- > 0;) { mark(undo[i].first, -1); route[undo[i].first] = undo[i].second; mark(undo[i].first, 1); }
+                vector<int> after = open; std::erase(after, o);      // open nets keep a part of their route, so they can be hit, too
+                for (int m : hit) {
+                    const bool gone = std::find(lost.begin(), lost.end(), m) != lost.end(), in = std::find(after.begin(), after.end(), m) != after.end();
+                    if (gone && !in) after.push_back(m); else if (!gone && in) std::erase(after, m);
+                }
+                if (!many && after.size() <= open.size()) {
+                    if (after.size() < open.size()) last = tries, fprintf(stderr, "rescue: %zu open after %ld tries, %.1f s\n", after.size(), tries, now() - t0);
+                    open = after;
+                } else for (size_t u = undo.size(); u-- > 0;) { mark(undo[u].first, -1); route[undo[u].first] = undo[u].second; mark(undo[u].first, 1); }
             }
         }
         fprintf(stderr, "rescue: %zu -> %zu open, %ld tries, %.1f s\n", first, open.size() + hopeless.size(), tries, now() - t0);

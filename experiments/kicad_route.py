@@ -480,6 +480,15 @@ def bridges(z, i, s):
     return out
 
 
+def shrink(c, w):
+    """The points of an area at least w away from its edge."""
+    try:
+        return c.buffer(-w)
+    except shapely.errors.GEOSException:                     # fails now and then on nearly equal points; the same by another way
+        return unary_union([Polygon(g.exterior).buffer(-w).difference(unary_union([Polygon(h).buffer(w) for h in g.interiors]))
+                            for g in getattr(c, "geoms", [c]) if g.geom_type == "Polygon"])
+
+
 def fills(board, items, net):
     """[(layer, polygon)]: copper islands of the zones of a net between the given items.
 
@@ -517,9 +526,9 @@ def fills(board, items, net):
             for y in board.zones:                            # zones of other nets with higher priority
                 if y.net != net and l in y.layers and y.priority > z.priority and len(y.pts) > 2:
                     cut.append(Polygon(y.pts).buffer(0).buffer(max(z.clearance, y.clearance, own)))
-            c = set_precision(Polygon(z.pts).buffer(0).intersection(inside).difference(unary_union([*wide, *cut])), 1e-5)
             w = (z.width + NECK) / 2
-            c = set_precision(c.buffer(-w), 1e-5).buffer(w)   # too narrow necks are not filled
+            c = set_precision(Polygon(z.pts).buffer(0).intersection(inside).difference(unary_union([*wide, *cut])), 1e-5)
+            c = set_precision(shrink(c, w), 1e-5).buffer(w)  # too narrow necks are not filled
             isl = [g for g in getattr(c, "geoms", [c]) if g.geom_type == "Polygon" and g.area > 1e-6]
             more, tree = {}, STRtree(isl) if isl else None
             for i, s, end, b in ends:

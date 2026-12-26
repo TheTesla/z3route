@@ -365,6 +365,8 @@ struct Router {
         vector<int> aims, held;                              // entries of goal and hold to clear again
         struct Clean { vector<int16_t>& g; vector<uint8_t>& h; vector<int>&a, &b; ~Clean() { for (int i : a) g[i] = -1; for (int i : b) h[i] = 0; } } clean{goal, hold, aims, held};      // hold: own vias of this route, hole distance
         const Cell* cells = &cell[size_t(k) * L * N]; const uint16_t own = n0(n) + 1;
+        auto drilled = [&](int x, int y) { Shape o; o.h = {mm(x, y)}; o.box(); near(o, 2 * cls[k].drill + hh, false, [&](int p, int) { hold[p] = 1; held.push_back(p); }); };
+        for (auto [x, y] : r.via) drilled(x, y);             // of the part that was kept
         while (!todo.empty()) {
             // from the tree to the nearest open piece; plane nets: from each pad to a via
             for (int i : aims) goal[i] = -1;
@@ -421,7 +423,7 @@ struct Router {
             std::reverse(st.begin(), st.end());
             for (size_t i = 1; i < st.size(); i++) {
                 const int a = st[i - 1] / 9, b = st[i] / 9, pa = a % N, pb = b % N;
-                if (pa == pb) { r.via.push_back({pa % nx, pa / nx}); Shape o; o.h = {mm(pa % nx, pa / nx)}; o.box(); near(o, 2 * cls[k].drill + hh, false, [&](int p, int) { hold[p] = 1; held.push_back(p); }); continue; }
+                if (pa == pb) { r.via.push_back({pa % nx, pa / nx}); drilled(pa % nx, pa / nx); continue; }
                 Seg sg{a / N, pa % nx, pa / nx, pb % nx, pb / nx};
                 if (!r.seg.empty() && i > 1 && st[i - 1] / 9 % N != st[i - 2] / 9 % N) { Seg& o = r.seg.back(); if (dir(o.x1 - o.x0, o.y1 - o.y0) == dir(sg.x1 - sg.x0, sg.y1 - sg.y0)) { o.x1 = sg.x1; o.y1 = sg.y1; goto next; } }
                 r.seg.push_back(sg);
@@ -479,7 +481,7 @@ struct Router {
             std::shuffle(open.begin(), open.end(), rng); vector<int> now_open(open.begin(), open.begin() + std::min<size_t>(8, open.size()));
             vector<Route> was, way; vector<double> press; vector<char> ok(M, 0); vector<int> slot(M, 0);
             for (int o : now_open) { slot[o] = was.size(); was.push_back(route[o]); press.push_back(1 << rng() % 6); mark(o, -1); }
-            together(now_open, [&](int o, int thread) { ok[o] = path(o, press[slot[o]], 1e9, thread); });
+            together(now_open, [&](int o, int thread) { ok[o] = path(o, press[slot[o]], 1e9, thread, press[slot[o]] < 20); });
             for (size_t k = 0; k < now_open.size(); k++) { way.push_back(route[now_open[k]]); route[now_open[k]] = was[k]; mark(now_open[k], 1); }
             for (size_t k = 0; k < now_open.size() && now() < end; k++) {
                 const int o = now_open[k]; tries++;
@@ -496,7 +498,7 @@ struct Router {
                     for (int m : hit) if (keep[m]) mark(m, 1);
                     for (int m : hit) {
                         if (keep[m]) mark(m, -1);
-                        if (!path(m, 1, 0, 0, true, true)) { route[m] = Route(); lost.push_back(m); }
+                        if (!path(m, 1, 0, 0, true, true)) lost.push_back(m);      // the part that fits stays
                         mark(m, 1);
                     }
                 }
@@ -557,15 +559,16 @@ struct Router {
         if (!again) for (int n = 0; n < M; n++) if (shared(n, false)) places(n);
         // without agreement: drop nets until the rest fits, then put back what still fits
         open.clear(); for (Cell& c : cell) c.past = 0; hprice = 0;
-        while (true) { int w = -1, most = 0; for (int n = 0; n < M; n++) if (int b = shared(n, false); b > most) { most = b; w = n; } if (w < 0) break; mark(w, -1); route[w] = Route(); fails[w] = 1; }
-        for (int n = 0; n < M; n++) if (fails[n]) { if (!route[n].seg.empty()) mark(n, -1); Route old = route[n]; if (now() - t0 < seconds && path(n, 1, 0, 0, false, true)) fails[n] = 0; else { route[n] = nets[n].plane ? route[n] : Route(); open.push_back(n); } mark(n, 1); }
+        while (true) { int w = -1, most = 0; for (int n = 0; n < M; n++) if (int b = shared(n, false); b > most) { most = b; w = n; } if (w < 0) break; if (nets[w].plane) route[w] = Route(); else trim(w); mark(w, -1); mark(w, 1); fails[w] = 1; }      // what is not contested stays
+        for (int n = 0; n < M; n++) if (fails[n]) { mark(n, -1); if (now() - t0 < seconds && path(n, 1, 0, 0, true, true)) fails[n] = 0; else open.push_back(n); mark(n, 1); }
         for (int n = 0; n < M; n++) if (route[n].seg.empty() && fails[n] == 0 && nets[n].comp.size() > 1) open.push_back(n);
         if (!open.empty() && (!again || open.size() < left.size())) print(t0, route, open, total());
         const int gone = rescue(open, t0 + seconds, t0);
         if (!again || open.size() < left.size()) { left = open; kept = route; print(t0, route, open, total()); }
         if (left.empty() || now() - t0 > seconds || int(open.size()) <= gone) break;
+        if (open.size() > left.size() + 2) { for (int n = 0; n < M; n++) mark(n, -1); route = kept; open = left; for (int n = 0; n < M; n++) mark(n, 1); std::fill(fails.begin(), fails.end(), 0); }      // lost its way: back to the best
         // stuck: from this board, with the open nets laid across the others, negotiate once more
-        for (int n : open) { mark(n, -1); fails[n] = !path(n, 1, 1e9); mark(n, 1); }
+        for (int n : open) { mark(n, -1); fails[n] = !path(n, 1, 1e9, 0, true); mark(n, 1); }
         std::fill(fights.begin(), fights.end(), LEAD);
         }
         for (int n = 0; n < M; n++) mark(n, -1);

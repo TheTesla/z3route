@@ -106,10 +106,22 @@ struct Placer {
         for (int s = 0; s < 2; s++) { const Rect a = at(i, s); if (a.none()) continue; int q[4]; range(a, q); for (int y = q[1]; y <= q[3]; y++) for (int x = q[0]; x <= q[2]; x++) for (int j : on[s][y * cx + x]) if (j != i && j != skip && stamp[j] != turn_no) { stamp[j] = turn_no; o += overlap(i, j); } }
         return o;
     }
-    double total() { double s = 0; for (size_t n = 0; n < net.size(); n++) s += price[n] = weight[n] * length(n); return s; }
+    // Tracks must get away from parts with many pads: every mm2 of another part within ring[i] mm, on either side,
+    // costs like quiet mm of tracks, twice that in the inner half.
+    double quiet = 0; vector<double> ring; vector<int> large;
+    double crowd(int b, int k) const {                       // part k in the ring of b
+        const Rect x = at(b, 0), y = at(b, 1), o = x.none() ? y : x; if (b == k || o.none()) return 0;
+        double a = 0; for (int s = 0; s < 2; s++) if (const Rect q = at(k, s); !q.none()) for (double e : {ring[b] / 2, ring[b]}) {
+            const double u = std::min(q.c, o.c + e) - std::max(q.a, o.a - e), v = std::min(q.d, o.d + e) - std::max(q.b, o.b - e); if (u > 0 && v > 0) a += u * v;
+        }
+        return quiet * (p[k].movable & 2 ? 0.5 : 1) * a;
+    }
+    double crowds(int i) const { double a = 0; for (int b : large) a += crowd(b, i); if (ring[i] > 0) for (int k = 0; k < (int)p.size(); k++) a += crowd(i, k); return a; }
+    double full() const { double a = 0; for (int b : large) for (int k = 0; k < (int)p.size(); k++) a += crowd(b, k); return a; }
+    double total() { double s = 0; for (size_t n = 0; n < net.size(); n++) s += price[n] = weight[n] * length(n); return s + full(); }
     double bad() const { double o = 0; for (int i = 0; i < (int)p.size(); i++) o += (outside(i) + clash_of(i)) / 2; return o; }
 
-    double pull(int i) const { double s = 0; for (int n : nets_of[i]) s += weight[n] * length(n); return s; }
+    double pull(int i) const { double s = crowds(i); for (int n : nets_of[i]) s += weight[n] * length(n); return s; }
     // Big parts first, each to the free place near its present one with the shortest nets.  False: no room for some part.
     bool legalize(const vector<int>& mv) {
         vector<int> order = mv; std::sort(order.begin(), order.end(), [&](int a, int b) { return area[a] > area[b]; });
@@ -137,7 +149,7 @@ struct Placer {
         for (const Part& q : p) { double a = 0; for (const Rect& r : q.side) if (!r.none()) a = std::max(a, (r.c - r.a + gap) * (r.d - r.b + gap)); area.push_back(q.movable & 1 ? a : 1e18); }
         vector<double> sizes; for (int i : mv) sizes.push_back(area[i]); std::sort(sizes.begin(), sizes.end());
         index(); const double span = std::max(box.c - box.a, box.d - box.b); auto snap = [&](double v) { return std::round(v / grid) * grid; };
-        double len = total(), over = bad(), best = over < 1e-9 ? len : 1e18; auto keep = p; const double first = len, first_bad = over; if (fresh) best = 1e18; bool any = best < 1e17, tidy = !strict, firm = false;
+        double len = total(), over = bad(), best = over < 1e-9 ? len : 1e18; auto keep = p; const double first = len - full(), first_bad = over; if (fresh) best = 1e18; bool any = best < 1e17, tidy = !strict, firm = false;
         if (fresh) { for (int i : mv) { take(i); p[i].x = snap(box.a + uni() * (box.c - box.a)); p[i].y = snap(box.b + uni() * (box.d - box.b)); if (turns) p[i].r = rng() % 4; put(i); } len = total(); over = bad(); }
         double w = 0; for (int i : mv) for (int n : nets_of[i]) w += weight[n]; w = mv.empty() ? 1 : std::max(1., w / mv.size());
         const double t0 = now(); const double hot = (fresh ? 0.12 * span : 0.01 * span) * w, cold = 0.02 * w; long step = 0; double T = hot, press = 0, this_reach = span; vector<int> hit; vector<double> old;
@@ -159,15 +171,18 @@ struct Placer {
                 const auto& v = net[nets_of[i][rng() % nets_of[i].size()]]; const Pin q = v[rng() % v.size()]; if (q.part == i) continue;
                 double c, d; turn(p[q.part].r, p[q.part].pads[q.pad].x, p[q.part].pads[q.pad].y, c, d); x = snap(p[q.part].x + c + (uni() - .5) * reach); y = snap(p[q.part].y + d + (uni() - .5) * reach);
             } else { x = snap(x + (uni() - .5) * reach); y = snap(y + (uni() - .5) * reach); if (u > 0.9 && turns) r = rng() & 3; }
-            double o0, o1;
+            double o0, o1, d = 0;
+            d -= crowds(i); if (j >= 0) d -= crowds(j) - crowd(i, j) - crowd(j, i);
             if (j >= 0) { b = p[j]; o0 = stuck + clash_of(j, i);  p[i].x = b.x; p[i].y = b.y; if (b.kind == a.kind) { p[i].r = b.r; p[j].r = a.r; } p[j].x = a.x; p[j].y = a.y; o1 = clash_of(i, j) + clash_of(j, i) + overlap(i, j); }
             else { if (x == a.x && y == a.y && r == a.r) continue; o0 = stuck; p[i].x = x; p[i].y = y; p[i].r = r; o1 = clash_of(i); }
-            double d = press * (o1 - o0); hit.clear(); old.clear();
+            d += crowds(i); if (j >= 0) d += crowds(j) - crowd(i, j) - crowd(j, i);
+            const double c = d; d += press * (o1 - o0); hit.clear(); old.clear();
             const double limit = T > 1e-6 ? -T * std::log(uni() + 1e-300) : 0;
             for (int k : {i, j}) if (k >= 0) for (int n : nets_of[k]) if (std::find(hit.begin(), hit.end(), n) == hit.end()) { hit.push_back(n); old.push_back(price[n]); price[n] = weight[n] * length(n); d += price[n] - old.back(); }
             const bool ok = d < 0 || d <= limit;
             if (!ok) { p[i] = a; if (j >= 0) p[j] = b; for (size_t k = 0; k < hit.size(); k++) price[hit[k]] = old[k]; continue; }
             for (size_t k = 0; k < hit.size(); k++) len += price[hit[k]] - old[k];
+            len += c;
             over += o1 - o0;
             for (int k : {i, j}) if (k >= 0) { take(k); put(k); }
             if (!ghost && over < 1e-6 && len < best - 1e-6 && (T < 0.3 * hot || !fresh)) { best = len; keep = p; any = true; }
@@ -176,21 +191,22 @@ struct Placer {
             fprintf(stderr, "part %d overlaps by %.2f, off the board by %.2f, with", i, o, outside(i)); for (int j = 0; j < (int)p.size(); j++) if (j != i && overlap(i, j) > 0) fprintf(stderr, " %d", j); fputc('\n', stderr);
         }
         p = keep;
-        printf("%d %.4f %.4f %.4f %ld\n", any, first, first_bad, any ? total() : 0., step);
+        printf("%d %.4f %.4f %.4f %ld\n", any, first, first_bad, any ? total() - full() : 0., step);
         for (auto& q : p) printf("%.6f %.6f %d\n", q.x, q.y, q.r);
     }
 };
 int main() {
     Placer P; double seconds; int fresh, ne, n, m; unsigned long seed;
-    if (scanf("%lf %lf %lf %d %d %lu", &P.gap, &P.grid, &seconds, &P.turns, &fresh, &seed) != 6 || scanf("%d", &ne) != 1) return 2;
+    if (scanf("%lf %lf %lf %d %d %lu %lf", &P.gap, &P.grid, &seconds, &P.turns, &fresh, &seed, &P.quiet) != 7 || scanf("%d", &ne) != 1) return 2;
     P.rng.seed(seed); P.ex.resize(4 * ne);
     for (auto& v : P.ex) if (scanf("%lf", &v) != 1) return 2;
     for (int k = 0; k < 2 * ne; k++) { P.box.a = std::min(P.box.a, P.ex[2 * k]); P.box.c = std::max(P.box.c, P.ex[2 * k]); P.box.b = std::min(P.box.b, P.ex[2 * k + 1]); P.box.d = std::max(P.box.d, P.ex[2 * k + 1]); }
     if (scanf("%d %d", &n, &m) != 2) return 2;
-    P.weight.resize(m); P.price.resize(m); P.net.resize(m); P.p.resize(n); P.nets_of.resize(n);
+    P.weight.resize(m); P.price.resize(m); P.net.resize(m); P.p.resize(n); P.ring.resize(n); P.nets_of.resize(n);
     for (auto& v : P.weight) if (scanf("%lf", &v) != 1) return 2;
     for (int i = 0; i < n; i++) {
-        Part& q = P.p[i]; int k; if (scanf("%d %d %lf %lf", &q.movable, &q.kind, &q.x, &q.y) != 4) return 2;
+        Part& q = P.p[i]; int k; if (scanf("%d %d %lf %lf %lf", &q.movable, &q.kind, &q.x, &q.y, &P.ring[i]) != 5) return 2;
+        if (P.ring[i] > 0) P.large.push_back(i);
         q.x0 = q.x; q.y0 = q.y;
         for (auto& r : q.side) if (scanf("%lf %lf %lf %lf", &r.a, &r.b, &r.c, &r.d) != 4) return 2;
         if (scanf("%d", &k) != 1) return 2;

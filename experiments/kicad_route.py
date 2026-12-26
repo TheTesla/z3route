@@ -888,6 +888,7 @@ def main(engine="sat"):
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--timeout", type=float, default=55)
+    ap.add_argument("--total", type=float, help="seconds for everything together with the repair of planes (default: 4 times --timeout)")
     ap.add_argument("--nets", help="only these nets (comma separated, wildcards allowed)")
     ap.add_argument("--weights", help="JSON file, see above; default: <board>.z3route.json if present")
     ap.add_argument("--no-swap", action="store_true", help="ignore the exchanges allowed in the weights file")
@@ -921,7 +922,7 @@ def main(engine="sat"):
     if a.engine == "negotiate":
         import board_engine
         a.cut = {n for n, _ in board.planes} if a.track_planes else set()
-        t_end = time.perf_counter() + 4 * a.timeout + a.optimize      # for everything together, however often planes are repaired
+        t_end = time.perf_counter() + (a.total or 4 * a.timeout + a.optimize)      # for everything together, however often planes are repaired
         late = lambda: time.perf_counter() > t_end or (a.stop and os.path.exists(a.stop))
         hit, dt = board_engine.route(a.pcb, a)
         while hit and not hit["missing"]:                    # planes cut into pieces by the tracks: connect these nets by tracks

@@ -17,7 +17,7 @@ SKIP = {"lib_footprint_issues", "lib_footprint_mismatch", "silk_over_copper", "s
 def command(folder):
     if shutil.which("kicad-cli"):
         return ["kicad-cli"]
-    return ["flatpak", "run", "--command=kicad-cli", f"--filesystem={folder}", "org.kicad.KiCad"]
+    return ["flatpak", "run", "--no-session-bus", "--no-a11y-bus", "--command=kicad-cli", f"--filesystem={folder}", "org.kicad.KiCad"]
 
 
 def drc(pcb, save=False):

@@ -149,9 +149,10 @@ def grid_array(p, s):
     return sum(x0 + m < x < x1 - m and y0 + m < y < y1 - m for x, y in c) > 0.25 * len(c)
 
 
-def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, fresh=False, seed=1, jobs=4, weight=None, uuids=None, connectors=False, most_pads=None, roomy=0.0, grow=None, warm=False):
+def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, fresh=False, seed=1, jobs=4, weight=None, uuids=None, connectors=False, most_pads=None, roomy=0.0, grow=None, warm=False, quiet=0.0):
     """({part index: (x, y, quarter turns)}, parts, summary) or raises ValueError
 
+    quiet: price in mm for each mm2 of other parts near a part with many signals;
     roomy: scale of the extra distance around parts with many pads; grow: {reference: more of it in mm};
     warm: from the present places, but every overlap must go."""
     board = kio.load(path)
@@ -197,6 +198,8 @@ def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, 
                     hollow.add((k, s))
                     frames += [(s, (a[0] - 0.15, a[1] - 0.15, b[0] + 0.15, b[1] + 0.15)) for a, b in zip(p["copper"][s][::2], p["copper"][s][1::2])]
     tied = ties(parts, chosen, power, fresh, random.Random(seed))
+    signals = lambda p: sum(n not in power and len(users[n]) > 1 for _, _, n in p["pads"])
+    around = lambda p: 0.25 * math.sqrt(signals(p)) if quiet and signals(p) >= 40 else 0.0      # mm the tracks need to spread
     caps = {t[0] for t in tied}
     for k, p in enumerate(parts):
         x, y = p["at"][:2]
@@ -206,22 +209,22 @@ def solve(path, patterns=("*",), seconds=10.0, gap=0.25, grid=0.25, turns=True, 
         for s, r in enumerate(p["side"]):                    # through vias of a ball grid come out opposite to it
             if roomy and r and not p["side"][1 - s] and grid_array(p, s):
                 rects[1 - s], balls = (r[0] - x, r[1] - y, r[2] - x, r[3] - y), 4 << (1 - s)
-        lines.append(f"{int(k in movable) + 2 * (k in caps) + balls} {kinds.setdefault(p['kind'], len(kinds))} {x:.6f} {y:.6f} " + " ".join(f"{v:.6f}" for r in rects for v in r) +
+        lines.append(f"{int(k in movable) + 2 * (k in caps) + balls} {kinds.setdefault(p['kind'], len(kinds))} {x:.6f} {y:.6f} {around(p):.3f} " + " ".join(f"{v:.6f}" for r in rects for v in r) +
                      f" {len(p['pads'])} " + " ".join(f"{c[0] - x:.6f} {c[1] - y:.6f} {num.get(n, -1)}" for _, c, n in p["pads"]))
     for i in board.items:                                    # rule areas, copper graphics, tracks that stay
         if i.kind in ("pad", "hole") or (i.kind in ("track", "via") and i.net in gone):
             continue
         b = box(i.pts)
         b = (b[0] - i.r, b[1] - i.r, b[2] + i.r, b[3] + i.r)
-        lines.append("0 -1 0 0 " + " ".join(f"{v:.6f}" for l in ("F.Cu", "B.Cu") for v in (b if l in i.layers else empty)) + " 0 ")
+        lines.append("0 -1 0 0 0 " + " ".join(f"{v:.6f}" for l in ("F.Cu", "B.Cu") for v in (b if l in i.layers else empty)) + " 0 ")
     for s, b in frames:
-        lines.append("0 -1 0 0 " + " ".join(f"{v:.6f}" for t in (0, 1) for v in (b if s == t else empty)) + " 0 ")
+        lines.append("0 -1 0 0 0 " + " ".join(f"{v:.6f}" for t in (0, 1) for v in (b if s == t else empty)) + " 0 ")
     text = f"{len(board.edges)}\n" + "".join(f"{p[0]:.6f} {p[1]:.6f} {q[0]:.6f} {q[1]:.6f}\n" for p, q in board.edges)
     text += f"{len(lines)} {len(names)}\n" + " ".join(f"{weight(n) * (FAINT if n in power else 1):g}" for n in names) + "\n" + "\n".join(lines) + f"\n{len(tied)}\n" + "".join(f"{a} {b} {c} {d} {TIE}\n" for a, b, c, d in tied)
     exe, results = program(), []
 
     def one(k):
-        r = subprocess.run([exe], input=f"{gap} {grid} {seconds} {int(turns)} {2 if warm else int(fresh)} {seed * 1000 + k}\n" + text, capture_output=True, text=True, check=True).stdout.splitlines()
+        r = subprocess.run([exe], input=f"{gap} {grid} {seconds} {int(turns)} {2 if warm else int(fresh)} {seed * 1000 + k} {quiet}\n" + text, capture_output=True, text=True, check=True).stdout.splitlines()
         results.append((r[0].split(), [tuple(map(float, l.split())) for l in r[1:]]))
     ts = [threading.Thread(target=one, args=(k,)) for k in range(jobs)]
     for t in ts:
@@ -300,6 +303,7 @@ def main():
     ap.add_argument("--seconds", type=float, default=10)
     ap.add_argument("--gap", type=float, default=0.25, help="extra distance between courtyards in mm, room for tracks")
     ap.add_argument("--roomy", type=float, default=0, help="scale of the extra distance around parts with many pads (1: up to 1 mm); also keeps other parts off the back of ball grids")
+    ap.add_argument("--quiet", type=float, default=0, help="price in mm of tracks for each mm2 of other parts near a part with many signals (2 is a good start)")
     ap.add_argument("--grid", type=float, default=0.25)
     ap.add_argument("--no-turn", action="store_true")
     ap.add_argument("--seed", type=int, default=1)
@@ -319,7 +323,7 @@ def main():
         with open(a.uuids, encoding="utf-8") as f:
             uuids = set(f.read().split())
     try:
-        new, parts, res = solve(a.pcb, a.parts.split(","), a.seconds, a.gap, a.grid, not a.no_turn, a.fresh, a.seed, a.jobs, kr.Cost(kio.load(a.pcb), cfg).weight, uuids, a.connectors, a.small, a.roomy)
+        new, parts, res = solve(a.pcb, a.parts.split(","), a.seconds, a.gap, a.grid, not a.no_turn, a.fresh, a.seed, a.jobs, kr.Cost(kio.load(a.pcb), cfg).weight, uuids, a.connectors, a.small, a.roomy, quiet=a.quiet)
     except ValueError as e:
         res = {"result": "error", "message": str(e)}
     else:

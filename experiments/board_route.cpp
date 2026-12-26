@@ -440,7 +440,7 @@ struct Router {
     vector<double> price;                                    // per layer
     vector<char> given;                                      // nets with a route to start from
     vector<int> real; int n0(int n) const { return real[n]; }
-    double hprice = 0; const int stall = getenv("STALL") ? atoi(getenv("STALL")) : 40;      // stop negotiating after so many rounds without progress, see rescue()
+    double hprice = 0; const int stall = getenv("STALL") ? atoi(getenv("STALL")) : 10;      // stop negotiating after so many rounds without progress, see rescue()
     double length(int n) const { double s = 0; for (auto& e : route[n].seg) { const int a = std::abs(e.x1 - e.x0), b = std::abs(e.y1 - e.y0); s += (std::max(a, b) + 0.41421356 * std::min(a, b)) * g * price[e.l]; } return nets[n].weight * (s + nets[n].via * route[n].via.size()); }
     double total() const { double s = 0; for (size_t n = 0; n < nets.size(); n++) s += length(n); return s; }
     void print(double t0, const vector<Route>& r, const vector<int>& open, double cost) {
@@ -449,6 +449,16 @@ struct Router {
         printf("P %.3f %.3f %zu\n", now() - t0, cost, open.size()); fflush(stdout);
     }
     vector<int> fights; static constexpr int LEAD = 5;      // conflicts of a net so far; the plan binds it only for the first few
+    vector<uint8_t> around(int n) const {                    // squares of the present route and their neighbours
+        vector<uint8_t> m(gx * gy, 0);
+        auto put = [&](int x, int y) { const int a = x / gs, b = y / gs; for (int v = std::max(0, b - 1); v <= std::min(gy - 1, b + 1); v++) for (int u = std::max(0, a - 1); u <= std::min(gx - 1, a + 1); u++) m[v * gx + u] = 1; };
+        for (auto& s : route[n].seg) {
+            const int len = std::max(std::abs(s.x1 - s.x0), std::abs(s.y1 - s.y0)), d = dir(s.x1 - s.x0, s.y1 - s.y0);
+            for (int i = 0; i <= len; i += gs) put(s.x0 + i * DX[d], s.y0 + i * DY[d]);
+            put(s.x1, s.y1);
+        }
+        return m;
+    }
     static constexpr size_t BATCH = 16; static constexpr double SHELF = 0.25;
     template <class F> void together(const vector<int>& jobs, F&& f) {
         const int T = std::min(work.size(), jobs.size()); std::atomic<size_t> next{0}; vector<std::thread> ts;
@@ -460,32 +470,49 @@ struct Router {
     // A legal board with open nets: lay one of them across others, lay those again without any conflict,
     // and keep it if no more nets are open than before. Contested places get dearer, so it does not repeat itself.
     int rescue(vector<int>& open, double end, double t0) {     // number of nets that are out of reach whatever is moved
-        const int M = nets.size(); vector<int> hopeless; long tries = 0; const size_t first = open.size();
-        for (Cell& c : cell) c.past = 0; hprice = 1;
-        long last = 0; while (!open.empty() && now() < end && tries - last < 150) {
-            const size_t at = rng() % open.size(); const int o = open[at]; vector<std::pair<int, Route>> undo{{o, route[o]}}; tries++;
-            mark(o, -1); const bool ok = path(o, 1 << rng() % 6, 1e9); mark(o, 1);
-            if (!ok) { hopeless.push_back(o); mark(o, -1); route[o] = undo[0].second; mark(o, 1); open.erase(open.begin() + at); continue; }
-            shared(o, true); vector<int> hit, lost;
-            for (int m = 0; m < M; m++) if (m != o && shared(m, false)) hit.push_back(m);
-            if (hit.size() > 12) lost = hit;                 // too many to be worth it
-            else {
-                std::shuffle(hit.begin(), hit.end(), rng);
-                for (int m : hit) undo.push_back({m, route[m]});
-                for (int m : hit) { const bool keep = !nets[m].plane && nets[m].comp.size() > 2; if (keep) trim(m); else route[m] = Route(); }
-                for (auto& u : undo) if (u.first != o) { const Route now_ = route[u.first]; route[u.first] = u.second; mark(u.first, -1); route[u.first] = now_; mark(u.first, 1); }
-                for (int m : hit) { mark(m, -1); const bool good = path(m, 1, 0, 0, true, true); if (!good) { route[m] = Route(); lost.push_back(m); } mark(m, 1); if (lost.size() > 2) break; }
+        const int M = nets.size(); vector<int> hopeless; long tries = 0, last = 0; const size_t first = open.size();
+        for (Cell& c : cell) c.past = 0;
+        hprice = 0.3; long fade = 0;
+        while (!open.empty() && now() < end && tries - last < 600) {
+            if (tries - fade >= 60) { fade = tries; for (Cell& c : cell) c.past /= 2; }      // else every search floods the board
+            // up to 8 open nets look for a way on the same board at once (this takes most of the time), then one after the other is tried
+            std::shuffle(open.begin(), open.end(), rng); vector<int> now_open(open.begin(), open.begin() + std::min<size_t>(8, open.size()));
+            vector<Route> was, way; vector<double> press; vector<char> ok(M, 0); vector<int> slot(M, 0);
+            for (int o : now_open) { slot[o] = was.size(); was.push_back(route[o]); press.push_back(1 << rng() % 6); mark(o, -1); }
+            together(now_open, [&](int o, int thread) { ok[o] = path(o, press[slot[o]], 1e9, thread); });
+            for (size_t k = 0; k < now_open.size(); k++) { way.push_back(route[now_open[k]]); route[now_open[k]] = was[k]; mark(now_open[k], 1); }
+            for (size_t k = 0; k < now_open.size() && now() < end; k++) {
+                const int o = now_open[k]; tries++;
+                if (!ok[o]) { hopeless.push_back(o); std::erase(open, o); continue; }
+                vector<std::pair<int, Route>> undo{{o, route[o]}}; mark(o, -1); route[o] = way[k]; mark(o, 1);
+                shared(o, true); vector<int> hit, lost;
+                for (int m = 0; m < M; m++) if (m != o && shared(m, false)) hit.push_back(m);
+                if (hit.size() > 12) lost = hit;             // too many to be worth it
+                else {
+                    std::shuffle(hit.begin(), hit.end(), rng); vector<char> keep(M, 0);
+                    for (int m : hit) { undo.push_back({m, route[m]}); keep[m] = !nets[m].plane && nets[m].comp.size() > 2; if (keep[m]) trim(m); }
+                    for (int m : hit) mark(m, -1);
+                    for (int m : hit) if (!keep[m]) route[m] = Route();
+                    for (int m : hit) if (keep[m]) mark(m, 1);
+                    for (int m : hit) {
+                        if (keep[m]) mark(m, -1);
+                        if (!path(m, 1, 0, 0, true, true)) { route[m] = Route(); lost.push_back(m); }
+                        mark(m, 1);
+                    }
+                }
+                if (lost.size() <= 1) {
+                    std::erase(open, o); open.insert(open.end(), lost.begin(), lost.end());
+                    if (lost.empty()) last = tries, fprintf(stderr, "rescue: %zu open after %ld tries, %.1f s\n", open.size(), tries, now() - t0);
+                } else for (size_t i = undo.size(); i-- > 0;) { mark(undo[i].first, -1); route[undo[i].first] = undo[i].second; mark(undo[i].first, 1); }
             }
-            if (lost.size() <= 1) {
-                open.erase(open.begin() + at); open.insert(open.end(), lost.begin(), lost.end());
-                if (lost.empty()) last = tries, fprintf(stderr, "rescue: %zu open after %ld tries, %.1f s\n", open.size(), tries, now() - t0);
-            } else for (size_t i = undo.size(); i-- > 0;) { mark(undo[i].first, -1); route[undo[i].first] = undo[i].second; mark(undo[i].first, 1); }
         }
         fprintf(stderr, "rescue: %zu -> %zu open, %ld tries, %.1f s\n", first, open.size() + hopeless.size(), tries, now() - t0);
         open.insert(open.end(), hopeless.begin(), hopeless.end()); for (Cell& c : cell) c.past = 0; hprice = 0; return hopeless.size();
     }
+    double born = 0;                                         // start of the program: reading and setup belong to the time limit
     void run(double seconds, double optimize) {
-        const double t0 = now(); const int M = nets.size(); fights.assign(M, 0); double press = 1, best = 1e18; vector<int> order(M), fails(M);
+        fprintf(stderr, "setup %.1f s\n", now() - born);
+        const double t0 = born; const int M = nets.size(); fights.assign(M, 0); double press = 1, best = 1e18; vector<int> order(M), fails(M);
         for (int i = 0; i < M; i++) order[i] = i;
         std::sort(order.begin(), order.end(), [&](int a, int b) { return nets[a].plane != nets[b].plane ? nets[a].plane > nets[b].plane : nets[a].weight > nets[b].weight; });
         bool any = false; for (char c : given) any |= c;
@@ -493,7 +520,7 @@ struct Router {
         for (int n : order) { if (given[n]) fails[n] = 0; else fails[n] = !path(n, press, 1e9); mark(n, 1); }
         vector<int> open; vector<Route> kept; vector<int> left;                       // best legal board so far and its open nets
         for (int again = 0;; again++) {
-        size_t fewest = M + 1; int since = 0; press = 1; hprice = 0;
+        size_t fewest = M + 1; int since = 0; press = again ? 20 : 1; hprice = 0;
         for (int round = 0; now() - t0 < seconds; round++) {
             vector<int> bad; for (int n = 0; n < M; n++) if (shared(n, true)) { bad.push_back(n); fights[n]++; }
             size_t open = 0; for (int f : fails) open += f;
@@ -509,17 +536,17 @@ struct Router {
             hprice = 0.5 * std::pow(1.25, std::clamp(round - since - 5, 0, 6));
             std::shuffle(bad.begin(), bad.end(), rng);
             if (!corridor.empty() && round % 4 == 3) for (int n : bad) if (!corridor[n].empty() && wide[n] < 8) { wide[n]++; corridor_of(n); }
-            // nets whose plans lie apart are searched at the same time; the result does not depend on the number of threads
+            // nets whose present routes lie apart are searched at the same time; the result does not depend on the number of threads
+            std::map<int, vector<uint8_t>> area; for (int n : bad) area[n] = around(n);
             while (!bad.empty()) {
                 vector<int> batch, rest; vector<uint8_t> taken(gx * gy, 0);
                 for (int n : bad) {
                     if (batch.size() >= BATCH) { rest.push_back(n); continue; }
-                    if (corridor.empty() || corridor[n].empty()) { if (batch.empty()) { batch.push_back(n); std::fill(taken.begin(), taken.end(), 1); } else rest.push_back(n); continue; }
-                    bool apart = true; for (size_t c = 0; c < taken.size() && apart; c++) apart = !(taken[c] && corridor[n][c]);
+                    const auto& m = area[n]; bool apart = true; for (size_t c = 0; c < taken.size() && apart; c++) apart = !(taken[c] & m[c]);
                     if (!apart) { rest.push_back(n); continue; }
-                    batch.push_back(n); for (size_t c = 0; c < taken.size(); c++) taken[c] |= corridor[n][c];
+                    if (!shared(n, false)) continue;
+                    batch.push_back(n); for (size_t c = 0; c < taken.size(); c++) taken[c] |= m[c];
                 }
-                std::erase_if(batch, [&](int n) { return !shared(n, false); });
                 vector<char> part(M, 0); for (int n : batch) if (!nets[n].plane && nets[n].comp.size() > 2 && rng() % 8) { trim(n); part[n] = 1; }
                 for (int n : batch) mark(n, -1);
                 together(batch, [&](int n, int thread) { fails[n] = !path(n, press, 1e9, thread, part[n]); });
@@ -531,11 +558,11 @@ struct Router {
         // without agreement: drop nets until the rest fits, then put back what still fits
         open.clear(); for (Cell& c : cell) c.past = 0; hprice = 0;
         while (true) { int w = -1, most = 0; for (int n = 0; n < M; n++) if (int b = shared(n, false); b > most) { most = b; w = n; } if (w < 0) break; mark(w, -1); route[w] = Route(); fails[w] = 1; }
-        for (int n = 0; n < M; n++) if (fails[n]) { if (!route[n].seg.empty()) mark(n, -1); Route old = route[n]; if (path(n, 1, 0)) fails[n] = 0; else { route[n] = nets[n].plane ? route[n] : Route(); open.push_back(n); } mark(n, 1); }
+        for (int n = 0; n < M; n++) if (fails[n]) { if (!route[n].seg.empty()) mark(n, -1); Route old = route[n]; if (now() - t0 < seconds && path(n, 1, 0, 0, false, true)) fails[n] = 0; else { route[n] = nets[n].plane ? route[n] : Route(); open.push_back(n); } mark(n, 1); }
         for (int n = 0; n < M; n++) if (route[n].seg.empty() && fails[n] == 0 && nets[n].comp.size() > 1) open.push_back(n);
         if (!open.empty() && (!again || open.size() < left.size())) print(t0, route, open, total());
         const int gone = rescue(open, t0 + seconds, t0);
-        if (!again || open.size() < left.size()) { left = open; kept = route; }
+        if (!again || open.size() < left.size()) { left = open; kept = route; print(t0, route, open, total()); }
         if (left.empty() || now() - t0 > seconds || int(open.size()) <= gone) break;
         // stuck: from this board, with the open nets laid across the others, negotiate once more
         for (int n : open) { mark(n, -1); fails[n] = !path(n, 1, 1e9); mark(n, 1); }
@@ -575,7 +602,7 @@ struct Router {
 };
 
 int main() {
-    Router R; double seconds, optimize; int seed, n;
+    Router R; R.born = now(); double seconds, optimize; int seed, n;
     if (scanf("%lf %d %d %d %d %lf %lf %lf %lf %d", &R.g, &R.nx, &R.ny, &R.L, &R.K, &R.hh, &R.hc, &seconds, &optimize, &seed) != 10) return 2;
     R.rng.seed(seed); R.cls.resize(R.K); R.price.resize(R.L);
     for (double& p : R.price) if (scanf("%lf", &p) != 1) return 2;

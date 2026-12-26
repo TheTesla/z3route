@@ -139,8 +139,9 @@ def board_of(path, a):
 
 def attempt(path, a, finer):
     """One grid: (result, seconds, [nets out of reach] if given up for this reason)."""
+    exe = program()                                          # may compile first
     board, t0, lock, state = board_of(path, a), time.perf_counter(), threading.Lock(), {}
-    exe, copper = program(), frozenset(board.copper)
+    copper = frozenset(board.copper)
     procs, rule_of = [], lambda n: a.thin.get(n) or board.rules.of(n.partition(kr.SEP)[0])
 
     def read(k, p, r, eng):
@@ -177,7 +178,7 @@ def attempt(path, a, finer):
     for k in range(a.jobs):
         text, r, eng = problem(board, a, 1000 * a.seed + k)
         p = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=None if a.verbose and not k else subprocess.DEVNULL, text=True,
-                             env={**os.environ, "THREADS": str(max(1, min(6, (os.cpu_count() or 1) // a.jobs)))})
+                             env={**os.environ, "THREADS": os.environ.get("THREADS") or str(max(1, min(6, (os.cpu_count() or 1) // a.jobs)))})
         p.stdin.write(text)
         p.stdin.close()
         procs.append(p)
@@ -188,7 +189,7 @@ def attempt(path, a, finer):
         if finer and state.get("far"):
             break
         done = state.get("hit") and not state["hit"]["missing"]
-        if (done and not a.optimize) or (a.stop and os.path.exists(a.stop)) or time.perf_counter() - t0 > a.timeout + a.optimize + 20 or \
+        if (done and not a.optimize) or (a.stop and os.path.exists(a.stop)) or time.perf_counter() - t0 > a.timeout + a.optimize + 40 or \
                 (done and time.perf_counter() - t0 > state["first"][1] + a.optimize):
             break
     for p in procs:
